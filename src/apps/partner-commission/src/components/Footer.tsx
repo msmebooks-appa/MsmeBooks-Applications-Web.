@@ -46,7 +46,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="pt-2 text-xs text-slate-400 space-y-1.5">
               <div className="flex items-center gap-2">
                 <Globe className="w-3.5 h-3.5 text-[#B9E51C]" />
-                <span>Pan-African SaaS Infrastructure · Operating in 18+ Markets</span>
+                <span>Pan-African SaaS Infrastructure · Operating in 20+ Markets</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#B9E51C]" />

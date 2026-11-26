@@ -167,12 +167,11 @@ export const Footer: React.FC<FooterProps> = ({ currentCurrency, onSelectCurrenc
           <div className="space-y-3">
             <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">Company</h4>
             <ul className="space-y-2 text-slate-400">
-              <li><a href="#" className="hover:text-white transition-colors">About MsmeBooks</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Leadership &amp; Vision</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Careers <span className="text-[#B7F000] font-bold">We're hiring</span></a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Press &amp; Media Kit</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Partner Program</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Security Overview</a></li>
+              <li><a href="/about-us" className="hover:text-white transition-colors">About MsmeBooks</a></li>
+              <li><a href="/about-us" className="hover:text-white transition-colors">Leadership &amp; Vision</a></li>
+              <li><a href="/careers" className="hover:text-white transition-colors">Careers <span className="text-[#B7F000] font-bold">We're hiring</span></a></li>
+              <li><a href="/partners" className="hover:text-white transition-colors">Partner Program</a></li>
+              <li><a href="/security" className="hover:text-white transition-colors">Security Overview</a></li>
             </ul>
           </div>
 
@@ -194,10 +193,10 @@ export const Footer: React.FC<FooterProps> = ({ currentCurrency, onSelectCurrenc
         <div className="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-4 text-slate-500 text-[11px]">
             <span>&copy; {new Date().getFullYear()} MsmeBooks Technologies Inc. {t.footer.rights}</span>
-            <a href="#" className="hover:text-slate-300">Privacy Policy</a>
-            <a href="#" className="hover:text-slate-300">Terms of Service</a>
-            <a href="#" className="hover:text-slate-300">Security &amp; NDPR</a>
-            <a href="#" className="hover:text-slate-300">System Status (99.99%)</a>
+            <a href="/privacy-policy" className="hover:text-slate-300">Privacy Policy</a>
+            <a href="/terms-and-conditions" className="hover:text-slate-300">Terms &amp; Conditions</a>
+            <a href="/refund-policy" className="hover:text-slate-300">Refund Policy</a>
+            <a href="#security" className="hover:text-slate-300">System Status (99.99%)</a>
           </div>
 
           <div className="flex items-center gap-3">

@@ -135,8 +135,9 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenApplyModal }) => {
           </div>
 
           <button
+            type="button"
             onClick={onOpenApplyModal}
-            className="px-6 py-3 text-xs font-bold text-white bg-[#1261B5] hover:bg-[#0e4e94] rounded-xl whitespace-nowrap transition-colors flex items-center gap-2 shrink-0 shadow-sm"
+            className="px-6 py-3 text-xs font-bold text-white bg-[#1261B5] hover:bg-[#0e4e94] rounded-xl whitespace-nowrap transition-colors flex items-center gap-2 shrink-0 shadow-sm cursor-pointer"
           >
             <span>Start Step 1 Now</span>
             <ArrowRight className="w-4 h-4" />

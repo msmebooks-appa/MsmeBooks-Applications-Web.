@@ -213,6 +213,7 @@ export const ServiceMarketplace: React.FC<ServiceMarketplaceProps> = ({
   const [showAvailableSoon, setShowAvailableSoon] = useState<boolean>(false);
   const [showFilterDrawer, setShowFilterDrawer] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [showAllServices, setShowAllServices] = useState(false);
 
   // Floating Quick Filter Mode (Fastest Delivery, Lowest Cost, Highest Rated)
   const [floatingQuickFilter, setFloatingQuickFilter] = useState<QuickFilterMode>('none');
@@ -293,12 +294,13 @@ export const ServiceMarketplace: React.FC<ServiceMarketplaceProps> = ({
 
   // Trigger simulated skeleton loading when key filters shift
   useEffect(() => {
+    setShowAllServices(false);
     setIsLoading(true);
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 280);
     return () => clearTimeout(timer);
-  }, [selectedCategory, selectedCountry, selectedCity, citySearchInput, deliveryFilter, sortBy, quickTrustFilter, showAvailableSoon]);
+  }, [selectedCategory, selectedCountry, selectedCity, citySearchInput, deliveryFilter, sortBy, quickTrustFilter, showAvailableSoon, localSearch]);
 
   // Comparison State (up to 3 services)
   const [comparedServiceIds, setComparedServiceIds] = useState<string[]>([
@@ -1071,7 +1073,7 @@ export const ServiceMarketplace: React.FC<ServiceMarketplaceProps> = ({
         {/* GRID VIEW MODE (3 Columns Desktop, 2 Tablet, 1 Mobile) */}
         {!isLoading && viewMode === 'grid' && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredServices.map((service) => {
+            {(showAllServices ? filteredServices : filteredServices.slice(0, 3)).map((service) => {
               const verifiedProvidersCount = service.verifiedProviderIds.length;
               return (
                 <div
@@ -1330,7 +1332,7 @@ export const ServiceMarketplace: React.FC<ServiceMarketplaceProps> = ({
         {/* LIST VIEW MODE (Horizontal Cards with Rich Details) */}
         {!isLoading && viewMode === 'list' && (
           <div className="space-y-4">
-            {filteredServices.map((service) => {
+            {(showAllServices ? filteredServices : filteredServices.slice(0, 3)).map((service) => {
               const verifiedProvidersCount = service.verifiedProviderIds.length;
               return (
                 <div
@@ -1511,6 +1513,24 @@ export const ServiceMarketplace: React.FC<ServiceMarketplaceProps> = ({
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {/* Load More / Show Less Services Button */}
+        {!isLoading && filteredServices.length > 3 && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllServices((prev) => !prev)}
+              className="px-7 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-[#1464C8] hover:bg-[#1052a5] shadow-md transition-all flex items-center gap-2 cursor-pointer"
+            >
+              <span>
+                {showAllServices
+                  ? 'Show Fewer Services'
+                  : `Load More Services (${filteredServices.length - 3} more)`}
+              </span>
+              <ArrowRight className={`w-4 h-4 transition-transform ${showAllServices ? '-rotate-90' : 'rotate-90'}`} />
+            </button>
           </div>
         )}
 

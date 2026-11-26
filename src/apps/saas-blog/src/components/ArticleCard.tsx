@@ -2,6 +2,7 @@ import React from 'react';
 import { Article } from '../types';
 import { ArrowRight, Clock } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { getAuthorInitials } from '../utils/authorUtils';
 
 interface ArticleCardProps {
   article: Article;
@@ -15,6 +16,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
   onSelectCategory
 }) => {
   const { translateCategory, dict } = useLanguage();
+  const initials = getAuthorInitials(article.author.name);
 
   return (
     <article
@@ -86,11 +88,12 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
         <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between mt-auto">
           {/* Author */}
           <div className="flex items-center gap-2.5">
-            <img
-              src={article.author.avatar}
-              alt={article.author.name}
-              className="w-7 h-7 rounded-full object-cover border border-slate-200 dark:border-slate-700"
-            />
+            <div
+              aria-hidden="true"
+              className="w-7 h-7 rounded-full bg-blue-50 dark:bg-[#102A4C] text-blue-800 dark:text-lime-400 font-extrabold text-[10px] tracking-wider flex items-center justify-center border border-blue-200/80 dark:border-slate-700 shrink-0"
+            >
+              {initials}
+            </div>
             <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 line-clamp-1">
               {article.author.name}
             </span>

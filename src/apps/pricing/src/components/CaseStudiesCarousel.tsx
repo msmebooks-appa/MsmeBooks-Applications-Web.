@@ -214,7 +214,6 @@ export const CaseStudiesCarousel: React.FC<CaseStudiesCarouselProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <span className="font-mono tabular-nums opacity-70 mr-1.5">{study.indexLabel}.</span>
               <span>{study.businessName}</span>
             </button>
           );
@@ -406,16 +405,14 @@ export const CaseStudiesCarousel: React.FC<CaseStudiesCarouselProps> = ({
                       </footer>
                     </blockquote>
 
-                    {onStartTrial && (
-                      <button
-                        type="button"
-                        onClick={() => onStartTrial(study.planId)}
-                        className="shrink-0 whitespace-nowrap px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0A4FD5] hover:bg-[#07389B] text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FD5] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B192C]"
-                      >
-                        <span>Try {study.planLabel.split(' ')[0]} Plan</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    )}
+                    <a
+                      href={`/get-started?screen=signup-personal&plan=${study.planId}`}
+                      onClick={() => onStartTrial && onStartTrial(study.planId)}
+                      className="shrink-0 whitespace-nowrap px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0A4FD5] hover:bg-[#07389B] text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FD5] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B192C]"
+                    >
+                      <span>Try {study.planLabel.split(' ')[0]} Plan</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
                   </div>
                 </div>
               </article>

@@ -35,7 +35,7 @@ import teamCollabImg from '../assets/images/multicultural_team_collab_1792771768
 import femaleEngineerImg from '../assets/images/life_female_engineer_1792354229834.jpg';
 import teamStrategyImg from '../assets/images/life_team_strategy_1792354230261.jpg';
 import remoteWorkImg from '../assets/images/life_remote_work_1792354230966.jpg';
-import devMentorshipImg from '../assets/images/african_devs_mentorship_fixed_1794519631016.jpg';
+import devMentorshipImg from '../assets/images/nairobi_architect_mentoring_1795548372111.jpg';
 import heroTeamImg from '../assets/images/hero_african_tech_team_1792354230230.jpg';
 
 interface GalleryItem {
@@ -769,6 +769,7 @@ export const LifeAtMsmeBooks: React.FC = () => {
                     <img
                       src={video.thumbnail}
                       alt={video.title}
+                      referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out brightness-90 group-hover:brightness-100"
                       loading="lazy"
                     />
@@ -821,6 +822,7 @@ export const LifeAtMsmeBooks: React.FC = () => {
                           <img
                             src={video.speaker.avatar}
                             alt={video.speaker.name}
+                            referrerPolicy="no-referrer"
                             className="w-full h-full object-cover"
                           />
                         </div>
@@ -926,6 +928,7 @@ export const LifeAtMsmeBooks: React.FC = () => {
                     <img
                       src={item.image}
                       alt={item.title}
+                      referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                       loading="lazy"
                     />
@@ -1115,6 +1118,7 @@ export const LifeAtMsmeBooks: React.FC = () => {
               <img
                 src={selectedVideo.thumbnail}
                 alt={selectedVideo.title}
+                referrerPolicy="no-referrer"
                 className={`w-full h-full object-cover transition-all duration-700 ${
                   isPlaying ? 'brightness-100 scale-100' : 'brightness-75'
                 }`}
@@ -1314,6 +1318,7 @@ export const LifeAtMsmeBooks: React.FC = () => {
                       <img
                         src={selectedVideo.speaker.avatar}
                         alt={selectedVideo.speaker.name}
+                        referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -1496,6 +1501,7 @@ export const LifeAtMsmeBooks: React.FC = () => {
                 <img
                   src={selectedPhoto.image}
                   alt={selectedPhoto.title}
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
               </div>

@@ -33,7 +33,7 @@ export const IndustrySalaryTrendD3Chart: React.FC<IndustrySalaryTrendD3ChartProp
   className = '',
   onDiscussSalaryTrend,
 }) => {
-  const { convertFromUSD, formatAmount, currency } = useCurrency();
+  const { convertFromUSD, convertAmount, formatAmount, currency } = useCurrency();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [hoveredPoint, setHoveredPoint] = useState<MonthlyDataPoint | null>(null);
@@ -47,23 +47,13 @@ export const IndustrySalaryTrendD3Chart: React.FC<IndustrySalaryTrendD3ChartProp
       'Jul 2026', 'Aug 2026', 'Sep 2026', 'Oct 2026',
     ];
 
-    // Convert job salary to USD baseline if in another currency
-    let baseMinUSD = job.salary.min;
-    let baseMaxUSD = job.salary.max;
+    const periodDivisor = job.salary?.period === 'year' ? 12 : 1;
+    const rawMinMonthly = (job.salary?.min && job.salary.min > 0 ? job.salary.min : 3000) / periodDivisor;
+    const rawMaxMonthly = (job.salary?.max && job.salary.max > 0 ? job.salary.max : Math.max(rawMinMonthly, 4500)) / periodDivisor;
+    const sourceCurrency = job.salary?.currency || 'USD';
 
-    if (job.salary.currency === 'NGN') {
-      baseMinUSD = Math.round(job.salary.min / 1500);
-      baseMaxUSD = Math.round(job.salary.max / 1500);
-    } else if (job.salary.currency === 'GHS') {
-      baseMinUSD = Math.round(job.salary.min / 15.5);
-      baseMaxUSD = Math.round(job.salary.max / 15.5);
-    } else if (job.salary.currency === 'KES') {
-      baseMinUSD = Math.round(job.salary.min / 130);
-      baseMaxUSD = Math.round(job.salary.max / 130);
-    } else if (job.salary.currency === 'ZAR') {
-      baseMinUSD = Math.round(job.salary.min / 18.2);
-      baseMaxUSD = Math.round(job.salary.max / 18.2);
-    }
+    const baseMinUSD = Math.round(convertAmount(rawMinMonthly, sourceCurrency, 'USD'));
+    const baseMaxUSD = Math.round(convertAmount(rawMaxMonthly, sourceCurrency, 'USD'));
 
     const currentMid = (baseMinUSD + baseMaxUSD) / 2;
 
@@ -98,7 +88,7 @@ export const IndustrySalaryTrendD3Chart: React.FC<IndustrySalaryTrendD3ChartProp
         momGrowth: mom,
       };
     });
-  }, [job]);
+  }, [job, convertAmount]);
 
   const yoyGrowthPercent = useMemo(() => {
     if (trendData.length < 2) return 0;
@@ -442,6 +432,7 @@ export const IndustrySalaryTrendD3Chart: React.FC<IndustrySalaryTrendD3ChartProp
           </p>
           <button
             type="button"
+            data-testid="discuss-salary-trend-btn"
             onClick={() =>
               onDiscussSalaryTrend(job, {
                 baselineAvgUSD: trendData[0]?.averageSalaryUSD || 0,

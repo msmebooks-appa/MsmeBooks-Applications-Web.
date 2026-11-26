@@ -229,6 +229,8 @@ export const ECOSYSTEM_MODULES = [
   { id: 'ecommerce', name: 'E-commerce', icon: 'Globe', desc: 'Instant online storefront synced to inventory' },
   { id: 'bi', name: 'Business Intelligence', icon: 'PieChart', desc: 'Predictive sales trends & margin analytics' },
   { id: 'ai', name: 'AI Assistant', icon: 'Sparkles', desc: 'Natural language queries over your business records' },
+  { id: 'multi-branch', name: 'Multi-Branch & HQ', icon: 'Layers', desc: 'Consolidated inter-branch stock & sales oversight' },
+  { id: 'treasury', name: 'Treasury & FX', icon: 'Coins', desc: 'Automated realized FX gain/loss & cash liquidity' },
 ];
 
 export const INDUSTRIES: IndustryItem[] = [

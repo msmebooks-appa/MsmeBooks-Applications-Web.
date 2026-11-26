@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   MapPin, 
   Zap, 
@@ -7,7 +7,9 @@ import {
   HeadphonesIcon, 
   TrendingUp, 
   ArrowRight,
-  ShieldCheck 
+  ShieldCheck,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 interface WhyWorkWithPartnerSectionProps {
@@ -19,6 +21,8 @@ export const WhyWorkWithPartnerSection: React.FC<WhyWorkWithPartnerSectionProps>
   onOpenDirectory,
   onOpenBecomePartner,
 }) => {
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 3;
   const benefits = [
     {
       title: 'Local Expertise',
@@ -52,6 +56,21 @@ export const WhyWorkWithPartnerSection: React.FC<WhyWorkWithPartnerSectionProps>
     },
   ];
 
+  const totalSlides = Math.max(1, Math.ceil(benefits.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleBenefits = benefits.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
+
   return (
     <section className="py-20 bg-slate-100/70 dark:bg-[#07162a] text-slate-900 dark:text-white relative border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -70,9 +89,46 @@ export const WhyWorkWithPartnerSection: React.FC<WhyWorkWithPartnerSectionProps>
           </p>
         </div>
 
-        {/* 6 Benefits Cards Grid */}
+        {/* Top-Right Slider Controls */}
+        {totalSlides > 1 && (
+          <div className="flex items-center justify-end gap-2 mb-6">
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Previous partner advantage slide"
+              className="p-2 rounded-xl bg-white dark:bg-[#0b1e38] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-1.5 px-1.5">
+              {Array.from({ length: totalSlides }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Partner advantage slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    safeSlideIndex === idx
+                      ? 'w-6 bg-lime-500'
+                      : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next partner advantage slide"
+              className="p-2 rounded-xl bg-white dark:bg-[#0b1e38] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {/* 6 Benefits Cards Slider (3 per slide) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {benefits.map((b, idx) => {
+          {visibleBenefits.map((b, idx) => {
             const Icon = b.icon;
             return (
               <div

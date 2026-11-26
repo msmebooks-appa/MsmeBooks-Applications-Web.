@@ -82,20 +82,20 @@ export const AfricanStorytelling: React.FC = () => {
         </div>
 
         {/* Interactive Story Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left: Tab Selectors */}
-          <div className="lg:col-span-5 space-y-3">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-3">
             {stories.map((s, idx) => (
               <button
                 key={idx}
                 onClick={() => setActiveStory(idx)}
-                className={`w-full text-left p-4 sm:p-5 rounded-2xl transition-all duration-200 border flex flex-col gap-1.5 ${
+                className={`w-full text-left p-4 sm:p-5 rounded-2xl transition-all duration-200 border flex flex-col justify-between flex-1 ${
                   activeStory === idx
                     ? 'bg-blue-50/80 dark:bg-blue-950/40 border-[#0866FF] dark:border-blue-500 shadow-md shadow-blue-500/10'
                     : 'bg-slate-50/60 dark:bg-[#0E172A] border-slate-200/70 dark:border-slate-800 hover:bg-slate-100/70 dark:hover:bg-slate-800/60'
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between mb-1.5">
                   <span className="text-xs font-bold text-[#0866FF] dark:text-blue-400 flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5 text-[#0866FF] dark:text-blue-400" />
                     <span>{s.city}</span>
@@ -104,19 +104,21 @@ export const AfricanStorytelling: React.FC = () => {
                     {s.devices}
                   </span>
                 </div>
-                <div className="text-base font-bold text-slate-900 dark:text-white font-display">
-                  {s.title}
-                </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  {s.company} &bull; Founded by {s.founder}
+                <div>
+                  <div className="text-base font-bold text-slate-900 dark:text-white font-display">
+                    {s.title}
+                  </div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">
+                    {s.company} &bull; Founded by {s.founder}
+                  </div>
                 </div>
               </button>
             ))}
           </div>
 
           {/* Right: Active Story Hero Card */}
-          <div className="lg:col-span-7">
-            <div className="bg-slate-900 text-white rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+          <div className="lg:col-span-7 flex flex-col justify-between">
+            <div className="bg-slate-900 text-white rounded-3xl overflow-hidden shadow-2xl border border-slate-800 h-full flex flex-col justify-between">
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img
                   src={stories[activeStory].image}

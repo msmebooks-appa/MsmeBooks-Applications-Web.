@@ -77,6 +77,20 @@ export default function App() {
   const [isAdminPortalOpen, setIsAdminPortalOpen] = useState(false);
   const [isRegisterFirmOpen, setIsRegisterFirmOpen] = useState(false);
   const [isToolkitOpen, setIsToolkitOpen] = useState(false);
+
+  useEffect(() => {
+    const onOpenToolkit = () => setIsToolkitOpen(true);
+    const onOpenProvider = () => setIsProviderPortalOpen(true);
+    const onOpenAdmin = () => setIsAdminPortalOpen(true);
+    window.addEventListener('msme:open-prof-toolkit', onOpenToolkit);
+    window.addEventListener('msme:open-prof-provider', onOpenProvider);
+    window.addEventListener('msme:open-prof-admin', onOpenAdmin);
+    return () => {
+      window.removeEventListener('msme:open-prof-toolkit', onOpenToolkit);
+      window.removeEventListener('msme:open-prof-provider', onOpenProvider);
+      window.removeEventListener('msme:open-prof-admin', onOpenAdmin);
+    };
+  }, []);
   const [isAskExpertOpen, setIsAskExpertOpen] = useState(false);
   const [isEmailInboxOpen, setIsEmailInboxOpen] = useState(false);
   const [isUserSettingsOpen, setIsUserSettingsOpen] = useState(false);

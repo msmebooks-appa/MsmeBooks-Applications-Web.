@@ -13,7 +13,9 @@ import {
   GraduationCap,
   Globe,
   SlidersHorizontal,
-  ArrowRight
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 interface PartnerCategoriesDirectoryProps {
@@ -30,6 +32,8 @@ export const PartnerCategoriesDirectory: React.FC<PartnerCategoriesDirectoryProp
   const { t } = useLanguage();
   const [selectedGroup, setSelectedGroup] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [slideIndex, setSlideIndex] = useState(0);
+  const pageSize = 3;
   const [isAdminManageOpen, setIsAdminManageOpen] = useState(false);
   const [newSubcategory, setNewSubcategory] = useState({
     targetGroupId: 'accounting',
@@ -86,6 +90,21 @@ export const PartnerCategoriesDirectory: React.FC<PartnerCategoriesDirectoryProp
 
     return list;
   }, [categoryGroups, selectedGroup, searchQuery]);
+
+  const totalSlides = Math.max(1, Math.ceil(filteredSubcategories.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleSubcategories = filteredSubcategories.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex(prev => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex(prev => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   // Toggle active status (admin feature)
   const handleToggleSubcategory = (groupId: string, subId: string) => {
@@ -269,52 +288,99 @@ export const PartnerCategoriesDirectory: React.FC<PartnerCategoriesDirectoryProp
               type="text"
               placeholder={t('categories.searchPlaceholder', 'Search category, service, or partner profile...')}
               value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
+              onChange={e => {
+                setSearchQuery(e.target.value);
+                setSlideIndex(0);
+              }}
               className="w-full pl-10 pr-4 py-2.5 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0046B8] dark:focus:ring-lime-400 focus:border-transparent transition-all shadow-xs"
             />
           </div>
 
-          {/* Interactive Group Filter Segmented Tabs */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => setSelectedGroup('all')}
-              className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
-                selectedGroup === 'all'
-                  ? 'bg-[#0046B8] dark:bg-blue-600 text-white shadow-sm'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
-            >
-              {t('categories.filterAll', 'All Categories')} ({categoryGroups.reduce((acc, g) => acc + g.subcategories.length, 0)})
-            </button>
-
-            {categoryGroups.map(group => (
+          {/* Interactive Group Filter Segmented Tabs & Top Slider Controls */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2">
               <button
-                key={group.id}
                 type="button"
-                onClick={() => setSelectedGroup(group.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-all ${
-                  selectedGroup === group.id
+                onClick={() => {
+                  setSelectedGroup('all');
+                  setSlideIndex(0);
+                }}
+                className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
+                  selectedGroup === 'all'
                     ? 'bg-[#0046B8] dark:bg-blue-600 text-white shadow-sm'
                     : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
-                <span>{group.title.split('&')[0].trim()}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
-                  selectedGroup === group.id
-                    ? 'bg-white/20 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
-                }`}>
-                  {group.subcategories.length}
-                </span>
+                {t('categories.filterAll', 'All Categories')} ({categoryGroups.reduce((acc, g) => acc + g.subcategories.length, 0)})
               </button>
-            ))}
+
+              {categoryGroups.map(group => (
+                <button
+                  key={group.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedGroup(group.id);
+                    setSlideIndex(0);
+                  }}
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-all ${
+                    selectedGroup === group.id
+                      ? 'bg-[#0046B8] dark:bg-blue-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <span>{group.title.split('&')[0].trim()}</span>
+                  <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
+                    selectedGroup === group.id
+                      ? 'bg-white/20 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                  }`}>
+                    {group.subcategories.length}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {totalSlides > 1 && (
+              <div className="flex items-center gap-2 ml-auto">
+                <button
+                  type="button"
+                  onClick={handlePrevSlide}
+                  aria-label="Previous partner categories slide"
+                  className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#0046B8] transition-all shadow-xs cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <div className="flex items-center gap-1.5 px-1.5">
+                  {Array.from({ length: totalSlides }).map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setSlideIndex(idx)}
+                      aria-label={`Partner categories slide ${idx + 1}`}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        safeSlideIndex === idx
+                          ? 'w-6 bg-[#0046B8] dark:bg-lime-400'
+                          : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleNextSlide}
+                  aria-label="Next partner categories slide"
+                  className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#0046B8] transition-all shadow-xs cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Category Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredSubcategories.map(({ groupTitle, groupId, subcategory }) => {
+        {/* Category Cards Slider (3 boxes per slide) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-300">
+          {visibleSubcategories.map(({ groupTitle, groupId, subcategory }) => {
             const isInactive = subcategory.isActive === false;
 
             return (
@@ -419,6 +485,7 @@ export const PartnerCategoriesDirectory: React.FC<PartnerCategoriesDirectoryProp
               onClick={() => {
                 setSearchQuery('');
                 setSelectedGroup('all');
+                setSlideIndex(0);
               }}
               className="mt-4 px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 rounded-lg transition-colors"
             >

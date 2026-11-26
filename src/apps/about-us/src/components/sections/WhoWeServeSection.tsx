@@ -13,7 +13,9 @@ import {
   ShoppingBag, 
   Calculator, 
   Rocket,
-  ArrowRight
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 interface WhoWeServeSectionProps {
@@ -22,11 +24,28 @@ interface WhoWeServeSectionProps {
 
 export const WhoWeServeSection: React.FC<WhoWeServeSectionProps> = ({ onOpenDemo }) => {
   const [activeFilter, setActiveFilter] = useState<'all' | 'commerce' | 'hospitality' | 'services' | 'growth'>('all');
+  const [slideIndex, setSlideIndex] = useState<number>(0);
   const { t } = useLanguage();
+  const pageSize = 4;
 
   const filteredIndustries = activeFilter === 'all'
     ? t.serve_industries
     : t.serve_industries.filter((ind) => ind.category === activeFilter);
+
+  const totalSlides = Math.max(1, Math.ceil(filteredIndustries.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleIndustries = filteredIndustries.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   const getIndustryIcon = (name: string) => {
     switch (name) {
@@ -65,32 +84,74 @@ export const WhoWeServeSection: React.FC<WhoWeServeSectionProps> = ({ onOpenDemo
           </p>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {[
-            { id: 'all', label: t.serve_filter_all },
-            { id: 'commerce', label: t.serve_filter_commerce },
-            { id: 'hospitality', label: t.serve_filter_hospitality },
-            { id: 'services', label: t.serve_filter_services },
-            { id: 'growth', label: t.serve_filter_growth },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveFilter(tab.id as any)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer ${
-                activeFilter === tab.id
-                  ? 'bg-[#0B4EA2] text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-zinc-800'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        {/* Filter Tabs & Top-Right Slider Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { id: 'all', label: t.serve_filter_all },
+              { id: 'commerce', label: t.serve_filter_commerce },
+              { id: 'hospitality', label: t.serve_filter_hospitality },
+              { id: 'services', label: t.serve_filter_services },
+              { id: 'growth', label: t.serve_filter_growth },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setActiveFilter(tab.id as any);
+                  setSlideIndex(0);
+                }}
+                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer ${
+                  activeFilter === tab.id
+                    ? 'bg-[#0B4EA2] text-white shadow-xs'
+                    : 'bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-zinc-800'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {totalSlides > 1 && (
+            <div className="flex items-center gap-2 ml-auto shrink-0">
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous sectors slide"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-800 hover:border-[#0B4EA2] transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-1.5 px-1.5">
+                {Array.from({ length: totalSlides }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Sectors slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      safeSlideIndex === idx
+                        ? 'w-6 bg-[#0B4EA2] dark:bg-[#84CC16]'
+                        : 'w-2 bg-slate-300 dark:bg-zinc-700 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next sectors slide"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-800 hover:border-[#0B4EA2] transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* 12 Industry Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredIndustries.map((ind) => (
+        {/* 12 Industry Cards Slider (4 per slide) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {visibleIndustries.map((ind) => (
             <div
               key={ind.id}
               className="bg-white dark:bg-zinc-950 rounded-2xl p-6 border border-slate-200/90 dark:border-zinc-800 shadow-xs hover:border-[#0B4EA2]/40 dark:hover:border-[#38BDF8]/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between group"

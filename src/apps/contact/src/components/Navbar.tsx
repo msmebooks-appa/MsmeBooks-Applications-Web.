@@ -13,6 +13,9 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, onScrollToForm }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { tDict } = useLanguage();
 

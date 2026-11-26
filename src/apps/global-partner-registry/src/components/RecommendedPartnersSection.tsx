@@ -332,23 +332,23 @@ export const RecommendedPartnersSection: React.FC<RecommendedPartnersSectionProp
                   key={p.id}
                   id={`recommended-card-${p.id}`}
                   data-testid="recommended-partner-card"
-                  className="bg-white/5 hover:bg-white/8 border border-slate-700/80 hover:border-lime-500/60 rounded-2xl p-4.5 flex flex-col justify-between transition-all group hover:shadow-xl hover:shadow-lime-500/5 relative"
+                  className="bg-white/5 hover:bg-white/8 border border-slate-700/80 hover:border-lime-500/60 rounded-2xl p-4.5 flex flex-col justify-between transition-all group hover:shadow-xl hover:shadow-lime-500/5 relative overflow-hidden min-w-0"
                 >
-                  <div>
-                    {/* Heuristic Kicker / Reason Pill */}
-                    <div className="flex items-center justify-between gap-1 mb-3">
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-lime-400 bg-lime-500/10 px-2 py-0.5 rounded-md border border-lime-500/30 truncate">
-                        {item.isLocalMatch ? (
-                          <MapPin className="w-3 h-3 shrink-0" />
-                        ) : item.isCategoryMatch ? (
-                          <Briefcase className="w-3 h-3 shrink-0" />
-                        ) : (
-                          <Star className="w-3 h-3 shrink-0 fill-lime-400" />
-                        )}
-                        <span className="truncate">{item.reasonBadge}</span>
-                      </span>
+                  <div className="min-w-0">
+                    {/* Aligned Badges Stack inside Card */}
+                    <div className="space-y-1.5 mb-3">
+                      <div className="flex items-center justify-between gap-1.5 min-w-0">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-lime-400 bg-lime-500/10 px-2 py-0.5 rounded-md border border-lime-500/30 truncate min-w-0">
+                          {item.isLocalMatch ? (
+                            <MapPin className="w-3 h-3 shrink-0" />
+                          ) : item.isCategoryMatch ? (
+                            <Briefcase className="w-3 h-3 shrink-0" />
+                          ) : (
+                            <Star className="w-3 h-3 shrink-0 fill-lime-400" />
+                          )}
+                          <span className="truncate">{item.reasonBadge}</span>
+                        </span>
 
-                      <div className="flex items-center gap-1.5 shrink-0">
                         {onOpenQrBadge && (
                           <button
                             type="button"
@@ -357,13 +357,16 @@ export const RecommendedPartnersSection: React.FC<RecommendedPartnersSectionProp
                               e.stopPropagation();
                               onOpenQrBadge(p);
                             }}
-                            className="p-1 rounded-md bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/80 transition-colors"
+                            className="p-1 rounded-md bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/80 transition-colors shrink-0"
                             title={`View QR Badge for ${p.name}`}
                             aria-label={`View QR Badge for ${p.name}`}
                           >
                             <QrCode className="w-3 h-3 text-lime-400" />
                           </button>
                         )}
+                      </div>
+
+                      <div className="flex items-center min-w-0">
                         <TrustBadge
                           level={p.level}
                           partnerId={p.id}
@@ -372,13 +375,22 @@ export const RecommendedPartnersSection: React.FC<RecommendedPartnersSectionProp
                       </div>
                     </div>
 
-                    {/* Partner Header */}
-                    <div className="flex items-start gap-3">
-                      <img
-                        src={p.logo}
-                        alt={p.name}
-                        className="w-12 h-12 rounded-xl object-cover border border-slate-700 bg-slate-900 shrink-0 group-hover:border-lime-400 transition-colors"
-                      />
+                    {/* Partner Header with Initials Badge */}
+                    <div className="flex items-start gap-3 min-w-0">
+                      <div
+                        className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-800 border border-slate-700 group-hover:border-lime-400 flex items-center justify-center font-extrabold text-xs tracking-wider text-lime-300 shrink-0 shadow-inner select-none"
+                        aria-label={`${p.name} initials`}
+                      >
+                        {p.name
+                          .replace(/[^\w\s]/g, '')
+                          .trim()
+                          .split(/\s+/)
+                          .filter(Boolean)
+                          .slice(0, 2)
+                          .map((w) => w[0])
+                          .join('')
+                          .toUpperCase() || 'MB'}
+                      </div>
                       <div className="min-w-0 flex-1">
                         <h4 className="font-bold text-sm text-white truncate group-hover:text-lime-400 transition-colors">
                           {p.name}

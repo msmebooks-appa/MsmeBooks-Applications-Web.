@@ -76,10 +76,11 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
   const currentTransactions =
     propTransactions !== undefined ? propTransactions : localTransactions;
 
-  // Active plan slider index and view modes
-  const [activePlanIndex, setActivePlanIndex] = useState<number>(1); // Defaults to Growth or Premium
+  // Active slide index (0: SME 1-3 users, 1: Enterprise 10-20 users, 2: Ultimate 30-50+ users)
+  const [activeSlideIndex, setActiveSlideIndex] = useState<number>(0);
+  const [activePlanIndex, setActivePlanIndex] = useState<number>(1);
   const [planCategory, setPlanCategory] = useState<PlanFilterCategory>('all');
-  const [viewMode, setViewMode] = useState<'slider' | 'grid'>('grid');
+  const [viewMode, setViewMode] = useState<'slider' | 'grid'>('slider');
   // Contextual tooltip state: tracks hovered and clicked/pinned tooltips
   const [hoveredTooltip, setHoveredTooltip] = useState<string | null>(null);
   const [pinnedTooltip, setPinnedTooltip] = useState<string | null>(null);
@@ -163,6 +164,24 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
     return `https://wa.me/${basePhone}?text=${encodeURIComponent(message)}`;
   };
 
+  const SLIDES_META = [
+    {
+      title: 'Core SME Edition',
+      subtitle: 'Starter, Growth, Business (1 – 3 Users)',
+      plans: ['starter', 'growth', 'business'],
+    },
+    {
+      title: 'Enterprise Edition',
+      subtitle: 'Premium, Enterprise, Superior (10 – 20 Users)',
+      plans: ['premium', 'enterprise', 'superior'],
+    },
+    {
+      title: 'Ultimate Edition',
+      subtitle: 'Ultimate, Ultimate-Prime, Custom (30 – 50+ Users)',
+      plans: ['ultimate', 'ultimate_prime', 'custom'],
+    },
+  ];
+
   // Filter plans based on category
   const filteredPlans = PRICING_PLANS.filter((plan) => {
     if (planCategory === 'sme') {
@@ -172,10 +191,15 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
       return ['premium', 'enterprise', 'superior'].includes(plan.id);
     }
     if (planCategory === 'ultimate') {
-      return ['ultimate', 'ultimate_prime', 'mega_org', 'custom'].includes(plan.id);
+      return ['ultimate', 'ultimate_prime', 'custom'].includes(plan.id);
     }
     return true;
   });
+
+  // Slide-in-3s plan selection
+  const displayedPlans = viewMode === 'grid'
+    ? filteredPlans
+    : PRICING_PLANS.filter((p) => (SLIDES_META[activeSlideIndex] || SLIDES_META[0]).plans.includes(p.id));
 
   const scrollToIndex = (index: number) => {
     const safeIndex = Math.max(0, Math.min(filteredPlans.length - 1, index));
@@ -203,12 +227,12 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
   const handleTouchEnd = () => {
     const diff = touchStartXRef.current - touchEndXRef.current;
     if (Math.abs(diff) > 40) {
-      if (diff > 0 && activePlanIndex < filteredPlans.length - 1) {
-        // Swiped left -> next plan
-        scrollToIndex(activePlanIndex + 1);
-      } else if (diff < 0 && activePlanIndex > 0) {
-        // Swiped right -> prev plan
-        scrollToIndex(activePlanIndex - 1);
+      if (diff > 0 && activeSlideIndex < 2) {
+        // Swiped left -> next slide of 3
+        setActiveSlideIndex((prev) => Math.min(2, prev + 1));
+      } else if (diff < 0 && activeSlideIndex > 0) {
+        // Swiped right -> prev slide of 3
+        setActiveSlideIndex((prev) => Math.max(0, prev - 1));
       }
     }
   };
@@ -252,58 +276,55 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  setPlanCategory('all');
-                  setActivePlanIndex(0);
+                  setViewMode('slider');
+                  setActiveSlideIndex(0);
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  planCategory === 'all'
+                  viewMode === 'slider' && activeSlideIndex === 0
+                    ? 'bg-[#0A4FD5] text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                Core SME (Starter, Growth, Business)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setViewMode('slider');
+                  setActiveSlideIndex(1);
+                }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  viewMode === 'slider' && activeSlideIndex === 1
+                    ? 'bg-[#0A4FD5] text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                Enterprise (Premium, Enterprise, Superior)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setViewMode('slider');
+                  setActiveSlideIndex(2);
+                }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  viewMode === 'slider' && activeSlideIndex === 2
+                    ? 'bg-[#0A4FD5] text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                Ultimate (Ultimate, Ultimate-Prime, Custom)
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode(viewMode === 'grid' ? 'slider' : 'grid')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  viewMode === 'grid'
                     ? 'bg-[#0A4FD5] text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 All 9 Plans
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setPlanCategory('sme');
-                  setActivePlanIndex(0);
-                }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  planCategory === 'sme'
-                    ? 'bg-[#0A4FD5] text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                Core SME Edition (Starter, Growth, Business)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setPlanCategory('enterprise');
-                  setActivePlanIndex(0);
-                }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  planCategory === 'enterprise'
-                    ? 'bg-[#0A4FD5] text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                Enterprise Edition (Premium, Enterprise, Superior)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setPlanCategory('ultimate');
-                  setActivePlanIndex(0);
-                }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  planCategory === 'ultimate'
-                    ? 'bg-[#0A4FD5] text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                Ultimate Edition (Ultimate, Ultimate-Prime, Custom)
               </button>
               <a
                 href="#enterprise-bulk-calculator"
@@ -311,65 +332,12 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
                 title="Jump to Enterprise Bulk Tier Calculator (50–1,000+ seats)"
               >
                 <Calculator className="w-3.5 h-3.5 text-lime-400" />
-                <span>Bulk Tier Calculator (50–1,000+ Seats)</span>
+                <span>Bulk Tier Calculator</span>
               </a>
             </div>
 
-            {/* Slider Control Rail */}
-            <div className="flex-1 max-w-md w-full px-2">
-              <div className="flex items-center justify-between text-xs font-bold mb-1.5">
-                <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                  <Sliders className="w-3.5 h-3.5 text-[#0A4FD5]" />
-                  <span>Plan Slider Navigation:</span>
-                </span>
-                <span className="text-[#0A4FD5] dark:text-blue-400 font-black">
-                  {filteredPlans[activePlanIndex]?.name} ({filteredPlans[activePlanIndex]?.usersLimit})
-                </span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max={filteredPlans.length - 1}
-                value={activePlanIndex}
-                onChange={(e) => scrollToIndex(Number(e.target.value))}
-                className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#0A4FD5]"
-                aria-label="Subscription plan slider"
-              />
-              <div className="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-1">
-                <span>{filteredPlans[0]?.name}</span>
-                <span>{filteredPlans[Math.floor(filteredPlans.length / 2)]?.name}</span>
-                <span>{filteredPlans[filteredPlans.length - 1]?.name}</span>
-              </div>
-            </div>
-
-            {/* View Mode Toggle & Next/Prev */}
+            {/* View Mode Toggle and Upgrade Advisor */}
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => scrollToIndex(activePlanIndex - 1)}
-                  disabled={activePlanIndex === 0}
-                  className="p-2 rounded-xl bg-white dark:bg-[#071322] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                  aria-label="Previous plan"
-                  title="Previous Plan"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 px-1">
-                  {activePlanIndex + 1} / {filteredPlans.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => scrollToIndex(activePlanIndex + 1)}
-                  disabled={activePlanIndex === filteredPlans.length - 1}
-                  className="p-2 rounded-xl bg-white dark:bg-[#071322] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                  aria-label="Next plan"
-                  title="Next Plan"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-
               <button
                 type="button"
                 onClick={() => setViewMode(viewMode === 'grid' ? 'slider' : 'grid')}
@@ -415,12 +383,12 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
           className={`pb-4 ${
             viewMode === 'grid'
               ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch'
-              : 'flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6'
+              : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch'
           }`}
         >
           {isPricingLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch w-full col-span-full">
-              {[...Array(4)].map((_, skIdx) => (
+              {[...Array(3)].map((_, skIdx) => (
                 <div
                   key={`skel-pricing-${skIdx}`}
                   className="p-6 sm:p-7 rounded-2xl lg:rounded-3xl bg-white dark:bg-[#0D1C30] border border-slate-200 dark:border-slate-800 shadow-sm animate-pulse flex flex-col space-y-4"
@@ -447,7 +415,7 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
               ))}
             </div>
           ) : (
-            filteredPlans.map((plan, pIdx) => {
+            displayedPlans.map((plan, pIdx) => {
               const planTranslation = (t.pricing as any)[plan.id] || {};
               const planName = planTranslation.name || plan.name;
               const planDescription = planTranslation.description || plan.description;
@@ -748,20 +716,28 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
                   {/* Primary CTA Buttons */}
                   <div className="mt-6 space-y-2">
                     {plan.id === 'custom' ? (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const el = document.getElementById('enterprise-bulk-calculator');
-                          if (el) {
-                            el.scrollIntoView({ behavior: 'smooth' });
-                          }
-                        }}
+                      <a
+                        href="/get-started?screen=signup-personal&plan=custom"
                         className="w-full inline-flex items-center justify-center gap-2 text-sm font-black py-3 px-4 rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 hover:from-blue-600 hover:to-indigo-600 text-white transition-all cursor-pointer shadow-md shadow-blue-500/20 hover:shadow-lg"
                       >
-                        <Calculator className="w-4 h-4 text-lime-400" />
-                        <span>Configure Bulk Tier &amp; Custom Quote</span>
-                      </button>
+                        <Sparkles className="w-4 h-4 text-lime-400" />
+                        <span>Start Custom Enterprise Trial</span>
+                      </a>
                     ) : (
+                      <a
+                        href={`/get-started?screen=signup-personal&plan=${plan.id}`}
+                        className={`w-full inline-flex items-center justify-center gap-2 text-sm font-bold py-3 px-4 rounded-xl transition-all cursor-pointer shadow-md ${
+                          isRecommended
+                            ? 'bg-[#0A4FD5] hover:bg-[#07389B] text-white shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/35 hover:-translate-y-0.5'
+                            : 'bg-[#0B192C] dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 text-white'
+                        }`}
+                      >
+                        <CreditCard className="w-4 h-4" />
+                        <span>Start Risk-Free Trial ({plan.name})</span>
+                      </a>
+                    )}
+
+                    <div className="grid grid-cols-2 gap-1.5">
                       <button
                         type="button"
                         onClick={() =>
@@ -772,18 +748,13 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
                             { users: currentUsers, transactions: currentTransactions }
                           )
                         }
-                        className={`w-full inline-flex items-center justify-center gap-2 text-sm font-bold py-3 px-4 rounded-xl transition-all cursor-pointer shadow-md ${
-                          isRecommended
-                            ? 'bg-[#0A4FD5] hover:bg-[#07389B] text-white shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/35 hover:-translate-y-0.5'
-                            : 'bg-[#0B192C] dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 text-white'
-                        }`}
+                        className="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
+                        title="Instant Online Subscription & Checkout"
                       >
-                        <CreditCard className="w-4 h-4" />
-                        <span>{plan.id === 'starter' ? 'Start Risk-Free Trial' : 'Subscribe with Selected Volume'}</span>
+                        <CreditCard className="w-3.5 h-3.5 text-[#0A4FD5] dark:text-blue-400" />
+                        <span>Instant Pay</span>
                       </button>
-                    )}
 
-                    <div className="grid grid-cols-2 gap-1.5">
                       <button
                         type="button"
                         onClick={() =>
@@ -796,33 +767,11 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
                           )
                         }
                         className="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
-                        title="Add volume-scaled plan to cart"
+                        title="Add plan to subscription cart"
                       >
-                        <ShoppingBag className="w-3.5 h-3.5 text-[#0A4FD5] dark:text-blue-400" />
+                        <ShoppingBag className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                         <span>Add to Cart</span>
                       </button>
-
-                      {plan.id === 'custom' || plan.id === 'ultimate_prime' || plan.id === 'mega_org' ? (
-                        <button
-                          type="button"
-                          onClick={onOpenDemoModal}
-                          className="inline-flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors cursor-pointer"
-                          title="Book Enterprise Demo"
-                        >
-                          <span>Book Demo</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => onSelectPlan(plan.id)}
-                          className="inline-flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors cursor-pointer"
-                          title="Start risk-free trial"
-                        >
-                          <span>Risk-Free Trial</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </button>
-                      )}
                     </div>
 
                     {/* Chat with Sales on WhatsApp button */}
@@ -1026,20 +975,52 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
           }))}
         </div>
 
-        {/* Mobile Swipe-to-Scroll Dots Indicator */}
-        <div className="flex md:hidden items-center justify-center gap-1.5 mt-4">
-          {filteredPlans.map((_, i) => (
+        {/* Slider Navigation (Arrows & Pagination Dots) Downwards Below Cards */}
+        {viewMode === 'slider' && (
+          <div className="flex items-center justify-center gap-4 mt-8 mb-4">
+            {/* Previous 3 Plans Button */}
             <button
-              key={i}
               type="button"
-              onClick={() => scrollToIndex(i)}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                activePlanIndex === i ? 'w-6 bg-[#0A4FD5]' : 'w-2 bg-slate-300 dark:bg-slate-700'
-              }`}
-              aria-label={`Go to plan ${i + 1}`}
-            />
-          ))}
-        </div>
+              onClick={() => setActiveSlideIndex((prev) => Math.max(0, prev - 1))}
+              disabled={activeSlideIndex === 0}
+              className="p-2.5 rounded-full bg-white dark:bg-[#071322] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#0A4FD5] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all shadow-sm hover:scale-105 active:scale-95"
+              aria-label="Previous 3 plans"
+              title="Previous 3 Plans"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            {/* Pure Pagination Dots (No Numbers) */}
+            <div className="flex items-center gap-2">
+              {SLIDES_META.map((s, idx) => (
+                <button
+                  key={s.title}
+                  type="button"
+                  onClick={() => setActiveSlideIndex(idx)}
+                  className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                    activeSlideIndex === idx
+                      ? 'w-8 bg-[#0A4FD5] dark:bg-blue-500 shadow-xs'
+                      : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                  }`}
+                  aria-label={`Go to ${s.title}`}
+                  title={s.title}
+                />
+              ))}
+            </div>
+
+            {/* Next 3 Plans Button */}
+            <button
+              type="button"
+              onClick={() => setActiveSlideIndex((prev) => Math.min(2, prev + 1))}
+              disabled={activeSlideIndex === 2}
+              className="p-2.5 rounded-full bg-white dark:bg-[#071322] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#0A4FD5] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all shadow-sm hover:scale-105 active:scale-95"
+              aria-label="Next 3 plans"
+              title="Next 3 Plans"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        )}
 
         {/* Enterprise Bulk Tier Calculator Section (Massive Scale 50-1,000+ Seats) */}
         <EnterpriseBulkCalculator

@@ -61,6 +61,7 @@ export const FirmDirectory: React.FC<FirmDirectoryProps> = ({
   const [reviewModalFirm, setReviewModalFirm] = useState<ProfessionalFirm | null>(null);
   const [firmAggregates, setFirmAggregates] = useState<Record<string, { rating: number; reviewCount: number }>>(() => getAllFirmsAggregates());
   const [isLoading, setIsLoading] = useState(false);
+  const [showAllFirms, setShowAllFirms] = useState(false);
 
   useEffect(() => {
     const handleReviewsChanged = () => {
@@ -75,12 +76,13 @@ export const FirmDirectory: React.FC<FirmDirectoryProps> = ({
   }, []);
 
   useEffect(() => {
+    setShowAllFirms(false);
     setIsLoading(true);
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 220);
     return () => clearTimeout(timer);
-  }, [categoryFilter, badgeFilter, selectedCountry, sortBy]);
+  }, [categoryFilter, badgeFilter, selectedCountry, sortBy, searchFirmQuery]);
 
   const categories = [
     'All',
@@ -407,8 +409,9 @@ export const FirmDirectory: React.FC<FirmDirectoryProps> = ({
           </div>
         ) : (
           /* Firms Grid */
+          <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9 pt-2">
-            {filteredFirms.map((firm) => {
+            {(showAllFirms ? filteredFirms : filteredFirms.slice(0, 3)).map((firm) => {
               const primaryService =
                 SERVICES_CATALOGUE.find(s => firm.servicesOfferedIds.includes(s.id)) ||
                 SERVICES_CATALOGUE[0];
@@ -608,6 +611,25 @@ export const FirmDirectory: React.FC<FirmDirectoryProps> = ({
               );
             })}
         </div>
+
+        {/* Load More / Show Less Firms Button */}
+        {filteredFirms.length > 3 && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllFirms((prev) => !prev)}
+              className="px-7 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-[#1464C8] hover:bg-[#1052a5] shadow-md transition-all flex items-center gap-2 cursor-pointer"
+            >
+              <span>
+                {showAllFirms
+                  ? 'Show Fewer Firms'
+                  : `Load More Firms (${filteredFirms.length - 3} more)`}
+              </span>
+              <ArrowRight className={`w-4 h-4 transition-transform ${showAllFirms ? '-rotate-90' : 'rotate-90'}`} />
+            </button>
+          </div>
+        )}
+        </>
       )}
 
       </div>

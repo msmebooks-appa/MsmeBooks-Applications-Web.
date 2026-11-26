@@ -3,6 +3,7 @@ import { MsmeBooksLogo } from './MsmeBooksLogo';
 import { ThemeToggle } from './ThemeToggle';
 import { CurrencySelector } from './CurrencySelector';
 import { LanguageSelector } from './LanguageSelector';
+import { AccessibilityMenu } from './AccessibilityMenu';
 import { useLanguage } from '../context/LanguageContext';
 import {
   Menu,
@@ -57,6 +58,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenSavedJobs,
   onShowToast,
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
   const [isCheckingConnection, setIsCheckingConnection] = useState(false);
@@ -270,6 +274,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Theme Toggle Button */}
             <ThemeToggle />
+
+            {/* Accessibility Settings Menu */}
+            <AccessibilityMenu />
 
             {/* Bookmark Counter */}
             <button
@@ -579,6 +586,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
             <ThemeToggle showLabel />
           </div>
+
+          {/* Accessibility Settings in Mobile Drawer */}
+          <AccessibilityMenu compact />
 
           <nav className="flex flex-col space-y-1.5 py-2">
             {navLinks.map((link) => (

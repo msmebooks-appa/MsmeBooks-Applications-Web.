@@ -36,6 +36,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   onChangeLanguage,
   onOpenQRScanner,
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);

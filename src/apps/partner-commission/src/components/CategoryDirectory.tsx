@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, ChevronRight, HelpCircle } from 'lucide-react';
+import { Search, ChevronLeft, ChevronRight, HelpCircle } from 'lucide-react';
 import { PARTNER_CATEGORIES } from '../data/partnerData';
 import { PartnerCategory } from '../types/partner';
 
@@ -10,6 +10,8 @@ interface CategoryDirectoryProps {
 export const CategoryDirectory: React.FC<CategoryDirectoryProps> = ({ onSelectCategory }) => {
   const [selectedSector, setSelectedSector] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 3;
 
   const filteredCategories = useMemo(() => {
     return PARTNER_CATEGORIES.filter((cat) => {
@@ -24,6 +26,21 @@ export const CategoryDirectory: React.FC<CategoryDirectoryProps> = ({ onSelectCa
       return matchesSector && matchesSearch;
     });
   }, [selectedSector, searchQuery]);
+
+  const totalSlides = Math.max(1, Math.ceil(filteredCategories.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleCategories = filteredCategories.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   return (
     <section id="categories" className="py-20 lg:py-28 bg-white dark:bg-[#0E1A30] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
@@ -51,7 +68,10 @@ export const CategoryDirectory: React.FC<CategoryDirectoryProps> = ({ onSelectCa
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setSlideIndex(0);
+                }}
                 placeholder="Search 18 partner roles..."
                 className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#14233c] text-[#142D4E] dark:text-white focus:bg-white dark:focus:bg-[#1a2d4c] focus:outline-none focus:ring-2 focus:ring-[#1261B5]/30 focus:border-[#1261B5] transition-all"
               />
@@ -59,61 +79,114 @@ export const CategoryDirectory: React.FC<CategoryDirectoryProps> = ({ onSelectCa
           </div>
         </div>
 
-        {/* Filter Segmented Controls */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
-          <button
-            onClick={() => setSelectedSector('all')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
-              selectedSector === 'all'
-                ? 'bg-[#1261B5] text-white shadow-xs'
-                : 'bg-slate-100 dark:bg-[#14233c] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800'
-            }`}
-          >
-            All Categories ({PARTNER_CATEGORIES.length})
-          </button>
-          <button
-            onClick={() => setSelectedSector('accounting')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
-              selectedSector === 'accounting'
-                ? 'bg-[#1261B5] text-white shadow-xs'
-                : 'bg-slate-100 dark:bg-[#14233c] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800'
-            }`}
-          >
-            Accounting & Tax (4)
-          </button>
-          <button
-            onClick={() => setSelectedSector('technology')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
-              selectedSector === 'technology'
-                ? 'bg-[#1261B5] text-white shadow-xs'
-                : 'bg-slate-100 dark:bg-[#14233c] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800'
-            }`}
-          >
-            Technology & IT (6)
-          </button>
-          <button
-            onClick={() => setSelectedSector('retail')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
-              selectedSector === 'retail'
-                ? 'bg-[#1261B5] text-white shadow-xs'
-                : 'bg-slate-100 dark:bg-[#14233c] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800'
-            }`}
-          >
-            Retail & Commerce (2)
-          </button>
-          <button
-            onClick={() => setSelectedSector('advisory')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
-              selectedSector === 'advisory'
-                ? 'bg-[#1261B5] text-white shadow-xs'
-                : 'bg-slate-100 dark:bg-[#14233c] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800'
-            }`}
-          >
-            Advisory & Enterprise (6)
-          </button>
+        {/* Filter Segmented Controls & Top Slider Pagination */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+            <button
+              onClick={() => {
+                setSelectedSector('all');
+                setSlideIndex(0);
+              }}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+                selectedSector === 'all'
+                  ? 'bg-[#1261B5] text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-[#14233c] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800'
+              }`}
+            >
+              All Categories ({PARTNER_CATEGORIES.length})
+            </button>
+            <button
+              onClick={() => {
+                setSelectedSector('accounting');
+                setSlideIndex(0);
+              }}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+                selectedSector === 'accounting'
+                  ? 'bg-[#1261B5] text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-[#14233c] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800'
+              }`}
+            >
+              Accounting & Tax (4)
+            </button>
+            <button
+              onClick={() => {
+                setSelectedSector('technology');
+                setSlideIndex(0);
+              }}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+                selectedSector === 'technology'
+                  ? 'bg-[#1261B5] text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-[#14233c] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800'
+              }`}
+            >
+              Technology & IT (6)
+            </button>
+            <button
+              onClick={() => {
+                setSelectedSector('retail');
+                setSlideIndex(0);
+              }}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+                selectedSector === 'retail'
+                  ? 'bg-[#1261B5] text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-[#14233c] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800'
+              }`}
+            >
+              Retail & Commerce (2)
+            </button>
+            <button
+              onClick={() => {
+                setSelectedSector('advisory');
+                setSlideIndex(0);
+              }}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+                selectedSector === 'advisory'
+                  ? 'bg-[#1261B5] text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-[#14233c] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800'
+              }`}
+            >
+              Advisory & Enterprise (6)
+            </button>
+          </div>
+
+          {totalSlides > 1 && (
+            <div className="flex items-center gap-2 ml-auto shrink-0">
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous partner categories slide"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-[#14233c] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1261B5] transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-1.5 px-1.5">
+                {Array.from({ length: totalSlides }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Partner categories slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      safeSlideIndex === idx
+                        ? 'w-6 bg-[#1261B5] dark:bg-[#B9E51C]'
+                        : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next partner categories slide"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-[#14233c] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1261B5] transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Categories Grid */}
+        {/* Categories Slider (3 boxes per slide) */}
         {filteredCategories.length === 0 ? (
           <div className="text-center py-16 bg-slate-50 dark:bg-[#14233c] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
             <HelpCircle className="w-10 h-10 text-slate-400 mx-auto mb-3" />
@@ -122,6 +195,7 @@ export const CategoryDirectory: React.FC<CategoryDirectoryProps> = ({ onSelectCa
               onClick={() => {
                 setSelectedSector('all');
                 setSearchQuery('');
+                setSlideIndex(0);
               }}
               className="mt-3 text-xs font-bold text-[#1261B5] dark:text-[#B9E51C] hover:underline"
             >
@@ -129,8 +203,8 @@ export const CategoryDirectory: React.FC<CategoryDirectoryProps> = ({ onSelectCa
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCategories.map((cat) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-300">
+            {visibleCategories.map((cat) => (
               <div
                 key={cat.id}
                 className="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#14233c] p-6 flex flex-col justify-between hover:border-[#1261B5]/50 dark:hover:border-[#B9E51C]/50 hover:shadow-lg transition-all duration-300 group"
@@ -188,7 +262,7 @@ export const CategoryDirectory: React.FC<CategoryDirectoryProps> = ({ onSelectCa
 
                   <button
                     onClick={() => onSelectCategory(cat)}
-                    className="px-4 py-2 text-xs font-bold text-white bg-[#1261B5] hover:bg-[#0e4e94] rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-xs"
+                    className="px-4 py-2 text-xs font-bold text-white bg-[#1261B5] hover:bg-[#0e4e94] rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-xs cursor-pointer"
                   >
                     <span>Apply Now</span>
                     <ChevronRight className="w-3.5 h-3.5" />

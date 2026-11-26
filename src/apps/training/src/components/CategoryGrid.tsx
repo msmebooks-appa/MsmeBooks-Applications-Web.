@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Calculator, 
   CreditCard, 
@@ -35,6 +35,9 @@ import {
 } from 'lucide-react';
 import { CATEGORIES_LIST } from '../data/mockData';
 import { BusinessSector } from '../types';
+import { SliderArrows, SliderDots } from './SliderControls';
+
+const CATEGORIES_PER_SLIDE = 8;
 
 interface CategoryGridProps {
   onSelectCategory: (categoryName: string) => void;
@@ -106,6 +109,16 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
     });
   }, [activeSector, categorySearch]);
 
+  const [page, setPage] = useState(0);
+  const pageCount = Math.max(1, Math.ceil(filteredCategories.length / CATEGORIES_PER_SLIDE));
+  useEffect(() => {
+    setPage(0);
+  }, [activeSector, categorySearch]);
+  const pagedCategories = filteredCategories.slice(
+    page * CATEGORIES_PER_SLIDE,
+    page * CATEGORIES_PER_SLIDE + CATEGORIES_PER_SLIDE
+  );
+
   const sectorDescriptions: Record<BusinessSector, string> = {
     'All Sectors': 'Explore full spectrum certification curriculums spanning private enterprise sectors, government & municipal administration, and core SaaS business tools.',
     'Private Sector': 'Tailored accounting, costing, and inventory workflows for private industries including Manufacturing, Commercial Agribusiness, Oil & Gas, Transport, Education, and Non-Profits.',
@@ -140,6 +153,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
                 Reset active course filter ({selectedCategory})
               </button>
             )}
+            <SliderArrows page={page} pageCount={pageCount} onChange={setPage} />
           </div>
         </div>
 
@@ -249,7 +263,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {filteredCategories.map((cat) => {
+            {pagedCategories.map((cat) => {
               const isSelected = selectedCategory === cat.name;
               const isGov = cat.sector === 'Government & Public Sector';
               const isPrivate = cat.sector === 'Private Sector';
@@ -311,6 +325,10 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
               );
             })}
           </div>
+        )}
+
+        {filteredCategories.length > 0 && (
+          <SliderDots page={page} pageCount={pageCount} onChange={setPage} />
         )}
 
       </div>

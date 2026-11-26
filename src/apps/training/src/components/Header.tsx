@@ -90,6 +90,9 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleSimulateOffline,
   onSelectCourse
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);

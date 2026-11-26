@@ -21,7 +21,11 @@ const STYLE_ATTR = 'data-msme-page-style';
 /** Reset <html>/<body> to the page's original attributes (clears leftovers like `dark` or `dir="rtl"`). */
 export function applyDocumentMeta(meta: PageMeta) {
   const html = document.documentElement;
+  const savedDark = typeof window !== 'undefined' && localStorage.getItem('msmebooks-theme') === 'dark';
   html.className = meta.htmlClass ?? '';
+  if (savedDark) {
+    html.classList.add('dark');
+  }
   html.lang = 'en';
   html.removeAttribute('dir');
   html.removeAttribute('style');

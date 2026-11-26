@@ -13,8 +13,8 @@ export const PartnerAgreementModal: React.FC<PartnerAgreementModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-[#101e35] rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto border border-slate-200 dark:border-slate-700 shadow-2xl relative my-8 flex flex-col">
+    <div className="fixed inset-0 z-[9100] overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-start justify-center pt-24 pb-8 px-3 sm:px-4">
+      <div className="bg-white dark:bg-[#101e35] rounded-2xl max-w-3xl w-full max-h-[calc(100vh-8rem)] overflow-y-auto border border-slate-200 dark:border-slate-700 shadow-2xl relative flex flex-col">
         {/* Header */}
         <div className="p-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between sticky top-0 bg-white dark:bg-[#101e35] z-10">
           <div className="flex items-center gap-3">

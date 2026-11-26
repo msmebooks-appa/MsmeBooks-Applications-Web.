@@ -1,0 +1,699 @@
+import React, { useEffect, useState } from 'react';
+import {
+  Phone,
+  Wifi,
+  WifiOff,
+  Globe,
+  Moon,
+  Sun,
+  Settings,
+  ShieldCheck,
+  ExternalLink,
+  FileText,
+  MessageCircle,
+  Building2,
+  Users,
+  LayoutGrid,
+  Coins,
+  ChevronDown,
+} from 'lucide-react';
+
+interface PageTopBarProps {
+  routeId: string | null;
+  onNavigate: (to: string) => void;
+}
+
+const LANGUAGES = [
+  { code: 'EN', country: 'GB', name: 'English' },
+  { code: 'FR', country: 'FR', name: 'Français' },
+  { code: 'SW', country: 'KE', name: 'Kiswahili' },
+  { code: 'PT', country: 'PT', name: 'Português' },
+  { code: 'AR', country: 'EG', name: 'العربية' },
+];
+
+const CURRENCIES = [
+  { code: 'USD', symbol: '$', country: 'US' },
+  { code: 'NGN', symbol: '₦', country: 'NG' },
+  { code: 'KES', symbol: 'KSh', country: 'KE' },
+  { code: 'GHS', symbol: 'GH₵', country: 'GH' },
+  { code: 'ZAR', symbol: 'R', country: 'ZA' },
+  { code: 'GBP', symbol: '£', country: 'GB' },
+  { code: 'EUR', symbol: '€', country: 'EU' },
+];
+
+const COUNTRIES = [
+  { code: 'NG', name: 'Nigeria', currency: 'NGN' },
+  { code: 'KE', name: 'Kenya', currency: 'KES' },
+  { code: 'GH', name: 'Ghana', currency: 'GHS' },
+  { code: 'ZA', name: 'South Africa', currency: 'ZAR' },
+  { code: 'RW', name: 'Rwanda', currency: 'RWF' },
+  { code: 'UG', name: 'Uganda', currency: 'UGX' },
+];
+
+export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) => {
+  const [isOnline, setIsOnline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
+  const [isDark, setIsDark] = useState<boolean>(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  );
+  const [language, setLanguage] = useState<string>('EN');
+  const [currency, setCurrency] = useState<string>('NGN');
+  const [faqCurrency, setFaqCurrency] = useState<string>('USD');
+  const [countryCode, setCountryCode] = useState<string>('NG');
+
+  useEffect(() => {
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    const onTheme = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      setIsDark(detail === 'dark');
+    };
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    window.addEventListener('msme:theme', onTheme);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+      window.removeEventListener('msme:theme', onTheme);
+    };
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    if (next) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('msmebooks-theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('msmebooks-theme', 'light');
+    }
+    window.dispatchEvent(new CustomEvent('msme:theme', { detail: next ? 'dark' : 'light' }));
+  };
+
+  const changeLanguage = (code: string) => {
+    setLanguage(code);
+    localStorage.setItem('msmebooks-language', code.toLowerCase());
+    window.dispatchEvent(new CustomEvent('msme:language', { detail: code.toLowerCase() }));
+  };
+
+  const changeCurrency = (code: string) => {
+    setCurrency(code);
+    setFaqCurrency(code);
+    localStorage.setItem('msmebooks-currency', code);
+    window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
+  };
+
+  const selectedLang = LANGUAGES.find((l) => l.code === language) || LANGUAGES[0];
+  const selectedCountry = COUNTRIES.find((c) => c.code === countryCode) || COUNTRIES[0];
+
+  if (!routeId) return null;
+
+  /* 1. FAQ */
+  if (routeId === 'faq') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-faq" role="region" aria-label="FAQ utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group">
+            <span className="msme-tb-dot msme-tb-dot-lime" />
+            <span className="msme-tb-strong">All-in-One Cloud SaaS for Africa &amp; Global Commerce</span>
+            <span className="msme-tb-sep">|</span>
+            <a href="tel:+2349158482622" className="msme-tb-link">
+              <Phone size={13} className="msme-tb-icon-lime" />
+              <span>Direct Support: +234 915 848 2622</span>
+            </a>
+          </div>
+
+          <div className="msme-tb-group msme-tb-controls">
+            <span className="msme-tb-pill msme-tb-pill-blue">
+              <span className={`msme-tb-dot ${isOnline ? 'msme-tb-dot-emerald' : 'msme-tb-dot-amber'}`} />
+              {isOnline ? <Wifi size={12} /> : <WifiOff size={12} />}
+              <span>{isOnline ? 'Online' : 'Offline'}</span>
+              <ChevronDown size={11} />
+            </span>
+
+            <label className="msme-tb-pill msme-tb-pill-blue msme-tb-select-wrap">
+              <Globe size={12} className="msme-tb-icon-lime" />
+              <span className="msme-tb-code-muted">{selectedLang.country}</span>
+              <select
+                aria-label="Language"
+                value={language}
+                onChange={(e) => changeLanguage(e.target.value)}
+                className="msme-tb-select"
+              >
+                {LANGUAGES.map((l) => (
+                  <option key={l.code} value={l.code}>{l.code}</option>
+                ))}
+              </select>
+            </label>
+
+            <label className="msme-tb-pill msme-tb-pill-blue msme-tb-select-wrap">
+              <Coins size={12} className="msme-tb-icon-lime" />
+              <select
+                aria-label="Currency"
+                value={faqCurrency}
+                onChange={(e) => changeCurrency(e.target.value)}
+                className="msme-tb-select msme-tb-select-lime"
+              >
+                {CURRENCIES.map((c) => (
+                  <option key={c.code} value={c.code}>{c.country} {c.code} ({c.symbol})</option>
+                ))}
+              </select>
+            </label>
+
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
+
+            <label className="msme-tb-pill msme-tb-pill-navy msme-tb-select-wrap">
+              <select
+                aria-label="Country"
+                value={countryCode}
+                onChange={(e) => setCountryCode(e.target.value)}
+                className="msme-tb-select"
+              >
+                {COUNTRIES.map((c) => (
+                  <option key={c.code} value={c.code}>{c.code} {c.name} ({c.currency})</option>
+                ))}
+              </select>
+            </label>
+
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('msme:open-faq-admin'))}
+              className="msme-tb-pill msme-tb-pill-blue msme-tb-btn"
+            >
+              <Settings size={12} className="msme-tb-icon-lime" />
+              <span>Admin CMS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 2. Contact Us */
+  if (routeId === 'contact') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-contact" role="region" aria-label="Contact utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group">
+            <span className="msme-tb-lime-bold">Pan-African Business Cloud</span>
+            <span className="msme-tb-sep">·</span>
+            <span>Accounting, POS, Inventory &amp; Management across 8+ African Markets</span>
+          </div>
+
+          <div className="msme-tb-group">
+            <a href="tel:+2349158482622" className="msme-tb-link">
+              <Phone size={13} className="msme-tb-icon-lime" />
+              <strong>+234 915 848 2622</strong>
+            </a>
+            <span className="msme-tb-sep">·</span>
+            <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="msme-tb-link">
+              www.msmebooks.org
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 3. Partner Ecosystem */
+  if (routeId === 'partners') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-partner" role="region" aria-label="Partner announcement bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group">
+            <span className="msme-tb-badge-new">New</span>
+            <span>Pan-African MSME Partner Program: Up to 40% Recurring Revenue Share</span>
+          </div>
+
+          <div className="msme-tb-group">
+            <Globe size={13} className="msme-tb-icon-lime" />
+            <span className="msme-tb-muted-light">Nigeria • Kenya • Ghana • Rwanda • South Africa • Tanzania</span>
+            <span className="msme-tb-sep">|</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('/contact-us')}
+              className="msme-tb-link-btn"
+            >
+              Partner Support
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 4. Partner Registry */
+  if (routeId === 'partner-registry') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-light" role="region" aria-label="Partner registry utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group">
+            <span className="msme-tb-badge-registry">
+              <span className="msme-tb-dot msme-tb-dot-lime" />
+              Global Registry 2026
+            </span>
+            <span className="msme-tb-text-slate">
+              Official MsmeBooks Certified Ecosystem for Accounting, POS &amp; Multi-Branch Business Technology
+            </span>
+          </div>
+
+          <div className="msme-tb-group">
+            <a href="tel:+2349158482622" className="msme-tb-link-dark">
+              <Phone size={13} className="msme-tb-icon-green" />
+              <span>+234 915 848 2622</span>
+            </a>
+            <span className="msme-tb-sep-dark">|</span>
+            <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="msme-tb-link-dark">
+              <span>www.msmebooks.org</span>
+              <ExternalLink size={12} />
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 5. Privacy Policy */
+  if (routeId === 'privacy-policy') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-privacy" role="region" aria-label="Privacy utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group">
+            <span className="msme-tb-dot msme-tb-dot-lime" />
+            <span className="msme-tb-strong">Official Pan-African &amp; Global SaaS Data Privacy Governance &amp; Trust Center</span>
+            <span className="msme-tb-sep">·</span>
+            <span className="msme-tb-muted-light">Nigeria Data Protection Act (NDPA 2023) Aligned</span>
+          </div>
+
+          <div className="msme-tb-group">
+            <a href="tel:+2349158482622" className="msme-tb-link">
+              <Phone size={13} className="msme-tb-icon-lime" />
+              <span>+2349158482622</span>
+            </a>
+            <span className="msme-tb-sep">·</span>
+            <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="msme-tb-link">
+              <span>www.msmebooks.org</span>
+              <ExternalLink size={12} />
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 6. Pricing */
+  if (routeId === 'pricing') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-pricing" role="region" aria-label="Pricing utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group">
+            <ShieldCheck size={14} className="msme-tb-icon-lime" />
+            <span className="msme-tb-lime-bold">Pan-African Cloud Architecture</span>
+            <span className="msme-tb-sep">•</span>
+            <span>Over 15,000+ African SMEs Trust MsmeBooks</span>
+            <span className="msme-tb-sep">•</span>
+            <span className="msme-tb-badge-fx">
+              <span className="msme-tb-dot msme-tb-dot-emerald" />
+              Real-Time Public FX Active
+            </span>
+          </div>
+
+          <div className="msme-tb-group">
+            <a href="tel:+2349158482622" className="msme-tb-link">
+              <Phone size={13} className="msme-tb-icon-lime" />
+              <strong>+234 915 848 2622</strong>
+            </a>
+            <span className="msme-tb-sep">|</span>
+            <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="msme-tb-link">
+              www.msmebooks.org
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 7. Professional Services */
+  if (routeId === 'professional-services') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-prof" role="region" aria-label="Professional services utility bar">
+        <div className="msme-tb-stack">
+          <div className="msme-tb-row">
+            <span className="msme-tb-dot msme-tb-dot-green" />
+            <span className="msme-tb-strong">Pan-African Business Services &amp; Verified Accounting Ecosystem</span>
+            <span className="msme-tb-sep">|</span>
+            <span>
+              Official Website:{' '}
+              <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="msme-tb-underline">
+                www.msmebooks.org
+              </a>
+            </span>
+            <span className="msme-tb-badge-online-mint">
+              <span className="msme-tb-dot msme-tb-dot-emerald" />
+              {isOnline ? <Wifi size={12} /> : <WifiOff size={12} />}
+              <span>{isOnline ? 'Online' : 'Offline'}</span>
+            </span>
+          </div>
+
+          <div className="msme-tb-row">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('msme:open-prof-toolkit'))}
+              className="msme-tb-pill msme-tb-pill-slate msme-tb-btn"
+            >
+              <FileText size={12} />
+              <span>SME Toolkit</span>
+            </button>
+
+            <label className="msme-tb-select-inline">
+              <span className="msme-tb-code-muted">{selectedLang.country}</span>
+              <select
+                aria-label="Language"
+                value={language}
+                onChange={(e) => changeLanguage(e.target.value)}
+                className="msme-tb-select"
+              >
+                {LANGUAGES.map((l) => (
+                  <option key={l.code} value={l.code}>{l.code}</option>
+                ))}
+              </select>
+            </label>
+
+            <div className="msme-tb-currency-strip">
+              <Coins size={12} className="msme-tb-icon-lime" />
+              <span className="msme-tb-muted-light">Currency:</span>
+              {(['NGN', 'KES', 'GHS', 'USD'] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => changeCurrency(code)}
+                  className={`msme-tb-curr-chip ${currency === code ? 'is-active' : ''}`}
+                >
+                  {code}
+                </button>
+              ))}
+              <select
+                aria-label="More currencies"
+                value={currency}
+                onChange={(e) => changeCurrency(e.target.value)}
+                className="msme-tb-select msme-tb-select-more"
+              >
+                <option value={currency}>More</option>
+                {CURRENCIES.map((c) => (
+                  <option key={c.code} value={c.code}>{c.code} ({c.symbol})</option>
+                ))}
+              </select>
+            </div>
+
+            <a
+              href="https://wa.me/2349158482622"
+              target="_blank"
+              rel="noreferrer"
+              className="msme-tb-link msme-tb-lime-bold"
+            >
+              <MessageCircle size={13} />
+              <span>Direct WhatsApp: +234 915 848 2622</span>
+            </a>
+
+            <span className="msme-tb-sep">|</span>
+
+            <div className="msme-tb-group-tight">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('msme:open-prof-provider'))}
+                className="msme-tb-link-btn"
+              >
+                <Building2 size={12} className="msme-tb-icon-lime" />
+                <span>Provider Portal</span>
+              </button>
+              <span className="msme-tb-sep">/</span>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('msme:open-prof-admin'))}
+                className="msme-tb-link-btn"
+              >
+                <ShieldCheck size={12} className="msme-tb-icon-sky" />
+                <span>Admin Portal</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 8. Outsourcing */
+  if (routeId === 'outsourcing') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-outsourcing" role="region" aria-label="Outsourcing utility bar">
+        <div className="msme-tb-stack msme-tb-stack-left">
+          <div className="msme-tb-row msme-tb-row-left">
+            <span className="msme-tb-dot msme-tb-dot-lime" />
+            <span className="msme-tb-dark-bold">Pan-African &amp; Global Outsourcing Hub</span>
+            <span className="msme-tb-sep-dark">|</span>
+            <span className="msme-tb-badge-sync">
+              <span className="msme-tb-dot msme-tb-dot-emerald" />
+              {isOnline ? <Wifi size={12} /> : <WifiOff size={12} />}
+              <span>{isOnline ? 'Online · Cloud Sync Active' : 'Offline Mode'}</span>
+              <ChevronDown size={11} />
+            </span>
+            <span className="msme-tb-verified-text">
+              <ShieldCheck size={13} className="msme-tb-icon-blue" />
+              <span>Verified ICAN, ACCA, CPA &amp; SAICA Practitioners</span>
+            </span>
+          </div>
+
+          <div className="msme-tb-row msme-tb-row-left">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('msme:open-outsourcing-partner'))}
+              className="msme-tb-link-dark-btn"
+            >
+              <Users size={13} className="msme-tb-icon-green" />
+              <span>Partner Portal</span>
+            </button>
+            <span className="msme-tb-sep-dark">·</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('msme:open-outsourcing-ops'))}
+              className="msme-tb-link-dark-btn"
+            >
+              <LayoutGrid size={13} className="msme-tb-icon-blue" />
+              <span>Operations Hub</span>
+            </button>
+            <span className="msme-tb-sep-dark">·</span>
+
+            <label className="msme-tb-pill-light msme-tb-select-wrap">
+              <Globe size={12} className="msme-tb-icon-blue" />
+              <span className="msme-tb-code-slate">{selectedLang.country}</span>
+              <select
+                aria-label="Language"
+                value={language}
+                onChange={(e) => changeLanguage(e.target.value)}
+                className="msme-tb-select-dark"
+              >
+                {LANGUAGES.map((l) => (
+                  <option key={l.code} value={l.code}>{l.name}</option>
+                ))}
+              </select>
+            </label>
+
+            <label className="msme-tb-pill-light msme-tb-select-wrap">
+              <select
+                aria-label="Country"
+                value={countryCode}
+                onChange={(e) => {
+                  setCountryCode(e.target.value);
+                  const found = COUNTRIES.find((c) => c.code === e.target.value);
+                  if (found) changeCurrency(found.currency);
+                }}
+                className="msme-tb-select-dark"
+              >
+                {COUNTRIES.map((c) => (
+                  <option key={c.code} value={c.code}>{c.code} {c.name}</option>
+                ))}
+              </select>
+              <span className="msme-tb-curr-pill-light">{selectedCountry.currency}</span>
+              <span className="msme-tb-dot msme-tb-dot-lime" />
+            </label>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="msme-tb-pill-light msme-tb-icon-btn"
+            >
+              {isDark ? <Sun size={13} /> : <Moon size={13} />}
+            </button>
+
+            <a
+              href="https://wa.me/2349158482622"
+              target="_blank"
+              rel="noreferrer"
+              className="msme-tb-whatsapp-green"
+            >
+              <Phone size={13} />
+              <span>WhatsApp Hotline</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 9. Apps Marketplace */
+  if (routeId === 'apps-marketplace') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-marketplace" role="region" aria-label="Marketplace utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group">
+            <span className="msme-tb-dot msme-tb-dot-lime" />
+            <span className="msme-tb-lime-bold">MsmeBooks App Marketplace</span>
+            <span className="msme-tb-sep">•</span>
+            <span>100+ Verified Cloud Add-Ons, Payment Gateways &amp; Integrations</span>
+            <span className="msme-tb-sep">•</span>
+            <span className="msme-tb-badge-fx">
+              <span className="msme-tb-dot msme-tb-dot-emerald" />
+              1-Click Cloud Sync Active
+            </span>
+          </div>
+
+          <div className="msme-tb-group">
+            <a href="tel:+2349158482622" className="msme-tb-link">
+              <Phone size={13} className="msme-tb-icon-lime" />
+              <strong>+234 915 848 2622</strong>
+            </a>
+            <span className="msme-tb-sep">|</span>
+            <span className="msme-tb-pill msme-tb-pill-blue">
+              <span className={`msme-tb-dot ${isOnline ? 'msme-tb-dot-emerald' : 'msme-tb-dot-amber'}`} />
+              <span>{isOnline ? 'Online' : 'Offline'}</span>
+            </span>
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 10. Special Bulk Offers */
+  if (routeId === 'special-bulk-offers') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-bulk" role="region" aria-label="Special bulk offers utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group">
+            <span className="msme-tb-badge-new">SPECIAL BULK OFFER</span>
+            <span className="msme-tb-lime-bold">Up to 40% Bundle Savings</span>
+            <span className="msme-tb-sep">•</span>
+            <span>Accounting, POS, Multi-Branch &amp; Inventory Suite</span>
+          </div>
+
+          <div className="msme-tb-group">
+            <a href="tel:+2349158482622" className="msme-tb-link">
+              <Phone size={13} className="msme-tb-icon-lime" />
+              <strong>Direct Support: +234 915 848 2622</strong>
+            </a>
+            <span className="msme-tb-sep">|</span>
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 11. Themes & Templates Marketplace */
+  if (routeId === 'themes-marketplace') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-themes" role="region" aria-label="Themes marketplace utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group">
+            <span className="msme-tb-badge-new">NEW THEMES</span>
+            <span className="msme-tb-lime-bold">Themes &amp; Templates Marketplace</span>
+            <span className="msme-tb-sep">•</span>
+            <span>SaaS Themes, E-Commerce Storefronts &amp; 1-Click Install</span>
+          </div>
+
+          <div className="msme-tb-group">
+            <a href="tel:+2349158482622" className="msme-tb-link">
+              <Phone size={13} className="msme-tb-icon-lime" />
+              <strong>Hotline: +234 915 848 2622</strong>
+            </a>
+            <span className="msme-tb-sep">|</span>
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 12. Year-End Service */
+  if (routeId === 'year-end-service') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-yearend" role="region" aria-label="Year-end service utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group">
+            <span className="msme-tb-dot msme-tb-dot-lime" />
+            <span className="msme-tb-lime-bold">Year-End Account Closure &amp; Tax Preparation</span>
+            <span className="msme-tb-sep">•</span>
+            <span>Guided 5-Step Closing Pipeline &amp; Statutory Compliance</span>
+          </div>
+
+          <div className="msme-tb-group">
+            <a href="tel:+2349158482622" className="msme-tb-link">
+              <Phone size={13} className="msme-tb-icon-lime" />
+              <strong>Audit Desk: +234 915 848 2622</strong>
+            </a>
+            <span className="msme-tb-sep">|</span>
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 13. Default utility topbar for all other pages */
+  return (
+    <div id="msme-page-topbar" className="msme-tb msme-tb-default" role="region" aria-label="MsmeBooks utility topbar">
+      <div className="msme-tb-inner">
+        <div className="msme-tb-group">
+          <ShieldCheck size={14} className="msme-tb-icon-lime" />
+          <span className="msme-tb-lime-bold">MsmeBooks Pan-African Cloud Software</span>
+          <span className="msme-tb-sep">•</span>
+          <span>Accounting, POS, Payroll &amp; Invoicing Platform</span>
+        </div>
+
+        <div className="msme-tb-group">
+          <a href="tel:+2349158482622" className="msme-tb-link">
+            <Phone size={13} className="msme-tb-icon-lime" />
+            <span>Support: +234 915 848 2622</span>
+          </a>
+          <span className="msme-tb-sep">|</span>
+          <span className="msme-tb-pill msme-tb-pill-blue">
+            <span className={`msme-tb-dot ${isOnline ? 'msme-tb-dot-emerald' : 'msme-tb-dot-amber'}`} />
+            <span>{isOnline ? 'Online' : 'Offline'}</span>
+          </span>
+          <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+            {isDark ? <Sun size={12} /> : <Moon size={12} />}
+            <span>{isDark ? 'Light' : 'Dark'}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

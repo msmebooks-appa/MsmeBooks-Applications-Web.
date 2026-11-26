@@ -21,8 +21,11 @@ import {
   UploadCloud,
   Check,
   HelpCircle,
+  Copy,
+  AlertCircle,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { startLinkedInOAuthPopup } from '../lib/linkedinOAuth';
 import { UserRole, CandidateProfile, EmployerProfile, AgencyProfile, HeadhunterProfile, PartnerProfile } from '../types/auth';
 
 const GoogleIcon = () => (
@@ -84,6 +87,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [showCustomSocialEmail, setShowCustomSocialEmail] = useState(false);
   const [customSocialEmail, setCustomSocialEmail] = useState('');
   const [customSocialName, setCustomSocialName] = useState('');
+  const [linkedinConfigHint, setLinkedinConfigHint] = useState<{ redirectUri: string; message: string } | null>(null);
+  const [copiedRedirectUri, setCopiedRedirectUri] = useState(false);
 
   // Sign In state
   const [signInEmail, setSignInEmail] = useState('');
@@ -141,6 +146,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       setSelectedRole(initialRole);
       setErrorMessage(null);
       setSuccessMessage(null);
+      setLinkedinConfigHint(null);
+      setCopiedRedirectUri(false);
     }
   }, [isOpen, initialMode, initialRole]);
 
@@ -148,6 +155,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   const handleSocialAuth = async (provider: 'linkedin' | 'google' | 'facebook') => {
     setErrorMessage(null);
+    setLinkedinConfigHint(null);
     setSocialLoadingProvider(provider);
 
     const providerDisplayNames = {
@@ -162,6 +170,49 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           fullName: customSocialName.trim() || undefined,
         }
       : undefined;
+
+    if (provider === 'linkedin' && !customOverrides) {
+      const oauthRes = await startLinkedInOAuthPopup({
+        mode: 'signin',
+        role: selectedRole,
+      });
+
+      if (!oauthRes.ok) {
+        setSocialLoadingProvider(null);
+        if (oauthRes.notConfigured) {
+          setLinkedinConfigHint({
+            redirectUri: oauthRes.redirectUri,
+            message: oauthRes.message,
+          });
+        } else if (!oauthRes.cancelled) {
+          setErrorMessage(oauthRes.message);
+        }
+        return;
+      }
+
+      const res = await signInWithSocial('linkedin', selectedRole, {
+        email: oauthRes.profile.email || undefined,
+        fullName: oauthRes.profile.fullName,
+        avatarUrl: oauthRes.profile.avatarUrl,
+        country: oauthRes.profile.country,
+        linkedinUrl: oauthRes.profile.suggestedLinkedinUrl,
+        isVerified: oauthRes.profile.emailVerified || true,
+      });
+      setSocialLoadingProvider(null);
+
+      if (res.success) {
+        setSuccessMessage(
+          `Signed in via LinkedIn as ${oauthRes.profile.fullName}! Your LinkedIn details are ready in User Profile.`
+        );
+        setTimeout(() => {
+          if (onSuccess) onSuccess(selectedRole);
+          onClose();
+        }, 750);
+      } else {
+        setErrorMessage(res.error || 'Failed to complete LinkedIn sign-in.');
+      }
+      return;
+    }
 
     const res = await signInWithSocial(provider, selectedRole, customOverrides);
     setSocialLoadingProvider(null);
@@ -477,6 +528,40 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 rounded-xl text-xs text-emerald-800 dark:text-emerald-300 font-medium flex items-center gap-2 animate-in fade-in">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>{successMessage}</span>
+            </div>
+          )}
+
+          {linkedinConfigHint && (
+            <div className="p-3.5 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/70 rounded-xl text-xs text-slate-700 dark:text-slate-200 space-y-2 animate-in fade-in">
+              <div className="flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-[#0A66C2] dark:text-[#38BDF8] shrink-0 mt-0.5" />
+                <div className="space-y-1 flex-1 min-w-0">
+                  <div className="font-bold text-[#14243A] dark:text-white">
+                    LinkedIn OAuth Setup Required
+                  </div>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {linkedinConfigHint.message} Add <code className="font-mono font-bold">LINKEDIN_CLIENT_ID</code> and{' '}
+                    <code className="font-mono font-bold">LINKEDIN_CLIENT_SECRET</code> in AI Studio Secrets, and register this Redirect URL in your LinkedIn Developer App:
+                  </p>
+                  <div className="flex items-center gap-1.5 mt-1">
+                    <code className="flex-1 px-2 py-1 bg-white dark:bg-[#0D1527] border border-blue-200 dark:border-slate-700 rounded-lg font-mono text-[10px] truncate select-all">
+                      {linkedinConfigHint.redirectUri}
+                    </code>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(linkedinConfigHint.redirectUri).catch(() => {});
+                        setCopiedRedirectUri(true);
+                        setTimeout(() => setCopiedRedirectUri(false), 2000);
+                      }}
+                      className="px-2 py-1 bg-[#0A66C2] hover:bg-[#004182] text-white rounded-lg text-[10px] font-bold flex items-center gap-1 shrink-0 cursor-pointer"
+                    >
+                      {copiedRedirectUri ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                      <span>{copiedRedirectUri ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 

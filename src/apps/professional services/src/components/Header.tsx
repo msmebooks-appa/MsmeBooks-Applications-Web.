@@ -77,6 +77,9 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenUserSettings,
   onBiometricQuickAccess,
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);

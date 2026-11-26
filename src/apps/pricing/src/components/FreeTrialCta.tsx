@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles, Laptop, Smartphone } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import ctaAfricanEntrepreneur from '../assets/images/cta_african_entrepreneur.png';
 
 interface FreeTrialCtaProps {
   onOpenTrial: () => void;
@@ -35,22 +36,20 @@ export const FreeTrialCta: React.FC<FreeTrialCtaProps> = ({ onOpenTrial, onOpenD
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <button
-                type="button"
-                onClick={onOpenTrial}
+              <a
+                href="/get-started?screen=signup-personal"
                 className="inline-flex items-center justify-center gap-2 bg-[#84CC16] hover:bg-[#65A30D] text-[#0B192C] font-black text-base px-8 py-4 rounded-xl shadow-xl shadow-lime-900/20 hover:shadow-2xl transition-all cursor-pointer group"
               >
                 <span>{t.freeTrial.ctaTrial}</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={onOpenDemo}
+              <a
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold text-base px-8 py-4 rounded-xl backdrop-blur-md transition-all cursor-pointer"
               >
-                <span>{t.freeTrial.ctaDemo}</span>
-              </button>
+                <span>Book a 1-on-1 Consultation</span>
+              </a>
             </div>
 
             {/* Trust text */}
@@ -64,7 +63,7 @@ export const FreeTrialCta: React.FC<FreeTrialCtaProps> = ({ onOpenTrial, onOpenD
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-3xl overflow-hidden border-2 border-white/30 shadow-2xl shadow-blue-950/40 aspect-4/3 group">
               <img
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80"
+                src={ctaAfricanEntrepreneur}
                 alt="African SME business owner reviewing real-time analytics on laptop"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 loading="lazy"

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   FileSpreadsheet,
   UserCheck,
@@ -8,7 +8,9 @@ import {
   MailQuestion,
   ArrowRight,
   ShieldCheck,
-  Lock
+  Lock,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
@@ -24,6 +26,8 @@ export const PrivacyRightsCentre: React.FC<PrivacyRightsCentreProps> = ({
 }) => {
   const { t } = useLanguage();
   const { formatMoney, currencyMeta } = useCurrency();
+  const [slideIndex, setSlideIndex] = useState(0);
+  const pageSize = 3;
 
   const actionCards = [
     {
@@ -88,28 +92,81 @@ export const PrivacyRightsCentre: React.FC<PrivacyRightsCentreProps> = ({
     }
   ];
 
+  const totalSlides = Math.max(1, Math.ceil(actionCards.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleCards = actionCards.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
+
   return (
     <section id="rights-center" className="py-16 bg-white dark:bg-[#0D1726] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-3xl mb-12">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1455C0] dark:text-[#5B95FF] mb-2">
-            <ShieldCheck className="w-4 h-4" />
-            <span>{t('rights.kicker', 'Interactive Data Subject Portal')}</span>
-            <span className="text-slate-300 dark:text-slate-700">·</span>
-            <span className="text-slate-500 dark:text-slate-400 font-normal normal-case">NDPA 2023 & GDPR Aligned</span>
+        {/* Header & Top Slider Controls */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1455C0] dark:text-[#5B95FF] mb-2">
+              <ShieldCheck className="w-4 h-4" />
+              <span>{t('rights.kicker', 'Interactive Data Subject Portal')}</span>
+              <span className="text-slate-300 dark:text-slate-700">·</span>
+              <span className="text-slate-500 dark:text-slate-400 font-normal normal-case">NDPA 2023 & GDPR Aligned</span>
+            </div>
+            <h2 className="text-3xl font-extrabold text-[#172B4D] dark:text-white tracking-tight">
+              {t('rights.title', 'Privacy & Data Rights Centre')}
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              {t('rights.subtitle', 'Exercise your statutory rights with zero friction. Every request is logged with an encrypted tracking reference, acknowledged within 24 hours, and resolved within 30 calendar days.')}
+            </p>
           </div>
-          <h2 className="text-3xl font-extrabold text-[#172B4D] dark:text-white tracking-tight">
-            {t('rights.title', 'Privacy & Data Rights Centre')}
-          </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-            {t('rights.subtitle', 'Exercise your statutory rights with zero friction. Every request is logged with an encrypted tracking reference, acknowledged within 24 hours, and resolved within 30 calendar days.')}
-          </p>
+
+          {totalSlides > 1 && (
+            <div className="flex items-center gap-2 shrink-0 self-start md:self-end">
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous privacy rights slide"
+                className="p-2 rounded-xl bg-[#F7FAFC] dark:bg-[#111C30] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#16233B] hover:border-[#1455C0] transition-all shadow-2xs cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-1.5 px-1.5">
+                {Array.from({ length: totalSlides }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Privacy rights slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      safeSlideIndex === idx
+                        ? 'w-6 bg-[#1455C0] dark:bg-[#B8E62E]'
+                        : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next privacy rights slide"
+                className="p-2 rounded-xl bg-[#F7FAFC] dark:bg-[#111C30] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#16233B] hover:border-[#1455C0] transition-all shadow-2xs cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* 6 Action Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {actionCards.map((card) => {
+        {/* Action Cards Slider (3 boxes per slide) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-300">
+          {visibleCards.map((card) => {
             const Icon = card.icon;
             return (
               <div

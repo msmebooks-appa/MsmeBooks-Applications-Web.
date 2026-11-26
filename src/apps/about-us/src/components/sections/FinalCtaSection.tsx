@@ -40,17 +40,18 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({
 
         {/* 3 CTAs */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          {/* Primary CTA */}
-          <button
-            onClick={onOpenGetStarted}
+          {/* Primary CTA -> Signup Page */}
+          <a
+            href="/get-started?screen=signup-personal"
             className="px-8 py-4 bg-lime-400 text-slate-950 font-bold rounded-xl hover:bg-lime-300 transition-all duration-150 text-sm shadow-lg cursor-pointer flex items-center gap-2"
           >
             <span>{t.cta_btn_primary}</span>
             <ArrowRight className="w-4 h-4 text-slate-900" />
-          </button>
+          </a>
 
-          {/* Secondary CTA */}
+          {/* Secondary CTA -> Corrected Book Demo Form */}
           <button
+            type="button"
             onClick={onOpenDemo}
             className="px-7 py-4 bg-white/10 dark:bg-zinc-900 hover:bg-white/20 dark:hover:bg-zinc-800 border border-white/25 dark:border-zinc-700 text-white font-semibold rounded-xl transition-all duration-150 text-sm cursor-pointer flex items-center gap-2"
           >
@@ -58,9 +59,9 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({
             <span>{t.cta_btn_secondary}</span>
           </button>
 
-          {/* Third CTA */}
+          {/* Third CTA -> Live Demo Page */}
           <a
-            href="#what-we-do"
+            href="/get-started?screen=select-company"
             className="px-6 py-4 text-white hover:text-lime-300 font-medium text-sm transition-colors cursor-pointer"
           >
             {t.cta_btn_third}

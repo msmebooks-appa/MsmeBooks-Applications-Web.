@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   DollarSign, 
   Users, 
@@ -14,7 +14,9 @@ import {
   ShieldCheck,
   Building2,
   Cpu,
-  Calculator
+  Calculator,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { PARTNER_LEVELS_INFO } from '../data/partnersData';
 
@@ -25,6 +27,8 @@ interface BecomePartnerSectionProps {
 export const BecomePartnerSection: React.FC<BecomePartnerSectionProps> = ({
   onOpenBecomePartnerModal,
 }) => {
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 4;
   const eligibleTypes = [
     { title: 'Accountants & Accounting Firms', icon: Calculator },
     { title: 'Certified Bookkeepers', icon: CheckCircle2 },
@@ -78,6 +82,21 @@ export const BecomePartnerSection: React.FC<BecomePartnerSectionProps> = ({
       icon: Award,
     },
   ];
+
+  const totalSlides = Math.max(1, Math.ceil(benefits.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleBenefits = benefits.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   return (
     <section id="become-partner" className="py-20 bg-slate-50 dark:bg-[#091b34] text-slate-900 dark:text-white relative border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
@@ -197,17 +216,55 @@ export const BecomePartnerSection: React.FC<BecomePartnerSectionProps> = ({
           </div>
         </div>
 
-        {/* 8 PARTNER BENEFITS GRID */}
+        {/* 8 PARTNER BENEFITS SLIDER (4 per slide) */}
         <div>
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Everything You Need to Grow as a MsmeBooks Partner</h3>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              We empower our partners with technology, marketing collateral, and high-margin service tools.
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Everything You Need to Grow as a MsmeBooks Partner</h3>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                We empower our partners with technology, marketing collateral, and high-margin service tools.
+              </p>
+            </div>
+
+            {totalSlides > 1 && (
+              <div className="flex items-center gap-2 ml-auto shrink-0">
+                <button
+                  type="button"
+                  onClick={handlePrevSlide}
+                  aria-label="Previous partner growth slide"
+                  className="p-2 rounded-xl bg-white dark:bg-[#0c223f] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <div className="flex items-center gap-1.5 px-1.5">
+                  {Array.from({ length: totalSlides }).map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setSlideIndex(idx)}
+                      aria-label={`Partner growth slide ${idx + 1}`}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        safeSlideIndex === idx
+                          ? 'w-6 bg-lime-500'
+                          : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleNextSlide}
+                  aria-label="Next partner growth slide"
+                  className="p-2 rounded-xl bg-white dark:bg-[#0c223f] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {benefits.map((b, idx) => {
+            {visibleBenefits.map((b, idx) => {
               const Icon = b.icon;
               return (
                 <div

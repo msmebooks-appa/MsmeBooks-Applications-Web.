@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence, Variants } from 'motion/react';
 import {
   Job,
@@ -13,7 +13,7 @@ import {
 import { INITIAL_JOBS, INITIAL_APPLICATIONS } from './data/initialJobs';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { JobCard } from './components/JobCard';
+import { JobCard, getDeadlineCountdown } from './components/JobCard';
 import { JobFilters } from './components/JobFilters';
 import { JobDetailsModal } from './components/JobDetailsModal';
 import { ApplicationModal } from './components/ApplicationModal';
@@ -48,6 +48,18 @@ import { useAuth } from './context/AuthContext';
 import { useCurrency } from './context/CurrencyContext';
 import { UserRole } from './types/auth';
 import { PricingPlan, BillingCycle, Currency } from './types/pricing';
+import { getSalaryRangeBounds } from './utils/salaryFilterConfig';
+import { findMatchingSalaryAlertsForNewJob } from './utils/salaryAlertMatcher';
+import { InterviewReminderDispatchEventDetail } from './types/interviewReminder';
+import {
+  checkAndDispatchDueInterviewReminders,
+  REMINDER_EVENT_ALERT,
+  REMINDER_EVENT_UPDATED,
+} from './utils/interviewReminders';
+import {
+  fetchIndustryMarketInsight,
+  IndustryMarketInsight,
+} from './utils/marketInsightService';
 import {
   LayoutGrid,
   List as ListIcon,
@@ -68,11 +80,15 @@ import {
   MapPin,
   Compass,
   Bell,
+  BellRing,
   Zap,
   BookmarkCheck,
   Trash2,
   Pin,
   PinOff,
+  AlertTriangle,
+  TrendingUp,
+  Loader2,
 } from 'lucide-react';
 
 export default function App() {
@@ -86,8 +102,13 @@ export default function App() {
     unsaveJob,
     saveApplication,
     saveJobAlert,
+    deleteJobAlert,
+    saveInterviewReminder,
   } = useAuth();
-  const { convertAmount } = useCurrency();
+  const { convertAmount, formatSalaryRange } = useCurrency();
+
+  const [interviewReminderNotification, setInterviewReminderNotification] =
+    useState<InterviewReminderDispatchEventDetail | null>(null);
 
   // 1. Persistent State
   const [jobs, setJobs] = useState<Job[]>(() => {
@@ -141,7 +162,20 @@ export default function App() {
   const [isJobAlertSettingsOpen, setIsJobAlertSettingsOpen] = useState(false);
   const [advisorInitialTab, setAdvisorInitialTab] = useState<'criteria' | 'chat' | 'negotiation' | 'mock-interview' | 'interview-tips' | 'interview-prep'>('criteria');
   const [negotiationPrefill, setNegotiationPrefill] = useState<NegotiationPrefillContext | null>(null);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastState, setToastState] = useState<{
+    message: string;
+    variant: 'info' | 'warning';
+    title?: string;
+    actionLabel?: string;
+    onAction?: () => void;
+  } | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const [salaryAlertMatchNotification, setSalaryAlertMatchNotification] = useState<{
+    id: string;
+    job: Job;
+    matchedAlerts: JobAlertSubscription[];
+    triggeredAt: string;
+  } | null>(null);
   const [boardTab, setBoardTab] = useState<'jobs' | 'companies' | 'industries' | 'locations'>('jobs');
 
   const handleOpenAuthModal = (mode: 'signin' | 'signup' = 'signin', role: UserRole = 'candidate') => {
@@ -217,7 +251,8 @@ export default function App() {
     workArrangements: [],
     experienceLevels: [],
     minSalary: 0,
-    maxSalary: 250000,
+    maxSalary: getSalaryRangeBounds('ALL', 'month').maxLimit,
+    salaryPeriod: 'month',
     currency: 'ALL',
     datePosted: 'all',
     sortBy: 'newest',
@@ -253,8 +288,9 @@ export default function App() {
         industries: ['Financial Technology (FinTech)'],
         experienceLevels: ['Lead/Manager', 'Executive', 'Senior'],
         currency: 'USD',
+        salaryPeriod: 'month',
         minSalary: 4000,
-        maxSalary: 250000,
+        maxSalary: getSalaryRangeBounds('USD', 'month').maxLimit,
       },
     },
     {
@@ -283,6 +319,87 @@ export default function App() {
   });
 
   const [isPresetsDropdownOpen, setIsPresetsDropdownOpen] = useState(false);
+  const [isGlobalIndustryOpen, setIsGlobalIndustryOpen] = useState(false);
+  const [globalIndustrySearch, setGlobalIndustrySearch] = useState('');
+  const globalIndustryRef = useRef<HTMLDivElement | null>(null);
+
+  const [isMarketInsightOpen, setIsMarketInsightOpen] = useState(false);
+  const [marketInsightSelectedIndustry, setMarketInsightSelectedIndustry] = useState<string | null>(null);
+  const [marketInsightData, setMarketInsightData] = useState<IndustryMarketInsight | null>(null);
+  const [isMarketInsightLoading, setIsMarketInsightLoading] = useState(false);
+  const marketInsightRef = useRef<HTMLDivElement | null>(null);
+
+  const activeMarketInsightIndustry = useMemo(() => {
+    if (marketInsightSelectedIndustry) {
+      return marketInsightSelectedIndustry;
+    }
+    const selected = filters.industries || [];
+    if (selected.length > 0) {
+      return selected[selected.length - 1];
+    }
+    return 'All Global Industries';
+  }, [filters.industries, marketInsightSelectedIndustry]);
+
+  useEffect(() => {
+    setMarketInsightSelectedIndustry(null);
+  }, [filters.industries]);
+
+  useEffect(() => {
+    if (!isGlobalIndustryOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (globalIndustryRef.current && !globalIndustryRef.current.contains(e.target as Node)) {
+        setIsGlobalIndustryOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsGlobalIndustryOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [isGlobalIndustryOpen]);
+
+  useEffect(() => {
+    if (!isMarketInsightOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (marketInsightRef.current && !marketInsightRef.current.contains(e.target as Node)) {
+        setIsMarketInsightOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMarketInsightOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [isMarketInsightOpen]);
+
+  useEffect(() => {
+    if (!isMarketInsightOpen) return;
+    let cancelled = false;
+    setIsMarketInsightLoading(true);
+    fetchIndustryMarketInsight(activeMarketInsightIndustry, jobs)
+      .then((insight) => {
+        if (!cancelled) {
+          setMarketInsightData(insight);
+          setIsMarketInsightLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setIsMarketInsightLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isMarketInsightOpen, activeMarketInsightIndustry, jobs]);
 
   useEffect(() => {
     const handlePresetsUpdate = () => {
@@ -520,6 +637,7 @@ export default function App() {
       if (type === 'salary') {
         newFilters.minSalary = filters.minSalary;
         newFilters.maxSalary = filters.maxSalary;
+        newFilters.salaryPeriod = filters.salaryPeriod || 'month';
         newFilters.currency = filters.currency;
       }
       if (type === 'search') newFilters.searchQuery = filters.searchQuery;
@@ -539,6 +657,7 @@ export default function App() {
   };
 
   const hasActiveFilterCriteria = useMemo(() => {
+    const salaryBounds = getSalaryRangeBounds(filters.currency, filters.salaryPeriod || 'month');
     return Boolean(
       similarSourceJob !== null ||
       filters.companies.length > 0 ||
@@ -553,8 +672,9 @@ export default function App() {
       filters.experienceLevels.length > 0 ||
       filters.onlySaved ||
       filters.searchQuery.trim().length > 0 ||
+      filters.currency !== 'ALL' ||
       filters.minSalary > 0 ||
-      (filters.maxSalary !== undefined && filters.maxSalary < 250000)
+      (filters.maxSalary !== undefined && filters.maxSalary < salaryBounds.maxLimit)
     );
   }, [filters, similarSourceJob]);
 
@@ -610,26 +730,107 @@ export default function App() {
     }
   }, [userJobAlerts]);
 
+  // Automated 1-hour pre-interview reminder watcher & alert listener
+  useEffect(() => {
+    const runCheck = () => {
+      checkAndDispatchDueInterviewReminders({
+        candidateName: user?.fullName || 'Candidate',
+        candidateEmail: user?.email || '',
+        userId: user?.id || 'local-user',
+        onReminderMarkedSent: async (updated) => {
+          await saveInterviewReminder(updated);
+        },
+      });
+    };
+
+    const handleReminderAlert = (event: Event) => {
+      const custom = event as CustomEvent<InterviewReminderDispatchEventDetail>;
+      if (custom?.detail) {
+        setInterviewReminderNotification(custom.detail);
+      }
+    };
+
+    runCheck();
+    const intervalId = window.setInterval(runCheck, 30000);
+    window.addEventListener(REMINDER_EVENT_ALERT, handleReminderAlert);
+    window.addEventListener(REMINDER_EVENT_UPDATED, runCheck);
+    window.addEventListener('msmebooks_interviews_updated', runCheck);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener(REMINDER_EVENT_ALERT, handleReminderAlert);
+      window.removeEventListener(REMINDER_EVENT_UPDATED, runCheck);
+      window.removeEventListener('msmebooks_interviews_updated', runCheck);
+    };
+  }, [user?.id, user?.fullName, user?.email]);
+
   // Show quick toast notification
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
+  const showToast = (
+    msg: string,
+    options?: {
+      variant?: 'info' | 'warning';
+      title?: string;
+      actionLabel?: string;
+      onAction?: () => void;
+      durationMs?: number;
+    }
+  ) => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToastState({
+      message: msg,
+      variant: options?.variant || 'info',
+      title: options?.title,
+      actionLabel: options?.actionLabel,
+      onAction: options?.onAction,
+    });
+    const duration = options?.durationMs ?? 3200;
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastState(null);
+      toastTimerRef.current = null;
+    }, duration);
   };
 
-  // Bookmark Toggle
+  // Bookmark Toggle (with 24-hour deadline urgency check)
   const handleToggleSaveJob = (jobId: string) => {
-    setSavedJobIds((prev) => {
-      const exists = prev.includes(jobId);
-      const updated = exists ? prev.filter((id) => id !== jobId) : [...prev, jobId];
-      if (exists) {
-        unsaveJob(jobId);
-        showToast('Removed from saved jobs');
-      } else {
-        saveJob(jobId);
-        showToast('Job bookmarked to saved list');
-      }
-      return updated;
-    });
+    const exists = savedJobIds.includes(jobId);
+    const updated = exists ? savedJobIds.filter((id) => id !== jobId) : [...savedJobIds, jobId];
+    setSavedJobIds(updated);
+
+    if (exists) {
+      unsaveJob(jobId);
+      showToast('Removed from saved jobs');
+      return;
+    }
+
+    saveJob(jobId);
+    const targetJob = jobs.find((j) => j.id === jobId);
+    const deadlineCountdown = getDeadlineCountdown(targetJob?.applicationDeadline);
+
+    if (deadlineCountdown && !deadlineCountdown.isClosed && deadlineCountdown.isWithin24Hours) {
+      const alreadyApplied = applications.some((a) => a.jobId === jobId);
+      showToast(
+        `"${targetJob?.title || 'This role'}" closes in ${deadlineCountdown.timerText} — you should apply immediately!`,
+        {
+          variant: 'warning',
+          title: 'Deadline Within 24 Hours',
+          durationMs: 7500,
+          actionLabel: alreadyApplied || !targetJob ? undefined : 'Apply Immediately',
+          onAction:
+            alreadyApplied || !targetJob
+              ? undefined
+              : () => {
+                  setSelectedJobForDetails(null);
+                  setSelectedCompanyProfile(null);
+                  setSelectedJobForApply(targetJob);
+                },
+        }
+      );
+      return;
+    }
+
+    showToast('Job bookmarked to saved list');
   };
 
   const handleOpenPartnerModal = (role: 'employer' | 'candidate' = 'employer') => {
@@ -750,6 +951,22 @@ export default function App() {
     showToast(`Showing open positions in ${industryName}`);
   };
 
+  const handleToggleGlobalIndustry = (industryName: string) => {
+    setFilters((prev) => {
+      const current = prev.industries || [];
+      const updated = current.includes(industryName)
+        ? current.filter((item) => item !== industryName)
+        : [...current, industryName];
+      return { ...prev, industries: updated };
+    });
+  };
+
+  const filteredGlobalIndustries = useMemo(() => {
+    const q = globalIndustrySearch.trim().toLowerCase();
+    if (!q) return allIndustries;
+    return allIndustries.filter((ind) => ind.toLowerCase().includes(q));
+  }, [allIndustries, globalIndustrySearch]);
+
   const handleSelectLocation = ({ country, state, city }: { country?: string; state?: string; city?: string }) => {
     setFilters((prev) => ({
       ...prev,
@@ -769,6 +986,39 @@ export default function App() {
     setBoardTab('jobs');
     scrollToJobBoard();
     showToast(`Showing 3–5 roles similar to ${sourceJob.title}`);
+  };
+
+  const handleFilterBySkillTag = (skill: string) => {
+    const cleanSkill = skill.trim();
+    if (!cleanSkill) return;
+
+    setSimilarSourceJob(null);
+    setBoardTab('jobs');
+
+    const normalizedTarget = cleanSkill.toLowerCase();
+    const currentTokens = filters.searchQuery
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
+
+    const alreadySelected = currentTokens.some(
+      (t) => t.toLowerCase() === normalizedTarget
+    );
+
+    const nextTokens = alreadySelected
+      ? currentTokens.filter((t) => t.toLowerCase() !== normalizedTarget)
+      : [...currentTokens, cleanSkill];
+
+    setFilters((prev) => ({
+      ...prev,
+      searchQuery: nextTokens.join(', '),
+    }));
+
+    showToast(
+      alreadySelected
+        ? `Removed skill filter: ${cleanSkill}`
+        : `Added skill filter: ${cleanSkill}`
+    );
   };
 
   // Filtered & Sorted Jobs
@@ -810,18 +1060,36 @@ export default function App() {
       .filter((j) => {
         if (j.status !== 'published') return false;
 
-        // Keyword query
+        // Keyword / Skill Tag query (supports single phrases or comma-separated skills)
         if (filters.searchQuery.trim()) {
-          const q = filters.searchQuery.toLowerCase().trim();
-          const matchTitle = j.title.toLowerCase().includes(q);
-          const matchCompany = j.company?.name ? j.company.name.toLowerCase().includes(q) : false;
-          const matchDept = j.department.toLowerCase().includes(q);
-          const matchDesc = j.shortDescription.toLowerCase().includes(q);
-          const matchSkill = j.skills.some((s) => s.toLowerCase().includes(q));
-          const matchCity = j.location.city.toLowerCase().includes(q);
-          const matchCountry = j.location.country.toLowerCase().includes(q);
-          const matchState = j.location.region ? j.location.region.toLowerCase().includes(q) : false;
-          if (!matchTitle && !matchCompany && !matchDept && !matchDesc && !matchSkill && !matchCity && !matchCountry && !matchState) {
+          const searchTerms = filters.searchQuery
+            .toLowerCase()
+            .split(',')
+            .map((t) => t.trim())
+            .filter(Boolean);
+
+          const matchesAllTerms = searchTerms.every((q) => {
+            const matchTitle = j.title.toLowerCase().includes(q);
+            const matchCompany = j.company?.name ? j.company.name.toLowerCase().includes(q) : false;
+            const matchDept = j.department.toLowerCase().includes(q);
+            const matchDesc = j.shortDescription.toLowerCase().includes(q);
+            const matchSkill = j.skills.some((s) => s.toLowerCase().includes(q));
+            const matchCity = j.location.city.toLowerCase().includes(q);
+            const matchCountry = j.location.country.toLowerCase().includes(q);
+            const matchState = j.location.region ? j.location.region.toLowerCase().includes(q) : false;
+            return (
+              matchTitle ||
+              matchCompany ||
+              matchDept ||
+              matchDesc ||
+              matchSkill ||
+              matchCity ||
+              matchCountry ||
+              matchState
+            );
+          });
+
+          if (!matchesAllTerms) {
             return false;
           }
         }
@@ -898,17 +1166,33 @@ export default function App() {
           if (filters.datePosted === '30d' && diffHours > 24 * 30) return false;
         }
 
-        // Salary Range & Currency Filter
-        if (filters.minSalary > 0 || (filters.maxSalary !== undefined && filters.maxSalary < 250000000)) {
-          const targetCurrency = filters.currency === 'ALL' ? 'USD' : filters.currency;
-          const minConv = convertAmount(j.salary.min, j.salary.currency, targetCurrency as any);
-          const maxConv = convertAmount(j.salary.max, j.salary.currency, targetCurrency as any);
+        // Salary Range, Period (Monthly/Annual) & Currency Filter
+        {
+          const activePeriod = filters.salaryPeriod || 'month';
+          const salaryBounds = getSalaryRangeBounds(filters.currency, activePeriod);
+          const effectiveMax = filters.maxSalary ?? salaryBounds.maxLimit;
+          const hasSalaryMin = filters.minSalary > 0;
+          const hasSalaryMax = effectiveMax < salaryBounds.maxLimit;
 
-          if (filters.minSalary > 0 && maxConv < filters.minSalary) {
-            return false;
-          }
-          if (filters.maxSalary > 0 && minConv > filters.maxSalary) {
-            return false;
+          if (hasSalaryMin || hasSalaryMax) {
+            const targetCurrency = filters.currency === 'ALL' ? 'USD' : filters.currency;
+            const jobPeriod = j.salary.period === 'year' ? 'year' : 'month';
+            const periodMultiplier =
+              activePeriod === jobPeriod ? 1 : activePeriod === 'year' ? 12 : 1 / 12;
+
+            const minConv =
+              convertAmount(j.salary.min, j.salary.currency, targetCurrency as any) *
+              periodMultiplier;
+            const maxConv =
+              convertAmount(j.salary.max, j.salary.currency, targetCurrency as any) *
+              periodMultiplier;
+
+            if (hasSalaryMin && maxConv < filters.minSalary) {
+              return false;
+            }
+            if (hasSalaryMax && minConv > effectiveMax) {
+              return false;
+            }
           }
         }
 
@@ -943,7 +1227,57 @@ export default function App() {
 
   const handleCreateJob = (newJob: Job) => {
     setJobs((prev) => [newJob, ...prev]);
-    showToast(`New position "${newJob.title}" posted successfully`);
+
+    // Check active salary alerts for same company + role + matching salary range
+    const alertMap = new Map<string, JobAlertSubscription>();
+    jobAlerts.forEach((a) => alertMap.set(a.id, a));
+    userJobAlerts.forEach((a) => alertMap.set(a.id, a));
+    const matchedSalaryAlerts = findMatchingSalaryAlertsForNewJob(
+      Array.from(alertMap.values()),
+      newJob
+    );
+
+    if (matchedSalaryAlerts.length > 0) {
+      const companyLabel = newJob.company?.name || 'MsmeBooks';
+      const formattedRange = formatSalaryRange(
+        newJob.salary.min,
+        newJob.salary.max,
+        newJob.salary.currency,
+        newJob.salary.period,
+        newJob.salary.isPublic
+      );
+      setSalaryAlertMatchNotification({
+        id: `sal-notif-${Date.now()}`,
+        job: newJob,
+        matchedAlerts: matchedSalaryAlerts,
+        triggeredAt: new Date().toISOString(),
+      });
+
+      showToast(
+        `${companyLabel} posted "${newJob.title}" (${formattedRange}) matching your salary alert!`,
+        {
+          variant: 'info',
+          title: 'Salary Alert Triggered',
+          actionLabel: 'View Position',
+          onAction: () => setSelectedJobForDetails(newJob),
+          durationMs: 7000,
+        }
+      );
+
+      if (
+        typeof window !== 'undefined' &&
+        'Notification' in window &&
+        Notification.permission === 'granted'
+      ) {
+        try {
+          new Notification(`Salary Alert Match: ${newJob.title}`, {
+            body: `${companyLabel} posted a matching role (${formattedRange}).`,
+          });
+        } catch {}
+      }
+    } else {
+      showToast(`New position "${newJob.title}" posted successfully`);
+    }
   };
 
   const handleUpdateAppStatus = (appId: string, newStatus: PipelineStatus) => {
@@ -997,12 +1331,22 @@ export default function App() {
   };
 
   const handleSubscribeAlert = (sub: JobAlertSubscription) => {
-    setJobAlerts((prev) => [sub, ...prev]);
+    setJobAlerts((prev) => [sub, ...prev.filter((a) => a.id !== sub.id)]);
     saveJobAlert(sub);
-    showToast('Custom job alert saved successfully!');
+    showToast(
+      sub.alertType === 'salary'
+        ? `Salary alert activated for ${sub.roleTitle} at ${sub.companyName}!`
+        : 'Custom job alert saved successfully!'
+    );
   };
 
   const handleUnsubscribeAlert = (identifier: string) => {
+    const matched = [...jobAlerts, ...userJobAlerts].filter(
+      (a) =>
+        a.id === identifier ||
+        a.email.toLowerCase() === identifier.toLowerCase() ||
+        a.unsubscribeToken === identifier
+    );
     setJobAlerts((prev) =>
       prev.filter(
         (a) =>
@@ -1011,6 +1355,9 @@ export default function App() {
           a.unsubscribeToken !== identifier
       )
     );
+    matched.forEach((a) => {
+      deleteJobAlert(a.id);
+    });
     showToast('Job alert subscription unsubscribed.');
   };
 
@@ -1113,6 +1460,7 @@ export default function App() {
       filters.experienceLevels.join(','),
       filters.minSalary,
       filters.maxSalary,
+      filters.salaryPeriod || 'month',
       filters.currency,
       filters.datePosted,
       filters.sortBy,
@@ -1149,37 +1497,69 @@ export default function App() {
     },
   };
 
-  // Recommended For You Feed calculation
-  const recommendedJobs = useMemo(() => {
+  // Recommended For You Feed calculation & per-card Recommended match IDs
+  const { recommendedJobs, recommendedJobIdSet } = useMemo(() => {
     if (!user || user.role !== 'candidate' || user.roleData.role !== 'candidate') {
-      return jobs.filter((j) => j.isFeatured).slice(0, 3);
+      return {
+        recommendedJobs: jobs.filter((j) => j.isFeatured).slice(0, 3),
+        recommendedJobIdSet: new Set<string>(),
+      };
     }
     const candidateData = user.roleData.data;
-    const targetWords = (candidateData.targetRole || '').toLowerCase().split(/\s+/).filter(Boolean);
-    const candidateSkills = (candidateData.skills || []).map((s: string) => s.toLowerCase());
+    const targetWords = (candidateData.targetRole || '')
+      .toLowerCase()
+      .split(/[\s/,]+/)
+      .filter((w: string) => w.length > 1);
+    const candidateSkills = (candidateData.skills || []).map((s: string) => s.toLowerCase().trim()).filter(Boolean);
+    const topSkills = candidateSkills.slice(0, 5);
 
     const scored = jobs.map((job) => {
       let score = 0;
+      let roleMatches = false;
+      let matchedTopSkillCount = 0;
       const titleLower = job.title.toLowerCase();
       const deptLower = job.department.toLowerCase();
-      const jobSkills = job.skills.map((s) => s.toLowerCase());
+      const jobSkills = job.skills.map((s) => s.toLowerCase().trim());
 
       for (const w of targetWords) {
-        if (titleLower.includes(w)) score += 4;
-        if (deptLower.includes(w)) score += 2;
+        if (titleLower.includes(w)) {
+          score += 4;
+          roleMatches = true;
+        }
+        if (deptLower.includes(w)) {
+          score += 2;
+          roleMatches = true;
+        }
       }
       for (const s of candidateSkills) {
-        if (jobSkills.includes(s)) score += 2;
+        if (jobSkills.some((js) => js === s || (s.length > 1 && (js.includes(s) || s.includes(js))))) {
+          score += 2;
+          if (topSkills.includes(s)) {
+            matchedTopSkillCount += 1;
+          }
+        }
       }
-      if (candidateData.workArrangementPreference && job.workArrangement.toLowerCase() === candidateData.workArrangementPreference.toLowerCase()) {
+      if (
+        candidateData.workArrangementPreference &&
+        job.workArrangement.toLowerCase() === candidateData.workArrangementPreference.toLowerCase()
+      ) {
         score += 2;
       }
-      return { job, score };
+      return { job, score, roleMatches, matchedTopSkillCount };
     });
 
     scored.sort((a, b) => b.score - a.score);
     const topMatches = scored.filter((s) => s.score > 0).slice(0, 3).map((s) => s.job);
-    return topMatches.length > 0 ? topMatches : jobs.slice(0, 3);
+    const profileRecommendedIds = new Set(
+      scored
+        .filter((s) => s.score > 0 && s.roleMatches && s.matchedTopSkillCount > 0)
+        .map((s) => s.job.id)
+    );
+
+    return {
+      recommendedJobs: topMatches.length > 0 ? topMatches : jobs.slice(0, 3),
+      recommendedJobIdSet: profileRecommendedIds,
+    };
   }, [jobs, user]);
 
   // Scroll to job board
@@ -1212,12 +1592,225 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F7F9FC] dark:bg-[#0B132B] text-[#14243A] dark:text-slate-100 flex flex-col antialiased selection:bg-[#0066CC] selection:text-white transition-colors duration-200">
       {/* Toast feedback */}
-      {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#14243A] dark:bg-[#131D35] text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 dark:border-slate-600 text-xs font-semibold flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2 duration-200">
-          <span className="w-2 h-2 rounded-full bg-[#B5E61D]" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
+      <AnimatePresence>
+        {toastState && (
+          <motion.div
+            key={`${toastState.variant}-${toastState.message}`}
+            role={toastState.variant === 'warning' ? 'alert' : 'status'}
+            aria-live={toastState.variant === 'warning' ? 'assertive' : 'polite'}
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className={`fixed bottom-6 right-6 z-[70] max-w-sm px-4 py-3 rounded-xl shadow-2xl border text-xs flex items-start gap-2.5 ${
+              toastState.variant === 'warning'
+                ? 'bg-red-600 text-white border-red-700 ring-4 ring-red-500/20'
+                : 'bg-[#14243A] dark:bg-[#131D35] text-white border-slate-700 dark:border-slate-600 font-semibold items-center'
+            }`}
+          >
+            {toastState.variant === 'warning' ? (
+              <AlertTriangle className="w-4 h-4 text-[#B5E61D] shrink-0 mt-0.5" />
+            ) : (
+              <span className="w-2 h-2 rounded-full bg-[#B5E61D] shrink-0" />
+            )}
+            <div className="flex-1 min-w-0">
+              {toastState.title && (
+                <div className="font-extrabold text-[11px] uppercase tracking-wider text-[#B5E61D] mb-0.5">
+                  {toastState.title}
+                </div>
+              )}
+              <div className="leading-relaxed font-semibold">{toastState.message}</div>
+              {toastState.actionLabel && toastState.onAction && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const action = toastState.onAction;
+                    setToastState(null);
+                    action?.();
+                  }}
+                  className={`mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-extrabold text-[11px] shadow-xs transition-colors cursor-pointer ${
+                    toastState.variant === 'warning'
+                      ? 'bg-white text-red-700 hover:bg-red-50'
+                      : 'bg-[#B5E61D] text-[#14243A] hover:bg-[#a6d615]'
+                  }`}
+                >
+                  <span>{toastState.actionLabel}</span>
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setToastState(null)}
+              className="p-0.5 rounded hover:bg-white/15 text-white/80 hover:text-white transition-colors shrink-0 cursor-pointer"
+              aria-label="Dismiss notification"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Dedicated Salary Alert Match Notification Banner */}
+      <AnimatePresence>
+        {salaryAlertMatchNotification && (
+          <motion.div
+            key={salaryAlertMatchNotification.id}
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: -16, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.97 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed top-20 right-6 z-[75] w-full max-w-sm rounded-2xl bg-white dark:bg-[#0D1527] border-2 border-[#0066CC] dark:border-[#38BDF8] shadow-2xl p-4 text-xs"
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+                <BellRing className="w-4 h-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0066CC] dark:text-[#38BDF8]">
+                    Salary Alert Match
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSalaryAlertMatchNotification(null)}
+                    className="p-0.5 rounded text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                    aria-label="Dismiss salary alert notification"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="font-bold text-[#14243A] dark:text-white text-sm mt-0.5 truncate">
+                  {salaryAlertMatchNotification.job.title}
+                </div>
+                <div className="text-slate-600 dark:text-slate-300 mt-0.5">
+                  <span className="font-semibold">
+                    {salaryAlertMatchNotification.job.company?.name || 'MsmeBooks Technologies'}
+                  </span>
+                  {' · '}
+                  <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                    {formatSalaryRange(
+                      salaryAlertMatchNotification.job.salary.min,
+                      salaryAlertMatchNotification.job.salary.max,
+                      salaryAlertMatchNotification.job.salary.currency,
+                      salaryAlertMatchNotification.job.salary.period,
+                      salaryAlertMatchNotification.job.salary.isPublic
+                    )}
+                  </span>
+                </div>
+                <div className="mt-2.5 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const matchedJob = salaryAlertMatchNotification.job;
+                      setSalaryAlertMatchNotification(null);
+                      setSelectedJobForDetails(matchedJob);
+                    }}
+                    className="px-3 py-1.5 rounded-lg bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>View Matching Role</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSalaryAlertMatchNotification(null)}
+                    className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Dedicated 1-Hour Pre-Interview Push & SMS Reminder Banner */}
+      <AnimatePresence>
+        {interviewReminderNotification && (
+          <motion.div
+            key={`rem-${interviewReminderNotification.reminder.id}-${interviewReminderNotification.reminder.updatedAt}`}
+            role="status"
+            aria-live="polite"
+            data-testid="interview-reminder-alert-banner"
+            initial={{ opacity: 0, y: -16, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.97 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed top-20 left-6 z-[76] w-full max-w-sm rounded-2xl bg-white dark:bg-[#0D1527] border-2 border-emerald-500 dark:border-emerald-400 shadow-2xl p-4 text-xs"
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                <BellRing className="w-4 h-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                    {interviewReminderNotification.isTest
+                      ? 'Test 1h Interview Reminder'
+                      : 'Interview Starts in 1 Hour'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setInterviewReminderNotification(null)}
+                    className="p-0.5 rounded text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                    aria-label="Dismiss interview reminder alert"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="font-bold text-[#14243A] dark:text-white text-sm mt-0.5 truncate">
+                  {interviewReminderNotification.reminder.jobTitle}
+                </div>
+                <div className="text-slate-600 dark:text-slate-300 mt-0.5">
+                  <span className="font-semibold">
+                    {interviewReminderNotification.reminder.companyName}
+                  </span>
+                  {' · '}
+                  <span className="font-mono tabular-nums">
+                    {new Date(interviewReminderNotification.reminder.interviewStartIso).toLocaleString(
+                      'en-US',
+                      {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        timeZone: 'UTC',
+                      }
+                    )}{' '}
+                    UTC
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                  {interviewReminderNotification.deliveryMessage}
+                </p>
+                <div className="mt-2.5 flex items-center gap-2">
+                  {interviewReminderNotification.reminder.meetingUrl && (
+                    <a
+                      href={interviewReminderNotification.reminder.meetingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] inline-flex items-center gap-1"
+                    >
+                      <span>Join Interview Room</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setInterviewReminderNotification(null)}
+                    className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* 1. Sticky Navigation Bar */}
       <Navbar
@@ -1441,7 +2034,7 @@ export default function App() {
               {/* Controls Bar: Search, View Mode Toggle, Sort, Mobile Filter Button */}
               <div className="bg-white dark:bg-[#131D35] p-3.5 sm:p-4 rounded-xl border border-slate-200/90 dark:border-slate-700/80 shadow-sm mb-6 flex flex-wrap items-center justify-between gap-3 transition-colors duration-200">
                 {/* Search Input */}
-                <div className="relative flex-1 min-w-[240px]">
+                <div className="relative flex-1 min-w-[220px]">
                   <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-2.5 pointer-events-none" />
                   <input
                     type="text"
@@ -1450,6 +2043,290 @@ export default function App() {
                     placeholder="Filter by keyword, skill, title, or location..."
                     className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-[#1A284A] text-slate-900 dark:text-white rounded-lg border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-[#1A284A] focus:border-[#0066CC] dark:focus:border-[#38BDF8] outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500"
                   />
+                </div>
+
+                {/* Global Industry Multi-Select Filter Chip + Market Insight Badge */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="relative" ref={globalIndustryRef}>
+                    {(() => {
+                      const selectedIndustries = filters.industries || [];
+                      const hasSelected = selectedIndustries.length > 0;
+                      return (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsMarketInsightOpen(false);
+                              setIsGlobalIndustryOpen((prev) => !prev);
+                            }}
+                            aria-expanded={isGlobalIndustryOpen}
+                            aria-haspopup="listbox"
+                            className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 ${
+                              hasSelected || isGlobalIndustryOpen
+                                ? 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-400 dark:border-purple-600 shadow-2xs'
+                                : 'bg-white dark:bg-[#1A284A] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#20325A]'
+                            }`}
+                            title="Cross-reference multiple industry categories across all job listings"
+                          >
+                            <Layers className={`w-3.5 h-3.5 ${hasSelected ? 'text-purple-600 dark:text-purple-400' : 'text-[#0066CC] dark:text-[#38BDF8]'}`} />
+                            <span>
+                              {hasSelected && selectedIndustries.length === 1
+                                ? selectedIndustries[0]
+                                : 'Global Industry'}
+                            </span>
+                            {hasSelected && (
+                              <span className="px-1.5 py-0.2 rounded-full bg-purple-600 text-white text-[10px] font-bold font-mono">
+                                {selectedIndustries.length}
+                              </span>
+                            )}
+                            <ChevronDown className={`w-3 h-3 transition-transform ${isGlobalIndustryOpen ? 'rotate-180' : ''}`} />
+                          </button>
+
+                          {isGlobalIndustryOpen && (
+                            <div
+                              role="listbox"
+                              aria-multiselectable="true"
+                              aria-label="Global Industry multi-select filter"
+                              className="absolute left-0 sm:right-0 sm:left-auto top-full mt-2 w-72 sm:w-80 bg-white dark:bg-[#131D35] rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700/80 p-3 z-30 animate-in fade-in"
+                            >
+                              <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
+                                <div className="flex items-center gap-1.5">
+                                  <Layers className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                                    Global Industry
+                                  </span>
+                                </div>
+                                {hasSelected && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setFilters((prev) => ({ ...prev, industries: [] }))}
+                                    className="text-[11px] font-bold text-[#0066CC] dark:text-[#38BDF8] hover:underline cursor-pointer"
+                                  >
+                                    Clear ({selectedIndustries.length})
+                                  </button>
+                                )}
+                              </div>
+
+                              {allIndustries.length > 4 && (
+                                <div className="relative mb-2">
+                                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" />
+                                  <input
+                                    type="text"
+                                    value={globalIndustrySearch}
+                                    onChange={(e) => setGlobalIndustrySearch(e.target.value)}
+                                    placeholder="Search industries..."
+                                    className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 dark:bg-[#1A284A] text-slate-900 dark:text-white rounded-lg border border-slate-200 dark:border-slate-700 focus:border-[#0066CC] outline-none placeholder:text-slate-400"
+                                  />
+                                  {globalIndustrySearch && (
+                                    <button
+                                      type="button"
+                                      onClick={() => setGlobalIndustrySearch('')}
+                                      className="absolute right-2 top-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-white text-xs cursor-pointer"
+                                      aria-label="Clear industry search"
+                                    >
+                                      <X className="w-3.5 h-3.5" />
+                                    </button>
+                                  )}
+                                </div>
+                              )}
+
+                              <div className="space-y-1 max-h-56 overflow-y-auto pr-1">
+                                {filteredGlobalIndustries.length === 0 ? (
+                                  <p className="text-[11px] text-slate-400 dark:text-slate-500 py-2 text-center italic">
+                                    No industries matching &ldquo;{globalIndustrySearch}&rdquo;
+                                  </p>
+                                ) : (
+                                  filteredGlobalIndustries.map((ind) => {
+                                    const checked = selectedIndustries.includes(ind);
+                                    const count = counts.industryCounts[ind] || 0;
+                                    return (
+                                      <label
+                                        key={ind}
+                                        className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#1A284A] rounded-lg px-2 py-1.5 cursor-pointer select-none transition-colors"
+                                      >
+                                        <div className="flex items-center gap-2 min-w-0 pr-2">
+                                          <input
+                                            type="checkbox"
+                                            checked={checked}
+                                            onChange={() => handleToggleGlobalIndustry(ind)}
+                                            className="w-4 h-4 rounded border-slate-300 dark:border-slate-600 bg-white dark:bg-[#1A284A] text-purple-600 focus:ring-purple-500/20 shrink-0 cursor-pointer"
+                                          />
+                                          <span className={`truncate ${checked ? 'font-bold text-purple-700 dark:text-purple-300' : ''}`}>
+                                            {ind}
+                                          </span>
+                                        </div>
+                                        <span className="text-[11px] font-mono tabular-nums text-slate-400 dark:text-slate-500 shrink-0">
+                                          {count}
+                                        </span>
+                                      </label>
+                                    );
+                                  })
+                                )}
+                              </div>
+
+                              <div className="pt-2 mt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+                                <span className="text-slate-500 dark:text-slate-400">
+                                  {hasSelected
+                                    ? `${selectedIndustries.length} selected · ${filteredJobs.length} matches`
+                                    : `${allIndustries.length} industries available`}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => setIsGlobalIndustryOpen(false)}
+                                  className="px-2.5 py-1 rounded-md bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold cursor-pointer"
+                                >
+                                  Done
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      );
+                    })()}
+                  </div>
+
+                  {/* Market Insight Badge & Popover */}
+                  <div className="relative" ref={marketInsightRef}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsGlobalIndustryOpen(false);
+                        setIsMarketInsightOpen((prev) => !prev);
+                      }}
+                      aria-expanded={isMarketInsightOpen}
+                      aria-haspopup="dialog"
+                      title={`View top 3 trending skills for ${activeMarketInsightIndustry}`}
+                      className={`px-2 py-1 text-[11px] font-bold rounded-md border transition-all flex items-center gap-1 cursor-pointer shrink-0 ${
+                        isMarketInsightOpen
+                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                          : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
+                      }`}
+                    >
+                      <TrendingUp className="w-3 h-3 shrink-0" />
+                      <span>Market Insight</span>
+                    </button>
+
+                    <AnimatePresence>
+                      {isMarketInsightOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 4, scale: 0.97 }}
+                          transition={{ duration: 0.16, ease: 'easeOut' }}
+                          role="dialog"
+                          aria-label="Industry Market Insight"
+                          className="absolute right-0 sm:left-0 sm:right-auto top-full mt-2 w-72 sm:w-80 bg-white dark:bg-[#131D35] rounded-xl shadow-2xl border border-emerald-200/80 dark:border-emerald-800/60 p-3.5 z-30"
+                        >
+                          <div className="flex items-start justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100 dark:border-slate-800">
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 shrink-0">
+                                  <TrendingUp className="w-3 h-3" />
+                                </span>
+                                <span className="text-xs font-extrabold text-slate-900 dark:text-white tracking-tight">
+                                  Market Insight
+                                </span>
+                                {!isMarketInsightLoading && marketInsightData && (
+                                  <span className="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 font-mono">
+                                    {marketInsightData.yoyHiringDelta}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+                                Top 3 trending skills ·{' '}
+                                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                                  {activeMarketInsightIndustry}
+                                </span>
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setIsMarketInsightOpen(false)}
+                              aria-label="Close market insight"
+                              className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+
+                          {/* Quick industry selector inside popover */}
+                          <div className="mb-2.5">
+                            <select
+                              aria-label="Inspect industry market insight"
+                              value={activeMarketInsightIndustry}
+                              onChange={(e) => setMarketInsightSelectedIndustry(e.target.value)}
+                              className="w-full px-2.5 py-1.5 text-[11px] font-semibold bg-slate-50 dark:bg-[#1A284A] text-slate-700 dark:text-slate-200 rounded-lg border border-slate-200 dark:border-slate-700 outline-none cursor-pointer"
+                            >
+                              <option value="All Global Industries">All Global Industries</option>
+                              {allIndustries.map((ind) => (
+                                <option key={ind} value={ind}>
+                                  {ind}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+
+                          {isMarketInsightLoading ? (
+                            <div className="py-5 flex flex-col items-center justify-center gap-2 text-center">
+                              <Loader2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 animate-spin" />
+                              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                                Fetching trending skills for {activeMarketInsightIndustry}...
+                              </span>
+                            </div>
+                          ) : marketInsightData ? (
+                            <div className="space-y-2">
+                              {marketInsightData.topSkills.map((skill, idx) => (
+                                <button
+                                  key={skill.name}
+                                  type="button"
+                                  onClick={() => {
+                                    setFilters((prev) => ({
+                                      ...prev,
+                                      searchQuery: skill.name.split('&')[0].trim(),
+                                    }));
+                                    setIsMarketInsightOpen(false);
+                                    showToast(`Filtered jobs for trending skill: ${skill.name}`);
+                                  }}
+                                  title={`Click to filter jobs by ${skill.name}`}
+                                  className="w-full text-left p-2 rounded-lg bg-slate-50/90 dark:bg-[#1A284A]/80 hover:bg-emerald-50/70 dark:hover:bg-emerald-950/40 border border-slate-200/70 dark:border-slate-700/70 hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors cursor-pointer group"
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2 min-w-0">
+                                      <span className="w-4 h-4 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                                        {idx + 1}
+                                      </span>
+                                      <span className="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 truncate">
+                                        {skill.name}
+                                      </span>
+                                    </div>
+                                    <span className="text-[11px] font-bold font-mono text-emerald-600 dark:text-emerald-400 shrink-0">
+                                      {skill.demandGrowth}
+                                    </span>
+                                  </div>
+                                  <div className="mt-1.5 flex items-center justify-between gap-2">
+                                    <div className="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                                      <div
+                                        className="h-full rounded-full bg-emerald-500"
+                                        style={{ width: `${skill.roleSharePct}%` }}
+                                      />
+                                    </div>
+                                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium shrink-0">
+                                      {skill.roleSharePct}% of roles · {skill.demandTag}
+                                    </span>
+                                  </div>
+                                </button>
+                              ))}
+
+                              <div className="pt-1.5 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500">
+                                <span>{marketInsightData.quarterLabel}</span>
+                                <span>Click skill to filter</span>
+                              </div>
+                            </div>
+                          ) : null}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 </div>
 
                 {/* Create Alert for this search Button (Prompt 11) */}
@@ -2133,9 +3010,17 @@ export default function App() {
                   })}
 
                   {/* Salary Filter Chip */}
-                  {(filters.minSalary > 0 || (filters.maxSalary !== undefined && filters.maxSalary < 250000)) && (() => {
-                    const chipKey = `salary::${filters.currency}-${filters.minSalary}-${filters.maxSalary || 'max'}`;
+                  {(() => {
+                    const activePeriod = filters.salaryPeriod || 'month';
+                    const salaryBounds = getSalaryRangeBounds(filters.currency, activePeriod);
+                    const hasSalaryChip =
+                      filters.minSalary > 0 ||
+                      (filters.maxSalary !== undefined && filters.maxSalary < salaryBounds.maxLimit);
+                    if (!hasSalaryChip) return null;
+
+                    const chipKey = `salary::${filters.currency}-${activePeriod}-${filters.minSalary}-${filters.maxSalary || 'max'}`;
                     const isPinned = pinnedChipKeys.includes(chipKey);
+                    const periodSuffix = activePeriod === 'year' ? '/yr' : '/mo';
                     return (
                       <span
                         key={chipKey}
@@ -2146,7 +3031,11 @@ export default function App() {
                         }`}
                       >
                         <span>
-                          Salary: {filters.currency !== 'ALL' ? filters.currency : ''} {filters.minSalary.toLocaleString()} - {filters.maxSalary && filters.maxSalary < 250000 ? filters.maxSalary.toLocaleString() : 'Any'}
+                          Salary: {salaryBounds.symbol}{filters.minSalary.toLocaleString()} –{' '}
+                          {filters.maxSalary !== undefined && filters.maxSalary < salaryBounds.maxLimit
+                            ? `${salaryBounds.symbol}${filters.maxSalary.toLocaleString()}`
+                            : 'Any'}
+                          {periodSuffix}
                         </span>
                         <button
                           onClick={(e) => handleTogglePinChip(chipKey, e)}
@@ -2157,7 +3046,11 @@ export default function App() {
                         </button>
                         <button
                           onClick={() => {
-                            setFilters((p) => ({ ...p, minSalary: 0, maxSalary: 250000 }));
+                            setFilters((p) => ({
+                              ...p,
+                              minSalary: 0,
+                              maxSalary: salaryBounds.maxLimit,
+                            }));
                             setPinnedChipKeys((p) => p.filter((k) => k !== chipKey));
                           }}
                           title="Remove salary filter"
@@ -2381,12 +3274,15 @@ export default function App() {
                             viewMode="grid"
                             isSaved={savedJobIds.includes(job.id)}
                             hasApplied={applications.some((a) => a.jobId === job.id)}
+                            isRecommended={recommendedJobIdSet.has(job.id)}
                             onToggleSave={handleToggleSaveJob}
                             onViewDetails={handleViewDetails}
                             onApply={(j) => setSelectedJobForApply(j)}
                             onQuickApply={handleQuickApply}
                             onViewCompanyProfile={(cName) => setSelectedCompanyProfile(cName)}
                             onFindSimilarRoles={handleFindSimilarRoles}
+                            activeSearchQuery={filters.searchQuery}
+                            onSkillTagClick={handleFilterBySkillTag}
                           />
                         </motion.div>
                       ))}
@@ -2407,12 +3303,15 @@ export default function App() {
                             viewMode="list"
                             isSaved={savedJobIds.includes(job.id)}
                             hasApplied={applications.some((a) => a.jobId === job.id)}
+                            isRecommended={recommendedJobIdSet.has(job.id)}
                             onToggleSave={handleToggleSaveJob}
                             onViewDetails={handleViewDetails}
                             onApply={(j) => setSelectedJobForApply(j)}
                             onQuickApply={handleQuickApply}
                             onViewCompanyProfile={(cName) => setSelectedCompanyProfile(cName)}
                             onFindSimilarRoles={handleFindSimilarRoles}
+                            activeSearchQuery={filters.searchQuery}
+                            onSkillTagClick={handleFilterBySkillTag}
                           />
                         </motion.div>
                       ))}
@@ -2508,6 +3407,9 @@ export default function App() {
               setSelectedCompanyProfile(cName);
             }}
             onDiscussSalaryTrend={handleDiscussSalaryTrend}
+            jobAlerts={jobAlerts}
+            onCreateSalaryAlert={handleSubscribeAlert}
+            onDeleteSalaryAlert={handleUnsubscribeAlert}
           />
         )}
       </AnimatePresence>
@@ -2638,6 +3540,11 @@ export default function App() {
           setFilters((prev) => ({ ...prev, onlySaved: true }));
           scrollToJobBoard();
         }}
+        onBrowseJobs={() => {
+          setFilters((prev) => ({ ...prev, onlySaved: false }));
+          scrollToJobBoard();
+        }}
+        onOpenJobDetails={(job) => setSelectedJobForDetails(job)}
         onOpenPartnerModal={() => handleOpenAuthModal('signup', 'partner')}
         onOpenPricing={() => {
           const el = document.getElementById('pricing');
@@ -2648,6 +3555,8 @@ export default function App() {
           setIsAiAdvisorOpen(true);
         }}
         applications={applications}
+        jobs={jobs}
+        savedJobIds={savedJobIds}
         onApplyFilterPreset={handleApplyPreset}
       />
 
@@ -2658,6 +3567,7 @@ export default function App() {
         initialSearchQuery={filters.searchQuery}
         initialIndustry={filters.industries?.[0]}
         initialRole={filters.departments?.[0]}
+        savedSearches={savedPresets}
         onSaveSuccess={() => showToast('Job alert subscription preferences saved!')}
       />
 

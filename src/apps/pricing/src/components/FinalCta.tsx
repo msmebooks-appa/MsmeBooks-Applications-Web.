@@ -36,22 +36,20 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onOpenTrial, onOpenDemo }) =
 
             {/* CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={onOpenTrial}
+              <a
+                href="/get-started?screen=signup-personal"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#84CC16] hover:bg-[#65A30D] text-[#0B192C] text-base font-black px-8 py-4 rounded-xl shadow-xl shadow-lime-900/30 hover:shadow-2xl transition-all cursor-pointer group"
               >
                 <span>{t.finalCta.startTrialBtn}</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={onOpenDemo}
+              <a
+                href="/contact"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold text-base px-8 py-4 rounded-xl backdrop-blur-md transition-all cursor-pointer"
               >
                 <span>{t.finalCta.bookDemoBtn}</span>
-              </button>
+              </a>
             </div>
 
             {/* Trust points */}

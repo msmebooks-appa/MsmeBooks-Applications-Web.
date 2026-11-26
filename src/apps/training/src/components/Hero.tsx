@@ -11,6 +11,7 @@ import {
   Layers
 } from 'lucide-react';
 import { Language, getTranslation } from '../data/translations';
+import heroAcademyImage from '../assets/images/hero_academy_training_1793446483834.jpg';
 
 interface HeroProps {
   onExploreCourses: () => void;
@@ -117,7 +118,7 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-xl bg-slate-900">
               <img
-                src="/src/assets/images/hero_academy_training_1793446483834.jpg"
+                src={heroAcademyImage}
                 alt="African business professionals in modern tech conference room learning cloud accounting and POS software"
                 className="w-full h-80 sm:h-96 object-cover opacity-95 hover:scale-102 transition-transform duration-700"
                 referrerPolicy="no-referrer"

@@ -21,6 +21,11 @@ import {
   BookmarkCheck,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import {
+  getSalaryRangeBounds,
+  formatCompactSalaryTick,
+  SalaryFilterPeriod,
+} from '../utils/salaryFilterConfig';
 
 interface JobFiltersProps {
   filters: FilterState;
@@ -110,47 +115,100 @@ export const JobFilters: React.FC<JobFiltersProps> = ({
   const [presetNameInput, setPresetNameInput] = useState('');
   const [presetSavedToast, setPresetSavedToast] = useState<string | null>(null);
 
-  // Currency configuration for range slider
-  const CURRENCY_CONFIG: Record<
-    FilterState['currency'],
-    { symbol: string; maxLimit: number; step: number; label: string }
-  > = {
-    ALL: { symbol: '$', maxLimit: 250000, step: 5000, label: 'All Currencies ($ USD Base)' },
-    USD: { symbol: '$', maxLimit: 250000, step: 5000, label: 'USD ($) · US Dollar' },
-    NGN: { symbol: '₦', maxLimit: 150000000, step: 1000000, label: 'NGN (₦) · Nigeria' },
-    GHS: { symbol: 'GH₵', maxLimit: 3000000, step: 25000, label: 'GHS (GH₵) · Ghana' },
-    KES: { symbol: 'KSh', maxLimit: 35000000, step: 250000, label: 'KES (KSh) · Kenya' },
-    RWF: { symbol: 'RF', maxLimit: 250000000, step: 2000000, label: 'RWF (RF) · Rwanda' },
-    ZAR: { symbol: 'R', maxLimit: 4000000, step: 50000, label: 'ZAR (R) · South Africa' },
-  };
+  const activePeriod: SalaryFilterPeriod = filters.salaryPeriod || 'month';
+  const activeCurrencyConfig = getSalaryRangeBounds(filters.currency, activePeriod);
 
-  const activeCurrencyConfig = CURRENCY_CONFIG[filters.currency] || CURRENCY_CONFIG.ALL;
+  const sliderMin = Math.max(
+    0,
+    Math.min(filters.minSalary || 0, activeCurrencyConfig.maxLimit - activeCurrencyConfig.step)
+  );
+  const sliderMax = Math.min(
+    activeCurrencyConfig.maxLimit,
+    Math.max(
+      filters.maxSalary !== undefined ? filters.maxSalary : activeCurrencyConfig.maxLimit,
+      sliderMin + activeCurrencyConfig.step
+    )
+  );
+  const minPercent = (sliderMin / activeCurrencyConfig.maxLimit) * 100;
+  const maxPercent = (sliderMax / activeCurrencyConfig.maxLimit) * 100;
+
+  const isSalaryFilterModified =
+    sliderMin > 0 ||
+    (filters.maxSalary !== undefined && filters.maxSalary < activeCurrencyConfig.maxLimit);
 
   const handleCurrencyChange = (newCurr: FilterState['currency']) => {
-    const nextConfig = CURRENCY_CONFIG[newCurr] || CURRENCY_CONFIG.ALL;
+    const nextConfig = getSalaryRangeBounds(newCurr, activePeriod);
     onFilterChange({
       ...filters,
       currency: newCurr,
       minSalary: 0,
       maxSalary: nextConfig.maxLimit,
+      salaryPeriod: activePeriod,
+    });
+  };
+
+  const handleSalaryPeriodChange = (newPeriod: SalaryFilterPeriod) => {
+    if (newPeriod === activePeriod) return;
+    const nextConfig = getSalaryRangeBounds(filters.currency, newPeriod);
+
+    if (!isSalaryFilterModified) {
+      onFilterChange({
+        ...filters,
+        salaryPeriod: newPeriod,
+        minSalary: 0,
+        maxSalary: nextConfig.maxLimit,
+      });
+      return;
+    }
+
+    const factor = newPeriod === 'year' ? 12 : 1 / 12;
+    const snapToStep = (val: number) =>
+      Math.round(val / nextConfig.step) * nextConfig.step;
+
+    const scaledMin = Math.max(
+      0,
+      Math.min(snapToStep(sliderMin * factor), nextConfig.maxLimit - nextConfig.step)
+    );
+    const scaledMax =
+      sliderMax >= activeCurrencyConfig.maxLimit
+        ? nextConfig.maxLimit
+        : Math.min(
+            nextConfig.maxLimit,
+            Math.max(snapToStep(sliderMax * factor), scaledMin + nextConfig.step)
+          );
+
+    onFilterChange({
+      ...filters,
+      salaryPeriod: newPeriod,
+      minSalary: scaledMin,
+      maxSalary: scaledMax,
     });
   };
 
   const handleMinSalaryChange = (newMin: number) => {
-    const clampedMin = Math.max(0, Math.min(newMin, (filters.maxSalary || activeCurrencyConfig.maxLimit) - activeCurrencyConfig.step));
+    if (!Number.isFinite(newMin)) return;
+    const clampedMin = Math.max(
+      0,
+      Math.min(newMin, sliderMax - activeCurrencyConfig.step)
+    );
     onFilterChange({
       ...filters,
+      salaryPeriod: activePeriod,
       minSalary: clampedMin,
+      maxSalary: sliderMax,
     });
   };
 
   const handleMaxSalaryChange = (newMax: number) => {
+    if (!Number.isFinite(newMax)) return;
     const clampedMax = Math.min(
       activeCurrencyConfig.maxLimit,
-      Math.max(newMax, (filters.minSalary || 0) + activeCurrencyConfig.step)
+      Math.max(newMax, sliderMin + activeCurrencyConfig.step)
     );
     onFilterChange({
       ...filters,
+      salaryPeriod: activePeriod,
+      minSalary: sliderMin,
       maxSalary: clampedMax,
     });
   };
@@ -375,8 +433,7 @@ export const JobFilters: React.FC<JobFiltersProps> = ({
     filters.experienceLevels.length > 0 ||
     filters.datePosted !== 'all' ||
     filters.currency !== 'ALL' ||
-    filters.minSalary > 0 ||
-    (filters.maxSalary !== undefined && filters.maxSalary < activeCurrencyConfig.maxLimit) ||
+    isSalaryFilterModified ||
     filters.onlySaved ||
     filters.searchQuery.trim().length > 0;
 
@@ -613,19 +670,21 @@ export const JobFilters: React.FC<JobFiltersProps> = ({
       )}
 
       {/* SALARY RANGE & CURRENCY TOGGLE FILTER SECTION */}
-      <div className="p-4 space-y-3">
+      <div className="p-4 space-y-3.5">
         <div className="flex items-center justify-between">
           <h4 className="text-xs font-bold text-[#14243A] dark:text-white uppercase tracking-wider flex items-center gap-1.5">
             <DollarSign className="w-3.5 h-3.5 text-[#0066CC] dark:text-[#38BDF8]" />
-            <span>Salary Range & Currency</span>
+            <span>Compensation Range</span>
           </h4>
-          {(filters.minSalary > 0 || filters.maxSalary < activeCurrencyConfig.maxLimit) && (
+          {isSalaryFilterModified && (
             <button
+              type="button"
               onClick={() =>
                 onFilterChange({
                   ...filters,
                   minSalary: 0,
                   maxSalary: activeCurrencyConfig.maxLimit,
+                  salaryPeriod: activePeriod,
                 })
               }
               className="text-[11px] text-[#0066CC] dark:text-[#38BDF8] hover:underline font-semibold cursor-pointer"
@@ -633,6 +692,41 @@ export const JobFilters: React.FC<JobFiltersProps> = ({
               Reset Salary
             </button>
           )}
+        </div>
+
+        {/* Monthly vs Annual Compensation Period Toggle */}
+        <div>
+          <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
+            Pay Period
+          </label>
+          <div
+            role="group"
+            aria-label="Compensation period"
+            className="grid grid-cols-2 p-0.5 bg-slate-100 dark:bg-[#1A284A] rounded-lg border border-slate-200/80 dark:border-slate-700/70"
+          >
+            <button
+              type="button"
+              onClick={() => handleSalaryPeriodChange('month')}
+              className={`py-1.5 text-[11px] font-bold rounded-md transition-all cursor-pointer ${
+                activePeriod === 'month'
+                  ? 'bg-white dark:bg-[#0066CC] text-[#0066CC] dark:text-white shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSalaryPeriodChange('year')}
+              className={`py-1.5 text-[11px] font-bold rounded-md transition-all cursor-pointer ${
+                activePeriod === 'year'
+                  ? 'bg-white dark:bg-[#0066CC] text-[#0066CC] dark:text-white shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              Annual
+            </button>
+          </div>
         </div>
 
         {/* Currency View Dropdown */}
@@ -656,54 +750,144 @@ export const JobFilters: React.FC<JobFiltersProps> = ({
         </div>
 
         {/* Live Salary Range Indicator */}
-        <div className="p-2.5 bg-slate-50 dark:bg-[#0D1527] rounded-lg border border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono">
-          <div className="text-slate-500 dark:text-slate-400 text-[11px]">
-            <span>Filter Threshold:</span>
+        <div className="p-2.5 bg-slate-50 dark:bg-[#0D1527] rounded-lg border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-mono">
+          <span className="text-slate-500 dark:text-slate-400 text-[11px] font-sans font-medium">
+            {activePeriod === 'year' ? 'Annual:' : 'Monthly:'}
+          </span>
+          <span className="font-bold text-[#0066CC] dark:text-[#38BDF8] text-right tabular-nums">
+            {activeCurrencyConfig.symbol}
+            {sliderMin.toLocaleString()} –{' '}
+            {sliderMax >= activeCurrencyConfig.maxLimit
+              ? `${activeCurrencyConfig.symbol}${activeCurrencyConfig.maxLimit.toLocaleString()}+`
+              : `${activeCurrencyConfig.symbol}${sliderMax.toLocaleString()}`}
+            <span className="text-[10px] font-normal text-slate-500 dark:text-slate-400 ml-0.5">
+              /{activePeriod === 'year' ? 'yr' : 'mo'}
+            </span>
+          </span>
+        </div>
+
+        {/* Dual-Thumb Interactive Range Slider */}
+        <div className="pt-1 pb-0.5">
+          <div className="relative h-6 flex items-center select-none">
+            {/* Base Rail */}
+            <div className="absolute left-0 right-0 h-2 rounded-full bg-slate-200 dark:bg-slate-700/90" />
+
+            {/* Active Selected Range Fill */}
+            <div
+              className="absolute h-2 rounded-full bg-gradient-to-r from-[#0066CC] to-[#38BDF8] transition-[left,width] duration-75"
+              style={{
+                left: `${minPercent}%`,
+                width: `${Math.max(0, maxPercent - minPercent)}%`,
+              }}
+            />
+
+            {/* Min Thumb Input */}
+            <input
+              type="range"
+              aria-label={`Minimum ${activePeriod === 'year' ? 'annual' : 'monthly'} salary`}
+              min={0}
+              max={activeCurrencyConfig.maxLimit}
+              step={activeCurrencyConfig.step}
+              value={sliderMin}
+              onChange={(e) => handleMinSalaryChange(Number(e.target.value))}
+              className={`absolute inset-0 w-full h-6 appearance-none bg-transparent pointer-events-none focus:outline-none ${
+                sliderMin > activeCurrencyConfig.maxLimit * 0.8 ? 'z-30' : 'z-20'
+              } [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#0066CC] dark:[&::-webkit-slider-thumb]:border-[#38BDF8] [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:cursor-grab active:[&::-webkit-slider-thumb]:cursor-grabbing hover:[&::-webkit-slider-thumb]:scale-110 [&::-webkit-slider-thumb]:transition-transform [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#0066CC] [&::-moz-range-thumb]:shadow-md [&::-moz-range-thumb]:cursor-grab`}
+            />
+
+            {/* Max Thumb Input */}
+            <input
+              type="range"
+              aria-label={`Maximum ${activePeriod === 'year' ? 'annual' : 'monthly'} salary`}
+              min={0}
+              max={activeCurrencyConfig.maxLimit}
+              step={activeCurrencyConfig.step}
+              value={sliderMax}
+              onChange={(e) => handleMaxSalaryChange(Number(e.target.value))}
+              className="absolute inset-0 w-full h-6 z-20 appearance-none bg-transparent pointer-events-none focus:outline-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#0066CC] dark:[&::-webkit-slider-thumb]:border-[#38BDF8] [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:cursor-grab active:[&::-webkit-slider-thumb]:cursor-grabbing hover:[&::-webkit-slider-thumb]:scale-110 [&::-webkit-slider-thumb]:transition-transform [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#0066CC] [&::-moz-range-thumb]:shadow-md [&::-moz-range-thumb]:cursor-grab"
+            />
           </div>
-          <div className="font-bold text-[#0066CC] dark:text-[#38BDF8]">
-            {activeCurrencyConfig.symbol}{(filters.minSalary || 0).toLocaleString()} - {activeCurrencyConfig.symbol}{(filters.maxSalary || activeCurrencyConfig.maxLimit).toLocaleString()}
+
+          {/* Scale Ticks */}
+          <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 dark:text-slate-500 mt-0.5">
+            <span>{formatCompactSalaryTick(0, activeCurrencyConfig.symbol)}</span>
+            <span>{formatCompactSalaryTick(Math.round(activeCurrencyConfig.maxLimit / 2), activeCurrencyConfig.symbol)}</span>
+            <span>{formatCompactSalaryTick(activeCurrencyConfig.maxLimit, activeCurrencyConfig.symbol)}+</span>
           </div>
         </div>
 
-        {/* Dual Range Sliders */}
-        <div className="space-y-3">
-          {/* Min Salary Slider */}
+        {/* Direct Min / Max Numeric Inputs */}
+        <div className="grid grid-cols-2 gap-2">
           <div>
-            <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 mb-1">
-              <span>Min Salary</span>
-              <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
-                {activeCurrencyConfig.symbol}{(filters.minSalary || 0).toLocaleString()}
-              </span>
-            </div>
+            <label className="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">
+              Min ({activeCurrencyConfig.symbol})
+            </label>
             <input
-              type="range"
+              type="number"
               min={0}
-              max={activeCurrencyConfig.maxLimit}
+              max={sliderMax - activeCurrencyConfig.step}
               step={activeCurrencyConfig.step}
-              value={filters.minSalary || 0}
+              value={sliderMin}
               onChange={(e) => handleMinSalaryChange(Number(e.target.value))}
-              className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#0066CC] dark:accent-[#38BDF8]"
+              aria-label="Minimum salary amount"
+              className="w-full px-2 py-1 text-xs font-mono bg-slate-50 dark:bg-[#1A284A] text-slate-900 dark:text-white rounded-lg border border-slate-200 dark:border-slate-700 focus:border-[#0066CC] dark:focus:border-[#38BDF8] outline-none tabular-nums"
             />
           </div>
-
-          {/* Max Salary Slider */}
           <div>
-            <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 mb-1">
-              <span>Max Salary</span>
-              <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
-                {activeCurrencyConfig.symbol}{(filters.maxSalary ?? activeCurrencyConfig.maxLimit).toLocaleString()}
-              </span>
-            </div>
+            <label className="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">
+              Max ({activeCurrencyConfig.symbol})
+            </label>
             <input
-              type="range"
-              min={0}
+              type="number"
+              min={sliderMin + activeCurrencyConfig.step}
               max={activeCurrencyConfig.maxLimit}
               step={activeCurrencyConfig.step}
-              value={filters.maxSalary ?? activeCurrencyConfig.maxLimit}
+              value={sliderMax}
               onChange={(e) => handleMaxSalaryChange(Number(e.target.value))}
-              className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#0066CC] dark:accent-[#38BDF8]"
+              aria-label="Maximum salary amount"
+              className="w-full px-2 py-1 text-xs font-mono bg-slate-50 dark:bg-[#1A284A] text-slate-900 dark:text-white rounded-lg border border-slate-200 dark:border-slate-700 focus:border-[#0066CC] dark:focus:border-[#38BDF8] outline-none tabular-nums"
             />
           </div>
+        </div>
+
+        {/* Quick Compensation Band Presets */}
+        <div className="flex flex-wrap gap-1.5 pt-0.5">
+          {[
+            { label: 'Entry Band', minFrac: 0, maxFrac: 0.2 },
+            { label: 'Mid Band', minFrac: 0.15, maxFrac: 0.45 },
+            { label: 'Senior+', minFrac: 0.35, maxFrac: 1 },
+          ].map((band) => {
+            const bandMin =
+              Math.round((activeCurrencyConfig.maxLimit * band.minFrac) / activeCurrencyConfig.step) *
+              activeCurrencyConfig.step;
+            const bandMax =
+              band.maxFrac === 1
+                ? activeCurrencyConfig.maxLimit
+                : Math.round((activeCurrencyConfig.maxLimit * band.maxFrac) / activeCurrencyConfig.step) *
+                  activeCurrencyConfig.step;
+            const isSelected = sliderMin === bandMin && sliderMax === bandMax;
+            return (
+              <button
+                key={band.label}
+                type="button"
+                onClick={() =>
+                  onFilterChange({
+                    ...filters,
+                    salaryPeriod: activePeriod,
+                    minSalary: bandMin,
+                    maxSalary: bandMax,
+                  })
+                }
+                className={`px-2 py-1 rounded-md text-[10px] font-bold border transition-colors cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#0066CC] text-white border-[#0066CC]'
+                    : 'bg-slate-50 dark:bg-[#1A284A] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-[#0066CC] dark:hover:border-[#38BDF8]'
+                }`}
+              >
+                {band.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 

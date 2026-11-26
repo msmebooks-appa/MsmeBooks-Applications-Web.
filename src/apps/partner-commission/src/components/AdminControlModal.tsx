@@ -41,8 +41,8 @@ export const AdminControlModal: React.FC<AdminControlModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-[#101e35] rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-slate-300 dark:border-slate-700 shadow-2xl relative my-8">
+    <div className="fixed inset-0 z-[9100] overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex items-start justify-center pt-24 pb-8 px-3 sm:px-4">
+      <div className="bg-white dark:bg-[#101e35] rounded-2xl max-w-4xl w-full max-h-[calc(100vh-8rem)] overflow-y-auto border border-slate-300 dark:border-slate-700 shadow-2xl relative">
         {/* Modal Header */}
         <div className="bg-[#142D4E] text-white p-5 flex items-center justify-between border-b border-slate-700">
           <div className="flex items-center gap-2.5">

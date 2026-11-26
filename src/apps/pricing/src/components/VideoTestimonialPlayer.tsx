@@ -481,11 +481,15 @@ export const VideoTestimonialPlayer: React.FC<VideoTestimonialPlayerProps> = ({
         {/* Footer Entrepreneur Identity */}
         <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5 min-w-0">
-            <img
-              src={testimonial.image}
-              alt={testimonial.name}
-              className="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0"
-            />
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0A4FD5] to-indigo-600 text-white font-black text-xs flex items-center justify-center shrink-0 shadow-xs border border-white/20 dark:border-slate-700">
+              {testimonial.name
+                .split(' ')
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((n) => n[0])
+                .join('')
+                .toUpperCase()}
+            </div>
             <div className="min-w-0">
               <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
                 {testimonial.name}

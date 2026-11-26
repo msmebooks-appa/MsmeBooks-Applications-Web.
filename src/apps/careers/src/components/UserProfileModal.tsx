@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   X,
   User,
@@ -45,26 +46,46 @@ import {
   Timer,
   Loader2,
   Compass,
+  BookOpen,
+  CalendarCheck2,
+  EyeOff,
+  Linkedin,
+  ChevronDown,
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import { useAuth } from '../context/AuthContext';
+import { startLinkedInOAuthPopup } from '../lib/linkedinOAuth';
 import { UserRole, CandidateWorkExperience, CandidateEducation } from '../types/auth';
 import { AddToCalendarButton } from './AddToCalendarButton';
 import { ApplicationInsightsD3Chart } from './ApplicationInsightsD3Chart';
 import { ResumeStrengthIndicator } from './ResumeStrengthIndicator';
 import { ResumeBuilderPanel } from './ResumeBuilderPanel';
 import { CareerPathPanel } from './CareerPathPanel';
-import { CandidateApplication, FilterPreset, JobAlertSubscription } from '../types/career';
+import { InterviewPrepPanel } from './InterviewPrepPanel';
+import { InterviewSchedulerPanel } from './InterviewSchedulerPanel';
+import { InterviewFeedbackPanel } from './InterviewFeedbackPanel';
+import { ImproveProfilePanel } from './ImproveProfilePanel';
+import { InterviewPipelineProgress } from './InterviewPipelineProgress';
+import { CandidateApplication, FilterPreset, Job, JobAlertSubscription } from '../types/career';
+import { INITIAL_JOBS } from '../data/initialJobs';
+import {
+  computeApplicationCompatibility,
+  findJobForApplication,
+} from '../utils/compatibilityScore';
 
 interface UserProfileModalProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenPostJob?: () => void;
   onOpenSavedJobs?: () => void;
+  onBrowseJobs?: () => void;
+  onOpenJobDetails?: (job: Job) => void;
   onOpenPartnerModal?: () => void;
   onOpenPricing?: () => void;
   onOpenMockInterview?: (question?: string) => void;
   applications?: CandidateApplication[];
+  jobs?: Job[];
+  savedJobIds?: string[];
   onApplyFilterPreset?: (preset: FilterPreset) => void;
 }
 
@@ -73,10 +94,14 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   onClose,
   onOpenPostJob,
   onOpenSavedJobs,
+  onBrowseJobs,
+  onOpenJobDetails,
   onOpenPartnerModal,
   onOpenPricing,
   onOpenMockInterview,
   applications,
+  jobs = INITIAL_JOBS,
+  savedJobIds: propSavedJobIds,
   onApplyFilterPreset,
 }) => {
   const {
@@ -87,6 +112,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     updateProfile,
     userApplications,
     userJobAlerts,
+    userSavedJobIds,
     deleteJobAlert,
     saveJobAlert,
   } = useAuth();
@@ -115,6 +141,9 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     candidateData?.education || []
   );
   const [isImportingLinkedinPdf, setIsImportingLinkedinPdf] = useState(false);
+  const [isSyncingLinkedInOAuth, setIsSyncingLinkedInOAuth] = useState(false);
+  const [linkedinOAuthHint, setLinkedinOAuthHint] = useState<{ redirectUri: string; message: string } | null>(null);
+  const [copiedLinkedinRedirect, setCopiedLinkedinRedirect] = useState(false);
   const [importProfileToast, setImportProfileToast] = useState<string | null>(null);
   const linkedinPdfInputRef = React.useRef<HTMLInputElement>(null);
 
@@ -319,12 +348,47 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   });
   const [rescheduleSuccessToast, setRescheduleSuccessToast] = useState(false);
 
-  // Candidate Subtabs: Profile, Build Resume, Career Path, Applications Tracker, Alerts, Persona, Saved Interviews, D3 Insights Dashboard, Resume Strength, Saved Presets
+  // Candidate Subtabs: Profile, Build Resume, Career Path, Improve Profile, Interview Prep, Interview Scheduler, Interview Feedback, Applications Tracker, Alerts, Persona, Saved Interviews, D3 Insights Dashboard, Resume Strength, Saved Presets
   const [candidateTab, setCandidateTab] = useState<
-    'profile' | 'resume-builder' | 'career-path' | 'applications' | 'alerts' | 'persona' | 'interviews' | 'insights' | 'strength' | 'presets'
+    | 'profile'
+    | 'resume-builder'
+    | 'career-path'
+    | 'improve-profile'
+    | 'interview-prep'
+    | 'interview-scheduler'
+    | 'interview-feedback'
+    | 'applications'
+    | 'alerts'
+    | 'persona'
+    | 'interviews'
+    | 'insights'
+    | 'strength'
+    | 'presets'
   >('profile');
+  const [expandedCompatibilityId, setExpandedCompatibilityId] = useState<string | null>(null);
+  const [applicationSortBy, setApplicationSortBy] = useState<'recent' | 'compatibility'>('recent');
   const [pdfDownloading, setPdfDownloading] = useState(false);
   const [pdfSuccessToast, setPdfSuccessToast] = useState(false);
+
+  const effectiveSavedJobs = React.useMemo(() => {
+    const idOrder: string[] = [];
+    const seen = new Set<string>();
+    const pushId = (id: string) => {
+      if (id && !seen.has(id)) {
+        seen.add(id);
+        idOrder.push(id);
+      }
+    };
+    (propSavedJobIds || []).forEach(pushId);
+    (userSavedJobIds || []).forEach(pushId);
+    try {
+      const localIds = JSON.parse(localStorage.getItem('msmebooks_saved_jobs') || '[]');
+      if (Array.isArray(localIds)) localIds.forEach(pushId);
+    } catch {}
+
+    const jobById = new Map(jobs.map((j) => [j.id, j]));
+    return idOrder.map((id) => jobById.get(id)).filter((j): j is Job => Boolean(j));
+  }, [propSavedJobIds, userSavedJobIds, jobs]);
 
   // Saved Filter Presets State
   const [savedFilterPresets, setSavedFilterPresets] = useState<FilterPreset[]>(() => {
@@ -463,8 +527,6 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     }
   };
 
-  if (!isOpen || !user) return null;
-
   const formatInterviewCountdown = (targetIso: string) => {
     const targetMs = new Date(targetIso).getTime();
     if (isNaN(targetMs)) return null;
@@ -587,6 +649,84 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     }
   };
 
+  const handleSyncLinkedInOAuth = async () => {
+    if (!user) return;
+    setIsSyncingLinkedInOAuth(true);
+    setImportProfileToast(null);
+    setLinkedinOAuthHint(null);
+    setCopiedLinkedinRedirect(false);
+    if (user.role === 'candidate') {
+      setCandidateTab('profile');
+    }
+
+    try {
+      const oauthRes = await startLinkedInOAuthPopup({
+        mode: 'import',
+        role: user.role,
+      });
+
+      if (!oauthRes.ok) {
+        if (oauthRes.notConfigured) {
+          setLinkedinOAuthHint({
+            redirectUri: oauthRes.redirectUri,
+            message: oauthRes.message,
+          });
+        } else if (!oauthRes.cancelled) {
+          setImportProfileToast(oauthRes.message);
+          setTimeout(() => setImportProfileToast(null), 6000);
+        }
+        return;
+      }
+
+      const profile = oauthRes.profile;
+      const nextFullName = profile.fullName || editFullName;
+      const nextCountry = profile.country || editCountry;
+      const nextLinkedinUrl = editLinkedinUrl || profile.suggestedLinkedinUrl || '';
+      const nextAvatarUrl = profile.avatarUrl || user.avatarUrl;
+
+      setEditFullName(nextFullName);
+      if (nextCountry) setEditCountry(nextCountry);
+      if (nextLinkedinUrl) setEditLinkedinUrl(nextLinkedinUrl);
+
+      let updatedRoleData = user.roleData;
+      if (user.roleData.role === 'candidate') {
+        updatedRoleData = {
+          role: 'candidate',
+          data: {
+            ...user.roleData.data,
+            linkedinUrl: nextLinkedinUrl || user.roleData.data.linkedinUrl,
+          },
+        };
+      } else if (user.roleData.role === 'headhunter') {
+        updatedRoleData = {
+          role: 'headhunter',
+          data: {
+            ...user.roleData.data,
+            linkedinUrl: nextLinkedinUrl || user.roleData.data.linkedinUrl,
+          },
+        };
+      }
+
+      await updateProfile({
+        fullName: nextFullName,
+        country: nextCountry,
+        avatarUrl: nextAvatarUrl,
+        isVerified: profile.emailVerified || user.isVerified,
+        roleData: updatedRoleData,
+      });
+
+      setImportProfileToast(
+        `Synced verified LinkedIn details for ${nextFullName}${profile.email ? ` (${profile.email})` : ''} into your profile for faster applications!`
+      );
+      setTimeout(() => setImportProfileToast(null), 6500);
+    } catch (err: any) {
+      setImportProfileToast(err?.message || 'Unable to sync LinkedIn profile.');
+      setTimeout(() => setImportProfileToast(null), 5000);
+    } finally {
+      setIsSyncingLinkedInOAuth(false);
+    }
+  };
+
   const handleOpenQuickRate = (interview: {
     id: string;
     jobTitle: string;
@@ -625,6 +765,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   };
 
   const handleGeneratePersona = async () => {
+    if (!user) return;
     setIsGeneratingPersona(true);
     setPersonaSavedToast(false);
     try {
@@ -699,7 +840,7 @@ Respond with valid JSON strictly in this format:
   };
 
   const handleCopyPersona = () => {
-    if (!persona) return;
+    if (!persona || !user) return;
     const text = `AI CANDIDATE PERSONA - ${user.fullName}
 SUMMARY:
 ${persona.summary}
@@ -717,6 +858,7 @@ ${persona.applicationHook}`;
 
   const handleSubmitReschedule = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) return;
     const req = {
       id: `resched-${Date.now()}`,
       candidateName: user.fullName,
@@ -789,16 +931,46 @@ ${persona.applicationHook}`;
     }
   };
 
-  const badge = getRoleBadge(user.role);
-  const RoleIcon = badge.icon;
+  const badge = user ? getRoleBadge(user.role) : null;
+  const RoleIcon = badge ? badge.icon : User;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-3 sm:p-6 lg:p-8 animate-in fade-in duration-200">
-      <div
-        className={`bg-white dark:bg-[#131D35] rounded-2xl w-full shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden my-auto flex flex-col max-h-[92vh] transition-all duration-200 ${
-          candidateTab === 'resume-builder' || candidateTab === 'career-path' ? 'max-w-3xl' : 'max-w-xl'
-        }`}
-      >
+    <AnimatePresence>
+      {isOpen && user && badge && (
+        <motion.div
+          key="user-profile-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="User Profile and Account Workspace"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+          className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-3 sm:p-6 lg:p-8"
+        >
+          <motion.div
+            key="user-profile-modal-content"
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: 12 }}
+            transition={{
+              duration: 0.24,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            onClick={(e) => e.stopPropagation()}
+            className={`bg-white dark:bg-[#131D35] rounded-2xl w-full shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden my-auto flex flex-col max-h-[92vh] transition-[max-width,background-color,border-color] duration-200 ${
+              candidateTab === 'resume-builder' ||
+              candidateTab === 'career-path' ||
+              candidateTab === 'interview-prep' ||
+              candidateTab === 'interview-scheduler' ||
+              candidateTab === 'interview-feedback'
+                ? 'max-w-3xl'
+                : 'max-w-xl'
+            }`}
+          >
         {/* Header */}
         <div className="px-6 py-5 bg-gradient-to-r from-[#14243A] to-[#0066CC] dark:from-[#091122] dark:to-[#0A4585] text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -863,6 +1035,21 @@ ${persona.applicationHook}`;
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                onClick={handleSyncLinkedInOAuth}
+                disabled={isSyncingLinkedInOAuth}
+                className="px-3 py-1.5 bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-bold rounded-lg shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                title="Connect your LinkedIn account via OAuth to import verified profile details"
+              >
+                {isSyncingLinkedInOAuth ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Linkedin className="w-3.5 h-3.5 fill-current" />
+                )}
+                <span>{isSyncingLinkedInOAuth ? 'Connecting...' : 'LinkedIn Sync'}</span>
+              </button>
+
               {user.role === 'candidate' && (
                 <>
                   <button
@@ -877,7 +1064,7 @@ ${persona.applicationHook}`;
                     ) : (
                       <UploadCloud className="w-3.5 h-3.5" />
                     )}
-                    <span>{isImportingLinkedinPdf ? 'Importing PDF...' : 'Import Profile'}</span>
+                    <span>{isImportingLinkedinPdf ? 'Importing PDF...' : 'Import PDF'}</span>
                   </button>
 
                   <button
@@ -917,6 +1104,55 @@ ${persona.applicationHook}`;
             <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 rounded-xl text-xs text-emerald-800 dark:text-emerald-300 font-bold flex items-center gap-2 animate-in fade-in">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
               <span>Professional PDF CV successfully generated and downloaded!</span>
+            </div>
+          )}
+
+          {user.role !== 'candidate' && linkedinOAuthHint && (
+            <div className="p-3.5 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-xl text-xs text-slate-700 dark:text-slate-200 space-y-2 animate-in fade-in">
+              <div className="flex items-start justify-between gap-2">
+                <div className="space-y-1 flex-1 min-w-0">
+                  <div className="font-bold text-[#14243A] dark:text-white flex items-center gap-1.5">
+                    <Linkedin className="w-3.5 h-3.5 text-[#0A66C2] dark:text-[#38BDF8]" />
+                    <span>LinkedIn OAuth Setup Required</span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {linkedinOAuthHint.message} Add <code className="font-mono font-bold">LINKEDIN_CLIENT_ID</code> and{' '}
+                    <code className="font-mono font-bold">LINKEDIN_CLIENT_SECRET</code> in AI Studio Secrets and register this Redirect URL:
+                  </p>
+                  <div className="flex items-center gap-1.5 pt-0.5">
+                    <code className="flex-1 px-2 py-1 bg-white dark:bg-[#0D1527] border border-blue-200 dark:border-slate-700 rounded-lg font-mono text-[10px] truncate select-all">
+                      {linkedinOAuthHint.redirectUri}
+                    </code>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(linkedinOAuthHint.redirectUri).catch(() => {});
+                        setCopiedLinkedinRedirect(true);
+                        setTimeout(() => setCopiedLinkedinRedirect(false), 2000);
+                      }}
+                      className="px-2 py-1 bg-[#0A66C2] hover:bg-[#004182] text-white rounded-lg text-[10px] font-bold flex items-center gap-1 shrink-0 cursor-pointer"
+                    >
+                      {copiedLinkedinRedirect ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                      <span>{copiedLinkedinRedirect ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLinkedinOAuthHint(null)}
+                  className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded cursor-pointer"
+                  title="Dismiss"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {user.role !== 'candidate' && importProfileToast && (
+            <div className="p-3 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 rounded-xl text-xs text-[#0066CC] dark:text-[#38BDF8] font-semibold flex items-center gap-2 animate-in fade-in">
+              <Sparkles className="w-4 h-4 shrink-0" />
+              <span>{importProfileToast}</span>
             </div>
           )}
 
@@ -1018,6 +1254,45 @@ ${persona.applicationHook}`;
               </button>
               <button
                 type="button"
+                onClick={() => setCandidateTab('interview-prep')}
+                data-testid="tab-interview-prep"
+                className={`py-1.5 px-3 rounded-lg font-bold text-center transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
+                  candidateTab === 'interview-prep'
+                    ? 'bg-white dark:bg-[#1A284A] text-[#0066CC] dark:text-[#38BDF8] shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5 text-[#0066CC] dark:text-[#38BDF8]" />
+                <span>Interview Prep</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setCandidateTab('interview-scheduler')}
+                data-testid="tab-interview-scheduler"
+                className={`py-1.5 px-3 rounded-lg font-bold text-center transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
+                  candidateTab === 'interview-scheduler'
+                    ? 'bg-white dark:bg-[#1A284A] text-[#0066CC] dark:text-[#38BDF8] shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <CalendarCheck2 className="w-3.5 h-3.5 text-emerald-500" />
+                <span>Interview Scheduler</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setCandidateTab('interview-feedback')}
+                data-testid="tab-interview-feedback"
+                className={`py-1.5 px-3 rounded-lg font-bold text-center transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
+                  candidateTab === 'interview-feedback'
+                    ? 'bg-white dark:bg-[#1A284A] text-[#0066CC] dark:text-[#38BDF8] shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <EyeOff className="w-3.5 h-3.5 text-indigo-500" />
+                <span>Interview Feedback</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setCandidateTab('insights')}
                 className={`py-1.5 px-3 rounded-lg font-bold text-center transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
                   candidateTab === 'insights'
@@ -1039,6 +1314,19 @@ ${persona.applicationHook}`;
               >
                 <Target className="w-3.5 h-3.5 text-emerald-500" />
                 <span>Resume Strength</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setCandidateTab('improve-profile')}
+                data-testid="tab-improve-profile"
+                className={`py-1.5 px-3 rounded-lg font-bold text-center transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
+                  candidateTab === 'improve-profile'
+                    ? 'bg-white dark:bg-[#1A284A] text-[#0066CC] dark:text-[#38BDF8] shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <GraduationCap className="w-3.5 h-3.5 text-[#0066CC] dark:text-[#38BDF8]" />
+                <span>Improve Your Profile</span>
               </button>
               <button
                 type="button"
@@ -1075,6 +1363,22 @@ ${persona.applicationHook}`;
                     <div className="flex items-center gap-2 shrink-0 flex-wrap">
                       <button
                         type="button"
+                        data-testid="linkedin-oauth-import-btn"
+                        onClick={handleSyncLinkedInOAuth}
+                        disabled={isSyncingLinkedInOAuth}
+                        className="px-3 py-2 bg-[#0A66C2] hover:bg-[#004182] text-white font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
+                        title="Sign in with LinkedIn OAuth to import your verified name, avatar, country & profile link"
+                      >
+                        {isSyncingLinkedInOAuth ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <Linkedin className="w-3.5 h-3.5 fill-current" />
+                        )}
+                        <span>{isSyncingLinkedInOAuth ? 'Syncing...' : 'Sync via LinkedIn'}</span>
+                      </button>
+
+                      <button
+                        type="button"
                         onClick={() => linkedinPdfInputRef.current?.click()}
                         disabled={isImportingLinkedinPdf}
                         className="px-3 py-2 bg-slate-100 dark:bg-[#1A284A] hover:bg-blue-50 dark:hover:bg-blue-950/60 text-[#0066CC] dark:text-[#38BDF8] border border-blue-200 dark:border-blue-800 font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
@@ -1085,7 +1389,7 @@ ${persona.applicationHook}`;
                         ) : (
                           <UploadCloud className="w-3.5 h-3.5" />
                         )}
-                        <span>{isImportingLinkedinPdf ? 'Parsing PDF...' : 'Import Profile'}</span>
+                        <span>{isImportingLinkedinPdf ? 'Parsing PDF...' : 'Import Profile PDF'}</span>
                       </button>
 
                       <button
@@ -1098,6 +1402,48 @@ ${persona.applicationHook}`;
                       </button>
                     </div>
                   </div>
+
+                  {linkedinOAuthHint && (
+                    <div className="p-3.5 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-xl text-xs text-slate-700 dark:text-slate-200 space-y-2 animate-in fade-in">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="space-y-1 flex-1 min-w-0">
+                          <div className="font-bold text-[#14243A] dark:text-white flex items-center gap-1.5">
+                            <Linkedin className="w-3.5 h-3.5 text-[#0A66C2] dark:text-[#38BDF8]" />
+                            <span>LinkedIn OAuth Setup Required</span>
+                          </div>
+                          <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                            {linkedinOAuthHint.message} Add <code className="font-mono font-bold">LINKEDIN_CLIENT_ID</code> and{' '}
+                            <code className="font-mono font-bold">LINKEDIN_CLIENT_SECRET</code> in AI Studio Secrets and add this Redirect URL to your LinkedIn Developer App (or use &ldquo;Import Profile PDF&rdquo; right now):
+                          </p>
+                          <div className="flex items-center gap-1.5 pt-0.5">
+                            <code className="flex-1 px-2 py-1 bg-white dark:bg-[#0D1527] border border-blue-200 dark:border-slate-700 rounded-lg font-mono text-[10px] truncate select-all">
+                              {linkedinOAuthHint.redirectUri}
+                            </code>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigator.clipboard?.writeText(linkedinOAuthHint.redirectUri).catch(() => {});
+                                setCopiedLinkedinRedirect(true);
+                                setTimeout(() => setCopiedLinkedinRedirect(false), 2000);
+                              }}
+                              className="px-2 py-1 bg-[#0A66C2] hover:bg-[#004182] text-white rounded-lg text-[10px] font-bold flex items-center gap-1 shrink-0 cursor-pointer"
+                            >
+                              {copiedLinkedinRedirect ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                              <span>{copiedLinkedinRedirect ? 'Copied' : 'Copy'}</span>
+                            </button>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setLinkedinOAuthHint(null)}
+                          className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded cursor-pointer"
+                          title="Dismiss"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
 
                   {importProfileToast && (
                     <div className="p-3 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 rounded-xl text-xs text-[#0066CC] dark:text-[#38BDF8] font-semibold flex items-center gap-2 animate-in fade-in">
@@ -1180,6 +1526,10 @@ ${persona.applicationHook}`;
                             <option value="South Africa">South Africa</option>
                             <option value="Egypt">Egypt</option>
                             <option value="Uganda">Uganda</option>
+                            <option value="Tanzania">Tanzania</option>
+                            <option value="United Kingdom">United Kingdom</option>
+                            <option value="United States">United States</option>
+                            <option value="Canada">Canada</option>
                           </select>
                         </div>
                         <div>
@@ -1653,38 +2003,52 @@ ${persona.applicationHook}`;
                         </p>
                       </div>
                     ) : (
-                      userJobAlerts.map((alert) => (
-                        <div
-                          key={alert.id}
-                          className="p-3.5 bg-white dark:bg-[#0D1527] rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between gap-3 text-xs"
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                              <Bell className="w-4 h-4" />
-                            </div>
-                            <div>
-                              <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <span>{alert.department || alert.category} Roles</span>
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-blue-50 dark:bg-blue-950 text-[#0066CC] dark:text-[#38BDF8]">
-                                  {alert.frequency}
-                                </span>
-                              </div>
-                              <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                                Location: <span className="font-semibold">{alert.location}</span> · Subscribed to {alert.email}
-                              </div>
-                            </div>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() => deleteJobAlert(alert.id)}
-                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg transition-colors cursor-pointer"
-                            title="Delete Alert"
+                      userJobAlerts.map((alert) => {
+                        const isSalaryAlert = alert.alertType === 'salary';
+                        return (
+                          <div
+                            key={alert.id}
+                            className="p-3.5 bg-white dark:bg-[#0D1527] rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between gap-3 text-xs"
                           >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      ))
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                                <Bell className="w-4 h-4" />
+                              </div>
+                              <div className="min-w-0">
+                                <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
+                                  <span className="truncate">
+                                    {isSalaryAlert
+                                      ? `${alert.roleTitle || alert.department} @ ${alert.companyName || 'Company'}`
+                                      : `${alert.department || alert.category} Roles`}
+                                  </span>
+                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-blue-50 dark:bg-blue-950 text-[#0066CC] dark:text-[#38BDF8]">
+                                    {isSalaryAlert ? 'Salary Alert' : alert.frequency}
+                                  </span>
+                                </div>
+                                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                  {isSalaryAlert && typeof alert.minSalary === 'number' && typeof alert.maxSalary === 'number' && (
+                                    <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                                      {alert.currency || 'USD'} {alert.minSalary.toLocaleString()}–{alert.maxSalary.toLocaleString()}/{alert.salaryPeriod || 'month'}
+                                    </span>
+                                  )}
+                                  <span>
+                                    Location: <span className="font-semibold">{alert.location}</span> · Subscribed to {alert.email}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => deleteJobAlert(alert.id)}
+                              className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg transition-colors cursor-pointer shrink-0"
+                              title="Delete Alert"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        );
+                      })
                     )}
                   </div>
                 </div>
@@ -2269,17 +2633,123 @@ ${persona.applicationHook}`;
             {/* TAB 2: My Applications Pipeline Tracker */}
             {candidateTab === 'applications' && (() => {
               const displayedApplications = userApplications.length > 0 ? userApplications : candidateApplications;
+              const liveSkillsList = editSkillsText
+                .split(',')
+                .map((s) => s.trim())
+                .filter(Boolean);
+              const activeCompatibilityProfile = {
+                skills:
+                  liveSkillsList.length > 0
+                    ? liveSkillsList
+                    : user.roleData.data.skills || [],
+                experienceLevel:
+                  editExperienceLevel || user.roleData.data.experienceLevel,
+                targetRole: editTargetRole || user.roleData.data.targetRole,
+                bio: editBio || user.roleData.data.bio,
+                workHistory:
+                  editWorkHistory.length > 0
+                    ? editWorkHistory
+                    : user.roleData.data.workHistory || [],
+              };
+
+              const enrichedApplications = displayedApplications.map((app) => {
+                const matchedJob = findJobForApplication(app, jobs);
+                const compatibility = computeApplicationCompatibility(
+                  app,
+                  matchedJob,
+                  activeCompatibilityProfile
+                );
+                return { app, matchedJob, compatibility };
+              });
+
+              const sortedApplications =
+                applicationSortBy === 'compatibility'
+                  ? [...enrichedApplications].sort(
+                      (a, b) => b.compatibility.overallScore - a.compatibility.overallScore
+                    )
+                  : enrichedApplications;
+
+              const averageCompatibility =
+                enrichedApplications.length > 0
+                  ? Math.round(
+                      enrichedApplications.reduce(
+                        (sum, item) => sum + item.compatibility.overallScore,
+                        0
+                      ) / enrichedApplications.length
+                    )
+                  : 0;
+              const strongFitCount = enrichedApplications.filter(
+                (item) => item.compatibility.tier === 'strong'
+              ).length;
+
+              const handleAddMatchedSkillToProfile = async (skillToAdd: string) => {
+                const clean = skillToAdd.trim();
+                if (!clean) return;
+                const existing = editSkillsText
+                  .split(',')
+                  .map((s) => s.trim())
+                  .filter(Boolean);
+                if (existing.some((s) => s.toLowerCase() === clean.toLowerCase())) return;
+                const updatedSkills = [...existing, clean];
+                setEditSkillsText(updatedSkills.join(', '));
+                if (user.roleData.role === 'candidate') {
+                  await updateProfile({
+                    roleData: {
+                      role: 'candidate',
+                      data: {
+                        ...user.roleData.data,
+                        skills: updatedSkills,
+                      },
+                    },
+                  });
+                }
+              };
+
               return (
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-slate-200 dark:border-slate-800">
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                        My Job Applications ({displayedApplications.length})
-                      </h4>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                        Real-time status across recruitment screening, technical assessments, and offers. Synced via Firestore.
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+                          My Job Applications ({displayedApplications.length})
+                        </h4>
+                        {displayedApplications.length > 0 && (
+                          <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                            · Avg. Compatibility {averageCompatibility}% · {strongFitCount} Strong Fit
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        Real-time pipeline progress and profile-to-role Compatibility Score based on your skills &amp; experience.
                       </p>
                     </div>
+
+                    {displayedApplications.length > 1 && (
+                      <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#0D1527] rounded-lg border border-slate-200 dark:border-slate-800 shrink-0 self-start sm:self-center">
+                        <button
+                          type="button"
+                          onClick={() => setApplicationSortBy('recent')}
+                          className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            applicationSortBy === 'recent'
+                              ? 'bg-white dark:bg-[#1A284A] text-slate-900 dark:text-white shadow-2xs'
+                              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                          }`}
+                        >
+                          Recent
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setApplicationSortBy('compatibility')}
+                          className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            applicationSortBy === 'compatibility'
+                              ? 'bg-white dark:bg-[#1A284A] text-[#0066CC] dark:text-[#38BDF8] shadow-2xs'
+                              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                          }`}
+                        >
+                          Highest Match
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   {displayedApplications.length === 0 ? (
@@ -2294,73 +2764,225 @@ ${persona.applicationHook}`;
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      {displayedApplications.map((app) => (
-                      <div
-                        key={app.id}
-                        className="p-4 bg-white dark:bg-[#0D1527] rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3 text-xs"
-                      >
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                          <div>
-                            <h5 className="font-bold text-slate-900 dark:text-white text-sm">
-                              {app.jobTitle}
-                            </h5>
-                            <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                              Ref: <span className="font-mono font-semibold">{app.referenceCode}</span> · Submitted {new Date(app.submittedAt).toLocaleDateString()}
-                            </span>
-                          </div>
+                      {sortedApplications.map(({ app, matchedJob, compatibility }) => {
+                        const isExpanded = expandedCompatibilityId === app.id;
+                        const scoreColorClass =
+                          compatibility.tier === 'strong'
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : compatibility.tier === 'good'
+                              ? 'text-[#0066CC] dark:text-[#38BDF8]'
+                              : compatibility.tier === 'partial'
+                                ? 'text-amber-700 dark:text-amber-400'
+                                : 'text-rose-700 dark:text-rose-400';
+                        const barColorClass =
+                          compatibility.tier === 'strong'
+                            ? 'bg-emerald-600 dark:bg-emerald-500'
+                            : compatibility.tier === 'good'
+                              ? 'bg-[#0066CC] dark:bg-[#38BDF8]'
+                              : compatibility.tier === 'partial'
+                                ? 'bg-amber-500'
+                                : 'bg-rose-500';
 
-                          <div className="flex items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                              {app.status}
-                            </span>
-                            {onOpenMockInterview && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  onClose();
-                                  onOpenMockInterview(`Tell me how you would excel in the ${app.jobTitle} position`);
-                                }}
-                                className="px-2.5 py-1 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
-                              >
-                                <Sparkles className="w-3 h-3 text-indigo-500" />
-                                <span>Practice Interview</span>
-                              </button>
-                            )}
-                          </div>
-                        </div>
+                        return (
+                          <div
+                            key={app.id}
+                            className="p-4 bg-white dark:bg-[#0D1527] rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3 text-xs"
+                          >
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              <div className="min-w-0">
+                                <h5 className="font-bold text-slate-900 dark:text-white text-sm truncate">
+                                  {app.jobTitle}
+                                </h5>
+                                <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 flex-wrap mt-0.5">
+                                  {(matchedJob?.company?.name || app.companyName) && (
+                                    <>
+                                      <span className="font-semibold text-slate-700 dark:text-slate-300">
+                                        {matchedJob?.company?.name || app.companyName}
+                                      </span>
+                                      <span aria-hidden="true">·</span>
+                                    </>
+                                  )}
+                                  <span>
+                                    Ref: <span className="font-mono font-semibold">{app.referenceCode}</span>
+                                  </span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="font-mono tabular-nums">
+                                    Submitted {new Date(app.submittedAt).toLocaleDateString()}
+                                  </span>
+                                </div>
+                              </div>
 
-                        {/* Progress pipeline indicator */}
-                        <div className="space-y-1.5 pt-1">
-                          <div className="flex justify-between text-[10px] text-slate-400 font-medium">
-                            <span>Applied</span>
-                            <span>Review</span>
-                            <span>Screening</span>
-                            <span>Interview</span>
-                            <span>Offer</span>
-                          </div>
-                          <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                              <div className="flex items-center gap-2 shrink-0">
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                                  {app.status}
+                                </span>
+                                {onOpenMockInterview && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      onClose();
+                                      onOpenMockInterview(`Tell me how you would excel in the ${app.jobTitle} position`);
+                                    }}
+                                    className="px-2.5 py-1 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                  >
+                                    <Sparkles className="w-3 h-3 text-indigo-500" />
+                                    <span>Practice Interview</span>
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* Compatibility Score Indicator */}
                             <div
-                              className="h-full bg-gradient-to-r from-emerald-500 to-[#0066CC] rounded-full"
-                              style={{
-                                width:
-                                  app.status === 'offer'
-                                    ? '100%'
-                                    : app.status === 'interview'
-                                    ? '75%'
-                                    : app.status === 'screening'
-                                    ? '50%'
-                                    : '25%',
-                              }}
+                              className="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 space-y-2"
+                              data-testid={`compatibility-score-${app.id}`}
+                            >
+                              <div className="flex items-center justify-between gap-3 flex-wrap">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                                    <Target className={`w-3.5 h-3.5 ${scoreColorClass}`} />
+                                    <span>Compatibility Score</span>
+                                  </span>
+                                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                                  <span className={`font-mono tabular-nums font-extrabold text-xs ${scoreColorClass}`}>
+                                    {compatibility.overallScore}%
+                                  </span>
+                                  <span className={`font-bold text-[11px] inline-flex items-center gap-1 ${scoreColorClass}`}>
+                                    {compatibility.tier === 'strong' || compatibility.tier === 'good' ? (
+                                      <CheckCircle2 className="w-3 h-3" />
+                                    ) : (
+                                      <AlertCircle className="w-3 h-3" />
+                                    )}
+                                    <span>{compatibility.tierLabel}</span>
+                                  </span>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedCompatibilityId(isExpanded ? null : app.id)
+                                  }
+                                  className="text-[11px] font-semibold text-[#0066CC] dark:text-[#38BDF8] hover:underline flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+                                >
+                                  <span>{isExpanded ? 'Hide Breakdown' : 'Match Breakdown'}</span>
+                                  <ChevronDown
+                                    className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                                      isExpanded ? 'rotate-180' : ''
+                                    }`}
+                                  />
+                                </button>
+                              </div>
+
+                              {/* Score Progress Meter */}
+                              <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div
+                                  className={`h-full rounded-full transition-all duration-300 ${barColorClass}`}
+                                  style={{ width: `${compatibility.overallScore}%` }}
+                                />
+                              </div>
+
+                              {/* Concise Skills & Experience Summary */}
+                              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600 dark:text-slate-400">
+                                <span className="font-mono tabular-nums">
+                                  Skills:{' '}
+                                  <strong className="text-slate-900 dark:text-slate-200">
+                                    {compatibility.matchedSkills.length}/{compatibility.totalJobSkills}
+                                  </strong>{' '}
+                                  ({compatibility.skillsScore}%)
+                                </span>
+                                <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                                <span>
+                                  Experience:{' '}
+                                  <strong className="text-slate-900 dark:text-slate-200">
+                                    {compatibility.experienceStatusLabel}
+                                  </strong>
+                                </span>
+                              </div>
+
+                              {/* Expandable Detailed Breakdown */}
+                              {isExpanded && (
+                                <div className="pt-2.5 mt-1 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[11px] animate-in fade-in duration-150">
+                                  <div className="space-y-1.5">
+                                    <div className="font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+                                      <span>Required Skills Alignment</span>
+                                      <span className="font-mono tabular-nums text-slate-500">
+                                        {compatibility.skillsScore}%
+                                      </span>
+                                    </div>
+                                    {compatibility.matchedSkills.length > 0 && (
+                                      <div className="text-emerald-700 dark:text-emerald-400 leading-relaxed">
+                                        <span className="font-semibold">Matched:</span>{' '}
+                                        {compatibility.matchedSkills.join(', ')}
+                                      </div>
+                                    )}
+                                    {compatibility.missingSkills.length > 0 && (
+                                      <div className="space-y-1">
+                                        <div className="text-amber-700 dark:text-amber-400 leading-relaxed">
+                                          <span className="font-semibold">Unmatched in profile:</span>{' '}
+                                          {compatibility.missingSkills.join(', ')}
+                                        </div>
+                                        <div className="flex flex-wrap gap-1.5 pt-0.5">
+                                          {compatibility.missingSkills.slice(0, 3).map((skill) => (
+                                            <button
+                                              key={skill}
+                                              type="button"
+                                              onClick={() => handleAddMatchedSkillToProfile(skill)}
+                                              className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#1A284A] hover:bg-blue-50 dark:hover:bg-blue-950/60 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                              title={`Add ${skill} to your candidate profile skills`}
+                                            >
+                                              <Plus className="w-2.5 h-2.5 text-[#0066CC] dark:text-[#38BDF8]" />
+                                              <span>Add {skill}</span>
+                                            </button>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    )}
+                                  </div>
+
+                                  <div className="space-y-1.5">
+                                    <div className="font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+                                      <span>Experience &amp; Qualifications</span>
+                                      <span className="font-mono tabular-nums text-slate-500">
+                                        {compatibility.experienceScore}%
+                                      </span>
+                                    </div>
+                                    <div className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                      Target: <strong className="text-slate-800 dark:text-slate-100">{compatibility.requiredExperienceLabel}</strong> · Profile:{' '}
+                                      <strong className="font-mono tabular-nums text-slate-800 dark:text-slate-100">
+                                        {compatibility.candidateYears} yrs
+                                      </strong>{' '}
+                                      {compatibility.roleAligned ? '· Role domain aligned' : ''}
+                                    </div>
+                                    {compatibility.matchedQualifications.length > 0 && (
+                                      <ul className="space-y-1 text-slate-500 dark:text-slate-400">
+                                        {compatibility.matchedQualifications.map((q) => (
+                                          <li key={q} className="flex items-start gap-1.5">
+                                            <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-0.5" />
+                                            <span className="line-clamp-2">{q}</span>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    )}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+
+                            {/* Company-Specific Interview Pipeline Progress */}
+                            <InterviewPipelineProgress
+                              companyName={matchedJob?.company?.name || app.companyName}
+                              status={app.status}
+                              interviewDate={app.interviewDate}
+                              applicationId={app.id}
                             />
                           </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })()}
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             {/* TAB 4: Job Application Insights D3 Dashboard */}
             {candidateTab === 'insights' && (
@@ -2559,6 +3181,108 @@ ${persona.applicationHook}`;
                     return [...existing, skill.trim()].join(', ');
                   });
                 }}
+              />
+            )}
+
+            {/* TAB: Behavioral Interview Prep Studio */}
+            {candidateTab === 'interview-prep' && (
+              <InterviewPrepPanel
+                targetRole={editTargetRole || user.roleData.data.targetRole}
+                onOpenMockInterview={
+                  onOpenMockInterview
+                    ? (question) => {
+                        onClose();
+                        onOpenMockInterview(question);
+                      }
+                    : undefined
+                }
+              />
+            )}
+
+            {/* TAB: Google Calendar Interview Scheduler */}
+            {candidateTab === 'interview-scheduler' && (
+              <InterviewSchedulerPanel
+                candidateName={user.fullName}
+                candidateEmail={user.email}
+                candidatePhone={editPhone || user.phone}
+                targetRole={editTargetRole || user.roleData.data.targetRole}
+              />
+            )}
+
+            {/* TAB: Anonymized Recruiter Interview Feedback */}
+            {candidateTab === 'interview-feedback' && (
+              <InterviewFeedbackPanel
+                onOpenInterviewPrep={() => setCandidateTab('interview-prep')}
+                onOpenMockInterview={
+                  onOpenMockInterview
+                    ? (question) => {
+                        onClose();
+                        onOpenMockInterview(question);
+                      }
+                    : undefined
+                }
+              />
+            )}
+
+            {/* TAB: Improve Your Profile (Top 3 Saved Jobs Gap Analysis & Free Resources) */}
+            {candidateTab === 'improve-profile' && (
+              <ImproveProfilePanel
+                profile={{
+                  skills: editSkillsText
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean).length > 0
+                    ? editSkillsText
+                        .split(',')
+                        .map((s) => s.trim())
+                        .filter(Boolean)
+                    : user.roleData.data.skills || [],
+                  experienceLevel: editExperienceLevel || user.roleData.data.experienceLevel,
+                  targetRole: editTargetRole || user.roleData.data.targetRole,
+                  bio: editBio || user.roleData.data.bio,
+                  workHistory:
+                    editWorkHistory.length > 0 ? editWorkHistory : user.roleData.data.workHistory,
+                }}
+                savedJobs={effectiveSavedJobs}
+                onAddSkillToProfile={async (skillToAdd) => {
+                  const clean = skillToAdd.trim();
+                  if (!clean) return;
+                  const existing = editSkillsText
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                  if (existing.some((s) => s.toLowerCase() === clean.toLowerCase())) return;
+                  const updatedSkills = [...existing, clean];
+                  setEditSkillsText(updatedSkills.join(', '));
+                  if (user.roleData.role === 'candidate') {
+                    await updateProfile({
+                      roleData: {
+                        role: 'candidate',
+                        data: {
+                          ...user.roleData.data,
+                          skills: updatedSkills,
+                        },
+                      },
+                    });
+                  }
+                }}
+                onBrowseJobs={() => {
+                  onClose();
+                  if (onBrowseJobs) {
+                    onBrowseJobs();
+                  } else {
+                    const el = document.getElementById('job-board');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                onOpenJobDetails={
+                  onOpenJobDetails
+                    ? (job) => {
+                        onClose();
+                        onOpenJobDetails(job);
+                      }
+                    : undefined
+                }
               />
             )}
           </div>
@@ -2787,7 +3511,7 @@ ${persona.applicationHook}`;
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Quick-Rate Past Interview Modal Overlay */}
       {quickRateInterview && (
@@ -2916,6 +3640,8 @@ ${persona.applicationHook}`;
           </div>
         </div>
       )}
-    </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

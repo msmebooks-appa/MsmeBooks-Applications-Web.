@@ -57,6 +57,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenBookDemo,
   onOpenSignIn,
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const { theme } = useTheme();
   const { language, setLanguage, langConfig, t, isRTL } = useLanguage();
   const { currentCurrency: contextCurrency, setCurrency: setContextCurrency, currencies } = useCurrency();

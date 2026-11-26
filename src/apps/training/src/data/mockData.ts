@@ -1,4 +1,15 @@
 import { Course, LearningPath, CertificateRecord, LiveWebinarSession, PartnerTier, CorporateDepartment, CategoryItem, AppNotification, TrainingBundle, ActivityPost, AssessmentQuestion, LiveChatMessage } from '../types';
+import imgAccountingPos from '../assets/images/course_accounting_pos_1793446483397.jpg';
+import imgInventoryWarehouse from '../assets/images/course_inventory_warehouse_1793446484901.jpg';
+import imgHospitalityHotel from '../assets/images/course_hospitality_hotel_1793446484792.jpg';
+import imgHeroAcademy from '../assets/images/hero_academy_training_1793446483834.jpg';
+import imgPartnerTraining from '../../../partner-builder/src/assets/images/partner_training_academy_1793445607501.jpg';
+import imgPublicSector from '../../../about-us/src/assets/images/team_african_professionals_meeting_1792324719569.jpg';
+import imgAgri from '../../../pricing/src/assets/images/case_study_agri_nairobi_1794604121519.jpg';
+import imgManufacturing from '../../../pricing/src/assets/images/case_study_textile_kano_1794604118761.jpg';
+import imgRevenue from '../../../contact/src/assets/images/african_executives_partnership_1792327888590.jpg';
+import imgPos from '../../../contact/src/assets/images/african_retailer_pos_1792327889659.jpg';
+import imgPayroll from '../../../about-us/src/assets/images/story_african_businesswoman_laptop_1792324718542.jpg';
 
 export const COURSES: Course[] = [
   {
@@ -20,7 +31,7 @@ export const COURSES: Course[] = [
     ratingCount: 342,
     enrollmentCount: 2840,
     certificateEligible: true,
-    thumbnail: '/src/assets/images/course_accounting_pos_1793446483397.jpg',
+    thumbnail: imgAccountingPos,
     instructor: {
       id: 'inst-1',
       name: 'Dr. Folashade Adeyemi, FCA',
@@ -217,7 +228,7 @@ export const COURSES: Course[] = [
     ratingCount: 512,
     enrollmentCount: 3910,
     certificateEligible: true,
-    thumbnail: '/src/assets/images/course_accounting_pos_1793446483397.jpg',
+    thumbnail: imgPos,
     instructor: {
       id: 'inst-2',
       name: 'Emeka Okafor',
@@ -303,7 +314,7 @@ export const COURSES: Course[] = [
     ratingCount: 289,
     enrollmentCount: 2150,
     certificateEligible: true,
-    thumbnail: '/src/assets/images/course_inventory_warehouse_1793446484901.jpg',
+    thumbnail: imgInventoryWarehouse,
     instructor: {
       id: 'inst-3',
       name: 'Ibrahim Al-Hassan',
@@ -362,7 +373,7 @@ export const COURSES: Course[] = [
     ratingCount: 198,
     enrollmentCount: 1480,
     certificateEligible: true,
-    thumbnail: '/src/assets/images/course_hospitality_hotel_1793446484792.jpg',
+    thumbnail: imgHospitalityHotel,
     instructor: {
       id: 'inst-4',
       name: 'Amara Nwosu',
@@ -421,7 +432,7 @@ export const COURSES: Course[] = [
     ratingCount: 1240,
     enrollmentCount: 9400,
     certificateEligible: true,
-    thumbnail: '/src/assets/images/hero_academy_training_1793446483834.jpg',
+    thumbnail: imgHeroAcademy,
     instructor: {
       id: 'inst-1',
       name: 'Dr. Folashade Adeyemi, FCA',
@@ -482,7 +493,7 @@ export const COURSES: Course[] = [
     ratingCount: 164,
     enrollmentCount: 920,
     certificateEligible: true,
-    thumbnail: '/src/assets/images/hero_academy_training_1793446483834.jpg',
+    thumbnail: imgPartnerTraining,
     instructor: {
       id: 'inst-5',
       name: 'Babajide Williams',
@@ -536,7 +547,7 @@ export const COURSES: Course[] = [
     ratingCount: 188,
     enrollmentCount: 1420,
     certificateEligible: true,
-    thumbnail: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=800&auto=format&fit=crop&q=80',
+    thumbnail: imgPublicSector,
     instructor: {
       id: 'inst-7',
       name: 'Hon. Aliyu Garba, CNA, ACTI',
@@ -602,7 +613,7 @@ export const COURSES: Course[] = [
     ratingCount: 215,
     enrollmentCount: 1890,
     certificateEligible: true,
-    thumbnail: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&auto=format&fit=crop&q=80',
+    thumbnail: imgAgri,
     instructor: {
       id: 'inst-8',
       name: 'Engr. Emeka Okafor',
@@ -660,7 +671,7 @@ export const COURSES: Course[] = [
     ratingCount: 172,
     enrollmentCount: 1150,
     certificateEligible: true,
-    thumbnail: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&auto=format&fit=crop&q=80',
+    thumbnail: imgManufacturing,
     instructor: {
       id: 'inst-9',
       name: 'Engr. Tariere Briggs',
@@ -716,7 +727,7 @@ export const COURSES: Course[] = [
     ratingCount: 140,
     enrollmentCount: 960,
     certificateEligible: true,
-    thumbnail: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?w=800&auto=format&fit=crop&q=80',
+    thumbnail: imgRevenue,
     instructor: {
       id: 'inst-10',
       name: 'Barrister Nkiru Onyema, FCTI',
@@ -746,6 +757,63 @@ export const COURSES: Course[] = [
             id: 'igr-les-1',
             title: '1.1 Taxpayer Profiling, Harmonized Billing & Assessment Codes',
             durationMinutes: 20,
+            type: 'video',
+            isCompleted: false,
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'course-11',
+    slug: 'payroll-administration-paye-pension',
+    title: 'Payroll Administration, PAYE & Pension Compliance',
+    tagline: 'Staff payroll runs, PAYE deductions, pension remittances, payslips, and statutory filing for African employers.',
+    description: 'Become a certified payroll administrator. Configure salary structures, allowances, PAYE and pension deductions, loan recoveries, and generate payslips and statutory remittance schedules in MsmeBooks.',
+    category: 'Payroll & Business Administration',
+    sector: 'Core SaaS Operations',
+    level: 'Intermediate',
+    durationHours: 12,
+    modulesCount: 4,
+    lessonsCount: 16,
+    language: 'English',
+    priceNgn: 32000,
+    isFree: false,
+    rating: 4.9,
+    ratingCount: 176,
+    enrollmentCount: 1320,
+    certificateEligible: true,
+    thumbnail: imgPayroll,
+    instructor: {
+      id: 'inst-11',
+      name: 'Ngozi Okeke, ACA',
+      title: 'Payroll & HR Compliance Specialist, MsmeBooks',
+      avatar: '',
+      bio: 'Chartered accountant who has implemented payroll for over 300 SMEs across Nigeria, Ghana and Kenya.',
+      verified: true,
+      totalStudents: 2400,
+      rating: 4.9,
+    },
+    learningObjectives: [
+      'Configure salary structures, allowances, and statutory deductions',
+      'Run monthly payroll with PAYE, pension, and NHF calculations',
+      'Generate payslips and bank payment schedules',
+      'File statutory remittances and prepare payroll audit trails'
+    ],
+    targetAudience: [
+      'HR managers, payroll officers, and accounting clerks',
+      'Business owners running payroll in-house'
+    ],
+    prerequisites: ['Basic bookkeeping or HR administration knowledge'],
+    modules: [
+      {
+        id: 'pay-mod-1',
+        title: 'Module 1: Employee Records & Salary Structures',
+        lessons: [
+          {
+            id: 'pay-les-1',
+            title: '1.1 Setting Up Employees, Grades & Allowances',
+            durationMinutes: 22,
             type: 'video',
             isCompleted: false,
           }
@@ -820,6 +888,19 @@ export const LEARNING_PATHS: LearningPath[] = [
     courses: ['course-6', 'course-1', 'course-2', 'course-3'],
     examRequirements: 'Submit verified client deployment case study + 85% pass mark on Partner Exam',
     certificationTitle: 'MsmeBooks Certified Implementation Partner (MCIP)'
+  },
+  {
+    id: 'path-6',
+    slug: 'certified-payroll-specialist-administrator',
+    title: 'Certified Payroll Specialist & Administrator',
+    targetRole: 'Payroll Officer / HR & Admin Manager',
+    description: 'Master end-to-end payroll administration: salary structures, PAYE and pension deductions, payslips, statutory remittances, and payroll audit trails.',
+    coursesCount: 3,
+    durationHours: 26,
+    badge: 'Certified Payroll Pro',
+    courses: ['course-11', 'course-1', 'course-5'],
+    examRequirements: 'Complete a simulated 25-employee payroll run with PAYE and pension schedules + 80% pass mark on the Payroll Exam',
+    certificationTitle: 'MsmeBooks Certified Payroll Specialist & Administrator (MCPA)'
   }
 ];
 

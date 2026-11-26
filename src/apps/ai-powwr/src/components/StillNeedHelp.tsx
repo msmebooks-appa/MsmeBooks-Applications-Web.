@@ -119,14 +119,14 @@ export const StillNeedHelp: React.FC<StillNeedHelpProps> = ({ onOpenAiAssistant,
 
             <div className="space-y-3">
               <a
-                href="#partners"
+                href="/partner-programme"
                 className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition"
               >
                 <span>Explore Partnerships</span>
                 <ArrowRight className="w-4 h-4 text-[#B7E522]" />
               </a>
               <div className="text-center text-[11px] text-slate-400">
-                For accountants, IT shops & consultants
+                For accountants, IT shops &amp; consultants
               </div>
             </div>
           </div>

@@ -1,11 +1,25 @@
 import { Article, Author } from '../types';
+import imgAccountingFeatured from '../../../about-us/src/assets/images/story_african_businesswoman_laptop_1792324718542.jpg';
+import imgAccountingMistakes from '../../../partner-builder/src/assets/images/african_accountant_consultant_1793445549640.jpg';
+import imgRetailPos from '../../../contact/src/assets/images/african_retailer_pos_1792327889659.jpg';
+import imgInventoryWarehouse from '../../../training/src/assets/images/course_inventory_warehouse_1793446484901.jpg';
+import imgBusinessPlatform from '../../../about-us/src/assets/images/hero_african_entrepreneurs_tech_1792324718011.jpg';
+import imgCashFlowFinance from '../../../refund policy/src/assets/images/msmebooks_billing_hero_1792627916173.jpg';
+import imgSupermarketRetail from '../../../partner-builder/src/assets/images/african_pos_retail_tech_1793445549072.jpg';
+import imgRestaurantPos from '../../../pricing/src/assets/images/case_study_bistro_accra_1794604121687.jpg';
+import imgAiAutomation from '../../../about-us/src/assets/images/pan_african_tech_collaboration_1792324719375.jpg';
+import imgTaxCompliance from '../../../partner-commission/src/assets/images/partner_consulting_meeting_1792762385211.jpg';
+import avatarWoman from '../../../partner-commission/src/assets/images/partner_avatar_woman_1792762385055.jpg';
+import avatarMan from '../../../partner-commission/src/assets/images/partner_avatar_man_1792762385541.jpg';
+import avatarSupport from '../../../contact/src/assets/images/support_african_specialist_1792327888097.jpg';
+import avatarDev from '../../../careers/src/assets/images/nairobi_dev_pair_programming_1793395123411.jpg';
 
 export const authors: Author[] = [
   {
     id: 'amina-bello',
     name: 'Amina Bello, FCA',
     role: 'Head of SME Financial Advisory at MsmeBooks',
-    avatar: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80',
+    avatar: avatarWoman,
     bio: 'Fellow Chartered Accountant with 14+ years helping West and East African micro and medium businesses modernize financial accounting and regulatory compliance.',
     articlesCount: 18,
     twitter: '@aminabello_fin',
@@ -15,7 +29,7 @@ export const authors: Author[] = [
     id: 'chidi-okonkwo',
     name: 'Chidi Okonkwo',
     role: 'Principal Retail & POS Systems Specialist',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    avatar: avatarMan,
     bio: 'Former retail operations director for multi-branch supermarket chains across Lagos and Accra. Now leading retail modernization research at MsmeBooks.',
     articlesCount: 12,
     twitter: '@chidi_retailops',
@@ -25,7 +39,7 @@ export const authors: Author[] = [
     id: 'fadekemi-adeyemi',
     name: 'Fadekemi Adeyemi',
     role: 'Supply Chain & Inventory Strategist',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+    avatar: avatarSupport,
     bio: 'Specialist in inventory shrinkage prevention, warehouse optimization, and automated replenishment workflows for African wholesalers and manufacturers.',
     articlesCount: 9,
     twitter: '@fadekemi_scm',
@@ -35,7 +49,7 @@ export const authors: Author[] = [
     id: 'kwame-mensah',
     name: 'Kwame Mensah',
     role: 'VP of Product Engineering & AI',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
+    avatar: avatarDev,
     bio: 'Building intelligent accounting automation, real-time reconciliation engines, and practical AI tools tailored for African commerce.',
     articlesCount: 7,
     twitter: '@kwame_builds',
@@ -55,7 +69,7 @@ export const mockArticles: Article[] = [
     author: authors[0],
     publishedAt: 'September 22, 2026',
     readTime: '6 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80',
+    featuredImage: imgAccountingFeatured,
     featuredImageCaption: 'An African SME founder monitoring real-time balance sheets and cash burn on MsmeBooks.',
     isFeatured: true,
     views: 14280,
@@ -165,7 +179,7 @@ export const mockArticles: Article[] = [
     author: authors[0],
     publishedAt: 'September 18, 2026',
     readTime: '5 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80',
+    featuredImage: imgAccountingMistakes,
     featuredImageCaption: 'Bookkeeping review and reconciliation workflow for small business owners.',
     views: 9410,
     likes: 614,
@@ -229,7 +243,7 @@ export const mockArticles: Article[] = [
     author: authors[1],
     publishedAt: 'September 15, 2026',
     readTime: '7 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80',
+    featuredImage: imgRetailPos,
     featuredImageCaption: 'Fast point of sale checkout with digital receipt generation in a busy retail environment.',
     views: 11850,
     likes: 720,
@@ -283,7 +297,7 @@ export const mockArticles: Article[] = [
     author: authors[2],
     publishedAt: 'September 12, 2026',
     readTime: '8 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+    featuredImage: imgInventoryWarehouse,
     featuredImageCaption: 'Organized warehouse inventory tracking with automated batch and expiry controls.',
     views: 8930,
     likes: 540,
@@ -324,7 +338,7 @@ export const mockArticles: Article[] = [
     author: authors[3],
     publishedAt: 'September 08, 2026',
     readTime: '6 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80',
+    featuredImage: imgBusinessPlatform,
     featuredImageCaption: 'Business management team reviewing cross-departmental operations and growth metrics.',
     views: 10420,
     likes: 689,
@@ -362,7 +376,7 @@ export const mockArticles: Article[] = [
     author: authors[0],
     publishedAt: 'September 04, 2026',
     readTime: '7 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80',
+    featuredImage: imgCashFlowFinance,
     featuredImageCaption: 'Financial forecasting and working capital modeling for African enterprise growth.',
     views: 7890,
     likes: 495,
@@ -397,7 +411,7 @@ export const mockArticles: Article[] = [
     author: authors[1],
     publishedAt: 'August 29, 2026',
     readTime: '6 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1200&q=80',
+    featuredImage: imgSupermarketRetail,
     featuredImageCaption: 'Modern supermarket aisles with automated barcode inventory and shelf replenishment.',
     views: 6540,
     likes: 412,
@@ -431,7 +445,7 @@ export const mockArticles: Article[] = [
     author: authors[1],
     publishedAt: 'August 24, 2026',
     readTime: '7 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80',
+    featuredImage: imgRestaurantPos,
     featuredImageCaption: 'Restaurant kitchen and dining room synchronization with digital POS and recipe costing.',
     views: 8120,
     likes: 512,
@@ -465,7 +479,7 @@ export const mockArticles: Article[] = [
     author: authors[3],
     publishedAt: 'August 19, 2026',
     readTime: '6 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80',
+    featuredImage: imgAiAutomation,
     featuredImageCaption: 'African software engineer and SME founder reviewing AI-powered business analytics.',
     views: 12430,
     likes: 890,
@@ -500,7 +514,7 @@ export const mockArticles: Article[] = [
     author: authors[0],
     publishedAt: 'August 14, 2026',
     readTime: '7 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80',
+    featuredImage: imgTaxCompliance,
     featuredImageCaption: 'Organized financial schedules and compliance documentation ready for audit.',
     views: 7450,
     likes: 462,

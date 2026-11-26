@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star, Quote, Award } from 'lucide-react';
 import { TESTIMONIALS } from '../data/mockData';
+import { InitialsBadge } from './InitialsBadge';
 
 export const Testimonials: React.FC = () => {
   return (
@@ -38,11 +39,7 @@ export const Testimonials: React.FC = () => {
               </div>
 
               <div className="pt-4 border-t border-slate-200 dark:border-slate-700 flex items-center gap-3">
-                <img
-                  src={t.avatar}
-                  alt={t.author}
-                  className="w-10 h-10 rounded-full object-cover border border-slate-300 dark:border-slate-600"
-                />
+                <InitialsBadge name={t.author} className="w-10 h-10 text-xs" />
                 <div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">{t.author}</h4>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">{t.role}, {t.company}</p>

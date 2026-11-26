@@ -41,6 +41,7 @@ import {
   Check,
   CalendarX,
   X,
+  Video,
 } from 'lucide-react';
 
 interface AdminDashboardProps {
@@ -1838,6 +1839,34 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <p className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-xs text-slate-700 leading-relaxed">
                     {viewingApp.coverLetter}
                   </p>
+                </div>
+              )}
+
+              {/* Candidate Video Introduction */}
+              {viewingApp.videoIntroduction && (
+                <div>
+                  <h4 className="text-xs font-bold text-[#14243A] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <Video className="w-3.5 h-3.5 text-[#0066CC]" />
+                    <span>Video Introduction ({viewingApp.videoIntroduction.durationSeconds}s)</span>
+                  </h4>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+                    {viewingApp.videoIntroduction.previewUrl ? (
+                      <video
+                        controls
+                        playsInline
+                        src={viewingApp.videoIntroduction.previewUrl}
+                        className="w-full max-h-56 bg-slate-950"
+                      />
+                    ) : null}
+                    <div className="p-2.5 flex items-center justify-between text-[11px] text-slate-600">
+                      <span className="font-semibold truncate max-w-[240px]">
+                        {viewingApp.videoIntroduction.fileName}
+                      </span>
+                      <span className="font-mono text-slate-500">
+                        {viewingApp.videoIntroduction.source === 'recorded' ? 'Recorded' : 'Uploaded'} · {viewingApp.videoIntroduction.fileSize}
+                      </span>
+                    </div>
+                  </div>
                 </div>
               )}
 

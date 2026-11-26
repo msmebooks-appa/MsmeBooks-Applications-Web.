@@ -226,24 +226,34 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* Primary & Secondary CTAs */}
-          <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={onOpenTrialModal}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#0A4FD5] hover:bg-[#07389B] text-white text-base font-bold px-8 py-4 rounded-xl shadow-lg shadow-blue-600/25 hover:shadow-xl hover:shadow-blue-600/35 transition-all transform hover:-translate-y-0.5 cursor-pointer group"
+          <div className="mt-9 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
+            <a
+              href="/get-started?screen=signup-personal"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#0A4FD5] hover:bg-[#07389B] text-white text-base font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-blue-600/25 hover:shadow-xl hover:shadow-blue-600/35 transition-all transform hover:-translate-y-0.5 cursor-pointer group"
             >
               <span>{t.common.startFreeTrial}</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </a>
 
             <button
               type="button"
               onClick={onOpenDemoModal}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white dark:bg-[#0D1C30] hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold text-base px-8 py-4 rounded-xl shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white dark:bg-[#0D1C30] hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold text-base px-7 py-3.5 rounded-xl shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all cursor-pointer"
             >
               <span>{t.common.talkToSales}</span>
               <span className="text-xs text-slate-400 dark:text-slate-500 font-normal">| {t.common.bookDemo}</span>
             </button>
+
+            <a
+              href="https://john.stockysaas.xyz/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-bold text-base px-7 py-3.5 rounded-xl shadow-md shadow-emerald-600/20 hover:shadow-lg transition-all cursor-pointer group"
+              title="Explore Live Interactive Demo Application"
+            >
+              <span>Explore Live Demo</span>
+              <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </a>
           </div>
 
           <div className="mt-3 text-xs text-slate-500 dark:text-slate-400 font-medium">

@@ -26,6 +26,9 @@ export const Header: React.FC<HeaderProps> = ({
   onLanguageChange,
   t
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (

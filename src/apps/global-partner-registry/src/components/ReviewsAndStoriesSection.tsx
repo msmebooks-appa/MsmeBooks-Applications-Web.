@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   Star, 
   Quote, 
@@ -12,6 +12,8 @@ import {
   Layers,
   Store,
   Award,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { CUSTOMER_REVIEWS } from '../data/partnersData';
 import { SuccessStoryScale } from '../types';
@@ -51,6 +53,22 @@ export const ReviewsAndStoriesSection: React.FC<ReviewsAndStoriesSectionProps> =
   onOpenDirectory,
   onFilterByScale,
 }) => {
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 3;
+  const totalSlides = Math.max(1, Math.ceil(CUSTOMER_REVIEWS.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleReviews = CUSTOMER_REVIEWS.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
   const transformationCaseStudies = [
     {
       business: 'Supermarket & FMCG Retail Chain',
@@ -257,9 +275,46 @@ export const ReviewsAndStoriesSection: React.FC<ReviewsAndStoriesSectionProps> =
             </div>
           </div>
 
-          {/* Testimonial Cards Grid */}
+          {/* Top-Right Slider Controls */}
+          {totalSlides > 1 && (
+            <div className="flex items-center justify-end gap-2 mb-6">
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous client reviews slide"
+                className="p-2 rounded-xl bg-white dark:bg-[#0b1f3c] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-1.5 px-1.5">
+                {Array.from({ length: totalSlides }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Client reviews slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      safeSlideIndex === idx
+                        ? 'w-6 bg-lime-500'
+                        : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next client reviews slide"
+                className="p-2 rounded-xl bg-white dark:bg-[#0b1f3c] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
+          {/* Testimonial Cards Slider (3 per slide) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {CUSTOMER_REVIEWS.map((rev) => (
+            {visibleReviews.map((rev) => (
               <div
                 key={rev.id}
                 className="bg-white dark:bg-[#0b1f3c] border border-slate-200 dark:border-slate-700/80 rounded-2xl p-6 shadow-md dark:shadow-xl flex flex-col justify-between hover:border-lime-500 dark:hover:border-lime-500/40 transition-all"

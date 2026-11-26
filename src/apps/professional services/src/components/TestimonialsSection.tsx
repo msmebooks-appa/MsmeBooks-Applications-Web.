@@ -7,7 +7,9 @@ import {
   CheckCircle2, 
   ArrowRight,
   TrendingUp,
-  ShieldCheck
+  ShieldCheck,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { TESTIMONIALS_DATA } from '../data/testimonialsData';
 
@@ -38,12 +40,28 @@ const getInitialsGradient = (index: number): string => {
 
 export const TestimonialsSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 2;
 
   const categories = ['All', 'Accounting Transformation', 'POS Implementation', 'Hospitality Deployment', 'Bookkeeping Outsourcing'];
 
   const filtered = activeCategory === 'All' 
     ? TESTIMONIALS_DATA 
     : TESTIMONIALS_DATA.filter(t => t.category === activeCategory);
+
+  const totalSlides = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleTestimonials = filtered
+    .map((item, originalIdx) => ({ item, originalIdx }))
+    .slice(safeSlideIndex * pageSize, (safeSlideIndex + 1) * pageSize);
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   return (
     <section className="py-20 bg-white dark:bg-[#07111D] border-b border-slate-200 dark:border-slate-800 transition-colors">
@@ -63,26 +81,68 @@ export const TestimonialsSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex items-center justify-center gap-2 overflow-x-auto pb-4 mb-8 min-w-max">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                activeCategory === cat
-                  ? 'bg-[#102B4E] dark:bg-[#1464C8] text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-[#0A1727] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#132842] border border-transparent dark:border-slate-800'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Filter Pills & Top-Right Slider Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setSlideIndex(0);
+                }}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  activeCategory === cat
+                    ? 'bg-[#102B4E] dark:bg-[#1464C8] text-white shadow-xs'
+                    : 'bg-slate-100 dark:bg-[#0A1727] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#132842] border border-transparent dark:border-slate-800'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {totalSlides > 1 && (
+            <div className="flex items-center gap-2 ml-auto shrink-0">
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous testimonials slide"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-[#0A1727] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1464C8] transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-1.5 px-1.5">
+                {Array.from({ length: totalSlides }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Testimonials slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      safeSlideIndex === idx
+                        ? 'w-6 bg-[#1464C8] dark:bg-[#B7E532]'
+                        : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next testimonials slide"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-[#0A1727] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1464C8] transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Testimonials Grid */}
+        {/* Testimonials Slider (2 per slide) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filtered.map((item, idx) => (
+          {visibleTestimonials.map(({ item, originalIdx: idx }) => (
             <div
               key={item.id}
               className="bg-[#F5F9FD]/60 dark:bg-[#0A1727] rounded-3xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:shadow-lg transition-all duration-300 relative group hover:border-[#1464C8]/50"

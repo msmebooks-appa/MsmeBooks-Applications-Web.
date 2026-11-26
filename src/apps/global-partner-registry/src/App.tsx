@@ -19,10 +19,11 @@ import { CtaAndFaqSection } from './components/CtaAndFaqSection';
 import { Footer } from './components/Footer';
 import { PartnerProfileModal } from './components/PartnerProfileModal';
 import { 
-  BecomePartnerModal, 
   ContactPartnerModal, 
   RequestConsultationModal 
 } from './components/InteractiveModals';
+import { PartnerOnboardingModal } from '../../partner-reseller-portal/src/components/PartnerOnboardingModal';
+import { INITIAL_CATEGORY_GROUPS } from '../../partner-reseller-portal/src/data/categoriesData';
 import { PartnerInquiryChatModal } from './components/PartnerInquiryChatModal';
 import { FloatingAiChatAssistant } from './components/FloatingAiChatAssistant';
 import { LiveSupportChat } from './components/LiveSupportChat';
@@ -431,10 +432,14 @@ function DirectoryApp() {
         }}
       />
 
-      <BecomePartnerModal
-        isOpen={becomePartnerModalOpen}
-        onClose={() => setBecomePartnerModalOpen(false)}
-      />
+      {becomePartnerModalOpen && (
+        <PartnerOnboardingModal
+          isOpen={becomePartnerModalOpen}
+          onClose={() => setBecomePartnerModalOpen(false)}
+          categoryGroups={INITIAL_CATEGORY_GROUPS}
+          onApplicationCompleted={() => {}}
+        />
+      )}
 
       <ContactPartnerModal
         partner={selectedPartnerForContact}

@@ -144,6 +144,15 @@ export interface CandidateApplication {
   skills?: string[];
   aiMatchScore?: number;
   extractedSummary?: string;
+  videoIntroduction?: {
+    fileName: string;
+    fileSize: string;
+    durationSeconds: number;
+    source: 'recorded' | 'uploaded';
+    mimeType?: string;
+    previewUrl?: string;
+    recordedAt: string;
+  };
   recruiterNotes: {
     id: string;
     author: string;
@@ -200,6 +209,14 @@ export interface JobAlertSubscription {
   verificationCode?: string;
   subscribedAt: string;
   unsubscribeToken: string;
+  alertType?: 'general' | 'salary';
+  companyName?: string;
+  roleTitle?: string;
+  minSalary?: number;
+  maxSalary?: number;
+  currency?: string;
+  salaryPeriod?: 'month' | 'year';
+  sourceJobId?: string;
 }
 
 export interface FilterState {
@@ -216,6 +233,7 @@ export interface FilterState {
   experienceLevels: ExperienceLevel[];
   minSalary: number;
   maxSalary: number;
+  salaryPeriod?: 'month' | 'year';
   currency: 'ALL' | 'NGN' | 'USD' | 'GHS' | 'KES' | 'RWF' | 'ZAR';
   datePosted: 'all' | '24h' | '7d' | '14d' | '30d';
   sortBy: 'newest' | 'oldest' | 'title_asc' | 'deadline';

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Course } from '../types';
 import { StarRatingWidget } from './StarRatingWidget';
+import { InitialsBadge } from './InitialsBadge';
 import { SupportedCurrency, formatCurrency } from '../data/currencies';
 import { Language, getTranslation } from '../data/translations';
 
@@ -240,11 +241,7 @@ export const CourseDetailsModal: React.FC<CourseDetailsModalProps> = ({
 
           {/* Instructor Profile Card */}
           <div className="p-4 bg-blue-50/60 dark:bg-blue-950/40 rounded-xl border border-blue-100 dark:border-blue-900/60 flex flex-col sm:flex-row items-center gap-4">
-            <img
-              src={course.instructor.avatar}
-              alt={course.instructor.name}
-              className="w-14 h-14 rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-xs"
-            />
+            <InitialsBadge name={course.instructor.name} className="w-14 h-14 text-base" />
             <div className="text-center sm:text-left flex-1">
               <div className="flex items-center justify-center sm:justify-start gap-2">
                 <span className="text-sm font-bold text-slate-900 dark:text-white">{course.instructor.name}</span>

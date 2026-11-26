@@ -11,6 +11,8 @@ import {
   Globe2,
   Database,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import {
   SecurityLogo,
@@ -30,6 +32,21 @@ export const SecurityComplianceSection: React.FC<SecurityComplianceSectionProps>
 }) => {
   const { tDict } = useLanguage();
   const [selectedStandard, setSelectedStandard] = useState<SecurityStandardDetails | null>(null);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const pageSize = 3;
+  const totalSlides = Math.ceil(SECURITY_STANDARDS_DATA.length / pageSize);
+  const visibleStandards = SECURITY_STANDARDS_DATA.slice(
+    slideIndex * pageSize,
+    (slideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
+  };
 
   // Close modal on escape key
   React.useEffect(() => {
@@ -89,14 +106,51 @@ export const SecurityComplianceSection: React.FC<SecurityComplianceSectionProps>
           </div>
         </div>
 
-        {/* Security Standards Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {SECURITY_STANDARDS_DATA.map((standard) => {
+        {/* Carousel Controls Bar */}
+        <div className="flex items-center justify-end mb-4 px-1">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Previous security certifications"
+              className="p-2 rounded-xl bg-white dark:bg-[#10192E] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#0B3B82] transition-all shadow-xs"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-1.5 px-1.5">
+              {Array.from({ length: totalSlides }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    slideIndex === idx
+                      ? 'w-6 bg-[#0B3B82] dark:bg-[#70C038]'
+                      : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next security certifications"
+              className="p-2 rounded-xl bg-white dark:bg-[#10192E] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#0B3B82] transition-all shadow-xs"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Security Standards Cards Slider (3 per slide) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 transition-all duration-300">
+          {visibleStandards.map((standard) => {
             const isSelected = selectedStandard?.id === standard.id;
             return (
               <div
                 key={standard.id}
-                className={`bg-white dark:bg-[#10192E] rounded-xl p-5 border transition-all duration-200 flex flex-col justify-between hover:shadow-md group ${
+                className={`bg-white dark:bg-[#10192E] rounded-xl p-5 border transition-all duration-200 flex flex-col justify-between hover:shadow-md group min-h-[250px] ${
                   isSelected
                     ? 'border-[#0B3B82] dark:border-blue-500 ring-2 ring-[#0B3B82]/15 shadow-sm'
                     : 'border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'

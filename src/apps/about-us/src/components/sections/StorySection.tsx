@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { Quote, Sparkles, Check, ArrowRight, Building, PackageCheck } from 'lucide-react';
+import storyBusinesswomanImg from '../../assets/images/story_african_businesswoman_laptop_1792324718542.jpg';
+import commerceFulfillmentImg from '../../assets/images/commerce_african_sme_fulfillment_1792325291673.jpg';
 
 interface StorySectionProps {
   onOpenDemo: () => void;
@@ -14,14 +16,15 @@ export const StorySection: React.FC<StorySectionProps> = ({ onOpenDemo }) => {
     <section id="our-story" className="py-16 md:py-24 bg-slate-50/60 dark:bg-black border-y border-slate-200/60 dark:border-zinc-900 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
           
           {/* Left Column: Authentic Dual Photography Showcase */}
-          <div className="lg:col-span-5 relative order-2 lg:order-1">
+          <div className="lg:col-span-5 relative order-2 lg:order-1 flex flex-col">
             
             {/* Perspective Switcher Buttons */}
-            <div className="flex items-center gap-1.5 p-1 bg-slate-200/80 dark:bg-zinc-900 rounded-xl mb-3 text-xs">
+            <div className="flex items-center gap-1.5 p-1 bg-slate-200/80 dark:bg-zinc-900 rounded-xl mb-3 text-xs shrink-0">
               <button
+                type="button"
                 onClick={() => setActiveStoryView('executive')}
                 className={`flex-1 py-1.5 px-3 rounded-lg font-medium transition-all duration-150 cursor-pointer flex items-center justify-center gap-1.5 ${
                   activeStoryView === 'executive'
@@ -33,6 +36,7 @@ export const StorySection: React.FC<StorySectionProps> = ({ onOpenDemo }) => {
                 <span>{t.story_tab_exec}</span>
               </button>
               <button
+                type="button"
                 onClick={() => setActiveStoryView('commerce')}
                 className={`flex-1 py-1.5 px-3 rounded-lg font-medium transition-all duration-150 cursor-pointer flex items-center justify-center gap-1.5 ${
                   activeStoryView === 'commerce'
@@ -45,21 +49,19 @@ export const StorySection: React.FC<StorySectionProps> = ({ onOpenDemo }) => {
               </button>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 group">
+            <div className="relative flex-1 min-h-[460px] rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 group">
               {activeStoryView === 'executive' ? (
                 <img
-                  src="/src/assets/images/story_african_businesswoman_laptop_1792324718542.jpg"
+                  src={storyBusinesswomanImg}
                   alt="African entrepreneur working with cloud accounting analytics on laptop in modern sunlit office"
-                  className="w-full h-[460px] object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
-                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
                   loading="lazy"
                 />
               ) : (
                 <img
-                  src="/src/assets/images/commerce_african_sme_fulfillment_1792325291673.jpg"
+                  src={commerceFulfillmentImg}
                   alt="African female entrepreneur managing customer orders and stock packages with a tablet in an organized fulfillment warehouse"
-                  className="w-full h-[460px] object-cover object-center group-hover:scale-[1.02] transition-transform duration-300 animate-in fade-in duration-200"
-                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300 animate-in fade-in duration-200"
                   loading="lazy"
                 />
               )}

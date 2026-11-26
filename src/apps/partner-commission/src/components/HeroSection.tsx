@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, Calculator, TrendingUp, Users } from 'lucide-react';
-import heroImg from '../assets/images/hero_african_consultants_1792762385237.jpg';
+import heroImg from '../assets/images/partner_consulting_meeting_1792762385211.jpg';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -18,9 +18,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplyModal }) =>
       <div className="absolute bottom-0 left-0 -ml-40 -mb-40 w-96 h-96 rounded-full bg-[#B9E51C]/10 dark:bg-[#B9E51C]/10 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch">
           {/* Left Column: Value Proposition & CTAs */}
-          <div className="lg:col-span-7 space-y-8">
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
             {/* Top brand kicker */}
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#142D4E] dark:text-slate-200 tracking-wide uppercase">
               <span className="w-2.5 h-2.5 rounded-sm bg-[#B9E51C]" />
@@ -78,7 +78,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplyModal }) =>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 onClick={onOpenApplyModal}
-                className="px-7 py-3.5 text-base font-bold text-white bg-[#1261B5] hover:bg-[#0e4e94] active:scale-[0.98] transition-all rounded-xl shadow-lg shadow-[#1261B5]/30 flex items-center gap-2.5 whitespace-nowrap"
+                className="px-7 py-3.5 text-base font-bold text-white bg-[#1261B5] hover:bg-[#0e4e94] active:scale-[0.98] transition-all rounded-xl shadow-lg shadow-[#1261B5]/30 flex items-center gap-2.5 whitespace-nowrap cursor-pointer"
               >
                 <span>Become a Partner</span>
                 <ArrowRight className="w-5 h-5" />
@@ -109,14 +109,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplyModal }) =>
           </div>
 
           {/* Right Column: Hero Visual with Real Photography & Floating Analytics */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-lg lg:max-w-none">
-              {/* Image Container with subtle border */}
-              <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-2xl bg-slate-900 group">
+          <div className="lg:col-span-5 relative flex flex-col">
+            <div className="relative mx-auto max-w-lg lg:max-w-none w-full flex-1 flex flex-col">
+              {/* Image Container matching left column height */}
+              <div className="relative flex-1 min-h-[460px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-2xl bg-slate-900 group">
                 <img
                   src={heroImg}
                   alt="African business consultant meeting SME owners with MsmeBooks accounting software"
-                  className="w-full h-[460px] object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
+                  className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-black/10" />
@@ -190,7 +190,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplyModal }) =>
               <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1">Certified Partners Active</p>
             </div>
             <div className="p-4 rounded-xl bg-white dark:bg-[#14233c] border border-slate-200/80 dark:border-slate-700/60 shadow-xs">
-              <p className="text-2xl sm:text-3xl font-extrabold text-[#142D4E] dark:text-white font-mono tabular-nums">18 Countries</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-[#142D4E] dark:text-white font-mono tabular-nums">20 Countries</p>
               <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1">Across Africa & Global</p>
             </div>
             <div className="p-4 rounded-xl bg-white dark:bg-[#14233c] border border-slate-200/80 dark:border-slate-700/60 shadow-xs">

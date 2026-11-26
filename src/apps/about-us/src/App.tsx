@@ -21,7 +21,8 @@ import { Footer } from './components/Footer';
 // Modals
 import { DemoModal } from './components/modals/DemoModal';
 import { GetStartedModal } from './components/modals/GetStartedModal';
-import { PartnerModal } from './components/modals/PartnerModal';
+import { PartnerOnboardingModal } from '../../partner-reseller-portal/src/components/PartnerOnboardingModal';
+import { INITIAL_CATEGORY_GROUPS } from '../../partner-reseller-portal/src/data/categoriesData';
 import { SolutionDetailModal, SolutionItem } from './components/modals/SolutionDetailModal';
 import { StoryDetailModal, StoryItem } from './components/modals/StoryDetailModal';
 import { PromptBlueprintModal } from './components/modals/PromptBlueprintModal';
@@ -35,12 +36,25 @@ export default function App() {
   const [getStartedOpen, setGetStartedOpen] = useState(false);
   const [partnerOpen, setPartnerOpen] = useState(false);
   const [promptOpen, setPromptOpen] = useState(false);
-  const [partnerCategory, setPartnerCategory] = useState<string>('Accountants & Bookkeepers');
+  const [partnerCategory, setPartnerCategory] = useState<string>('Professional Accountants');
   const [selectedSolution, setSelectedSolution] = useState<SolutionItem | null>(null);
   const [selectedStory, setSelectedStory] = useState<StoryItem | null>(null);
 
+  const ABOUT_PARTNER_MAP: Record<string, string> = {
+    'Accountants & Bookkeepers': 'Professional Accountants',
+    'Tax Consultants': 'Tax Consultants',
+    'Technology & IT Companies': 'Technology and IT Companies',
+    'Software Resellers & Distributors': 'Software Resellers',
+    'Business Consultants': 'Business Consultants',
+    'POS Agents & Field Specialists': 'POS Agents',
+    'Training Organizations': 'Business Training Centres',
+    'Financial & Business Advisory Firms': 'Financial Consultants',
+  };
+
   const handleOpenPartnerModal = (category?: string) => {
-    if (category) setPartnerCategory(category);
+    setPartnerCategory(
+      category ? (ABOUT_PARTNER_MAP[category] || category) : 'Professional Accountants'
+    );
     setPartnerOpen(true);
   };
 
@@ -136,11 +150,15 @@ export default function App() {
         onClose={() => setGetStartedOpen(false)}
       />
 
-      <PartnerModal
-        isOpen={partnerOpen}
-        defaultCategory={partnerCategory}
-        onClose={() => setPartnerOpen(false)}
-      />
+      {partnerOpen && (
+        <PartnerOnboardingModal
+          isOpen={partnerOpen}
+          onClose={() => setPartnerOpen(false)}
+          categoryGroups={INITIAL_CATEGORY_GROUPS}
+          prefilledCategory={partnerCategory}
+          onApplicationCompleted={() => {}}
+        />
+      )}
 
       <PromptBlueprintModal
         isOpen={promptOpen}

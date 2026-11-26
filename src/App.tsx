@@ -2,6 +2,8 @@ import { Component, Suspense, lazy, startTransition, useCallback, useEffect, use
 import { GROUP_ORDER, ROUTES, internalPathForUrl, matchRoute, type RouteDef } from './routes';
 import type { PageProps } from './shell/definePage';
 import { applyDocumentMeta } from './shell/definePage';
+import { GlobalHeader } from './shell/GlobalHeader';
+import { PageTopBar } from './shell/PageTopBar';
 import './shell/shell.css';
 
 const PAGES: Record<string, ComponentType<PageProps>> = Object.fromEntries(
@@ -169,12 +171,27 @@ export default function App() {
 
   const navigate = useCallback((to: string) => {
     const target = new URL(to, window.location.origin);
+    const samePath = target.pathname === window.location.pathname;
     if (target.pathname + target.search + target.hash === window.location.pathname + window.location.search + window.location.hash) {
+      if (target.hash) {
+        const el = document.getElementById(target.hash.slice(1));
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     window.history.pushState({}, '', target.pathname + target.search + target.hash);
+    window.dispatchEvent(new PopStateEvent('popstate'));
     startTransition(() => setPath(target.pathname));
+    if (samePath && target.hash) {
+      setTimeout(() => {
+        const el = document.getElementById(target.hash.slice(1));
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
   }, []);
 
   // Browser back / forward.
@@ -189,7 +206,7 @@ export default function App() {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const anchor = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
-      if (!anchor || anchor.hasAttribute('download')) return;
+      if (!anchor || anchor.hasAttribute('download') || anchor.target === '_blank') return;
       let url: URL;
       try {
         url = new URL(anchor.href, window.location.href);
@@ -207,26 +224,39 @@ export default function App() {
     return () => document.removeEventListener('click', onClick);
   }, [navigate]);
 
-  // Start every newly opened page at the top (unless the URL targets a section).
+  // Start every newly opened page at the top (or scroll to target hash section once loaded).
   useEffect(() => {
-    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    } else {
+      const id = window.location.hash.slice(1);
+      const timer = setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+      return () => clearTimeout(timer);
+    }
   }, [route?.id]);
 
   const Page = route ? PAGES[route.id] : null;
 
   return (
     <>
-      {route && Page ? (
-        // Suspense sits outside the keyed boundary so that, during a navigation
-        // (a transition), the current page stays visible until the next one is loaded.
-        <Suspense fallback={<PageLoader />}>
-          <PageErrorBoundary key={route.id} label={route.label}>
-            <Page meta={route.meta} />
-          </PageErrorBoundary>
-        </Suspense>
-      ) : (
-        <NotFound onNavigate={navigate} />
-      )}
+      <PageTopBar routeId={route?.id ?? null} onNavigate={navigate} />
+      <GlobalHeader currentPath={path} onNavigate={navigate} />
+      <div id="msme-page-root">
+        {route && Page ? (
+          // Suspense sits outside the keyed boundary so that, during a navigation
+          // (a transition), the current page stays visible until the next one is loaded.
+          <Suspense fallback={<PageLoader />}>
+            <PageErrorBoundary key={route.id} label={route.label}>
+              <Page meta={route.meta} />
+            </PageErrorBoundary>
+          </Suspense>
+        ) : (
+          <NotFound onNavigate={navigate} />
+        )}
+      </div>
       <PageSwitcher active={route} onNavigate={navigate} />
     </>
   );

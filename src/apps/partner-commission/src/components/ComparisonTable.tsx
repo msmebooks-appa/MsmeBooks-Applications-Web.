@@ -209,32 +209,36 @@ export const ComparisonTable: React.FC<ComparisonTableProps> = ({ onSelectTier }
                 <td className="p-4 sm:p-5 font-bold text-slate-500 dark:text-slate-400">Apply for Tier:</td>
                 <td className="p-4 sm:p-5 text-center">
                   <button
+                    type="button"
                     onClick={() => onSelectTier('bronze')}
-                    className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#1261B5] dark:text-[#B9E51C] bg-white dark:bg-[#14233c] border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#1261B5] dark:text-[#B9E51C] bg-white dark:bg-[#14233c] border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
                   >
                     Select Bronze
                   </button>
                 </td>
                 <td className="p-4 sm:p-5 text-center">
                   <button
+                    type="button"
                     onClick={() => onSelectTier('silver')}
-                    className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#1261B5] dark:text-[#B9E51C] bg-white dark:bg-[#14233c] border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#1261B5] dark:text-[#B9E51C] bg-white dark:bg-[#14233c] border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors"
                   >
                     Select Silver
                   </button>
                 </td>
                 <td className="p-4 sm:p-5 text-center bg-blue-50/60 dark:bg-blue-950/60 border-x border-blue-200 dark:border-blue-800">
                   <button
+                    type="button"
                     onClick={() => onSelectTier('gold')}
-                    className="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#1261B5] hover:bg-[#0e4e94] shadow-xs"
+                    className="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#1261B5] hover:bg-[#0e4e94] shadow-xs cursor-pointer transition-colors"
                   >
                     Select Gold
                   </button>
                 </td>
                 <td className="p-4 sm:p-5 text-center">
                   <button
+                    type="button"
                     onClick={() => onSelectTier('platinum')}
-                    className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#142D4E] dark:bg-[#B9E51C] dark:text-[#142D4E] hover:bg-black dark:hover:bg-[#aadc14]"
+                    className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#142D4E] dark:bg-[#B9E51C] dark:text-[#142D4E] hover:bg-black dark:hover:bg-[#aadc14] cursor-pointer transition-colors"
                   >
                     Select Platinum
                   </button>

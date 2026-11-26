@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { INITIAL_RESOURCES } from '../data/mockPartnerData';
 import { PartnerResourceItem } from '../types/partner';
-import { Download, Search, FileText, Video, Sparkles, Filter, CheckCircle2 } from 'lucide-react';
+import { Download, Search, FileText, Video, Sparkles, Filter, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface PartnerResourcesSectionProps {
   onOpenApply: () => void;
@@ -10,6 +10,8 @@ interface PartnerResourcesSectionProps {
 export const PartnerResourcesSection: React.FC<PartnerResourcesSectionProps> = ({ onOpenApply }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [slideIndex, setSlideIndex] = useState(0);
+  const pageSize = 3;
 
   const categories = [
     'all',
@@ -34,6 +36,21 @@ export const PartnerResourcesSection: React.FC<PartnerResourcesSectionProps> = (
     });
   }, [selectedCategory, searchQuery]);
 
+  const totalSlides = Math.max(1, Math.ceil(filteredResources.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleResources = filteredResources.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex(prev => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex(prev => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
+
   return (
     <section id="resources" className="py-20 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -54,10 +71,42 @@ export const PartnerResourcesSection: React.FC<PartnerResourcesSectionProps> = (
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono">
-              {INITIAL_RESOURCES.length} Official Assets Available
-            </span>
+          <div className="flex items-center gap-3">
+            {totalSlides > 1 && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePrevSlide}
+                  aria-label="Previous enablement resources slide"
+                  className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#0046B8] transition-all shadow-xs cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <div className="flex items-center gap-1.5 px-1.5">
+                  {Array.from({ length: totalSlides }).map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setSlideIndex(idx)}
+                      aria-label={`Enablement resources slide ${idx + 1}`}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        safeSlideIndex === idx
+                          ? 'w-6 bg-[#0046B8] dark:bg-lime-400'
+                          : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleNextSlide}
+                  aria-label="Next enablement resources slide"
+                  className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#0046B8] transition-all shadow-xs cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
@@ -69,7 +118,10 @@ export const PartnerResourcesSection: React.FC<PartnerResourcesSectionProps> = (
               type="text"
               placeholder="Filter enablement assets..."
               value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
+              onChange={e => {
+                setSearchQuery(e.target.value);
+                setSlideIndex(0);
+              }}
               className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0046B8] dark:focus:ring-lime-400"
             />
           </div>
@@ -79,7 +131,10 @@ export const PartnerResourcesSection: React.FC<PartnerResourcesSectionProps> = (
               <button
                 key={cat}
                 type="button"
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => {
+                  setSelectedCategory(cat);
+                  setSlideIndex(0);
+                }}
                 className={`px-3 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-[#0046B8] dark:bg-blue-600 text-white shadow-xs'
@@ -92,9 +147,9 @@ export const PartnerResourcesSection: React.FC<PartnerResourcesSectionProps> = (
           </div>
         </div>
 
-        {/* Resources Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredResources.map(res => (
+        {/* Resources Slider (3 boxes per slide) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-300">
+          {visibleResources.map(res => (
             <div
               key={res.id}
               className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-blue-300 dark:hover:border-slate-700 hover:shadow-md transition-all space-y-4"

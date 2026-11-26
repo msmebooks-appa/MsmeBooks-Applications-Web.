@@ -72,31 +72,38 @@ export default function App() {
   const [adminCmsOpen, setAdminCmsOpen] = useState(false);
   const [globalSearchQuery, setGlobalSearchQuery] = useState<string>('');
 
-  // 4. Dark Mode Theme State with LocalStorage Persistence
+  // 4. Dark Mode Theme State synced with GlobalHeader
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     try {
-      const savedTheme = localStorage.getItem('msmebooks_theme');
+      const savedTheme = localStorage.getItem('msmebooks-theme') || localStorage.getItem('msmebooks_theme');
       if (savedTheme) {
         return savedTheme === 'dark';
       }
-      if (typeof window !== 'undefined' && window.matchMedia) {
-        return window.matchMedia('(prefers-color-scheme: dark)').matches;
-      }
+      return document.documentElement.classList.contains('dark');
     } catch (e) {
       console.error(e);
     }
     return false;
   });
 
+  useEffect(() => {
+    const onThemeEvent = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      setIsDarkMode(detail === 'dark');
+    };
+    window.addEventListener('msme:theme', onThemeEvent);
+    return () => window.removeEventListener('msme:theme', onThemeEvent);
+  }, []);
+
   // Apply dark class to document root
   useEffect(() => {
     try {
       if (isDarkMode) {
         document.documentElement.classList.add('dark');
-        localStorage.setItem('msmebooks_theme', 'dark');
+        localStorage.setItem('msmebooks-theme', 'dark');
       } else {
         document.documentElement.classList.remove('dark');
-        localStorage.setItem('msmebooks_theme', 'light');
+        localStorage.setItem('msmebooks-theme', 'light');
       }
     } catch (e) {
       console.error(e);
@@ -194,11 +201,22 @@ export default function App() {
     });
   };
 
+  const isOwnedInternalRoute = (path: string) =>
+    path.startsWith('/use-cases') ||
+    path.startsWith('/customer-reviews') ||
+    path.startsWith('/platform');
+
   const navigateTo = (path: string) => {
-    setCurrentPath(path);
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', path);
+      if (isOwnedInternalRoute(path)) {
+        setCurrentPath(path);
+      } else {
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      setCurrentPath(path);
     }
   };
 
@@ -206,11 +224,8 @@ export default function App() {
     navigateTo(`/use-cases-success-stories/${slug}`);
   };
 
-  const handleOpenDemo = (industry?: string) => {
-    if (industry) {
-      setDemoIndustry(industry);
-    }
-    setDemoModalOpen(true);
+  const handleOpenDemo = (_industry?: string) => {
+    navigateTo('/get-started?screen=signup-personal');
   };
 
   const handleApplySearchFilter = () => {

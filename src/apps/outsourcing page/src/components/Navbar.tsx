@@ -62,6 +62,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenCalculator,
   onNavigateSection,
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const { language, setLanguage, t, availableLanguages } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

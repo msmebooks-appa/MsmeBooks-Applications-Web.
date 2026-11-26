@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { 
   Handshake, 
@@ -10,7 +10,9 @@ import {
   CreditCard, 
   GraduationCap, 
   Building2, 
-  ArrowRight
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 interface PartnerEcosystemSectionProps {
@@ -21,6 +23,23 @@ export const PartnerEcosystemSection: React.FC<PartnerEcosystemSectionProps> = (
   onOpenPartnerModal,
 }) => {
   const { t } = useLanguage();
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 4;
+
+  const totalSlides = Math.max(1, Math.ceil(t.partners_categories.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visiblePartners = t.partners_categories.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   const getPartnerIcon = (name: string) => {
     switch (name) {
@@ -59,9 +78,46 @@ export const PartnerEcosystemSection: React.FC<PartnerEcosystemSectionProps> = (
           </p>
         </div>
 
-        {/* 8 Partner Categories Grid */}
+        {/* Top-Right Slider Controls */}
+        {totalSlides > 1 && (
+          <div className="flex items-center justify-end gap-2 mb-6">
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Previous partner tracks slide"
+              className="p-2 rounded-xl bg-white/10 dark:bg-zinc-900 border border-white/20 dark:border-zinc-700 text-white hover:bg-white/20 dark:hover:bg-zinc-800 hover:border-lime-400 transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-1.5 px-1.5">
+              {Array.from({ length: totalSlides }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Partner tracks slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    safeSlideIndex === idx
+                      ? 'w-6 bg-lime-400'
+                      : 'w-2 bg-white/30 dark:bg-zinc-700 hover:bg-white/50'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next partner tracks slide"
+              className="p-2 rounded-xl bg-white/10 dark:bg-zinc-900 border border-white/20 dark:border-zinc-700 text-white hover:bg-white/20 dark:hover:bg-zinc-800 hover:border-lime-400 transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {/* 8 Partner Categories Slider (4 per slide) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
-          {t.partners_categories.map((cat) => (
+          {visiblePartners.map((cat) => (
             <div
               key={cat.id}
               className="bg-white/10 dark:bg-zinc-950 hover:bg-white/15 dark:hover:bg-zinc-900 border border-white/15 dark:border-zinc-800 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between backdrop-blur-sm group"

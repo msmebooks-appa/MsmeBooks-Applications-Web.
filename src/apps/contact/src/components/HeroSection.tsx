@@ -2,6 +2,7 @@ import React from 'react';
 import { Headset, CheckCircle2, ShieldCheck, ArrowRight, Sparkles, TrendingUp } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
+import heroTechTeamImg from '../assets/images/hero_african_tech_team_1792327888460.jpg';
 
 interface HeroSectionProps {
   onContactClick: () => void;
@@ -124,7 +125,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onDemo
               {/* High-fidelity photography container */}
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-white dark:border-slate-700 bg-slate-100 dark:bg-slate-800 aspect-4/3 group">
                 <img
-                  src="/src/assets/images/hero_african_tech_team_1792327888460.jpg"
+                  src={heroTechTeamImg}
                   alt="Diverse team of African customer success professionals collaborating in a modern technology office"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102"
                   referrerPolicy="no-referrer"

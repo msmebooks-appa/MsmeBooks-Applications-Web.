@@ -135,7 +135,8 @@ export const CommissionCalculator: React.FC<CommissionCalculatorProps> = ({ onAp
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Controls Column (7 cols) */}
-          <div className="lg:col-span-7 bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-md space-y-7">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-md space-y-7">
             {/* Top Selector: Currency & Calculation Period */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
               <div className="flex-1 min-w-[260px]">
@@ -350,6 +351,15 @@ export const CommissionCalculator: React.FC<CommissionCalculatorProps> = ({ onAp
                 </button>
               </div>
             </div>
+            </div>
+
+            {/* Mandatory Disclaimer (Left column to balance layout) */}
+            <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-[11px] text-slate-400 flex items-start gap-2.5 leading-relaxed">
+              <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <p>
+                <strong className="text-slate-300">Mandatory Program Notice:</strong> Illustrative earnings only. Actual commissions depend on eligible paid subscriptions, applicable program terms, refunds, taxes, payment adjustments, and continued customer eligibility. Earnings are not guaranteed.
+              </p>
+            </div>
           </div>
 
           {/* Results Analytics Card (5 cols) */}
@@ -443,7 +453,7 @@ export const CommissionCalculator: React.FC<CommissionCalculatorProps> = ({ onAp
                       formatMoney(calculations.annualizedCommission)
                     )
                   }
-                  className="w-full py-3.5 px-4 rounded-xl text-xs font-bold text-[#142D4E] bg-[#B9E51C] hover:bg-[#aadb14] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#B9E51C]/20"
+                  className="w-full py-3.5 px-4 rounded-xl text-xs font-bold text-[#142D4E] bg-[#B9E51C] hover:bg-[#aadb14] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#B9E51C]/20 cursor-pointer"
                 >
                   <span>Apply with this Estimate ({selectedTier.name})</span>
                   <ArrowRight className="w-4 h-4" />
@@ -467,14 +477,6 @@ export const CommissionCalculator: React.FC<CommissionCalculatorProps> = ({ onAp
                   </button>
                 </div>
               </div>
-            </div>
-
-            {/* Mandatory Disclaimer (Exact brief text) */}
-            <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-[11px] text-slate-400 flex items-start gap-2.5 leading-relaxed">
-              <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-              <p>
-                <strong className="text-slate-300">Mandatory Program Notice:</strong> Illustrative earnings only. Actual commissions depend on eligible paid subscriptions, applicable program terms, refunds, taxes, payment adjustments, and continued customer eligibility. Earnings are not guaranteed.
-              </p>
             </div>
           </div>
         </div>

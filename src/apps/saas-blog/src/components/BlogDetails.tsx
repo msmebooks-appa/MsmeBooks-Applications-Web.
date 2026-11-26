@@ -29,6 +29,7 @@ import {
   ArrowUp
 } from 'lucide-react';
 import { ArticleCard } from './ArticleCard';
+import { getAuthorInitials } from '../utils/authorUtils';
 
 interface BlogDetailsProps {
   article: Article;
@@ -457,11 +458,12 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({
         {/* Author Metadata Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-3">
-            <img
-              src={article.author.avatar}
-              alt={article.author.name}
-              className="w-12 h-12 rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-sm"
-            />
+            <div
+              aria-hidden="true"
+              className="w-12 h-12 rounded-full bg-blue-700 dark:bg-lime-400 text-white dark:text-slate-950 font-extrabold text-sm tracking-wider flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm shrink-0"
+            >
+              {getAuthorInitials(article.author.name)}
+            </div>
             <div>
               <div className="text-sm font-bold text-slate-900 dark:text-white">
                 {article.author.name}
@@ -700,17 +702,13 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <a
-                    href="https://www.msmebooks.org/register"
-                    target="_blank"
-                    rel="noreferrer"
+                    href="/get-started?screen=signup-personal"
                     className="px-6 py-3 rounded-xl bg-lime-400 hover:bg-lime-500 text-slate-950 font-bold text-sm shadow-md transition-all hover:scale-105"
                   >
                     Start Free
                   </a>
                   <a
-                    href="https://www.msmebooks.org"
-                    target="_blank"
-                    rel="noreferrer"
+                    href="/get-started?screen=select-company"
                     className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-colors flex items-center gap-1.5"
                   >
                     <span>Explore MsmeBooks</span>
@@ -1170,9 +1168,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({
                 No credit card required. Works offline in your store and syncs when connected.
               </p>
               <a
-                href="https://www.msmebooks.org/register"
-                target="_blank"
-                rel="noreferrer"
+                href="/get-started?screen=signup-personal"
                 className="block text-center w-full py-3 rounded-xl bg-lime-400 hover:bg-lime-500 text-slate-950 font-bold text-xs shadow transition-all hover:scale-105"
               >
                 {dict.nav.startFree}
@@ -1221,11 +1217,12 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({
       >
         <div className="rounded-3xl bg-slate-50 dark:bg-[#0B1E36] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm transition-colors">
           <div className="flex flex-col sm:flex-row items-start gap-5">
-            <img
-              src={article.author.avatar}
-              alt={article.author.name}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-white dark:border-slate-700 ring-2 ring-lime-400/50 shadow-sm shrink-0"
-            />
+            <div
+              aria-hidden="true"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-blue-700 dark:bg-lime-400 text-white dark:text-slate-950 font-extrabold text-base sm:text-lg tracking-wider flex items-center justify-center border-2 border-white dark:border-slate-700 ring-2 ring-lime-400/50 shadow-sm shrink-0"
+            >
+              {getAuthorInitials(article.author.name)}
+            </div>
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-lime-400">

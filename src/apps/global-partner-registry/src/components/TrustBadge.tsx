@@ -363,14 +363,14 @@ export const TrustBadge: React.FC<TrustBadgeProps> = ({
         data-testid-tier={`trust-badge-${level.toLowerCase()}`}
         data-tier={level}
         data-seniority={config.seniorityRank}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border transition-all ${config.bgLight} ${config.bgDark} ${config.borderLight} ${config.borderDark} ${config.textLight} ${config.textDark} ${config.glowClass} ${className}`}
+        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border max-w-full transition-all ${config.bgLight} ${config.bgDark} ${config.borderLight} ${config.borderDark} ${config.textLight} ${config.textDark} ${config.glowClass} ${className}`}
         title={`${config.badgeLabel} Trust Badge • ${config.seniorityTitle} (${config.seniorityRank})`}
       >
-        {renderTierIcon('w-3.5 h-3.5')}
-        <span className="font-extrabold whitespace-nowrap">{level} Partner</span>
+        {renderTierIcon('w-3 h-3')}
+        <span className="font-extrabold truncate">{level} Partner</span>
         {renderSeniorityStars()}
         {commissionRate !== undefined && (
-          <span className="text-[10px] opacity-75 font-mono">({commissionRate}%)</span>
+          <span className="text-[10px] opacity-75 font-mono shrink-0">({commissionRate}%)</span>
         )}
       </div>
     );
@@ -386,27 +386,27 @@ export const TrustBadge: React.FC<TrustBadgeProps> = ({
       data-seniority={config.seniorityRank}
       role="status"
       aria-label={`${config.badgeLabel} Trust Badge - ${config.seniorityRank}`}
-      className={`inline-flex flex-col items-end gap-0.5 px-3 py-1.5 rounded-xl border transition-all duration-200 hover:scale-[1.02] cursor-default ${config.bgLight} ${config.bgDark} ${config.borderLight} ${config.borderDark} ${config.glowClass} ${config.ringClass} ${className}`}
+      className={`inline-flex flex-col items-start sm:items-end gap-0.5 px-2.5 py-1.5 rounded-xl border max-w-full transition-all duration-200 cursor-default ${config.bgLight} ${config.bgDark} ${config.borderLight} ${config.borderDark} ${config.glowClass} ${config.ringClass} ${className}`}
       title={`${config.badgeLabel} Trust Badge • ${config.seniorityTitle}\n${config.seniorityRank}\n${config.description}`}
     >
       {/* Tier Label, Icon & Seniority Stars */}
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1.5 max-w-full">
         {renderTierIcon('w-3.5 h-3.5')}
-        <span className={`text-xs font-black tracking-tight ${config.textLight} ${config.textDark}`}>
+        <span className={`text-[11px] font-black tracking-tight truncate ${config.textLight} ${config.textDark}`}>
           {level} Trust Badge
         </span>
         {renderSeniorityStars()}
       </div>
 
       {/* Seniority Rank & Commission Rate */}
-      <div className="flex items-center gap-1.5 text-[10.5px]">
-        <span className={`font-bold ${config.accentText}`}>
+      <div className="flex items-center gap-1.5 text-[10px] max-w-full">
+        <span className={`font-bold truncate ${config.accentText}`}>
           {config.seniorityTitle}
         </span>
         {commissionRate !== undefined && (
           <>
             <span className="text-slate-400 dark:text-slate-600 text-[9px]">•</span>
-            <span className="text-[9.5px] font-mono px-1 py-0.2 rounded bg-slate-200/60 dark:bg-black/40 text-slate-700 dark:text-slate-300 font-bold">
+            <span className="text-[9.5px] font-mono px-1 py-0.2 rounded bg-slate-200/60 dark:bg-black/40 text-slate-700 dark:text-slate-300 font-bold shrink-0">
               {commissionRate}%
             </span>
           </>

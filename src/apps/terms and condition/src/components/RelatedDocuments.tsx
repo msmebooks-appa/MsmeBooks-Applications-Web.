@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { RELATED_LEGAL_DOCUMENTS } from '../data/termsContent';
 import { RelatedLegalDoc } from '../types/terms';
-import { FileText, ArrowUpRight, X, ExternalLink, ShieldCheck } from 'lucide-react';
+import { FileText, ArrowUpRight, X, ExternalLink, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 import { TranslationDictionary } from '../data/translations';
 
 interface RelatedDocumentsProps {
@@ -10,28 +10,83 @@ interface RelatedDocumentsProps {
 
 export const RelatedDocuments: React.FC<RelatedDocumentsProps> = ({ t }) => {
   const [selectedDoc, setSelectedDoc] = useState<RelatedLegalDoc | null>(null);
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 3;
+
+  const totalSlides = Math.max(1, Math.ceil(RELATED_LEGAL_DOCUMENTS.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleDocs = RELATED_LEGAL_DOCUMENTS.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   return (
     <section id="related-documents" className="pt-12 pb-16 bg-slate-50 dark:bg-[#06111C] border-t border-slate-200 dark:border-slate-800 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-8">
-          <div className="inline-flex items-center gap-2 mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#84CC16]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0B3558] dark:text-[#84CC16]">
-              {t.relatedDocs.frameworkTag}
-            </span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 mb-2">
+              <span className="w-2 h-2 rounded-full bg-[#84CC16]" />
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0B3558] dark:text-[#84CC16]">
+                {t.relatedDocs.frameworkTag}
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B3558] dark:text-white tracking-tight">
+              {t.relatedDocs.heading}
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              {t.relatedDocs.description}
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B3558] dark:text-white tracking-tight">
-            {t.relatedDocs.heading}
-          </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            {t.relatedDocs.description}
-          </p>
+
+          {totalSlides > 1 && (
+            <div className="flex items-center gap-2 ml-auto shrink-0">
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous legal documents slide"
+                className="p-2 rounded-xl bg-white dark:bg-[#0A1A2C] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#0B3558] transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-1.5 px-1.5">
+                {Array.from({ length: totalSlides }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Legal documents slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      safeSlideIndex === idx
+                        ? 'w-6 bg-[#0B3558] dark:bg-[#84CC16]'
+                        : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next legal documents slide"
+                className="p-2 rounded-xl bg-white dark:bg-[#0A1A2C] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#0B3558] transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Grid of Legal Documents */}
+        {/* Slider of Legal Documents (3 per slide) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {RELATED_LEGAL_DOCUMENTS.map((doc) => (
+          {visibleDocs.map((doc) => (
             <div
               key={doc.id}
               className="bg-white dark:bg-[#0A1A2C] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-2xs hover:border-[#0B3558]/40 dark:hover:border-[#84CC16]/60 hover:shadow-xs transition-all flex flex-col justify-between group"
@@ -80,7 +135,7 @@ export const RelatedDocuments: React.FC<RelatedDocumentsProps> = ({ t }) => {
 
       {/* Quick View Modal for Related Documents */}
       {selectedDoc && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-xs">
+        <div className="fixed inset-0 z-[9100] overflow-y-auto flex items-start justify-center pt-24 pb-8 px-4 bg-black/60 dark:bg-black/80 backdrop-blur-xs">
           <div className="bg-white dark:bg-[#0A1A2C] rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col transition-colors">
             <div className="p-5 bg-[#0B3558] dark:bg-[#06182B] text-white flex items-center justify-between border-b dark:border-slate-800">
               <div className="flex items-center gap-2">

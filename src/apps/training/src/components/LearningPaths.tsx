@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Award, 
   Clock, 
@@ -10,35 +10,53 @@ import {
 } from 'lucide-react';
 import { LEARNING_PATHS, COURSES } from '../data/mockData';
 import { LearningPath, Course } from '../types';
+import { SliderArrows, SliderDots } from './SliderControls';
 
 interface LearningPathsProps {
   onSelectPath: (path: LearningPath) => void;
   onSelectCourse: (course: Course) => void;
 }
 
+const PATHS_PER_SLIDE = 2;
+
 export const LearningPaths: React.FC<LearningPathsProps> = ({
   onSelectPath,
   onSelectCourse
 }) => {
+  const [page, setPage] = useState(0);
+  const pageCount = Math.ceil(LEARNING_PATHS.length / PATHS_PER_SLIDE);
+  const visiblePaths = LEARNING_PATHS.slice(page * PATHS_PER_SLIDE, page * PATHS_PER_SLIDE + PATHS_PER_SLIDE);
+
+  useEffect(() => {
+    if (pageCount <= 1) return;
+    const timer = setInterval(() => setPage((p) => (p + 1) % pageCount), 9000);
+    return () => clearInterval(timer);
+  }, [pageCount]);
+
   return (
     <section id="learning-paths" className="py-14 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F9C] dark:text-blue-400 mb-2 bg-blue-50 dark:bg-blue-950/60 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-800">
-            <Award className="w-3.5 h-3.5 text-[#72B01D]" />
-            Structured Career Pathways
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div className="max-w-3xl md:text-left text-center">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F9C] dark:text-blue-400 mb-2 bg-blue-50 dark:bg-blue-950/60 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-800">
+              <Award className="w-3.5 h-3.5 text-[#72B01D]" />
+              Structured Career Pathways
+            </div>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Industry-Recognized MsmeBooks Certifications
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+              Multi-course career tracks designed around genuine accounting, retail, and SME operational workflows. Earn verifiable credentials that boost your business credibility.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Industry-Recognized MsmeBooks Certifications
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
-            Multi-course career tracks designed around genuine accounting, retail, and SME operational workflows. Earn verifiable credentials that boost your business credibility.
-          </p>
+          <div className="self-center md:self-end">
+            <SliderArrows page={page} pageCount={pageCount} onChange={setPage} />
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {LEARNING_PATHS.map((path) => {
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          {visiblePaths.map((path) => {
             const pathCourses = COURSES.filter((c) => path.courses.includes(c.id));
 
             return (
@@ -140,6 +158,8 @@ export const LearningPaths: React.FC<LearningPathsProps> = ({
             );
           })}
         </div>
+
+        <SliderDots page={page} pageCount={pageCount} onChange={setPage} />
 
       </div>
     </section>

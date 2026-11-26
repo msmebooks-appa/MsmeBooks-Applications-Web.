@@ -637,38 +637,40 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({
       {/* 5. Customers & CRM */}
       <section className="py-20 lg:py-28 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             {/* Left Content */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
-                <Users className="w-3.5 h-3.5" />
-                <span>Customer Retention &amp; Ledgers</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 dark:text-white font-display tracking-tight leading-tight">
-                Build Stronger{' '}
-                <span className="text-[#0866FF] dark:text-blue-400">Customer Relationships.</span>
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                Know who your highest-value customers are, track outstanding credit limits, view purchase histories, and reward customer loyalty with automated points and WhatsApp birthday notes.
-              </p>
+            <div className="lg:col-span-6 space-y-6 flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
+                  <Users className="w-3.5 h-3.5" />
+                  <span>Customer Retention &amp; Ledgers</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 dark:text-white font-display tracking-tight leading-tight mt-4">
+                  Build Stronger{' '}
+                  <span className="text-[#0866FF] dark:text-blue-400">Customer Relationships.</span>
+                </h2>
+                <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mt-4">
+                  Know who your highest-value customers are, track outstanding credit limits, view purchase histories, and reward customer loyalty with automated points and WhatsApp birthday notes.
+                </p>
 
-              <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 pt-2">
-                {[
-                  'Customer Ledger Statements',
-                  'Credit Limits & Aging Debt Alerts',
-                  'Purchase History by Branch',
-                  'WhatsApp & SMS Broadcasts',
-                  'Loyalty Reward Points',
-                  'Customer Tier Discounting',
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0866FF] dark:text-[#B7F000] shrink-0" />
-                    <span>{item}</span>
-                  </div>
-                ))}
+                <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 pt-6">
+                  {[
+                    'Customer Ledger Statements',
+                    'Credit Limits & Aging Debt Alerts',
+                    'Purchase History by Branch',
+                    'WhatsApp & SMS Broadcasts',
+                    'Loyalty Reward Points',
+                    'Customer Tier Discounting',
+                  ].map((item, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#0866FF] dark:text-[#B7F000] shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div className="pt-3">
+              <div className="pt-6">
                 <button
                   onClick={onOpenStartFree}
                   className="px-6 py-3.5 rounded-xl bg-[#0866FF] hover:bg-[#0752D4] text-white font-bold text-sm shadow-md shadow-blue-500/25 inline-flex items-center gap-2 transition-all"
@@ -680,46 +682,85 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({
             </div>
 
             {/* Right Card: Customer Profile Preview */}
-            <div className="lg:col-span-6">
-              <div className="bg-white dark:bg-[#0E172A] rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-200/90 dark:border-slate-800 space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#0866FF] to-blue-400 text-white font-bold flex items-center justify-center text-lg">
-                      CA
+            <div className="lg:col-span-6 flex flex-col justify-between">
+              <div className="bg-white dark:bg-[#0E172A] rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-200/90 dark:border-slate-800 space-y-4 h-full flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#0866FF] to-blue-400 text-white font-bold flex items-center justify-center text-lg">
+                        CA
+                      </div>
+                      <div>
+                        <div className="font-bold text-slate-900 dark:text-white text-base">Chief Chidi Adeleke</div>
+                        <div className="text-xs text-slate-400 dark:text-slate-500">VIP Wholesale Buyer &bull; 4 Years with Us</div>
+                      </div>
                     </div>
+                    <span className="text-xs font-bold text-slate-900 bg-[#B7F000] px-3 py-1 rounded-full">
+                      Platinum Tier
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2.5 text-center mt-4">
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+                      <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500">Lifetime Purchases</div>
+                      <div className="text-sm font-black text-slate-900 dark:text-white mt-0.5">{currency.format(12400000)}</div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+                      <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500">Current Balance</div>
+                      <div className="text-sm font-black text-amber-600 dark:text-amber-400 mt-0.5">{currency.format(350000)}</div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+                      <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500">Loyalty Points</div>
+                      <div className="text-sm font-black text-[#0866FF] dark:text-[#B7F000] mt-0.5">2,850 pts</div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 p-3 rounded-xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 text-xs text-slate-700 dark:text-slate-300 flex items-center justify-between">
                     <div>
-                      <div className="font-bold text-slate-900 dark:text-white text-base">Chief Chidi Adeleke</div>
-                      <div className="text-xs text-slate-400 dark:text-slate-500">VIP Wholesale Buyer &bull; 4 Years with Us</div>
+                      <span className="font-bold text-[#0866FF] dark:text-blue-300">Credit Limit Status:</span>
+                      <span className="ml-1 text-slate-600 dark:text-slate-400">35% used of {currency.format(1000000)} allowance</span>
+                    </div>
+                    <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 rounded">
+                      Good Standing
+                    </span>
+                  </div>
+
+                  {/* Recent Transactions & Ledgers */}
+                  <div className="mt-4 space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                      <span>Recent Activity</span>
+                      <span>Real-Time Sync</span>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                      <div>
+                        <div className="font-semibold text-slate-800 dark:text-slate-200">Wholesale Grain Order #ORD-8821</div>
+                        <div className="text-[10px] text-slate-400">Paid via Direct Bank Transfer</div>
+                      </div>
+                      <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">+{currency.format(1250000)}</span>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                      <div>
+                        <div className="font-semibold text-slate-800 dark:text-slate-200">Invoice #INV-2026-904 Issued</div>
+                        <div className="text-[10px] text-slate-400">Net 14 Days Credit Term</div>
+                      </div>
+                      <span className="font-mono font-bold text-amber-600 dark:text-amber-400">{currency.format(350000)}</span>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-slate-900 bg-[#B7F000] px-3 py-1 rounded-full">
-                    Platinum Tier
-                  </span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2.5 text-center">
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                    <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500">Lifetime Purchases</div>
-                    <div className="text-sm font-black text-slate-900 dark:text-white mt-0.5">{currency.format(12400000)}</div>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                    <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500">Current Balance</div>
-                    <div className="text-sm font-black text-amber-600 dark:text-amber-400 mt-0.5">{currency.format(350000)}</div>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                    <div className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500">Loyalty Points</div>
-                    <div className="text-sm font-black text-[#0866FF] dark:text-[#B7F000] mt-0.5">2,850 pts</div>
-                  </div>
-                </div>
-
-                <div className="p-3 rounded-xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 text-xs text-slate-700 dark:text-slate-300 flex items-center justify-between">
-                  <div>
-                    <span className="font-bold text-[#0866FF] dark:text-blue-300">Credit Limit Status:</span>
-                    <span className="ml-1 text-slate-600 dark:text-slate-400">35% used of {currency.format(1000000)} allowance</span>
-                  </div>
-                  <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 rounded">
-                    Good Standing
-                  </span>
+                <div className="pt-4 flex items-center gap-2">
+                  <button 
+                    onClick={onOpenStartFree}
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center transition-colors shadow-sm"
+                  >
+                    Send WhatsApp Statement
+                  </button>
+                  <button 
+                    onClick={onOpenStartFree}
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-xs text-center transition-colors shadow-sm"
+                  >
+                    Record New Payment
+                  </button>
                 </div>
               </div>
             </div>
@@ -730,49 +771,78 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({
       {/* 6. Expenses */}
       <section className="py-20 lg:py-28 bg-[#F8FAFD] dark:bg-[#0B1120] overflow-hidden transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             {/* Left Mockup: Expense Approval & OCR */}
-            <div className="lg:col-span-6 order-2 lg:order-1">
-              <div className="bg-white dark:bg-[#0E172A] rounded-3xl p-6 shadow-xl border border-slate-200/90 dark:border-slate-800 space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-                  <div className="flex items-center gap-2">
-                    <Receipt className="w-5 h-5 text-[#0866FF] dark:text-blue-400" />
-                    <span className="text-sm font-bold text-slate-900 dark:text-white">Petty Cash &amp; Expense Claims</span>
+            <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col justify-between">
+              <div className="bg-white dark:bg-[#0E172A] rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-200/90 dark:border-slate-800 space-y-4 h-full flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <div className="flex items-center gap-2">
+                      <Receipt className="w-5 h-5 text-[#0866FF] dark:text-blue-400" />
+                      <span className="text-sm font-bold text-slate-900 dark:text-white">Petty Cash &amp; Expense Claims</span>
+                    </div>
+                    <span className="text-xs font-bold text-[#0866FF] dark:text-[#B7F000] bg-blue-50 dark:bg-blue-950/80 px-2.5 py-1 rounded-full">
+                      Approval Workflow
+                    </span>
                   </div>
-                  <span className="text-xs font-bold text-[#0866FF] dark:text-[#B7F000] bg-blue-50 dark:bg-blue-950/80 px-2.5 py-1 rounded-full">
-                    Approval Workflow
-                  </span>
+
+                  <div className="space-y-2.5 text-xs mt-4">
+                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                      <div>
+                        <div className="font-bold text-slate-900 dark:text-white">Generator Diesel Purchase (200L)</div>
+                        <div className="text-[10px] text-slate-400 dark:text-slate-500">Branch 2 &bull; Lekki Outlet &bull; Receipt Attached</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-slate-900 dark:text-white">{currency.format(185000)}</div>
+                        <span className="text-[9px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950 px-1.5 py-0.5 rounded">
+                          Approved by Manager
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                      <div>
+                        <div className="font-bold text-slate-900 dark:text-white">High-Speed Fiber Broadband</div>
+                        <div className="text-[10px] text-slate-400 dark:text-slate-500">Ikeja Main Office &bull; Monthly Telecoms &bull; Auto-Reconciled</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-slate-900 dark:text-white">{currency.format(65000)}</div>
+                        <span className="text-[9px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950 px-1.5 py-0.5 rounded">
+                          Approved by Manager
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                      <div>
+                        <div className="font-bold text-slate-900 dark:text-white">Air Freight Logistics &bull; DHL</div>
+                        <div className="text-[10px] text-slate-400 dark:text-slate-500">Head Office &bull; Supplier Restock</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-slate-900 dark:text-white">{currency.format(94000)}</div>
+                        <span className="text-[9px] font-bold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950 px-1.5 py-0.5 rounded">
+                          Pending Review
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <span>Monthly Branch Petty Cash Budget</span>
+                      <span>{currency.format(344000)} / {currency.format(500000)}</span>
+                    </div>
+                    <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                      <div className="h-full bg-[#0866FF] rounded-full" style={{ width: '68.8%' }} />
+                    </div>
+                    <div className="text-[10px] text-slate-400 flex justify-between">
+                      <span>68.8% utilized</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-bold">Within Budget Limits</span>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="space-y-2.5 text-xs">
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <div>
-                      <div className="font-bold text-slate-900 dark:text-white">Generator Diesel Purchase (200L)</div>
-                      <div className="text-[10px] text-slate-400 dark:text-slate-500">Branch 2 &bull; Lekki Outlet &bull; Receipt Attached</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-bold text-slate-900 dark:text-white">{currency.format(185000)}</div>
-                      <span className="text-[9px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950 px-1.5 py-0.5 rounded">
-                        Approved by Manager
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <div>
-                      <div className="font-bold text-slate-900 dark:text-white">Air Freight Logistics &bull; DHL</div>
-                      <div className="text-[10px] text-slate-400 dark:text-slate-500">Head Office &bull; Supplier Restock</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-bold text-slate-900 dark:text-white">{currency.format(94000)}</div>
-                      <span className="text-[9px] font-bold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950 px-1.5 py-0.5 rounded">
-                        Pending Review
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-3 rounded-xl bg-gradient-to-r from-blue-900 to-slate-900 text-white text-xs flex items-center justify-between">
+                <div className="mt-4 p-3 rounded-xl bg-gradient-to-r from-blue-900 to-slate-900 text-white text-xs flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-[#B7F000]" />
                     <span>Receipt OCR Auto-Scan</span>
@@ -783,35 +853,37 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({
             </div>
 
             {/* Right Content */}
-            <div className="lg:col-span-6 space-y-6 order-1 lg:order-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
-                <Receipt className="w-3.5 h-3.5" />
-                <span>Expense Tracking &amp; Cash Leak Prevention</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 dark:text-white font-display tracking-tight leading-tight">
-                Track Every Expense.{' '}
-                <span className="text-[#0866FF] dark:text-blue-400">Protect Every Naira.</span>
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                Cash leaks and unaccounted petty expenses bleed small businesses dry. MsmeBooks requires photo proof, categorized tags, and manager approvals for every outflow of company funds.
-              </p>
+            <div className="lg:col-span-6 space-y-6 order-1 lg:order-2 flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
+                  <Receipt className="w-3.5 h-3.5" />
+                  <span>Expense Tracking &amp; Cash Leak Prevention</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 dark:text-white font-display tracking-tight leading-tight mt-4">
+                  Track Every Expense.{' '}
+                  <span className="text-[#0866FF] dark:text-blue-400">Protect Every Naira.</span>
+                </h2>
+                <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mt-4">
+                  Cash leaks and unaccounted petty expenses bleed small businesses dry. MsmeBooks requires photo proof, categorized tags, and manager approvals for every outflow of company funds.
+                </p>
 
-              <div className="space-y-3 text-sm text-slate-700 dark:text-slate-200">
-                <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-[#0866FF] dark:text-[#B7F000] shrink-0" />
-                  <span><strong>Mobile Receipt Capture:</strong> Staff snap receipts with their phone; AI extracts the amount, vendor, and VAT.</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-[#0866FF] dark:text-[#B7F000] shrink-0" />
-                  <span><strong>Multi-Level Approvals:</strong> Set spending limits where expenses above a threshold require founder sign-off.</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-[#0866FF] dark:text-[#B7F000] shrink-0" />
-                  <span><strong>Statutory Tax Deductions:</strong> Automatically isolate deductible business expenses for tax savings.</span>
+                <div className="space-y-3 text-sm text-slate-700 dark:text-slate-200 mt-6">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-[#0866FF] dark:text-[#B7F000] shrink-0" />
+                    <span><strong>Mobile Receipt Capture:</strong> Staff snap receipts with their phone; AI extracts the amount, vendor, and VAT.</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-[#0866FF] dark:text-[#B7F000] shrink-0" />
+                    <span><strong>Multi-Level Approvals:</strong> Set spending limits where expenses above a threshold require founder sign-off.</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-[#0866FF] dark:text-[#B7F000] shrink-0" />
+                    <span><strong>Statutory Tax Deductions:</strong> Automatically isolate deductible business expenses for tax savings.</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="pt-3">
+              <div className="pt-6">
                 <button
                   onClick={onOpenStartFree}
                   className="px-6 py-3.5 rounded-xl bg-[#0866FF] hover:bg-[#0752D4] text-white font-bold text-sm shadow-md shadow-blue-500/25 inline-flex items-center gap-2 transition-all"

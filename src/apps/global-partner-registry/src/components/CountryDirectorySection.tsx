@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Globe2, ArrowRight, Search, X } from 'lucide-react';
+import { Globe2, ArrowRight, Search, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { COUNTRIES_LIST } from '../data/partnersData';
 
 interface CountryDirectorySectionProps {
@@ -12,7 +12,8 @@ export const CountryDirectorySection: React.FC<CountryDirectorySectionProps> = (
   const [activeTab, setActiveTab] = useState<'all' | 'africa' | 'global'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSubRegion, setSelectedSubRegion] = useState<string>('all');
-  const [showAll, setShowAll] = useState(false);
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 8;
 
   // Subregions available for filtering
   const availableSubRegions = useMemo(() => {
@@ -53,13 +54,20 @@ export const CountryDirectorySection: React.FC<CountryDirectorySectionProps> = (
     });
   }, [activeTab, selectedSubRegion, searchQuery]);
 
-  // Initial display limit if not searching
-  const displayedCountries = useMemo(() => {
-    if (showAll || searchQuery.trim() || selectedSubRegion !== 'all') {
-      return filteredCountries;
-    }
-    return filteredCountries.slice(0, 24);
-  }, [filteredCountries, showAll, searchQuery, selectedSubRegion]);
+  const totalSlides = Math.max(1, Math.ceil(filteredCountries.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const displayedCountries = filteredCountries.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   return (
     <section id="countries" className="py-20 bg-slate-50 dark:bg-[#07162b] text-slate-900 dark:text-white relative border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
@@ -83,11 +91,13 @@ export const CountryDirectorySection: React.FC<CountryDirectorySectionProps> = (
           {/* Region Tabs */}
           <div className="flex items-center gap-1.5 p-1 bg-slate-200/80 dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-700 self-start md:self-auto transition-colors shrink-0">
             <button
+              type="button"
               onClick={() => {
                 setActiveTab('all');
                 setSelectedSubRegion('all');
+                setSlideIndex(0);
               }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'all'
                   ? 'bg-lime-500 text-slate-950 shadow'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -96,11 +106,13 @@ export const CountryDirectorySection: React.FC<CountryDirectorySectionProps> = (
               All Regions ({COUNTRIES_LIST.length})
             </button>
             <button
+              type="button"
               onClick={() => {
                 setActiveTab('africa');
                 setSelectedSubRegion('all');
+                setSlideIndex(0);
               }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'africa'
                   ? 'bg-lime-500 text-slate-950 shadow'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -109,11 +121,13 @@ export const CountryDirectorySection: React.FC<CountryDirectorySectionProps> = (
               Africa (All 54 Nations)
             </button>
             <button
+              type="button"
               onClick={() => {
                 setActiveTab('global');
                 setSelectedSubRegion('all');
+                setSlideIndex(0);
               }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'global'
                   ? 'bg-lime-500 text-slate-950 shadow'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -125,20 +139,27 @@ export const CountryDirectorySection: React.FC<CountryDirectorySectionProps> = (
         </div>
 
         {/* Search & Subregion Pills Bar */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-8 bg-white dark:bg-slate-900/80 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6 bg-white dark:bg-slate-900/80 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
           {/* Quick Search */}
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setSlideIndex(0);
+              }}
               placeholder="Search any country, region or city (e.g. Lagos, Kenya, London, Dubai)..."
               className="w-full pl-9 pr-9 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lime-500 dark:focus:ring-lime-400"
             />
             {searchQuery && (
               <button
-                onClick={() => setSearchQuery('')}
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSlideIndex(0);
+                }}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white"
               >
                 <X className="w-3.5 h-3.5" />
@@ -149,8 +170,12 @@ export const CountryDirectorySection: React.FC<CountryDirectorySectionProps> = (
           {/* SubRegion Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
             <button
-              onClick={() => setSelectedSubRegion('all')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+              type="button"
+              onClick={() => {
+                setSelectedSubRegion('all');
+                setSlideIndex(0);
+              }}
+              className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                 selectedSubRegion === 'all'
                   ? 'bg-lime-500/20 text-lime-800 dark:text-lime-300 border border-lime-500/40'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -161,8 +186,12 @@ export const CountryDirectorySection: React.FC<CountryDirectorySectionProps> = (
             {availableSubRegions.map((sub) => (
               <button
                 key={sub}
-                onClick={() => setSelectedSubRegion(sub)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+                type="button"
+                onClick={() => {
+                  setSelectedSubRegion(sub);
+                  setSlideIndex(0);
+                }}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   selectedSubRegion === sub
                     ? 'bg-lime-500/20 text-lime-800 dark:text-lime-300 border border-lime-500/40'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -173,6 +202,43 @@ export const CountryDirectorySection: React.FC<CountryDirectorySectionProps> = (
             ))}
           </div>
         </div>
+
+        {/* Top-Right Slider Controls */}
+        {totalSlides > 1 && (
+          <div className="flex items-center justify-end gap-2 mb-6">
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Previous countries slide"
+              className="p-2 rounded-xl bg-white dark:bg-[#0c223e] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-1.5 px-1.5 flex-wrap max-w-xs justify-center">
+              {Array.from({ length: totalSlides }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Countries slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    safeSlideIndex === idx
+                      ? 'w-6 bg-lime-500'
+                      : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next countries slide"
+              className="p-2 rounded-xl bg-white dark:bg-[#0c223e] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
 
         {/* Empty Search State */}
         {filteredCountries.length === 0 ? (
@@ -235,19 +301,6 @@ export const CountryDirectorySection: React.FC<CountryDirectorySectionProps> = (
                 </div>
               ))}
             </div>
-
-            {/* Show All Toggle if > 24 countries */}
-            {!showAll && !searchQuery.trim() && selectedSubRegion === 'all' && filteredCountries.length > 24 && (
-              <div className="text-center mt-10">
-                <button
-                  onClick={() => setShowAll(true)}
-                  className="px-6 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-xs sm:text-sm border border-slate-700 shadow-md transition-all inline-flex items-center gap-2"
-                >
-                  <Globe2 className="w-4 h-4 text-lime-400" />
-                  <span>Show All {filteredCountries.length} Countries</span>
-                </button>
-              </div>
-            )}
           </>
         )}
 

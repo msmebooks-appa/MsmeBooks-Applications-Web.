@@ -19,11 +19,14 @@ import {
   TrendingUp,
   CreditCard,
   RefreshCw,
-  DollarSign
+  DollarSign,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { matchesStoryQuery } from '../utils/storySearch';
+import ctaTeamImage from '../../../contact/src/assets/images/hero_african_tech_team_1792327888460.jpg';
 
 interface SuccessStoriesLandingProps {
   stories: SuccessStory[];
@@ -48,7 +51,8 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
   const [internalSearchQuery, setInternalSearchQuery] = useState<string>('');
   const [selectedRegion, setSelectedRegion] = useState<string>('all');
   const [selectedSize, setSelectedSize] = useState<string>('all');
-  const [visibleCount, setVisibleCount] = useState<number>(9);
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 3;
 
   const activeSearchQuery =
     controlledSearchQuery !== undefined ? controlledSearchQuery : internalSearchQuery;
@@ -59,7 +63,7 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
     } else {
       setInternalSearchQuery(query);
     }
-    setVisibleCount(9);
+    setSlideIndex(0);
   };
 
   // Marquee featured story (first featured or first story)
@@ -104,7 +108,20 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
     });
   }, [stories, selectedCategory, activeSearchQuery, selectedRegion, selectedSize]);
 
-  const displayedStories = filteredStories.slice(0, visibleCount);
+  const totalSlides = Math.max(1, Math.ceil(filteredStories.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const displayedStories = filteredStories.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#07131F] text-slate-900 dark:text-slate-100 pb-20 transition-colors duration-200">
@@ -335,7 +352,7 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
                     key={cat.id}
                     onClick={() => {
                       setSelectedCategory(cat.key);
-                      setVisibleCount(9);
+                      setSlideIndex(0);
                     }}
                     className={`px-4 py-2 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       isActive
@@ -378,7 +395,10 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
               <div className="w-full md:w-56 shrink-0">
                 <select
                   value={selectedRegion}
-                  onChange={(e) => setSelectedRegion(e.target.value)}
+                  onChange={(e) => {
+                    setSelectedRegion(e.target.value);
+                    setSlideIndex(0);
+                  }}
                   className="w-full px-3 py-2.5 text-xs bg-slate-50 dark:bg-[#081726] border border-slate-200 dark:border-[#17334D] rounded-xl text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:ring-2 focus:ring-[#0A3D62]"
                 >
                   <option value="all">All Operating Regions</option>
@@ -394,7 +414,10 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
               <div className="w-full md:w-52 shrink-0">
                 <select
                   value={selectedSize}
-                  onChange={(e) => setSelectedSize(e.target.value)}
+                  onChange={(e) => {
+                    setSelectedSize(e.target.value);
+                    setSlideIndex(0);
+                  }}
                   className="w-full px-3 py-2.5 text-xs bg-slate-50 dark:bg-[#081726] border border-slate-200 dark:border-[#17334D] rounded-xl text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:ring-2 focus:ring-[#0A3D62]"
                 >
                   <option value="all">All Business Sizes</option>
@@ -448,25 +471,65 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
           </div>
         </div>
 
-        {/* 3. Success Stories Card Grid (Section 6) */}
+        {/* 3. Success Stories Card Slider (3 per slide, top pagination controls only) */}
         <div className="mt-8">
           {displayedStories.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-              {displayedStories.map((story, idx) => (
-                <motion.div
-                  key={story.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.22, delay: Math.min(idx * 0.04, 0.25), ease: 'easeOut' }}
-                  className="h-full flex flex-col"
-                >
-                  <StoryCard
-                    story={story}
-                    onSelectStory={onSelectStory}
-                  />
-                </motion.div>
-              ))}
-            </div>
+            <>
+              {totalSlides > 1 && (
+                <div className="flex items-center justify-end mb-5 px-1">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handlePrevSlide}
+                      aria-label="Previous stories slide"
+                      className="p-2 rounded-xl bg-white dark:bg-[#0C1E30] border border-slate-200 dark:border-[#1A3852] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#122A3F] hover:border-[#0A3D62] transition-all shadow-xs cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <div className="flex items-center gap-1.5 px-1.5">
+                      {Array.from({ length: totalSlides }).map((_, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setSlideIndex(idx)}
+                          aria-label={`Stories slide ${idx + 1}`}
+                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                            safeSlideIndex === idx
+                              ? 'w-6 bg-[#0A3D62] dark:bg-[#7CB518]'
+                              : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleNextSlide}
+                      aria-label="Next stories slide"
+                      className="p-2 rounded-xl bg-white dark:bg-[#0C1E30] border border-slate-200 dark:border-[#1A3852] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#122A3F] hover:border-[#0A3D62] transition-all shadow-xs cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+                {displayedStories.map((story, idx) => (
+                  <motion.div
+                    key={story.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.22, delay: Math.min(idx * 0.04, 0.25), ease: 'easeOut' }}
+                    className="h-full flex flex-col"
+                  >
+                    <StoryCard
+                      story={story}
+                      onSelectStory={onSelectStory}
+                    />
+                  </motion.div>
+                ))}
+              </div>
+            </>
           ) : (
             /* Clear Empty State */
             <div className="py-16 text-center bg-white dark:bg-[#0C1E30] rounded-2xl border border-slate-200 dark:border-[#1A3852] p-8 space-y-4">
@@ -483,22 +546,11 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
                   handleSearchChange('');
                   setSelectedRegion('all');
                   setSelectedSize('all');
+                  setSlideIndex(0);
                 }}
                 className="px-4 py-2 bg-[#0A3D62] text-white text-xs font-semibold rounded-lg cursor-pointer"
               >
                 {t.hero.resetFilters}
-              </button>
-            </div>
-          )}
-
-          {/* Load More Button */}
-          {filteredStories.length > visibleCount && (
-            <div className="mt-12 text-center">
-              <button
-                onClick={() => setVisibleCount((prev) => prev + 6)}
-                className="px-8 py-3 bg-white dark:bg-[#0C1E30] hover:bg-slate-50 dark:hover:bg-[#122A3F] text-[#0A3D62] dark:text-sky-300 font-bold text-xs sm:text-sm border border-slate-300 dark:border-[#1A3852] rounded-lg shadow-xs hover:shadow transition-all cursor-pointer"
-              >
-                Load More Stories ({filteredStories.length - visibleCount} remaining)
               </button>
             </div>
           )}
@@ -525,20 +577,16 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
           </button>
         </div>
 
-        {/* 5. Conversion CTA Banner (Section 7-M) */}
-        <div className="mt-16 bg-[#0A3D62] dark:bg-[#0A2942] text-white rounded-2xl p-8 sm:p-12 relative overflow-hidden shadow-xl">
-          <div className="absolute right-0 bottom-0 opacity-10 pointer-events-none translate-x-10 translate-y-10">
-            <BookOpen className="w-80 h-80" />
-          </div>
-
-          <div className="max-w-2xl space-y-4 relative z-10">
+        {/* 5. Conversion CTA Banner with Right-Side Photography */}
+        <div className="mt-16 bg-[#0A3D62] dark:bg-[#0A2942] text-white rounded-2xl relative overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center space-y-4 relative z-10">
             <span className="text-xs font-bold text-[#90CF24] uppercase tracking-wider block">
               Take the Next Step
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Ready to Build a More Connected Business?
             </h2>
-            <p className="text-sm text-slate-200 leading-relaxed">
+            <p className="text-sm text-slate-200 leading-relaxed max-w-xl">
               Discover how MsmeBooks can help your business connect accounting, sales, inventory and daily operations from one intelligent, accessible platform.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-3">
@@ -555,13 +603,23 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
                 Sign Up for Free
               </button>
               <button
-                onClick={() => onNavigate('/use-cases')}
+                onClick={() => onNavigate('/contact-us')}
                 className="px-4 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition-colors cursor-pointer flex items-center gap-1"
               >
                 <span>Talk to Our Team</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
+          </div>
+
+          <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[340px] bg-slate-900 overflow-hidden">
+            <img
+              src={ctaTeamImage}
+              alt="African business leaders collaborating with MsmeBooks platform"
+              className="w-full h-full object-cover object-center"
+              referrerPolicy="no-referrer"
+            />
+            <div className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0A3D62] dark:from-[#0A2942] to-transparent pointer-events-none" />
           </div>
         </div>
       </section>

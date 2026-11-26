@@ -279,7 +279,7 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({
       id={`partner-card-${partner.id}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative bg-white dark:bg-[#0b1f3b] border rounded-2xl p-5 sm:p-6 pt-7 sm:pt-7 shadow-md dark:shadow-xl transition-all flex flex-col justify-between group ${
+      className={`relative bg-white dark:bg-[#0b1f3b] border rounded-2xl p-5 sm:p-6 shadow-md dark:shadow-xl transition-all flex flex-col justify-between group min-w-0 ${
         isComparing
           ? 'border-lime-500 dark:border-lime-400 ring-2 ring-lime-500/50 shadow-lg shadow-lime-500/10'
           : 'border-slate-200 dark:border-slate-700/80 hover:border-lime-500/60 dark:hover:border-lime-500/60 hover:shadow-xl dark:hover:shadow-2xl dark:hover:shadow-lime-500/5'
@@ -350,215 +350,100 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({
           />
         </div>
       )}
-      {/* Floating Quick Connect Actions ('Direct WhatsApp Consult' & 'Ask a Question') */}
-      <div className="absolute -top-3.5 right-3 sm:right-5 z-10 flex items-center gap-1.5">
-        <a
-          href={whatsappConsultUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          id={`btn-direct-whatsapp-consult-${partner.id}`}
-          data-testid={`btn-whatsapp-consult-${partner.id}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            recordPartnerInteraction(partner, 'contact');
-          }}
-          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-[#25D366] to-emerald-600 hover:from-[#22c55e] hover:to-emerald-500 text-white text-[11px] font-extrabold shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all border-2 border-white dark:border-[#0b1f3b] whitespace-nowrap cursor-pointer group/wa"
-          title={`Direct WhatsApp Consult with ${partner.name} (${partner.phone})`}
-          aria-label={`Direct WhatsApp Consult with ${partner.name}`}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            className="w-3.5 h-3.5 shrink-0 group-hover/wa:scale-110 transition-transform"
-            aria-hidden="true"
-          >
-            <path d="M12.031 2C6.508 2 2.031 6.477 2.031 12c0 1.894.525 3.666 1.438 5.18L2 22l4.947-1.434A9.946 9.946 0 0012.031 22c5.523 0 10-4.477 10-10s-4.477-10-10-10zm5.822 14.132c-.246.693-1.425 1.326-1.958 1.404-.49.072-1.127.102-1.821-.118-.425-.135-.969-.317-1.662-.616-2.909-1.256-4.808-4.185-4.953-4.379-.145-.194-1.182-1.572-1.182-2.999 0-1.427.748-2.129 1.013-2.419.265-.29.579-.363.772-.363.193 0 .386.002.555.01.178.009.417-.068.652.497.246.591.836 2.04.909 2.185.072.145.121.314.024.508-.097.194-.145.314-.29.484-.145.169-.304.378-.435.508-.145.145-.296.303-.127.593.169.29.752 1.241 1.615 2.01 1.11.989 2.046 1.296 2.336 1.441.29.145.459.121.628-.072.169-.194.724-.846.917-1.136.193-.29.386-.242.652-.145.265.097 1.69.797 1.98.942.29.145.483.218.555.339.073.121.073.699-.173 1.392z" />
-          </svg>
-          <span>Direct WhatsApp Consult</span>
-        </a>
-
-        {onAskQuestion && (
-          <button
-            type="button"
-            id={`btn-ask-question-floating-${partner.id}`}
-            data-testid={`btn-ask-question-${partner.id}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              onAskQuestion(partner);
-            }}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-lime-500 to-emerald-500 hover:from-lime-400 hover:to-emerald-400 text-slate-950 text-[11px] font-black shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all border-2 border-white dark:border-[#0b1f3b] whitespace-nowrap cursor-pointer group/ask"
-            title={`Quick Inquiry: Ask ${partner.name} a question`}
-            aria-label={`Ask a Question to ${partner.name}`}
-          >
-            <MessageCircleQuestion className="w-3.5 h-3.5 fill-slate-950 group-hover/ask:scale-110 transition-transform" />
-            <span>Ask a Question</span>
-            <span className="flex h-1.5 w-1.5 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-950 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-slate-950"></span>
-            </span>
-          </button>
-        )}
-      </div>
-
-      {/* Card Top: Partner Identity & Badges */}
-      <div>
-        <div className="flex items-start justify-between gap-3 mb-4">
-          <div className="flex items-start gap-3">
-            <div className="relative shrink-0">
-              <img
-                src={partner.logo}
-                alt={partner.name}
-                className="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-slate-700 group-hover:border-lime-500 dark:group-hover:border-lime-400 transition-all shrink-0"
-                loading="lazy"
-              />
-              {/* Real-time Availability Status Dot (Green / Amber) */}
-              <span
-                data-testid={`availability-dot-${partner.id}`}
-                className="absolute -top-1 -left-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white dark:bg-slate-900 shadow-xs ring-1 ring-slate-200 dark:ring-slate-700"
-                title={`Live availability: ${isAccepting ? 'Accepting New Clients' : 'Currently Booked'}`}
+      {/* Aligned Top Bar: Direct WhatsApp Consult, Ask a Question & Quick Controls */}
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100 dark:border-slate-800/80">
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+            <a
+              href={whatsappConsultUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              id={`btn-direct-whatsapp-consult-${partner.id}`}
+              data-testid={`btn-whatsapp-consult-${partner.id}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                recordPartnerInteraction(partner, 'contact');
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#25D366] to-emerald-600 hover:from-[#22c55e] hover:to-emerald-500 text-white text-[11px] font-extrabold shadow-xs transition-all whitespace-nowrap cursor-pointer group/wa"
+              title={`Direct WhatsApp Consult with ${partner.name} (${partner.phone})`}
+              aria-label={`Direct WhatsApp Consult with ${partner.name}`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="w-3.5 h-3.5 shrink-0 group-hover/wa:scale-110 transition-transform"
+                aria-hidden="true"
               >
-                {isAccepting ? (
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                  </span>
-                ) : (
-                  <span className="h-2 w-2 rounded-full bg-amber-500"></span>
-                )}
-              </span>
-              <TrustBadge
-                level={partner.level}
-                partnerId={partner.id}
-                variant="seal"
-                className="absolute -bottom-1 -right-1"
-              />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-lime-600 dark:group-hover:text-lime-400 transition-colors">
-                  {partner.name}
-                </h3>
-              </div>
+                <path d="M12.031 2C6.508 2 2.031 6.477 2.031 12c0 1.894.525 3.666 1.438 5.18L2 22l4.947-1.434A9.946 9.946 0 0012.031 22c5.523 0 10-4.477 10-10s-4.477-10-10-10zm5.822 14.132c-.246.693-1.425 1.326-1.958 1.404-.49.072-1.127.102-1.821-.118-.425-.135-.969-.317-1.662-.616-2.909-1.256-4.808-4.185-4.953-4.379-.145-.194-1.182-1.572-1.182-2.999 0-1.427.748-2.129 1.013-2.419.265-.29.579-.363.772-.363.193 0 .386.002.555.01.178.009.417-.068.652.497.246.591.836 2.04.909 2.185.072.145.121.314.024.508-.097.194-.145.314-.29.484-.145.169-.304.378-.435.508-.145.145-.296.303-.127.593.169.29.752 1.241 1.615 2.01 1.11.989 2.046 1.296 2.336 1.441.29.145.459.121.628-.072.169-.194.724-.846.917-1.136.193-.29.386-.242.652-.145.265.097 1.69.797 1.98.942.29.145.483.218.555.339.073.121.073.699-.173 1.392z" />
+              </svg>
+              <span>Direct WhatsApp Consult</span>
+            </a>
 
-              {/* Verification, Trust Badges, Real-time Availability, Top-Rated & Fastest Responder */}
-              <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                <TrustBadge
-                  level={partner.level}
-                  partnerId={partner.id}
-                  variant="pill"
-                />
-                {/* Dynamic Trust Score Badge (Years in business, certifications & client satisfaction) */}
-                <TrustBadge
-                  level={partner.level}
-                  partner={partner}
-                  partnerId={partner.id}
-                  variant="score"
-                />
-                {renderAvailabilityIndicator()}
-
-                {/* Visual Award Badges with Subtle Hover-State Animations (Gentle Pulse & Lift) */}
-                {isTopRated && (
-                  <AwardBadge
-                    type="top-rated"
-                    label="Top Rated 2024"
-                    metricSnippet={`${partner.rating.toFixed(2)} ★`}
-                    reason={`Top Rated 2024: Awarded for outstanding ${partner.rating.toFixed(2)} client satisfaction score across ${partner.reviewCount} verified client reviews.`}
-                    id={`partner-top-rated-badge-${partner.id}`}
-                    testId="top-rated-badge"
-                  />
-                )}
-
-                {isFastest ? (
-                  <AwardBadge
-                    type="fastest-responder"
-                    label="Fastest Responder"
-                    metricSnippet={partner.responseTime}
-                    reason={`Fastest Responder: Guaranteed priority response SLA (${partner.responseTime}) for consultations and enterprise support.`}
-                    id={`partner-fastest-responder-badge-${partner.id}`}
-                    testId="fastest-responder-badge"
-                  />
-                ) : isFast ? (
-                  <AwardBadge
-                    type="fastest-responder"
-                    label={`Responds ${partner.responseTime}`}
-                    reason={`Fast Response: Consistently quick client reply SLA within ${partner.responseTime}.`}
-                    id={`partner-fast-response-badge-${partner.id}`}
-                    testId="fast-response-badge"
-                  />
-                ) : null}
-
-                {isMostCertified && (
-                  <AwardBadge
-                    type="most-certified"
-                    label="Most Certified"
-                    metricSnippet={`${partner.certificationAuthorities?.length || 3} Bodies`}
-                    reason={`Most Certified: Holds ${partner.certificationAuthorities?.length || 3}+ audited institutional accreditations (${partner.certificationAuthorities?.map(a => a.acronym).slice(0, 2).join(' & ') || 'MPAB & Statutory Bodies'}).`}
-                    id={`partner-most-certified-badge-${partner.id}`}
-                    testId="most-certified-badge"
-                  />
-                )}
-
-                {!isFastest && !isTopRated && isVeteran && (
-                  <AwardBadge
-                    type="veteran"
-                    label={`${partner.yearsExperience}+ Yrs Veteran`}
-                    metricSnippet={`${partner.businessesSupported}+ SMEs`}
-                    reason={`Veteran Advisor: Over ${partner.yearsExperience} years in professional practice with ${partner.businessesSupported}+ verified implementations.`}
-                    id={`partner-veteran-badge-${partner.id}`}
-                    testId="veteran-badge"
-                  />
-                )}
-              </div>
-            </div>
+            {onAskQuestion && (
+              <button
+                type="button"
+                id={`btn-ask-question-floating-${partner.id}`}
+                data-testid={`btn-ask-question-${partner.id}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onAskQuestion(partner);
+                }}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-lime-500 to-emerald-500 hover:from-lime-400 hover:to-emerald-400 text-slate-950 text-[11px] font-black shadow-xs transition-all whitespace-nowrap cursor-pointer group/ask"
+                title={`Quick Inquiry: Ask ${partner.name} a question`}
+                aria-label={`Ask a Question to ${partner.name}`}
+              >
+                <MessageCircleQuestion className="w-3.5 h-3.5 fill-slate-950 group-hover/ask:scale-110 transition-transform" />
+                <span>Ask a Question</span>
+                <span className="flex h-1.5 w-1.5 relative">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-950 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-slate-950"></span>
+                </span>
+              </button>
+            )}
           </div>
 
-          {/* Partner Level Pill, Save to Favorites Heart & Compare Action */}
-          <div className="flex flex-col items-end gap-2 shrink-0">
-            <div className="flex items-center gap-1.5">
-              {onToggleFavorite && (
-                <button
-                  type="button"
-                  id={`btn-favorite-${partner.id}`}
-                  data-testid={`btn-favorite-${partner.id}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onToggleFavorite(partner);
-                  }}
-                  aria-pressed={isFavorite}
-                  aria-label={isFavorite ? `Remove ${partner.name} from favorites` : `Save ${partner.name} to favorites`}
-                  title={isFavorite ? 'Saved to Favorites (click to remove)' : 'Save to Favorites'}
-                  className={`p-1.5 rounded-lg border transition-all shadow-2xs cursor-pointer group/fav ${
-                    isFavorite
-                      ? 'bg-rose-50 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 border-rose-300 dark:border-rose-500/50 ring-1 ring-rose-400/30'
-                      : 'bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-950/40 text-slate-500 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 border-slate-200 dark:border-slate-700 hover:border-rose-300 dark:hover:border-rose-500/40'
+          <div className="flex items-center gap-1.5 ml-auto shrink-0">
+            {onToggleFavorite && (
+              <button
+                type="button"
+                id={`btn-favorite-${partner.id}`}
+                data-testid={`btn-favorite-${partner.id}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleFavorite(partner);
+                }}
+                aria-pressed={isFavorite}
+                aria-label={isFavorite ? `Remove ${partner.name} from favorites` : `Save ${partner.name} to favorites`}
+                title={isFavorite ? 'Saved to Favorites (click to remove)' : 'Save to Favorites'}
+                className={`p-1.5 rounded-lg border transition-all shadow-2xs cursor-pointer group/fav ${
+                  isFavorite
+                    ? 'bg-rose-50 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 border-rose-300 dark:border-rose-500/50 ring-1 ring-rose-400/30'
+                    : 'bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-950/40 text-slate-500 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 border-slate-200 dark:border-slate-700 hover:border-rose-300 dark:hover:border-rose-500/40'
+                }`}
+              >
+                <Heart
+                  className={`w-3.5 h-3.5 transition-transform duration-200 group-hover/fav:scale-110 ${
+                    isFavorite ? 'fill-rose-500 text-rose-500 scale-110' : ''
                   }`}
-                >
-                  <Heart
-                    className={`w-3.5 h-3.5 transition-transform duration-200 group-hover/fav:scale-110 ${
-                      isFavorite ? 'fill-rose-500 text-rose-500 scale-110' : ''
-                    }`}
-                  />
-                </button>
-              )}
-              {onOpenQrBadge && (
-                <button
-                  type="button"
-                  id={`btn-qr-badge-top-${partner.id}`}
-                  data-testid={`btn-qr-badge-${partner.id}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOpenQrBadge(partner);
-                  }}
-                  className="p-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-lime-600 dark:hover:text-lime-400 border border-slate-200 dark:border-slate-700 transition-colors shadow-2xs"
-                  title="View Partner Scannable QR Badge / Digital Business Card"
-                  aria-label="View Partner QR Badge"
-                >
-                  <QrCode className="w-3.5 h-3.5" />
-                </button>
-              )}
-              {getLevelBadge(partner.level)}
-            </div>
-
+                />
+              </button>
+            )}
+            {onOpenQrBadge && (
+              <button
+                type="button"
+                id={`btn-qr-badge-top-${partner.id}`}
+                data-testid={`btn-qr-badge-${partner.id}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenQrBadge(partner);
+                }}
+                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-lime-600 dark:hover:text-lime-400 border border-slate-200 dark:border-slate-700 transition-colors shadow-2xs cursor-pointer"
+                title="View Partner Scannable QR Badge / Digital Business Card"
+                aria-label="View Partner QR Badge"
+              >
+                <QrCode className="w-3.5 h-3.5" />
+              </button>
+            )}
             {onToggleCompare && (
               <button
                 type="button"
@@ -569,7 +454,7 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({
                   onToggleCompare(partner);
                 }}
                 disabled={!isComparing && !canCompare}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border cursor-pointer ${
                   isComparing
                     ? 'bg-lime-500 text-slate-950 border-lime-600 shadow-xs font-bold'
                     : 'bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white border-slate-200 dark:border-slate-700 hover:border-lime-400 disabled:opacity-40 disabled:cursor-not-allowed'
@@ -589,6 +474,132 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({
                 )}
                 <span>{isComparing ? 'Comparing' : 'Compare'}</span>
               </button>
+            )}
+          </div>
+        </div>
+
+        {/* Partner Identity (Initials Avatar + Name + Fitted Tier Badge) */}
+        <div className="mb-4 space-y-3 min-w-0">
+          <div className="flex flex-wrap items-start justify-between gap-3 min-w-0">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <div className="relative shrink-0">
+                <div
+                  className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0B4EA2] to-[#082f68] text-lime-300 border border-slate-200 dark:border-slate-700 group-hover:border-lime-500 dark:group-hover:border-lime-400 flex items-center justify-center font-black text-sm tracking-wider shadow-xs select-none"
+                  aria-label={`${partner.name} initials`}
+                >
+                  {partner.name
+                    .replace(/[^\w\s]/g, '')
+                    .trim()
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map((w) => w[0])
+                    .join('')
+                    .toUpperCase() || 'MB'}
+                </div>
+                {/* Real-time Availability Status Dot (Green / Amber) */}
+                <span
+                  data-testid={`availability-dot-${partner.id}`}
+                  className="absolute -top-1 -left-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white dark:bg-slate-900 shadow-xs ring-1 ring-slate-200 dark:ring-slate-700"
+                  title={`Live availability: ${isAccepting ? 'Accepting New Clients' : 'Currently Booked'}`}
+                >
+                  {isAccepting ? (
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                  ) : (
+                    <span className="h-2 w-2 rounded-full bg-amber-500"></span>
+                  )}
+                </span>
+                <TrustBadge
+                  level={partner.level}
+                  partnerId={partner.id}
+                  variant="seal"
+                  className="absolute -bottom-1 -right-1"
+                />
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-lime-600 dark:group-hover:text-lime-400 transition-colors leading-snug break-words">
+                  {partner.name}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                  {partner.partnerType}
+                </p>
+              </div>
+            </div>
+
+            <div className="shrink-0 max-w-full">
+              {getLevelBadge(partner.level)}
+            </div>
+          </div>
+
+          {/* Aligned Verification, Trust Score, Availability & Award Badges */}
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+            <TrustBadge
+              level={partner.level}
+              partnerId={partner.id}
+              variant="pill"
+            />
+            <TrustBadge
+              level={partner.level}
+              partner={partner}
+              partnerId={partner.id}
+              variant="score"
+            />
+            {renderAvailabilityIndicator()}
+
+            {isTopRated && (
+              <AwardBadge
+                type="top-rated"
+                label="Top Rated 2024"
+                metricSnippet={`${partner.rating.toFixed(2)} ★`}
+                reason={`Top Rated 2024: Awarded for outstanding ${partner.rating.toFixed(2)} client satisfaction score across ${partner.reviewCount} verified client reviews.`}
+                id={`partner-top-rated-badge-${partner.id}`}
+                testId="top-rated-badge"
+              />
+            )}
+
+            {isFastest ? (
+              <AwardBadge
+                type="fastest-responder"
+                label="Fastest Responder"
+                metricSnippet={partner.responseTime}
+                reason={`Fastest Responder: Guaranteed priority response SLA (${partner.responseTime}) for consultations and enterprise support.`}
+                id={`partner-fastest-responder-badge-${partner.id}`}
+                testId="fastest-responder-badge"
+              />
+            ) : isFast ? (
+              <AwardBadge
+                type="fastest-responder"
+                label={`Responds ${partner.responseTime}`}
+                reason={`Fast Response: Consistently quick client reply SLA within ${partner.responseTime}.`}
+                id={`partner-fast-response-badge-${partner.id}`}
+                testId="fast-response-badge"
+              />
+            ) : null}
+
+            {isMostCertified && (
+              <AwardBadge
+                type="most-certified"
+                label="Most Certified"
+                metricSnippet={`${partner.certificationAuthorities?.length || 3} Bodies`}
+                reason={`Most Certified: Holds ${partner.certificationAuthorities?.length || 3}+ audited institutional accreditations (${partner.certificationAuthorities?.map(a => a.acronym).slice(0, 2).join(' & ') || 'MPAB & Statutory Bodies'}).`}
+                id={`partner-most-certified-badge-${partner.id}`}
+                testId="most-certified-badge"
+              />
+            )}
+
+            {!isFastest && !isTopRated && isVeteran && (
+              <AwardBadge
+                type="veteran"
+                label={`${partner.yearsExperience}+ Yrs Veteran`}
+                metricSnippet={`${partner.businessesSupported}+ SMEs`}
+                reason={`Veteran Advisor: Over ${partner.yearsExperience} years in professional practice with ${partner.businessesSupported}+ verified implementations.`}
+                id={`partner-veteran-badge-${partner.id}`}
+                testId="veteran-badge"
+              />
             )}
           </div>
         </div>

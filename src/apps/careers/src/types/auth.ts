@@ -1,3 +1,5 @@
+import { InterviewReminderSettings } from './interviewReminder';
+
 export type UserRole = 'candidate' | 'employer' | 'agency' | 'headhunter' | 'partner';
 
 export interface CandidateWorkExperience {
@@ -100,6 +102,7 @@ export interface UserProfile {
   createdAt: string;
   lastLoginAt: string;
   isVerified: boolean;
+  interviewReminderSettings?: InterviewReminderSettings;
   roleData: RoleData;
 }
 

@@ -172,7 +172,7 @@ export const Hero: React.FC<HeroProps> = ({
           {/* Two Hero CTA Buttons (Section 4) */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <a
-              href="#get-started"
+              href="/get-started?screen=signup-personal"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-white bg-[#1254B5] hover:bg-[#0A3D87] shadow-md hover:shadow-lg transition transform active:scale-95"
             >
               <span>{t('hero.getStartedFree', 'Get Started Free')}</span>
@@ -180,7 +180,7 @@ export const Hero: React.FC<HeroProps> = ({
             </a>
 
             <a
-              href="#pricing"
+              href="/pricing"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-[#17233D] bg-[#B7E522] hover:bg-[#a5cf1e] shadow-sm hover:shadow transition transform active:scale-95 border border-[#a2cf1c]"
             >
               <span>{t('hero.viewPricing', 'View Pricing')} ({currencyInfo.code})</span>

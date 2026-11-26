@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ShieldCheck,
   Lock,
@@ -9,9 +9,13 @@ import {
   EyeOff,
   CheckCircle2,
   HardDrive,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 
 export const SecuritySection: React.FC = () => {
+  const [slide, setSlide] = useState(0);
+
   const securityPillars = [
     {
       title: '256-Bit Bank-Grade Encryption',
@@ -45,11 +49,15 @@ export const SecuritySection: React.FC = () => {
     },
   ];
 
+  const pageSize = 3;
+  const totalSlides = Math.ceil(securityPillars.length / pageSize);
+  const currentPillars = securityPillars.slice(slide * pageSize, (slide + 1) * pageSize);
+
   return (
     <section className="py-20 lg:py-28 bg-white dark:bg-[#0B1120] border-b border-slate-200/70 dark:border-slate-800 relative transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-2">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Bank-Grade African Cloud Infrastructure</span>
@@ -63,14 +71,61 @@ export const SecuritySection: React.FC = () => {
           </p>
         </div>
 
-        {/* 6 Security Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {securityPillars.map((p, idx) => {
+        {/* Carousel Navigation Bar */}
+        <div className="flex items-center justify-between mb-4 px-1">
+          <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span>Pillars {slide * pageSize + 1}–{Math.min((slide + 1) * pageSize, securityPillars.length)} of {securityPillars.length}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setSlide((s) => Math.max(0, s - 1))}
+              disabled={slide === 0}
+              aria-label="Previous security slide"
+              className={`p-2 rounded-xl border transition-all flex items-center justify-center ${
+                slide === 0
+                  ? 'bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
+                  : 'bg-white dark:bg-[#0E172A] border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 shadow-sm'
+              }`}
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-1.5 px-2">
+              {Array.from({ length: totalSlides }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setSlide(i)}
+                  aria-label={`Go to security slide ${i + 1}`}
+                  className={`h-2 rounded-full transition-all ${
+                    slide === i
+                      ? 'w-6 bg-[#0866FF]'
+                      : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              onClick={() => setSlide((s) => Math.min(totalSlides - 1, s + 1))}
+              disabled={slide === totalSlides - 1}
+              aria-label="Next security slide"
+              className={`p-2 rounded-xl border transition-all flex items-center justify-center ${
+                slide === totalSlides - 1
+                  ? 'bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
+                  : 'bg-white dark:bg-[#0E172A] border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 shadow-sm'
+              }`}
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* 3 Security Pillars per Slide */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-300">
+          {currentPillars.map((p, idx) => {
             const Icon = p.icon;
             return (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-slate-50 dark:bg-[#0E172A] border border-slate-200/80 dark:border-slate-800 hover:bg-white dark:hover:bg-[#131D31] hover:border-blue-200 dark:hover:border-blue-900 hover:shadow-lg transition-all duration-200 flex flex-col justify-between group"
+                className="p-6 rounded-2xl bg-slate-50 dark:bg-[#0E172A] border border-slate-200/80 dark:border-slate-800 hover:bg-white dark:hover:bg-[#131D31] hover:border-blue-200 dark:hover:border-blue-900 hover:shadow-lg transition-all duration-200 flex flex-col justify-between group min-h-[240px]"
               >
                 <div>
                   <div className="w-12 h-12 rounded-xl bg-white dark:bg-slate-800 text-[#0866FF] dark:text-blue-400 shadow-xs border border-slate-200/70 dark:border-slate-700 flex items-center justify-center mb-4 group-hover:bg-[#0866FF] group-hover:text-white transition-colors">

@@ -38,6 +38,9 @@ export const Header: React.FC<HeaderProps> = ({
   isDark,
   onToggleTheme
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const { t, isRTL } = useI18n();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

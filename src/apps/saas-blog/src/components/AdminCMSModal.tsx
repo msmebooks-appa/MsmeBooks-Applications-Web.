@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Article, BlogAnalytics, Author } from '../types';
+import defaultCmsImage from '../../../contact/src/assets/images/african_retailer_pos_1792327889659.jpg';
 import {
   X,
   BarChart3,
@@ -178,7 +179,7 @@ export const AdminCMSModal: React.FC<AdminCMSModalProps> = ({
   const [newContentType, setNewContentType] = useState<Article['contentType']>('Articles');
   const [newReadTime, setNewReadTime] = useState('5 min read');
   const [newContent, setNewContent] = useState('');
-  const [newImage, setNewImage] = useState('https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80');
+  const [newImage, setNewImage] = useState(defaultCmsImage);
   const [formSuccess, setFormSuccess] = useState(false);
 
   useEffect(() => {

@@ -9,14 +9,32 @@ import {
   Handshake,
   AlertCircle,
   ExternalLink,
-  X
+  X,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { RELATED_LEGAL_DOCUMENTS } from '../data/privacyPolicyData';
 import { useLanguage } from '../context/LanguageContext';
 
 export const RelatedDocuments: React.FC = () => {
   const [selectedDoc, setSelectedDoc] = useState<(typeof RELATED_LEGAL_DOCUMENTS)[0] | null>(null);
+  const [slideIndex, setSlideIndex] = useState(0);
   const { t } = useLanguage();
+  const pageSize = 4;
+  const totalSlides = Math.max(1, Math.ceil(RELATED_LEGAL_DOCUMENTS.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleDocs = RELATED_LEGAL_DOCUMENTS.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   const getDocIcon = (id: string) => {
     switch (id) {
@@ -42,20 +60,58 @@ export const RelatedDocuments: React.FC = () => {
   return (
     <section id="legal-resources" className="py-16 bg-[#F7FAFC] dark:bg-[#09111e] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-10">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#1455C0] dark:text-[#5B95FF]">
-            {t('legal.kicker', 'Comprehensive Governance Suite')}
-          </p>
-          <h2 className="text-3xl font-extrabold text-[#172B4D] dark:text-white tracking-tight mt-1">
-            {t('legal.title', 'Legal Information & Trust Resources')}
-          </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-            {t('legal.subtitle', 'Our Privacy Policy works in tandem with our Master Services Agreement, Data Processing Agreement (DPA), and cybersecurity whitepapers to provide enterprise-grade commercial clarity.')}
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#1455C0] dark:text-[#5B95FF]">
+              {t('legal.kicker', 'Comprehensive Governance Suite')}
+            </p>
+            <h2 className="text-3xl font-extrabold text-[#172B4D] dark:text-white tracking-tight mt-1">
+              {t('legal.title', 'Legal Information & Trust Resources')}
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              {t('legal.subtitle', 'Our Privacy Policy works in tandem with our Master Services Agreement, Data Processing Agreement (DPA), and cybersecurity whitepapers to provide enterprise-grade commercial clarity.')}
+            </p>
+          </div>
+
+          {totalSlides > 1 && (
+            <div className="flex items-center gap-2 shrink-0 self-start md:self-end">
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous legal resources slide"
+                className="p-2 rounded-xl bg-white dark:bg-[#111C30] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#16233B] hover:border-[#1455C0] transition-all shadow-2xs cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-1.5 px-1.5">
+                {Array.from({ length: totalSlides }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Legal resources slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      safeSlideIndex === idx
+                        ? 'w-6 bg-[#1455C0] dark:bg-[#B8E62E]'
+                        : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next legal resources slide"
+                className="p-2 rounded-xl bg-white dark:bg-[#111C30] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#16233B] hover:border-[#1455C0] transition-all shadow-2xs cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {RELATED_LEGAL_DOCUMENTS.map((doc) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 transition-all duration-300">
+          {visibleDocs.map((doc) => {
             const Icon = getDocIcon(doc.id);
             return (
               <div

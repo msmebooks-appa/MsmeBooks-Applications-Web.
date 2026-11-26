@@ -300,7 +300,7 @@ export const ComparisonTable: React.FC<ComparisonTableProps> = ({ onSelectPlan, 
   }, [pinnedFeatures, allFeaturesMap]);
 
   return (
-    <section id="comparison" className="py-16 lg:py-24 bg-white dark:bg-[#070F1B] transition-colors duration-300">
+    <section id="comparison" className="py-10 lg:py-14 bg-white dark:bg-[#070F1B] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
@@ -942,17 +942,17 @@ export const ComparisonTable: React.FC<ComparisonTableProps> = ({ onSelectPlan, 
                             : ''
                         }`}
                       >
-                        <button
-                          type="button"
+                        <a
+                          href={`/get-started?screen=signup-personal&plan=${plan.id}`}
                           onClick={() => onSelectPlan(plan.id)}
-                          className={`text-xs font-bold py-1.5 px-3 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                          className={`inline-block text-xs font-bold py-1.5 px-3 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                             isPopular
                               ? 'bg-[#0A4FD5] hover:bg-[#07389B] text-white shadow-xs'
                               : 'text-slate-700 dark:text-slate-300 hover:text-[#0A4FD5] dark:hover:text-blue-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'
                           }`}
                         >
                           Select {plan.name}
-                        </button>
+                        </a>
                       </td>
                     );
                   })}

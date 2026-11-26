@@ -183,9 +183,7 @@ export const CaseStudiesSection: React.FC = () => {
                 Want similar results in your business?
               </span>
               <a
-                href="https://www.msmebooks.org/register"
-                target="_blank"
-                rel="noreferrer"
+                href="/get-started?screen=signup-personal"
                 className="px-6 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-500 text-slate-950 font-bold text-sm shadow-sm transition-all"
               >
                 Start Free Trial

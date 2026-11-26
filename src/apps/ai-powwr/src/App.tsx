@@ -9,7 +9,6 @@ import { PopularFaqs } from './components/PopularFaqs';
 import { FaqExplorer } from './components/FaqExplorer';
 import { IndustryFaqDirectory } from './components/IndustryFaqDirectory';
 import { SharedFaqShowcase } from './components/SharedFaqShowcase';
-import { PricingRevenueShowcase } from './components/PricingRevenueShowcase';
 import { StillNeedHelp } from './components/StillNeedHelp';
 import { Footer } from './components/Footer';
 import { AiAssistantModal } from './components/AiAssistantModal';
@@ -61,6 +60,12 @@ export function App() {
   const [isAiAssistantOpen, setIsAiAssistantOpen] = useState(false);
   const [isLiveChatOpen, setIsLiveChatOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onOpenAdmin = () => setIsAdminOpen(true);
+    window.addEventListener('msme:open-faq-admin', onOpenAdmin);
+    return () => window.removeEventListener('msme:open-faq-admin', onOpenAdmin);
+  }, []);
 
   // Theme state with localStorage persistence & system preference detection
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -289,10 +294,7 @@ export function App() {
         onOpenFaqInExplorer={handleOpenFaqInExplorer}
       />
 
-      {/* 8. Live Global Currency Pricing & Revenue Showcase (#pricing) */}
-      <PricingRevenueShowcase />
-
-      {/* 9. Still Need Help Conversion Section */}
+      {/* 8. Still Need Help Conversion Section */}
       <StillNeedHelp
         onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
         onOpenLiveChat={() => setIsLiveChatOpen(true)}

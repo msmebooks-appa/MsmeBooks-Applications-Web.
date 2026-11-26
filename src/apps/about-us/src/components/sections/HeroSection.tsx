@@ -2,6 +2,7 @@ import React from 'react';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { ArrowRight, Check, TrendingUp, ShieldCheck, Zap, Layers, RefreshCw } from 'lucide-react';
+import heroEntrepreneursImg from '../../assets/images/hero_african_entrepreneurs_tech_1792324718011.jpg';
 
 interface HeroSectionProps {
   onOpenDemo: () => void;
@@ -53,13 +54,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDemo, onOpenGetS
                 <ArrowRight className="w-4 h-4 text-lime-300" />
               </a>
 
-              <button
-                onClick={onOpenGetStarted}
+              <a
+                href="/get-started?screen=signup-personal"
                 className="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-slate-400 transition-all duration-150 text-sm cursor-pointer flex items-center gap-2"
               >
                 <span>{t.hero_cta_start}</span>
                 <span className="w-2 h-2 rounded-full bg-[#84CC16]"></span>
-              </button>
+              </a>
             </div>
 
             {/* Quiet Trust Bar */}
@@ -86,10 +87,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDemo, onOpenGetS
               
               {/* Authentic Pan-African Professional Image */}
               <img
-                src="/src/assets/images/hero_african_entrepreneurs_tech_1792324718011.jpg"
+                src={heroEntrepreneursImg}
                 alt="African business professionals and entrepreneurs collaborating in a modern office"
                 className="w-full h-[430px] object-cover object-center"
-                referrerPolicy="no-referrer"
                 loading="eager"
               />
 

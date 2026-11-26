@@ -151,9 +151,7 @@ export const BusinessGuides: React.FC<BusinessGuidesProps> = ({
                 Browse Related Articles
               </button>
               <a
-                href="https://www.msmebooks.org/register"
-                target="_blank"
-                rel="noreferrer"
+                href="/get-started?screen=signup-personal"
                 className="w-full sm:w-auto px-6 py-3 rounded-xl bg-lime-400 hover:bg-lime-500 text-slate-950 font-bold text-sm shadow-sm transition-colors text-center"
               >
                 Access Full MsmeBooks Toolkit

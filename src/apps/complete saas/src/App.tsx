@@ -44,8 +44,47 @@ import { useToast } from './context/ToastContext';
 
 export default function App() {
   const toast = useToast();
+
+  const getScreenFromUrl = (): AuthScreen => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const scr = params.get('screen') as AuthScreen;
+      const validScreens: AuthScreen[] = [
+        'signin',
+        'signup-personal',
+        'signup-business',
+        'signup-verify',
+        'signup-setup',
+        'signup-complete',
+        'two-factor',
+        'forgot-password',
+        'reset-password',
+        'select-company',
+        'select-branch',
+        'welcome',
+        'dashboard',
+        'security-settings',
+        'security-states',
+      ];
+      if (scr && validScreens.includes(scr)) return scr;
+      const mode = params.get('mode');
+      if (mode === 'signup' || mode === 'trial' || mode === 'register') return 'signup-personal';
+      if (mode === 'demo' || mode === 'live-demo' || mode === 'business') return 'select-company';
+      if (mode === 'dashboard') return 'dashboard';
+    }
+    return 'signin';
+  };
+
   // Current Active Screen
-  const [currentScreen, setCurrentScreen] = useState<AuthScreen>('signin');
+  const [currentScreen, setCurrentScreen] = useState<AuthScreen>(getScreenFromUrl);
+
+  React.useEffect(() => {
+    const handleUrlChange = () => {
+      setCurrentScreen(getScreenFromUrl());
+    };
+    window.addEventListener('popstate', handleUrlChange);
+    return () => window.removeEventListener('popstate', handleUrlChange);
+  }, []);
 
   // Active Tenant & Session Context
   const [companies, setCompanies] = useState<Company[]>(MOCK_COMPANIES);

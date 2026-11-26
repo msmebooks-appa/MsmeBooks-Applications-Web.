@@ -14,6 +14,9 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onRequestRefundClick, onAdminClick }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t } = useLanguage();
 

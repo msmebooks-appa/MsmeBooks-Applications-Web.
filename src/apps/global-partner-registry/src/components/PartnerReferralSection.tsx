@@ -16,6 +16,7 @@ import {
   Clock, 
   Filter, 
   Search, 
+  ChevronLeft,
   ChevronRight, 
   CheckCircle2, 
   QrCode, 
@@ -78,6 +79,14 @@ export const PartnerReferralSection: React.FC<PartnerReferralSectionProps> = ({ 
 
   // Active Section Tab
   const [activeTab, setActiveTab] = useState<'dashboard' | 'refer-form' | 'pipeline' | 'share-tools'>('dashboard');
+  const [rewardBatchIndex, setRewardBatchIndex] = useState<number>(0);
+  const rewardBatches = [
+    'Overview & Referral Link',
+    'Tier & Milestone Progress',
+    'Milestone Reward Tiers',
+    'Point Rules & Allocation',
+    'Rewards Catalog & History',
+  ];
 
   // Referrals List State
   const [referrals, setReferrals] = useState<ReferralSubmission[]>(INITIAL_REFERRALS);
@@ -508,9 +517,66 @@ export const PartnerReferralSection: React.FC<PartnerReferralSectionProps> = ({ 
           </button>
         </div>
 
-        {/* TAB 1: REWARDS DASHBOARD COMPONENT */}
+        {/* TAB 1: REWARDS DASHBOARD COMPONENT (BATCHED SLIDER) */}
         {activeTab === 'dashboard' && (
-          <div className="space-y-8 animate-fadeIn">
+          <div className="space-y-6 animate-fadeIn">
+
+            {/* Batched Slider Controls Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#091e38] border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3 shadow-xs">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+                {rewardBatches.map((label, idx) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setRewardBatchIndex(idx)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                      rewardBatchIndex === idx
+                        ? 'bg-lime-500 text-slate-950 font-bold shadow-xs'
+                        : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    }`}
+                  >
+                    {idx + 1}. {label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2 ml-auto shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setRewardBatchIndex((prev) => (prev <= 0 ? rewardBatches.length - 1 : prev - 1))}
+                  aria-label="Previous rewards batch"
+                  className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <div className="flex items-center gap-1.5 px-1.5">
+                  {rewardBatches.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setRewardBatchIndex(idx)}
+                      aria-label={`Rewards batch ${idx + 1}`}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        rewardBatchIndex === idx
+                          ? 'w-6 bg-lime-500'
+                          : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setRewardBatchIndex((prev) => (prev >= rewardBatches.length - 1 ? 0 : prev + 1))}
+                  aria-label="Next rewards batch"
+                  className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {rewardBatchIndex === 0 && (
+              <div className="space-y-6 animate-fadeIn">
 
             {/* Confetti / Sparkle Celebration Burst Effect */}
             {showConfettiBurst && (
@@ -846,7 +912,11 @@ export const PartnerReferralSection: React.FC<PartnerReferralSectionProps> = ({ 
               </div>
 
             </div>
+              </div>
+            )}
 
+            {rewardBatchIndex === 1 && (
+              <div className="space-y-6 animate-fadeIn">
             {/* Tier Progression Progress Bar Card */}
             <div className="p-6 rounded-2xl bg-white dark:bg-[#091e38] border border-slate-200 dark:border-slate-700/80 shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1287,7 +1357,11 @@ export const PartnerReferralSection: React.FC<PartnerReferralSectionProps> = ({ 
                 })}
               </div>
             </div>
+              </div>
+            )}
 
+            {rewardBatchIndex === 2 && (
+              <div className="space-y-6 animate-fadeIn">
             {/* Visual 'Reward Tiers' Table */}
             <div className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#091e38] border border-slate-200 dark:border-slate-700/80 shadow-sm space-y-6">
               {/* Header with Title, Badge, Description and Filter Controls */}
@@ -1759,7 +1833,11 @@ export const PartnerReferralSection: React.FC<PartnerReferralSectionProps> = ({ 
                 })}
               </div>
             </div>
+              </div>
+            )}
 
+            {rewardBatchIndex === 3 && (
+              <div className="space-y-6 animate-fadeIn">
             {/* Split Section: Points Earning Breakdown & Rules + Quick Refer Action */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
@@ -1872,7 +1950,11 @@ export const PartnerReferralSection: React.FC<PartnerReferralSectionProps> = ({ 
               </div>
 
             </div>
+              </div>
+            )}
 
+            {rewardBatchIndex === 4 && (
+              <div className="space-y-6 animate-fadeIn">
             {/* REWARDS REDEMPTION CATALOG */}
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -2003,6 +2085,8 @@ export const PartnerReferralSection: React.FC<PartnerReferralSectionProps> = ({ 
                 </table>
               </div>
             </div>
+              </div>
+            )}
 
           </div>
         )}

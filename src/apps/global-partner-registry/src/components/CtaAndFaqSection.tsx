@@ -64,16 +64,18 @@ export const CtaAndFaqSection: React.FC<CtaAndFaqSectionProps> = ({
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <button
-              onClick={onOpenDirectory}
-              className="w-full sm:w-auto px-8 py-4 bg-lime-500 hover:bg-lime-400 text-slate-950 font-black text-sm rounded-xl shadow-xl shadow-lime-500/20 transition-all flex items-center justify-center gap-2 transform active:scale-95"
+              type="button"
+              onClick={onOpenBecomePartner}
+              className="w-full sm:w-auto px-8 py-4 bg-lime-500 hover:bg-lime-400 text-slate-950 font-black text-sm rounded-xl shadow-xl shadow-lime-500/20 transition-all flex items-center justify-center gap-2 transform active:scale-95 cursor-pointer"
             >
               <span>Find a Certified Partner</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
             <button
+              type="button"
               onClick={onOpenBecomePartner}
-              className="w-full sm:w-auto px-8 py-4 bg-slate-900/90 hover:bg-slate-800 text-white font-bold text-sm rounded-xl border border-slate-700 hover:border-lime-400/50 transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-4 bg-slate-900/90 hover:bg-slate-800 text-white font-bold text-sm rounded-xl border border-slate-700 hover:border-lime-400/50 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Apply to Become a Partner</span>
               <Sparkles className="w-4 h-4 text-lime-400" />

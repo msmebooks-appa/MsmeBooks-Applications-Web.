@@ -9,6 +9,12 @@ import strategyImg from '../assets/images/life_team_strategy_1792354230261.jpg';
 import femaleEngImg from '../assets/images/life_female_engineer_1792354229834.jpg';
 import remoteWorkImg from '../assets/images/life_remote_work_1792354230966.jpg';
 import {
+  fetchLinkedInCompanyUpdates,
+  LinkedInCompanyPost,
+  LinkedInCompanyUpdatesResponse,
+  startLinkedInOAuthPopup,
+} from '../lib/linkedinOAuth';
+import {
   X,
   Building2,
   MapPin,
@@ -48,6 +54,13 @@ import {
   Coffee,
   Monitor,
   Quote,
+  Linkedin,
+  RefreshCw,
+  ThumbsUp,
+  MessageSquare,
+  Repeat2,
+  AlertCircle,
+  KeyRound,
 } from 'lucide-react';
 
 interface VideoChapter {
@@ -135,11 +148,18 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
   isJobSaved,
   onToggleSaveJob,
 }) => {
-  const [activeTab, setActiveTab] = useState<'openings' | 'about' | 'benefits'>('openings');
+  const [activeTab, setActiveTab] = useState<'openings' | 'updates' | 'about' | 'benefits'>('openings');
   const [departmentFilter, setDepartmentFilter] = useState<string>('all');
   const [copiedLink, setCopiedLink] = useState(false);
   const [isFollowing, setIsFollowing] = useState(false);
   const { formatSalaryRange } = useCurrency();
+
+  // LinkedIn Company Updates state
+  const [companyUpdates, setCompanyUpdates] = useState<LinkedInCompanyUpdatesResponse | null>(null);
+  const [isLoadingUpdates, setIsLoadingUpdates] = useState(false);
+  const [isConnectingLinkedIn, setIsConnectingLinkedIn] = useState(false);
+  const [linkedInConnectError, setLinkedInConnectError] = useState<string | null>(null);
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   // Video player state
   const [isPlaying, setIsPlaying] = useState(false);
@@ -252,6 +272,63 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
     if (departmentFilter === 'all') return companyJobs;
     return companyJobs.filter((j) => j.department === departmentFilter);
   }, [companyJobs, departmentFilter]);
+
+  const loadCompanyUpdates = async (refresh = false, signal?: AbortSignal) => {
+    if (!companyName) return;
+    setIsLoadingUpdates(true);
+    setLinkedInConnectError(null);
+    try {
+      const res = await fetchLinkedInCompanyUpdates({
+        companyName: profile.name,
+        linkedinUrl: profile.socialLinks?.linkedin,
+        refresh,
+        signal,
+      });
+      if (!signal?.aborted) {
+        setCompanyUpdates(res);
+      }
+    } catch (err: any) {
+      if (err?.name === 'AbortError' || signal?.aborted) return;
+      setCompanyUpdates({
+        success: false,
+        configured: true,
+        posts: [],
+        companyLinkedinUrl: profile.socialLinks?.linkedin,
+        error: err?.message || 'Unable to load LinkedIn company updates.',
+      });
+    } finally {
+      if (!signal?.aborted) {
+        setIsLoadingUpdates(false);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (!isOpen || !companyName) return;
+    setDepartmentFilter('all');
+    setBrokenImages({});
+    const controller = new AbortController();
+    loadCompanyUpdates(false, controller.signal);
+    return () => {
+      controller.abort();
+    };
+  }, [isOpen, companyName, profile.name, profile.socialLinks?.linkedin]);
+
+  const handleConnectLinkedInForUpdates = async () => {
+    setIsConnectingLinkedIn(true);
+    setLinkedInConnectError(null);
+    const result = await startLinkedInOAuthPopup({ mode: 'company' });
+    setIsConnectingLinkedIn(false);
+
+    if (!result.ok) {
+      if (result.notConfigured || !result.cancelled) {
+        setLinkedInConnectError(result.message);
+      }
+      return;
+    }
+
+    await loadCompanyUpdates(true);
+  };
 
   if (!isOpen || !companyName) return null;
 
@@ -470,12 +547,12 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
         {/* =========================================================================
             3. SECTION NAVIGATION TABS
            ========================================================================= */}
-        <div className="px-6 sm:px-8 bg-slate-50/70 dark:bg-[#0D1527]/50 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <nav className="flex items-center gap-6" aria-label="Company Profile Tabs">
+        <div className="px-6 sm:px-8 bg-slate-50/70 dark:bg-[#0D1527]/50 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between overflow-x-auto">
+          <nav className="flex items-center gap-6 shrink-0" aria-label="Company Profile Tabs">
             <button
               type="button"
               onClick={() => setActiveTab('openings')}
-              className={`py-3.5 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 ${
+              className={`py-3.5 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'openings'
                   ? 'border-[#0066CC] text-[#0066CC] dark:border-[#38BDF8] dark:text-[#38BDF8]'
                   : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -483,15 +560,33 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
             >
               <Briefcase className="w-4 h-4" />
               <span>Active Job Openings</span>
-              <span className="text-[11px] font-mono px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-[#1A284A] text-slate-700 dark:text-slate-300">
+              <span className="text-[11px] font-mono tabular-nums px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-[#1A284A] text-slate-700 dark:text-slate-300">
                 {companyJobs.length}
               </span>
             </button>
 
             <button
               type="button"
+              onClick={() => setActiveTab('updates')}
+              className={`py-3.5 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
+                activeTab === 'updates'
+                  ? 'border-[#0066CC] text-[#0066CC] dark:border-[#38BDF8] dark:text-[#38BDF8]'
+                  : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Linkedin className="w-4 h-4" />
+              <span>Company Updates</span>
+              {companyUpdates?.configured && companyUpdates.posts.length > 0 && (
+                <span className="text-[11px] font-mono tabular-nums px-1.5 py-0.2 rounded-full bg-blue-100 dark:bg-blue-950/80 text-[#0066CC] dark:text-[#38BDF8]">
+                  {companyUpdates.posts.length}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setActiveTab('about')}
-              className={`py-3.5 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 ${
+              className={`py-3.5 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'about'
                   ? 'border-[#0066CC] text-[#0066CC] dark:border-[#38BDF8] dark:text-[#38BDF8]'
                   : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -508,7 +603,7 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('benefits')}
-              className={`py-3.5 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 ${
+              className={`py-3.5 text-xs sm:text-sm font-bold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'benefits'
                   ? 'border-[#0066CC] text-[#0066CC] dark:border-[#38BDF8] dark:text-[#38BDF8]'
                   : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -711,7 +806,348 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
             </div>
           )}
 
-          {/* TAB 2: ABOUT & CULTURE */}
+          {/* TAB 2: COMPANY UPDATES (LINKEDIN API) */}
+          {activeTab === 'updates' && (
+            <section className="space-y-6 animate-in fade-in" aria-label="Company Updates">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                  <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+                    <Linkedin className="w-4 h-4 text-[#0A66C2] dark:text-[#38BDF8]" />
+                    <span>Company Updates</span>
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Latest official posts & announcements from {profile.name} via the LinkedIn API.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => loadCompanyUpdates(true)}
+                    disabled={isLoadingUpdates}
+                    className="px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-[#1A284A] hover:bg-slate-50 dark:hover:bg-[#20335C] border border-slate-200 dark:border-slate-700 rounded-xl transition-colors flex items-center gap-1.5 disabled:opacity-60"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${isLoadingUpdates ? 'animate-spin' : ''}`} />
+                    <span>{isLoadingUpdates ? 'Syncing...' : 'Refresh'}</span>
+                  </button>
+
+                  {(companyUpdates?.companyLinkedinUrl || profile.socialLinks?.linkedin)?.startsWith('https://') && (
+                    <a
+                      href={companyUpdates?.companyLinkedinUrl || profile.socialLinks?.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-1.5 text-xs font-bold text-white bg-[#0A66C2] hover:bg-[#08539E] rounded-xl transition-colors flex items-center gap-1.5"
+                    >
+                      <span>LinkedIn Page</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {isLoadingUpdates && (
+                <div className="space-y-4">
+                  {[0, 1].map((idx) => (
+                    <div
+                      key={idx}
+                      className="p-5 bg-white dark:bg-[#0D1527] rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 animate-pulse"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800" />
+                        <div className="space-y-1.5 flex-1">
+                          <div className="h-3.5 w-40 bg-slate-200 dark:bg-slate-800 rounded" />
+                          <div className="h-3 w-28 bg-slate-100 dark:bg-slate-800/70 rounded" />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="h-3 w-full bg-slate-100 dark:bg-slate-800/70 rounded" />
+                        <div className="h-3 w-5/6 bg-slate-100 dark:bg-slate-800/70 rounded" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {!isLoadingUpdates && companyUpdates && !companyUpdates.configured && (
+                <div className="p-6 bg-slate-50 dark:bg-[#0D1527] rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#0A66C2] dark:text-[#38BDF8] flex items-center justify-center shrink-0">
+                      <KeyRound className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1 flex-1 min-w-0">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                        LinkedIn Company Updates API Setup Required
+                      </h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {companyUpdates.message ||
+                          'Configure LINKEDIN_ACCESS_TOKEN (with r_organization_social / Community Management API access) in AI Studio Secrets to fetch live LinkedIn posts.'}
+                      </p>
+                      {companyUpdates.vanityName && (
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono pt-1">
+                          Target handle: linkedin.com/company/{companyUpdates.vanityName}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {linkedInConnectError && (
+                    <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-xs text-red-700 dark:text-red-300 flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>{linkedInConnectError}</span>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                    {companyUpdates.canConnectOAuth && (
+                      <button
+                        type="button"
+                        onClick={handleConnectLinkedInForUpdates}
+                        disabled={isConnectingLinkedIn}
+                        className="px-4 py-2 text-xs font-bold text-white bg-[#0A66C2] hover:bg-[#08539E] rounded-xl transition-colors flex items-center gap-1.5 disabled:opacity-60"
+                      >
+                        <Linkedin className="w-3.5 h-3.5" />
+                        <span>
+                          {isConnectingLinkedIn ? 'Connecting LinkedIn...' : 'Connect LinkedIn Organization API'}
+                        </span>
+                      </button>
+                    )}
+
+                    {companyUpdates.companyLinkedinUrl?.startsWith('https://') && (
+                      <a
+                        href={companyUpdates.companyLinkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-[#1A284A] hover:bg-slate-100 dark:hover:bg-[#20335C] border border-slate-200 dark:border-slate-700 rounded-xl transition-colors flex items-center gap-1.5"
+                      >
+                        <span>View {profile.name} on LinkedIn</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {!isLoadingUpdates && companyUpdates && companyUpdates.configured && !companyUpdates.success && (
+                <div className="p-6 bg-red-50/70 dark:bg-red-950/30 rounded-2xl border border-red-200 dark:border-red-900/60 space-y-3">
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                        Unable to Retrieve LinkedIn Company Posts
+                      </h4>
+                      <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        {companyUpdates.error || 'LinkedIn API rejected the request.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                    {companyUpdates.canConnectOAuth && companyUpdates.authError && (
+                      <button
+                        type="button"
+                        onClick={handleConnectLinkedInForUpdates}
+                        disabled={isConnectingLinkedIn}
+                        className="px-4 py-2 text-xs font-bold text-white bg-[#0A66C2] hover:bg-[#08539E] rounded-xl transition-colors flex items-center gap-1.5"
+                      >
+                        <Linkedin className="w-3.5 h-3.5" />
+                        <span>Reconnect LinkedIn</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => loadCompanyUpdates(true)}
+                      className="px-4 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-[#1A284A] border border-slate-200 dark:border-slate-700 rounded-xl transition-colors"
+                    >
+                      Retry Request
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {!isLoadingUpdates &&
+                companyUpdates?.configured &&
+                companyUpdates.success &&
+                companyUpdates.posts.length === 0 && (
+                  <div className="p-8 text-center bg-slate-50 dark:bg-[#0D1527] rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                    <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#0A66C2] dark:text-[#38BDF8] flex items-center justify-center mx-auto">
+                      <Linkedin className="w-5 h-5" />
+                    </div>
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                      No Recent LinkedIn Posts Returned
+                    </h4>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                      {companyUpdates.message ||
+                        `No public LinkedIn updates were returned for ${profile.name}.`}
+                    </p>
+                    {companyUpdates.companyLinkedinUrl?.startsWith('https://') && (
+                      <div className="pt-1">
+                        <a
+                          href={companyUpdates.companyLinkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#0A66C2] hover:bg-[#08539E] rounded-xl transition-colors"
+                        >
+                          <span>Open LinkedIn Page</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+              {!isLoadingUpdates &&
+                companyUpdates?.configured &&
+                companyUpdates.success &&
+                companyUpdates.posts.length > 0 && (
+                  <div className="space-y-4">
+                    {companyUpdates.posts.map((post: LinkedInCompanyPost, idx: number) => {
+                      const logoSrc = post.authorLogoUrl || profile.logo;
+                      const showLogoImg = Boolean(logoSrc && !brokenImages[`logo-${post.id}`]);
+                      const showMediaImg = Boolean(post.mediaUrl && !brokenImages[`media-${post.id}`]);
+
+                      return (
+                        <article
+                          key={post.id}
+                          className="p-5 sm:p-6 bg-white dark:bg-[#0D1527] rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4"
+                        >
+                          {/* Header */}
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#1A284A] border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden shrink-0">
+                                {showLogoImg ? (
+                                  <img
+                                    src={logoSrc}
+                                    alt={post.authorName}
+                                    referrerPolicy="no-referrer"
+                                    onError={() =>
+                                      setBrokenImages((prev) => ({ ...prev, [`logo-${post.id}`]: true }))
+                                    }
+                                    className="w-full h-full object-contain"
+                                  />
+                                ) : (
+                                  <span className="text-sm font-extrabold text-[#0066CC] dark:text-[#38BDF8]">
+                                    {post.authorName.charAt(0)}
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                                    {post.authorName}
+                                  </span>
+                                  {idx === 0 && (
+                                    <span className="text-[11px] font-bold text-[#0A66C2] dark:text-[#38BDF8]">
+                                      Latest Update
+                                    </span>
+                                  )}
+                                </div>
+
+                                <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 flex-wrap font-mono tabular-nums">
+                                  <span>{formatDate(post.publishedAt)}</span>
+                                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                                  <span>LinkedIn Official</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            {post.url.startsWith('https://') && (
+                              <a
+                                href={post.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-3 py-1.5 text-xs font-bold text-[#0A66C2] dark:text-[#38BDF8] bg-blue-50/70 dark:bg-[#1A284A] hover:bg-blue-100/80 dark:hover:bg-[#20335C] rounded-xl transition-colors flex items-center gap-1.5 shrink-0"
+                              >
+                                <span>View Post</span>
+                                <ExternalLink className="w-3.5 h-3.5" />
+                              </a>
+                            )}
+                          </div>
+
+                          {/* Post Body */}
+                          <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line break-words">
+                            {post.text}
+                          </p>
+
+                          {/* Linked Article / Media Preview */}
+                          {(showMediaImg || post.articleTitle || post.articleUrl) && (
+                            <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-[#111B33]">
+                              {showMediaImg && (
+                                <img
+                                  src={post.mediaUrl}
+                                  alt={post.articleTitle || `${post.authorName} LinkedIn post media`}
+                                  referrerPolicy="no-referrer"
+                                  onError={() =>
+                                    setBrokenImages((prev) => ({ ...prev, [`media-${post.id}`]: true }))
+                                  }
+                                  className="w-full max-h-64 object-cover"
+                                />
+                              )}
+                              {(post.articleTitle || post.articleUrl) && (
+                                <div className="p-3.5 flex items-center justify-between gap-3">
+                                  <div className="min-w-0">
+                                    {post.articleTitle && (
+                                      <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                                        {post.articleTitle}
+                                      </div>
+                                    )}
+                                    {post.articleUrl && (
+                                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                                        {post.articleUrl}
+                                      </div>
+                                    )}
+                                  </div>
+                                  {post.articleUrl?.startsWith('https://') && (
+                                    <a
+                                      href={post.articleUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="p-2 rounded-lg text-slate-500 hover:text-[#0A66C2] dark:hover:text-[#38BDF8] shrink-0"
+                                      aria-label="Open attached article"
+                                    >
+                                      <ExternalLink className="w-4 h-4" />
+                                    </a>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          )}
+
+                          {/* Engagement Metrics */}
+                          {(typeof post.likesCount === 'number' ||
+                            typeof post.commentsCount === 'number' ||
+                            typeof post.repostsCount === 'number') && (
+                            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-5 text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+                              {typeof post.likesCount === 'number' && (
+                                <span className="flex items-center gap-1.5">
+                                  <ThumbsUp className="w-3.5 h-3.5 text-slate-400" />
+                                  <span>{post.likesCount.toLocaleString()}</span>
+                                </span>
+                              )}
+                              {typeof post.commentsCount === 'number' && (
+                                <span className="flex items-center gap-1.5">
+                                  <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
+                                  <span>{post.commentsCount.toLocaleString()}</span>
+                                </span>
+                              )}
+                              {typeof post.repostsCount === 'number' && (
+                                <span className="flex items-center gap-1.5">
+                                  <Repeat2 className="w-3.5 h-3.5 text-slate-400" />
+                                  <span>{post.repostsCount.toLocaleString()}</span>
+                                </span>
+                              )}
+                            </div>
+                          )}
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
+            </section>
+          )}
+
+          {/* TAB 3: ABOUT & CULTURE */}
           {activeTab === 'about' && (
             <div className="space-y-8 animate-in fade-in">
               {/* =========================================================================
@@ -1027,6 +1463,29 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {profile.about}
                 </p>
+              </div>
+
+              {/* Latest Company Update Preview inside About & Culture */}
+              <div className="p-5 bg-slate-50 dark:bg-[#0D1527] rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="min-w-0 space-y-1">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#0A66C2] dark:text-[#38BDF8] flex items-center gap-1.5">
+                    <Linkedin className="w-3.5 h-3.5" />
+                    <span>Company Updates</span>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                    {companyUpdates?.posts?.[0]?.text
+                      ? companyUpdates.posts[0].text
+                      : `View the latest LinkedIn announcements and company updates from ${profile.name}.`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('updates')}
+                  className="px-4 py-2 text-xs font-bold text-[#0A66C2] dark:text-[#38BDF8] bg-white dark:bg-[#1A284A] hover:bg-blue-50 dark:hover:bg-[#20335C] border border-slate-200 dark:border-slate-700 rounded-xl transition-colors flex items-center gap-1.5 shrink-0"
+                >
+                  <span>View Updates</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
 
               {/* Core Culture Values */}

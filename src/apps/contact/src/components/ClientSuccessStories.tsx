@@ -88,7 +88,7 @@ export const ClientSuccessStories: React.FC<ClientSuccessStoriesProps> = ({
   return (
     <section
       id="success-stories"
-      className="py-20 lg:py-28 bg-slate-50 dark:bg-[#0B1120] border-t border-slate-200 dark:border-slate-800 relative transition-colors overflow-hidden"
+      className="pt-16 pb-10 lg:pt-20 lg:pb-12 bg-slate-50 dark:bg-[#0B1120] border-t border-slate-200 dark:border-slate-800 relative transition-colors overflow-hidden"
     >
       {/* Background Subtle Accent Gradients */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#70C038]/5 rounded-full blur-3xl pointer-events-none -z-10" />
@@ -313,7 +313,7 @@ export const ClientSuccessStories: React.FC<ClientSuccessStoriesProps> = ({
         {/* Quick Enterprise Logo Strip (Direct Click Jump) */}
         <div className="mt-10 sm:mt-12 pt-8 border-t border-slate-200/80 dark:border-slate-800">
           <p className="text-center text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-6">
-            Trusted by Pan-African Market Leaders Across 8+ Nations
+            Trusted by Pan-African Market Leaders Across 20+ Nations
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">

@@ -13,7 +13,13 @@
     "jsx": "react-jsx",
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
-    "noEmit": true
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "motion/react": ["src/shims/motion-react.tsx"],
+      "motion": ["src/shims/motion-react.tsx"],
+      "framer-motion": ["src/shims/motion-react.tsx"]
+    }
   },
   "include": ["src"],
   "exclude": ["src/apps/*/*.ts", "src/apps/*/node_modules", "src/apps/*/dist"]

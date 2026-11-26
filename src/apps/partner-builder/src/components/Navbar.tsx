@@ -26,6 +26,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   darkMode,
   onToggleDarkMode
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t } = useLanguage();
 

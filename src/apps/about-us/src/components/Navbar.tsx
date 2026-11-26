@@ -15,6 +15,9 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, onOpenGetStarted }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const { t, currentLanguage, setLanguageCode, languages } = useLanguage();
   const { currentCurrency, setCurrencyCode, currencies } = useCurrency();
   const [isScrolled, setIsScrolled] = useState(false);

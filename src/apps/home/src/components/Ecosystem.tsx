@@ -925,76 +925,78 @@ export const Ecosystem: React.FC<EcosystemProps> = ({
         {/* TAB 2: INTERACTIVE 17-MODULE ECOSYSTEM MAP & INSPECTOR */}
         {/* ========================================================================= */}
         {activeTab === 'modules' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-in fade-in duration-200">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch animate-in fade-in duration-200">
             {/* Left / Center Grid of Ecosystem Nodes */}
-            <div className="lg:col-span-8 bg-white dark:bg-[#0E172A] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl relative">
-              <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-100 dark:border-slate-800">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                    Interactive Ecosystem Map
-                  </span>
-                  <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                    Click any module to inspect how it syncs with the central engine
-                  </p>
+            <div className="lg:col-span-8 bg-white dark:bg-[#0E172A] p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl relative flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                      Interactive Ecosystem Map
+                    </span>
+                    <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                      Click any module to inspect how it syncs with the central engine
+                    </p>
+                  </div>
+                  <div className="hidden sm:flex items-center gap-2 text-xs">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#0866FF]" />
+                    <span className="text-slate-600 dark:text-slate-400 font-medium">Core Ledger</span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#B7F000] ml-2" />
+                    <span className="text-slate-600 dark:text-slate-400 font-medium">Live Feed</span>
+                  </div>
                 </div>
-                <div className="hidden sm:flex items-center gap-2 text-xs">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#0866FF]" />
-                  <span className="text-slate-600 dark:text-slate-400 font-medium">Core Ledger</span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#B7F000] ml-2" />
-                  <span className="text-slate-600 dark:text-slate-400 font-medium">Live Feed</span>
-                </div>
-              </div>
 
-              {/* Grid of the Modules */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-                {ECOSYSTEM_MODULES.map((mod) => {
-                  const Icon = iconMap[mod.icon] || Calculator;
-                  const isSelected = selectedModule.id === mod.id;
-                  return (
-                    <button
-                      key={mod.id}
-                      onClick={() => setSelectedModule(mod)}
-                      className={`group p-3 rounded-xl text-left transition-all duration-200 relative overflow-hidden flex flex-col justify-between ${
-                        isSelected
-                          ? 'bg-[#0866FF] text-white shadow-lg shadow-blue-500/25 ring-2 ring-[#B7F000]'
-                          : 'bg-slate-50 dark:bg-slate-850 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md border border-slate-200/80 dark:border-slate-750 text-slate-700 dark:text-slate-300'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <div
-                          className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
-                            isSelected
-                              ? 'bg-white/20 text-white'
-                              : 'bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-400'
-                          }`}
-                        >
-                          <Icon className="w-4 h-4" />
+                {/* Grid of the Modules */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+                  {ECOSYSTEM_MODULES.map((mod) => {
+                    const Icon = iconMap[mod.icon] || Calculator;
+                    const isSelected = selectedModule.id === mod.id;
+                    return (
+                      <button
+                        key={mod.id}
+                        onClick={() => setSelectedModule(mod)}
+                        className={`group p-3 rounded-xl text-left transition-all duration-200 relative overflow-hidden flex flex-col justify-between ${
+                          isSelected
+                            ? 'bg-[#0866FF] text-white shadow-lg shadow-blue-500/25 ring-2 ring-[#B7F000]'
+                            : 'bg-slate-50 dark:bg-slate-850 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md border border-slate-200/80 dark:border-slate-750 text-slate-700 dark:text-slate-300'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <div
+                            className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
+                              isSelected
+                                ? 'bg-white/20 text-white'
+                                : 'bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-400'
+                            }`}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          {isSelected && (
+                            <span className="w-2 h-2 rounded-full bg-[#B7F000] animate-ping" />
+                          )}
                         </div>
-                        {isSelected && (
-                          <span className="w-2 h-2 rounded-full bg-[#B7F000] animate-ping" />
-                        )}
-                      </div>
-                      <div>
-                        <div
-                          className={`text-xs font-bold leading-snug ${
-                            isSelected
-                              ? 'text-white'
-                              : 'text-slate-900 dark:text-slate-100 group-hover:text-[#0866FF] dark:group-hover:text-[#B7F000]'
-                          }`}
-                        >
-                          {mod.name}
+                        <div>
+                          <div
+                            className={`text-xs font-bold leading-snug ${
+                              isSelected
+                                ? 'text-white'
+                                : 'text-slate-900 dark:text-slate-100 group-hover:text-[#0866FF] dark:group-hover:text-[#B7F000]'
+                            }`}
+                          >
+                            {mod.name}
+                          </div>
+                          <p
+                            className={`text-[10px] mt-0.5 line-clamp-1 ${
+                              isSelected ? 'text-blue-100' : 'text-slate-400 dark:text-slate-500'
+                            }`}
+                          >
+                            {mod.desc}
+                          </p>
                         </div>
-                        <p
-                          className={`text-[10px] mt-0.5 line-clamp-1 ${
-                            isSelected ? 'text-blue-100' : 'text-slate-400 dark:text-slate-500'
-                          }`}
-                        >
-                          {mod.desc}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {/* Bottom Connecting Sync Status */}
@@ -1014,67 +1016,69 @@ export const Ecosystem: React.FC<EcosystemProps> = ({
             </div>
 
             {/* Right Column: Selected Module Deep Dive Card */}
-            <div className="lg:col-span-4 bg-gradient-to-br from-slate-900 via-[#0A1E4A] to-slate-900 text-white p-6 sm:p-7 rounded-3xl shadow-2xl border border-slate-800 space-y-5">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#B7F000] bg-slate-800/80 px-2.5 py-1 rounded-full">
-                  Module Inspector
-                </span>
-                <span className="text-xs text-slate-400">African Cloud Sync</span>
-              </div>
+            <div className="lg:col-span-4 bg-gradient-to-br from-slate-900 via-[#0A1E4A] to-slate-900 text-white p-6 sm:p-7 rounded-3xl shadow-2xl border border-slate-800 flex flex-col justify-between">
+              <div className="space-y-5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#B7F000] bg-slate-800/80 px-2.5 py-1 rounded-full">
+                    Module Inspector
+                  </span>
+                  <span className="text-xs text-slate-400">African Cloud Sync</span>
+                </div>
 
-              <div className="space-y-2">
-                <h3 className="text-2xl font-black text-white font-display flex items-center gap-2">
-                  <span>{selectedModule.name}</span>
-                </h3>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  {selectedModule.desc}
-                </p>
-              </div>
+                <div className="space-y-2">
+                  <h3 className="text-2xl font-black text-white font-display flex items-center gap-2">
+                    <span>{selectedModule.name}</span>
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    {selectedModule.desc}
+                  </p>
+                </div>
 
-              <div className="space-y-2.5 pt-2 border-t border-slate-800">
-                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                  How It Integrates Instantly:
-                </span>
-                <div className="space-y-2 text-xs text-slate-200">
-                  {selectedModule.id === 'fixed-assets' ? (
-                    <>
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
-                        <span>Automates monthly straight-line &amp; reducing-balance depreciation journals</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
-                        <span>Tracks asset tagging, barcode serials, branch allocations &amp; custodians</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
-                        <span>Auto-updates Balance Sheet Book Value and Capital Allowance tax schedules</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
-                        <span>Logs asset disposals, salvage realizations, and capital gains/losses seamlessly</span>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
-                        <span>Updates the General Ledger without manual journal entries</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
-                        <span>Cross-checks multi-currency inventory & tax rates</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
-                        <span>Feeds the AI Assistant for natural language treasury alerts</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
-                        <span>Exports tax-compliant data for local statutory authorities</span>
-                      </div>
-                    </>
-                  )}
+                <div className="space-y-2.5 pt-2 border-t border-slate-800">
+                  <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                    How It Integrates Instantly:
+                  </span>
+                  <div className="space-y-2 text-xs text-slate-200">
+                    {selectedModule.id === 'fixed-assets' ? (
+                      <>
+                        <div className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
+                          <span>Automates monthly straight-line &amp; reducing-balance depreciation journals</span>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
+                          <span>Tracks asset tagging, barcode serials, branch allocations &amp; custodians</span>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
+                          <span>Auto-updates Balance Sheet Book Value and Capital Allowance tax schedules</span>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
+                          <span>Logs asset disposals, salvage realizations, and capital gains/losses seamlessly</span>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
+                          <span>Updates the General Ledger without manual journal entries</span>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
+                          <span>Cross-checks multi-currency inventory & tax rates</span>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
+                          <span>Feeds the AI Assistant for natural language treasury alerts</span>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#B7F000] shrink-0 mt-0.5" />
+                          <span>Exports tax-compliant data for local statutory authorities</span>
+                        </div>
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
 

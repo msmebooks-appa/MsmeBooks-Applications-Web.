@@ -26,6 +26,9 @@ import {
 import { useConnection } from '../context/ConnectionContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
+import agentAdaeze from '../../../contact/src/assets/images/support_african_specialist_1792327888097.jpg';
+import agentTunde from '../../../partner-commission/src/assets/images/partner_avatar_man_1792762385541.jpg';
+import agentAmina from '../../../partner-commission/src/assets/images/partner_avatar_woman_1792762385055.jpg';
 
 interface SupportMessage {
   id: string;
@@ -48,19 +51,19 @@ const SUPPORT_AGENTS: SupportAgent[] = [
   {
     name: 'Adaeze Okafor',
     role: 'Senior Accounting & Tax Specialist',
-    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+    avatar: agentAdaeze,
     status: 'online'
   },
   {
     name: 'Tunde Bakare',
     role: 'POS & Hardware Systems Lead',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    avatar: agentTunde,
     status: 'online'
   },
   {
     name: 'Amina Bello',
     role: 'SME Onboarding & Billing Consultant',
-    avatar: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=150&auto=format&fit=crop&q=80',
+    avatar: agentAmina,
     status: 'online'
   }
 ];
@@ -335,7 +338,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
     } else if (action === 'view_pos_faq' || action === 'view_faq') {
       setActiveTab('faqs');
     } else if (action === 'website') {
-      window.open('https://www.msmebooks.org', '_blank');
+      window.location.href = '/get-started?screen=signup-personal';
     }
   };
 

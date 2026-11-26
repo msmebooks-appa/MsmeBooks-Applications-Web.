@@ -8,11 +8,12 @@ import {
   Film, 
   Sparkles, 
   Play, 
-  SlidersHorizontal,
-  Video,
-  CheckCircle2,
-  ExternalLink,
-  ChevronRight
+  SlidersHorizontal, 
+  Video, 
+  CheckCircle2, 
+  ExternalLink, 
+  ChevronRight,
+  ChevronLeft
 } from 'lucide-react';
 import { TESTIMONIALS } from '../data/pricingData';
 import { BUSINESS_CASE_STUDIES } from '../data/caseStudiesData';
@@ -37,6 +38,7 @@ export const CustomerTrustSection: React.FC<CustomerTrustSectionProps> = ({ onOp
   const [selectedCountryFilter, setSelectedCountryFilter] = useState<string>('All');
   const [isGenerateModalOpen, setIsGenerateModalOpen] = useState<boolean>(false);
   const [activeDetailTestimonial, setActiveDetailTestimonial] = useState<Testimonial | null>(null);
+  const [videoSlideIndex, setVideoSlideIndex] = useState<number>(0);
 
   const countries = ['All', 'Nigeria', 'Ghana', 'Kenya', 'South Africa'];
 
@@ -45,9 +47,22 @@ export const CustomerTrustSection: React.FC<CustomerTrustSectionProps> = ({ onOp
     return item.country.toLowerCase().includes(selectedCountryFilter.toLowerCase());
   });
 
+  const VIDEOS_PER_SLIDE = 3;
+  const totalVideoSlides = Math.ceil(filteredTestimonials.length / VIDEOS_PER_SLIDE) || 1;
+  const currentVideoSlideItems = filteredTestimonials.slice(
+    videoSlideIndex * VIDEOS_PER_SLIDE,
+    videoSlideIndex * VIDEOS_PER_SLIDE + VIDEOS_PER_SLIDE
+  );
+
+  const handleCountryFilterChange = (country: string) => {
+    setSelectedCountryFilter(country);
+    setVideoSlideIndex(0);
+  };
+
   const handleVideoGenerated = (newTestimonial: Testimonial) => {
     setTestimonialsList([newTestimonial, ...testimonialsList]);
     setSelectedCountryFilter('All');
+    setVideoSlideIndex(0);
     setActiveTab('video');
   };
 
@@ -111,7 +126,7 @@ export const CustomerTrustSection: React.FC<CustomerTrustSectionProps> = ({ onOp
             {countries.map((c) => (
               <button
                 key={c}
-                onClick={() => setSelectedCountryFilter(c)}
+                onClick={() => handleCountryFilterChange(c)}
                 className={`text-xs px-3 py-1.5 rounded-lg font-semibold transition-all whitespace-nowrap ${
                   selectedCountryFilter === c
                     ? 'bg-blue-100 dark:bg-blue-900/60 text-[#0A4FD5] dark:text-blue-300 font-bold'
@@ -140,8 +155,57 @@ export const CustomerTrustSection: React.FC<CustomerTrustSectionProps> = ({ onOp
         {/* Video Stories Mode */}
         {activeTab === 'video' && (
           <div className="space-y-6">
+            {/* Slide Navigation Header for 3-at-a-time Video Stories */}
+            <div className="flex items-center justify-between pb-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  Featured Customer Stories
+                </span>
+                {/* Dot Indicators */}
+                <div className="flex items-center gap-1.5 ml-2">
+                  {[...Array(totalVideoSlides)].map((_, dotIdx) => (
+                    <button
+                      key={dotIdx}
+                      type="button"
+                      onClick={() => setVideoSlideIndex(dotIdx)}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        videoSlideIndex === dotIdx
+                          ? 'w-6 bg-[#0A4FD5]'
+                          : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                      }`}
+                      aria-label={`Slide ${dotIdx + 1}`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Top-Right Slider Arrows */}
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setVideoSlideIndex((prev) => Math.max(0, prev - 1))}
+                  disabled={videoSlideIndex === 0}
+                  className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors shadow-xs"
+                  aria-label="Previous 3 stories"
+                  title="Previous 3 stories"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVideoSlideIndex((prev) => Math.min(totalVideoSlides - 1, prev + 1))}
+                  disabled={videoSlideIndex >= totalVideoSlides - 1}
+                  className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors shadow-xs"
+                  aria-label="Next 3 stories"
+                  title="Next 3 stories"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredTestimonials.map((item, idx) => (
+              {currentVideoSlideItems.map((item, idx) => (
                 <VideoTestimonialPlayer
                   key={item.name + idx}
                   testimonial={item}
@@ -150,6 +214,25 @@ export const CustomerTrustSection: React.FC<CustomerTrustSectionProps> = ({ onOp
                 />
               ))}
             </div>
+
+            {/* Bottom Slider Pagination Dots */}
+            {totalVideoSlides > 1 && (
+              <div className="flex items-center justify-center gap-2 pt-1 pb-2">
+                {[...Array(totalVideoSlides)].map((_, dotIdx) => (
+                  <button
+                    key={dotIdx}
+                    type="button"
+                    onClick={() => setVideoSlideIndex(dotIdx)}
+                    className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                      videoSlideIndex === dotIdx
+                        ? 'w-7 bg-[#0A4FD5] dark:bg-blue-400'
+                        : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                    }`}
+                    aria-label={`Go to slide ${dotIdx + 1}`}
+                  />
+                ))}
+              </div>
+            )}
 
             {/* AI Video Capabilities Info Banner */}
             <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50/60 to-emerald-50/50 dark:from-blue-950/40 dark:via-[#0B192C] dark:to-emerald-950/30 border border-blue-100 dark:border-blue-900/50 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -210,11 +293,15 @@ export const CustomerTrustSection: React.FC<CustomerTrustSectionProps> = ({ onOp
 
                 {/* Author Footer */}
                 <div className="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-800 flex items-center gap-3">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-11 h-11 rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-xs"
-                  />
+                  <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#0A4FD5] to-indigo-600 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-xs border-2 border-white dark:border-slate-700">
+                    {item.name
+                      .split(' ')
+                      .filter(Boolean)
+                      .slice(0, 2)
+                      .map((n) => n[0])
+                      .join('')
+                      .toUpperCase()}
+                  </div>
                   <div className="min-w-0 flex-1">
                     <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
                       {item.name}

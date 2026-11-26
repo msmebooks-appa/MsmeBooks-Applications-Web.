@@ -16,6 +16,9 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenApplyModal }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

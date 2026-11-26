@@ -49,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({
   const lowStock = 24;
 
   return (
-    <section id="hero" className="relative pt-28 pb-20 lg:pt-36 lg:pb-32 overflow-hidden bg-gradient-to-b from-[#F0F6FF]/70 via-[#F8FAFD] to-white dark:from-[#0B132B]/90 dark:via-[#090E1A] dark:to-[#090E1A] transition-colors duration-200">
+    <section id="hero" className="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden bg-gradient-to-b from-[#F0F6FF]/70 via-[#F8FAFD] to-white dark:from-[#0B132B]/90 dark:via-[#090E1A] dark:to-[#090E1A] transition-colors duration-200">
       {/* Background Decorative Atmosphere & Grid */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Subtle grid lines */}
@@ -115,7 +115,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl font-bold text-base text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200"
               >
                 <Calendar className="w-5 h-5 text-[#0866FF] dark:text-[#B7F000]" />
-                <span>{t.hero.ctaDemo}</span>
+                <span>Explore Live Demo</span>
               </button>
 
               <button
@@ -151,7 +151,34 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#0866FF] dark:text-[#B7F000] shrink-0" />
-                <span>14+ African countries</span>
+                <span>20+ African countries</span>
+              </div>
+            </div>
+
+            {/* SeamlessHR-style Video Preview Showcase */}
+            <div className="pt-2">
+              <div
+                onClick={onOpenVideo}
+                className="group relative rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer bg-slate-950 aspect-[16/7]"
+              >
+                <img
+                  src="/assets/seamlesshr_meeting.png"
+                  alt="African Business Professionals in Meeting"
+                  className="w-full h-full object-cover filter brightness-90 group-hover:scale-105 group-hover:brightness-95 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex items-end justify-between p-4 sm:p-5">
+                  <div className="space-y-1 text-white">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#B7F000] text-slate-950 text-[10px] font-black uppercase tracking-wider">
+                      <span>Customer Spotlight</span>
+                    </div>
+                    <div className="text-xs sm:text-sm font-bold flex items-center gap-2">
+                      <span>How African Leaders Scale Operations on MsmeBooks</span>
+                    </div>
+                  </div>
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0866FF] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-[#B7F000] group-hover:text-slate-950 transition-all shrink-0">
+                    <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current ml-0.5" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>

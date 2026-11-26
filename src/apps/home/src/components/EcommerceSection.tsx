@@ -22,9 +22,24 @@ export const EcommerceSection: React.FC<EcommerceSectionProps> = ({ currentCurre
   const currency = CURRENCIES[currentCurrency] || CURRENCIES.NGN;
 
   const onlineProducts = [
-    { name: 'Heritage Ankara Jacket', price: 34000, img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80', stock: '14 left in Lagos Depot' },
-    { name: 'Cold Pressed Coconut Oil 1L', price: 6800, img: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=300&q=80', stock: '48 left in Warehouse' },
-    { name: 'Artisan African Coffee Beans', price: 9200, img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=300&q=80', stock: '22 left in Nairobi Depot' },
+    {
+      name: 'Heritage Ankara Jacket',
+      price: 34000,
+      img: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=400&q=80',
+      stock: '14 left in Lagos Depot',
+    },
+    {
+      name: 'Cold Pressed Coconut Oil 1L',
+      price: 6800,
+      img: 'https://images.unsplash.com/photo-1608248597359-548483b8b10e?auto=format&fit=crop&w=400&q=80',
+      stock: '48 left in Warehouse',
+    },
+    {
+      name: 'Artisan African Coffee Beans',
+      price: 9200,
+      img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80',
+      stock: '22 left in Nairobi Depot',
+    },
   ];
 
   return (

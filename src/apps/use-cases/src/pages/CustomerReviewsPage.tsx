@@ -75,7 +75,7 @@ export const CustomerReviewsPage: React.FC<CustomerReviewsPageProps> = ({
             </div>
 
             <button
-              onClick={() => setIsSubmitModalOpen(true)}
+              onClick={onOpenDemo}
               className="px-5 py-3 bg-[#0A3D62] hover:bg-[#072B45] dark:bg-[#0E4B77] dark:hover:bg-[#0A3D62] text-white text-xs sm:text-sm font-bold rounded-lg shadow-sm flex items-center gap-2 cursor-pointer shrink-0 self-start md:self-auto transition-all"
             >
               <MessageSquarePlus className="w-4 h-4 text-[#90CF24]" />

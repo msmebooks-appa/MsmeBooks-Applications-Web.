@@ -1,8 +1,11 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Job } from '../types/career';
+import { Job, JobAlertSubscription } from '../types/career';
 import { useCurrency } from '../context/CurrencyContext';
+import { useAuth } from '../context/AuthContext';
+import { findExistingSalaryAlert } from '../utils/salaryAlertMatcher';
 import { MockInterviewModal } from './MockInterviewModal';
+import { getDeadlineCountdown } from './JobCard';
 import { IndustrySalaryTrendD3Chart, SalaryTrendDiscussionMetrics } from './IndustrySalaryTrendD3Chart';
 import {
   getGoogleCalendarUrl,
@@ -67,6 +70,8 @@ import {
   Video,
   CalendarCheck,
   Download,
+  Bell,
+  BellRing,
 } from 'lucide-react';
 
 interface JobDetailsModalProps {
@@ -82,6 +87,9 @@ interface JobDetailsModalProps {
   onViewCompanyProfile?: (companyName: string) => void;
   onDiscussSalaryTrend?: (job: Job, metrics: SalaryTrendDiscussionMetrics) => void;
   parsedResume?: any;
+  jobAlerts?: JobAlertSubscription[];
+  onCreateSalaryAlert?: (alert: JobAlertSubscription) => void;
+  onDeleteSalaryAlert?: (alertId: string) => void;
 }
 
 // Actionable advice generator for missing skills
@@ -184,11 +192,21 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
   onViewCompanyProfile,
   onDiscussSalaryTrend,
   parsedResume: propParsedResume,
+  jobAlerts: propJobAlerts,
+  onCreateSalaryAlert,
+  onDeleteSalaryAlert,
 }) => {
   const { formatSalaryRange, formatAmount } = useCurrency();
+  const { user, userJobAlerts, saveJobAlert, deleteJobAlert } = useAuth();
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedDescription, setCopiedDescription] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+  const copyDescriptionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [selectedBenchmarkRegion, setSelectedBenchmarkRegion] = useState('Pan-African Market');
+  const [showSalaryAlertEmailForm, setShowSalaryAlertEmailForm] = useState(false);
+  const [salaryAlertEmailInput, setSalaryAlertEmailInput] = useState('');
+  const [salaryAlertFeedback, setSalaryAlertFeedback] = useState<string | null>(null);
+  const [salaryAlertError, setSalaryAlertError] = useState<string | null>(null);
 
   // Real-time Salary Benchmark Data for Recharts
   const salaryBenchmarkData = useMemo(() => {
@@ -246,12 +264,23 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
-  // Smoothly scroll modal to top when viewing a new job
+  // Smoothly scroll modal to top and reset transient copy indicators when viewing a new job
   useEffect(() => {
     modalScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     if (carouselRef.current) {
       carouselRef.current.scrollTo({ left: 0, behavior: 'smooth' });
     }
+    setCopiedLink(false);
+    setCopiedDescription(false);
+    setShareFeedback(null);
+    setShowSalaryAlertEmailForm(false);
+    setSalaryAlertFeedback(null);
+    setSalaryAlertError(null);
+    return () => {
+      if (copyDescriptionTimerRef.current) {
+        clearTimeout(copyDescriptionTimerRef.current);
+      }
+    };
   }, [job?.id]);
 
   // Algorithmic similar roles recommendation engine
@@ -760,6 +789,107 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
     setTimeout(() => setBookingJustConfirmed(false), 3500);
   };
 
+  // Merge App-level and AuthContext job alerts so salary alert status is always accurate
+  const mergedAlerts = useMemo(() => {
+    const map = new Map<string, JobAlertSubscription>();
+    (propJobAlerts || []).forEach((a) => map.set(a.id, a));
+    (userJobAlerts || []).forEach((a) => map.set(a.id, a));
+    return Array.from(map.values());
+  }, [propJobAlerts, userJobAlerts]);
+
+  const existingSalaryAlert = useMemo(() => {
+    if (!job) return undefined;
+    return findExistingSalaryAlert(mergedAlerts, job);
+  }, [mergedAlerts, job]);
+
+  const resolvedDefaultEmail = useMemo(() => {
+    if (user?.email) return user.email;
+    try {
+      const storedResumeStr = localStorage.getItem('msmebooks_parsed_resume');
+      if (storedResumeStr) {
+        const parsed = JSON.parse(storedResumeStr);
+        if (parsed?.email && /^\S+@\S+\.\S+$/.test(parsed.email)) return parsed.email;
+      }
+    } catch {}
+    return '';
+  }, [user?.email]);
+
+  const createAndPersistSalaryAlert = async (emailToUse: string) => {
+    const companyName = job.company?.name || 'MsmeBooks Technologies';
+    const newAlert: JobAlertSubscription = {
+      id: `sal-alert-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      email: emailToUse.trim(),
+      category: job.industry || job.department,
+      department: job.department,
+      location: `${job.location.city}, ${job.location.country}`,
+      employmentType: job.employmentType,
+      workArrangement: job.workArrangement,
+      frequency: 'immediate',
+      isVerified: true,
+      subscribedAt: new Date().toISOString(),
+      unsubscribeToken: `unsub-${Date.now()}`,
+      alertType: 'salary',
+      companyName,
+      roleTitle: job.title,
+      minSalary: job.salary.min,
+      maxSalary: job.salary.max,
+      currency: job.salary.currency,
+      salaryPeriod: job.salary.period,
+      sourceJobId: job.id,
+    };
+
+    if (onCreateSalaryAlert) {
+      onCreateSalaryAlert(newAlert);
+    } else {
+      await saveJobAlert(newAlert);
+    }
+
+    // Request browser notification permission non-blockingly if undecided
+    if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'default') {
+      try {
+        Notification.requestPermission().catch(() => {});
+      } catch {}
+    }
+
+    setShowSalaryAlertEmailForm(false);
+    setSalaryAlertError(null);
+    setSalaryAlertFeedback(
+      `Salary alert active for ${job.title} at ${companyName} (${formatSalary()}).`
+    );
+  };
+
+  const handleToggleSalaryAlert = async () => {
+    if (existingSalaryAlert) {
+      if (onDeleteSalaryAlert) {
+        onDeleteSalaryAlert(existingSalaryAlert.id);
+      } else {
+        await deleteJobAlert(existingSalaryAlert.id);
+      }
+      setSalaryAlertFeedback('Salary alert removed.');
+      setShowSalaryAlertEmailForm(false);
+      return;
+    }
+
+    if (resolvedDefaultEmail) {
+      await createAndPersistSalaryAlert(resolvedDefaultEmail);
+      return;
+    }
+
+    setSalaryAlertEmailInput('');
+    setSalaryAlertError(null);
+    setShowSalaryAlertEmailForm(true);
+  };
+
+  const handleConfirmSalaryAlertEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = salaryAlertEmailInput.trim();
+    if (!cleaned || !/^\S+@\S+\.\S+$/.test(cleaned)) {
+      setSalaryAlertError('Please enter a valid email address.');
+      return;
+    }
+    await createAndPersistSalaryAlert(cleaned);
+  };
+
   const getShareUrl = () => `${window.location.origin}/?job=${encodeURIComponent(job.slug || job.id)}`;
 
   const copyTextToClipboard = async (text: string): Promise<boolean> => {
@@ -796,6 +926,91 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
       setCopiedLink(false);
       setShareFeedback(null);
     }, 2500);
+  };
+
+  const buildFullJobDescriptionText = (): string => {
+    const companyName = job.company?.name || 'MsmeBooks';
+    const locationLine = [
+      `${job.location.city}, ${job.location.country}`,
+      job.location.isWorldwide ? 'Worldwide' : '',
+    ]
+      .filter(Boolean)
+      .join(' · ');
+
+    const sections: string[] = [
+      `${job.title} — ${companyName}`,
+      `Reference: ${job.referenceCode} | Department: ${job.department}`,
+      `Location: ${locationLine} | Work Arrangement: ${job.workArrangement}`,
+      `Employment Type: ${job.employmentType} | Experience Level: ${job.experienceLevel}`,
+      `Compensation: ${formatSalary()}`,
+      `Openings: ${job.availablePositions || 1} ${job.availablePositions === 1 ? 'Position' : 'Positions'} | Application Deadline: ${formatDate(job.applicationDeadline)}`,
+    ];
+
+    if (job.shortDescription?.trim()) {
+      sections.push('', 'OVERVIEW', job.shortDescription.trim());
+    }
+
+    if (job.aboutRole?.trim()) {
+      sections.push('', 'ABOUT THE ROLE', job.aboutRole.trim());
+    }
+
+    if (job.keyResponsibilities?.length > 0) {
+      sections.push(
+        '',
+        'KEY RESPONSIBILITIES',
+        ...job.keyResponsibilities.map((item) => `• ${item}`)
+      );
+    }
+
+    if (job.requiredQualifications?.length > 0) {
+      sections.push(
+        '',
+        'REQUIRED QUALIFICATIONS',
+        ...job.requiredQualifications.map((item) => `• ${item}`)
+      );
+    }
+
+    if (job.preferredQualifications?.length > 0) {
+      sections.push(
+        '',
+        'PREFERRED QUALIFICATIONS',
+        ...job.preferredQualifications.map((item) => `• ${item}`)
+      );
+    }
+
+    if (job.skills?.length > 0) {
+      sections.push('', 'RELEVANT SKILLS', job.skills.join(', '));
+    }
+
+    if (job.benefits?.length > 0) {
+      sections.push(
+        '',
+        'BENEFITS & PERKS',
+        ...job.benefits.map((item) => `• ${item}`)
+      );
+    }
+
+    sections.push('', `Apply online: ${getShareUrl()}`);
+    return sections.join('\n');
+  };
+
+  const handleCopyJobDescription = async () => {
+    const fullText = buildFullJobDescriptionText();
+    const ok = await copyTextToClipboard(fullText);
+    if (ok) {
+      setCopiedDescription(true);
+      setShareFeedback('Full job description copied to clipboard!');
+      if (copyDescriptionTimerRef.current) {
+        clearTimeout(copyDescriptionTimerRef.current);
+      }
+      copyDescriptionTimerRef.current = setTimeout(() => {
+        setCopiedDescription(false);
+        setShareFeedback(null);
+      }, 2500);
+    } else {
+      setShareFeedback('Unable to copy automatically. Please select and copy text manually.');
+      setTimeout(() => setShareFeedback(null), 3000);
+    }
   };
 
   const handleNativeShare = async () => {
@@ -1197,27 +1412,98 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                   </div>
                 </div>
 
-                {/* Offer vs Market Stats Summary */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-blue-50/70 dark:bg-blue-950/30 rounded-xl border border-blue-100 dark:border-blue-900/50 text-xs">
-                  <div>
-                    <span className="text-slate-500 dark:text-slate-400 block text-[11px]">This Vacancy Offer</span>
-                    <span className="font-extrabold text-[#0066CC] dark:text-[#38BDF8] text-sm font-mono">
-                      {formatSalary()}
-                    </span>
+                {/* Offer vs Market Stats Summary + Create Salary Alert Trigger */}
+                <div className="p-3.5 bg-blue-50/70 dark:bg-blue-950/30 rounded-xl border border-blue-100 dark:border-blue-900/50 text-xs space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <span className="text-slate-500 dark:text-slate-400 block text-[11px]">This Vacancy Offer</span>
+                      <span className="font-extrabold text-[#0066CC] dark:text-[#38BDF8] text-sm font-mono tabular-nums">
+                        {formatSalary()}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500 dark:text-slate-400 block text-[11px]">{selectedBenchmarkRegion} Median</span>
+                      <span className="font-bold text-slate-800 dark:text-slate-200 text-sm font-mono tabular-nums">
+                        {formatAmount(Math.round(((job.salary.min + job.salary.max) / 2) * 0.92))}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Market Positioning</span>
+                      <span className="font-bold text-emerald-600 dark:text-emerald-400 text-sm flex items-center gap-1">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Top 25% Competitive</span>
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-slate-500 dark:text-slate-400 block text-[11px]">{selectedBenchmarkRegion} Median</span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200 text-sm font-mono">
-                      {formatAmount(Math.round(((job.salary.min + job.salary.max) / 2) * 0.92))}
-                    </span>
+
+                  <div className="pt-2.5 border-t border-blue-200/70 dark:border-blue-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
+                      {existingSalaryAlert ? (
+                        <span className="font-semibold text-emerald-700 dark:text-emerald-300">
+                          Alert active: Notifying <span className="underline">{existingSalaryAlert.email}</span> when{' '}
+                          <strong>{job.company?.name || 'MsmeBooks'}</strong> posts a matching role &amp; pay range.
+                        </span>
+                      ) : (
+                        <span>
+                          Track new <strong>{job.company?.name || 'MsmeBooks'}</strong> openings matching this role &amp; compensation band.
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleToggleSalaryAlert}
+                      className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer border ${
+                        existingSalaryAlert
+                          ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100 dark:hover:bg-emerald-900/50'
+                          : 'bg-[#14243A] hover:bg-[#0066CC] dark:bg-[#0066CC] dark:hover:bg-[#0052A3] text-white border-transparent shadow-xs'
+                      }`}
+                    >
+                      {existingSalaryAlert ? (
+                        <>
+                          <BellRing className="w-3.5 h-3.5" />
+                          <span>Salary Alert Active</span>
+                        </>
+                      ) : (
+                        <>
+                          <Bell className="w-3.5 h-3.5" />
+                          <span>Create Salary Alert</span>
+                        </>
+                      )}
+                    </button>
                   </div>
-                  <div>
-                    <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Market Positioning</span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400 text-sm flex items-center gap-1">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>Top 25% Competitive</span>
-                    </span>
-                  </div>
+
+                  {showSalaryAlertEmailForm && !existingSalaryAlert && (
+                    <form
+                      onSubmit={handleConfirmSalaryAlertEmail}
+                      className="pt-2.5 border-t border-blue-200/70 dark:border-blue-800/60 flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+                    >
+                      <input
+                        type="email"
+                        value={salaryAlertEmailInput}
+                        onChange={(e) => {
+                          setSalaryAlertEmailInput(e.target.value);
+                          if (salaryAlertError) setSalaryAlertError(null);
+                        }}
+                        placeholder="Enter email for salary match notifications..."
+                        className="flex-1 px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-[#0D1527] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:border-[#0066CC]"
+                      />
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="submit"
+                          className="px-3 py-1.5 text-xs font-bold rounded-lg bg-[#0066CC] hover:bg-[#0052A3] text-white cursor-pointer"
+                        >
+                          Activate Alert
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setShowSalaryAlertEmailForm(false)}
+                          className="px-2 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  )}
                 </div>
 
                 {/* Recharts Bar Chart Container */}
@@ -1287,7 +1573,31 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
 
               {/* About the Role */}
               <section>
-                <h2 className="text-lg font-bold text-[#14243A] dark:text-white mb-3">About the Role</h2>
+                <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
+                  <h2 className="text-lg font-bold text-[#14243A] dark:text-white">About the Role</h2>
+                  <button
+                    type="button"
+                    onClick={handleCopyJobDescription}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors shadow-2xs cursor-pointer ${
+                      copiedDescription
+                        ? 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+                        : 'text-slate-700 dark:text-slate-200 hover:text-[#0066CC] dark:hover:text-[#38BDF8] bg-slate-50 dark:bg-[#1A284A] hover:bg-slate-100 dark:hover:bg-[#20325A] border-slate-200 dark:border-slate-700'
+                    }`}
+                    title="Copy full formatted job description to clipboard"
+                  >
+                    {copiedDescription ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <span>Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <FileText className="w-3.5 h-3.5 text-[#0066CC] dark:text-[#38BDF8]" />
+                        <span>Copy Job Description</span>
+                      </>
+                    )}
+                  </button>
+                </div>
                 <p className="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">{job.aboutRole}</p>
               </section>
 
@@ -2199,13 +2509,152 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                   </button>
                 </div>
 
+                {/* Copy Full Job Description Button */}
+                <button
+                  type="button"
+                  onClick={handleCopyJobDescription}
+                  className={`mt-2.5 w-full py-2.5 px-4 text-xs font-semibold rounded-xl border transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer ${
+                    copiedDescription
+                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+                      : 'text-slate-800 dark:text-slate-200 bg-white dark:bg-[#1A284A] hover:bg-slate-50 dark:hover:bg-[#20325A] border-slate-200 dark:border-slate-700 hover:border-[#0066CC] dark:hover:border-[#38BDF8]'
+                  }`}
+                  title="Copy the complete job description, qualifications, skills, and benefits to your clipboard"
+                >
+                  {copiedDescription ? (
+                    <>
+                      <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      <span>Job Description Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <FileText className="w-4 h-4 text-[#0066CC] dark:text-[#38BDF8]" />
+                      <span>Copy Job Description</span>
+                    </>
+                  )}
+                </button>
+
+                {/* Create Salary Alert Button */}
+                <button
+                  type="button"
+                  onClick={handleToggleSalaryAlert}
+                  className={`mt-2.5 w-full py-2.5 px-4 text-xs font-bold rounded-xl border transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer ${
+                    existingSalaryAlert
+                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100 dark:hover:bg-emerald-900/50'
+                      : 'text-[#14243A] dark:text-white bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-950/70 border-amber-300 dark:border-amber-700/70'
+                  }`}
+                  title="Get notified when this company posts a new opening matching this role and salary range"
+                >
+                  {existingSalaryAlert ? (
+                    <>
+                      <BellRing className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      <span>Salary Alert Active · Click to Remove</span>
+                    </>
+                  ) : (
+                    <>
+                      <Bell className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                      <span>Create Salary Alert</span>
+                    </>
+                  )}
+                </button>
+
+                {showSalaryAlertEmailForm && !existingSalaryAlert && (
+                  <form
+                    onSubmit={handleConfirmSalaryAlertEmail}
+                    className="mt-2.5 p-3 rounded-xl bg-white dark:bg-[#131D35] border border-amber-300 dark:border-amber-700/70 space-y-2"
+                  >
+                    <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                      Where should we send salary match alerts?
+                    </label>
+                    <input
+                      type="email"
+                      value={salaryAlertEmailInput}
+                      onChange={(e) => {
+                        setSalaryAlertEmailInput(e.target.value);
+                        if (salaryAlertError) setSalaryAlertError(null);
+                      }}
+                      placeholder="you@company.com"
+                      className="w-full px-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-[#0D1527] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:border-[#0066CC]"
+                      autoFocus
+                    />
+                    {salaryAlertError && (
+                      <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+                        {salaryAlertError}
+                      </p>
+                    )}
+                    <div className="flex items-center justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowSalaryAlertEmailForm(false)}
+                        className="px-2.5 py-1.5 text-[11px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="px-3 py-1.5 text-[11px] font-bold rounded-lg bg-[#0066CC] hover:bg-[#0052A3] text-white cursor-pointer"
+                      >
+                        Activate Alert
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+                {salaryAlertFeedback && (
+                  <div className="mt-2.5 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[11px] font-semibold text-emerald-800 dark:text-emerald-200 flex items-start gap-2">
+                    <BellRing className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    <span>{salaryAlertFeedback}</span>
+                  </div>
+                )}
+
                 {/* Deadline Notice */}
-                <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                  <span>
-                    Deadline: <strong className="text-slate-900 dark:text-white">{formatDate(job.applicationDeadline)}</strong>
-                  </span>
-                </div>
+                {(() => {
+                  const deadlineCountdown = getDeadlineCountdown(job.applicationDeadline);
+                  const isRed = deadlineCountdown?.isUrgent ?? false;
+                  return (
+                    <div
+                      className={`mt-4 p-3 rounded-xl border text-xs flex items-center justify-between gap-2 ${
+                        isRed
+                          ? 'bg-red-50 dark:bg-red-950/60 border-red-300 dark:border-red-700 text-red-800 dark:text-red-200'
+                          : 'bg-[#B5E61D]/25 dark:bg-[#B5E61D]/15 border-[#96C70E] dark:border-[#B5E61D]/60 text-[#14243A] dark:text-[#D4F75E]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <Clock
+                          className={`w-4 h-4 shrink-0 ${
+                            isRed ? 'text-red-600 dark:text-red-400' : 'text-[#5A7D00] dark:text-[#B5E61D]'
+                          }`}
+                        />
+                        <span className="truncate">
+                          Deadline:{' '}
+                          <strong
+                            className={
+                              isRed ? 'text-red-900 dark:text-red-100' : 'text-[#14243A] dark:text-[#E7FF8C]'
+                            }
+                          >
+                            {formatDate(job.applicationDeadline)}
+                          </strong>
+                        </span>
+                      </div>
+                      {deadlineCountdown && (
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
+                            isRed
+                              ? 'bg-red-600 text-white'
+                              : 'bg-[#B5E61D] text-[#14243A]'
+                          }`}
+                        >
+                          {deadlineCountdown.isClosed
+                            ? 'Closed'
+                            : deadlineCountdown.daysLeft <= 1
+                            ? 'Closing Today'
+                            : deadlineCountdown.isUrgent
+                            ? `${deadlineCountdown.daysLeft}d left`
+                            : 'Open'}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 {/* Secondary Menu with Direct Social Media Platform Icons & Pre-filled Messages */}
                 <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">

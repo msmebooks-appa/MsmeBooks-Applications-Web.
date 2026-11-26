@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Job, FilterState } from '../types/career';
 import {
   X,
@@ -30,7 +31,13 @@ import {
   Mic,
   BookOpen,
   Globe,
+  FileText,
+  Gauge,
+  AlertCircle,
+  Plus,
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { buildResumeLeverageSnapshot } from '../utils/resumeLeverage';
 import { AiMockInterviewSection } from './AiMockInterviewSection';
 import { InterviewTipsLibrarySection } from './InterviewTipsLibrarySection';
 import { InterviewPreparationSection } from './InterviewPreparationSection';
@@ -173,10 +180,10 @@ export const AiCareerAdvisorModal: React.FC<AiCareerAdvisorModalProps> = ({
   const [selectedJobForGapId, setSelectedJobForGapId] = useState<string>('');
 
   useEffect(() => {
-    if (initialTab) {
+    if (isOpen && initialTab) {
       setActiveTab(initialTab);
     }
-  }, [initialTab]);
+  }, [isOpen, initialTab]);
 
   // Candidate Criteria Form State
   const [targetRole, setTargetRole] = useState('Senior Backend Engineer');
@@ -199,6 +206,7 @@ export const AiCareerAdvisorModal: React.FC<AiCareerAdvisorModalProps> = ({
   );
 
   // Salary Negotiation Assistant State
+  const { user } = useAuth();
   const [negRole, setNegRole] = useState('Senior Fullstack Engineer');
   const [negSeniority, setNegSeniority] = useState('Senior');
   const [negCompany, setNegCompany] = useState('Fintech Growth Enterprise');
@@ -214,8 +222,23 @@ export const AiCareerAdvisorModal: React.FC<AiCareerAdvisorModalProps> = ({
     'Remote Work & Coworking Stipend',
     'Health Insurance & Family Cover',
   ]);
+  const [customResumeText, setCustomResumeText] = useState('');
+  const [showResumeSourceDrawer, setShowResumeSourceDrawer] = useState(false);
+  const [resumeRefreshTick, setResumeRefreshTick] = useState(0);
   const [isGeneratingNegotiation, setIsGeneratingNegotiation] = useState(false);
+  const [negotiationError, setNegotiationError] = useState<string | null>(null);
   const [negotiationResult, setNegotiationResult] = useState<{
+    leverageScore?: number;
+    leverageTier?: string;
+    leverageSummary?: string;
+    leverageDimensions?: Array<{ label: string; score: number; note: string }>;
+    highlightedAccomplishments?: Array<{
+      accomplishment: string;
+      sourceRole: string;
+      impactCategory: string;
+      justification: string;
+      weight: string;
+    }>;
     assessment: string;
     targetCounter: string;
     talkingPoints: string[];
@@ -223,6 +246,39 @@ export const AiCareerAdvisorModal: React.FC<AiCareerAdvisorModalProps> = ({
     emailDraft: string;
   } | null>(null);
   const [copiedDraft, setCopiedDraft] = useState(false);
+
+  useEffect(() => {
+    const onResumeUpdated = () => setResumeRefreshTick((prev) => prev + 1);
+    window.addEventListener('msmebooks_built_resume_updated', onResumeUpdated);
+    window.addEventListener('storage', onResumeUpdated);
+    return () => {
+      window.removeEventListener('msmebooks_built_resume_updated', onResumeUpdated);
+      window.removeEventListener('storage', onResumeUpdated);
+    };
+  }, []);
+
+  const resumeLeverageSnapshot = useMemo(() => {
+    return buildResumeLeverageSnapshot({
+      user,
+      roleTitle: negRole,
+      seniority: negSeniority,
+      currency: negCurrency,
+      offeredSalary: negOfferedSalary,
+      targetSalary: negTargetSalary,
+      leverageNotes: negLeverageNotes,
+      customResumeText,
+    });
+  }, [
+    user,
+    negRole,
+    negSeniority,
+    negCurrency,
+    negOfferedSalary,
+    negTargetSalary,
+    negLeverageNotes,
+    customResumeText,
+    resumeRefreshTick,
+  ]);
 
   // Sync pre-populated salary negotiation data when opened from a Job's D3 salary chart
   useEffect(() => {
@@ -237,79 +293,58 @@ export const AiCareerAdvisorModal: React.FC<AiCareerAdvisorModalProps> = ({
       setNegTargetSalary(negotiationPrefill.targetSalary);
       setNegLeverageNotes(negotiationPrefill.leverageNotes);
       setNegotiationResult(null);
+      setNegotiationError(null);
     }
   }, [isOpen, negotiationPrefill]);
 
+  const handleIncludeAccomplishmentInNotes = (accomplishmentText: string) => {
+    const trimmed = accomplishmentText.trim();
+    if (!trimmed) return;
+    if (negLeverageNotes.toLowerCase().includes(trimmed.toLowerCase().slice(0, 32))) {
+      return;
+    }
+    setNegLeverageNotes((prev) => (prev.trim() ? `${prev.trim()}\n• ${trimmed}` : `• ${trimmed}`));
+  };
+
   const handleGenerateNegotiation = async () => {
     setIsGeneratingNegotiation(true);
+    setNegotiationError(null);
     try {
-      const prompt = `Act as an expert executive compensation and salary negotiation coach specialized in African and emerging market technology careers.
-Role: ${negRole} (${negSeniority})
-Company: ${negCompany}
-Location: ${negLocation}
-Offered Salary: ${negCurrency} ${negOfferedSalary}/month
-Target Desired Salary: ${negCurrency} ${negTargetSalary}/month
-Candidate Strengths & Leverage: ${negLeverageNotes}
-Benefits to negotiate: ${negAdditionalBenefits.join(', ')}
-
-Please provide a structured salary negotiation plan in JSON format with:
-- "assessment": A 2-sentence assessment of the offer against market benchmark.
-- "targetCounter": Suggested exact counter-offer figure and percentage bump.
-- "talkingPoints": An array of 4 data-backed, high-conviction talking points.
-- "concessionStrategies": An array of 3 non-salary concessions (equity, sign-on bonus, 6-month performance review, remote stipend).
-- "emailDraft": A complete, professional, diplomatic counter-offer email to the hiring manager or recruiter.
-Return ONLY valid JSON.`;
-
-      const res = await fetch('/api/ai-chat', {
+      const res = await fetch('/api/salary-negotiation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          messages: [{ role: 'user', content: prompt }],
-          systemInstruction: 'You are an executive compensation negotiator. Return strictly valid JSON only.',
+          role: negRole,
+          seniority: negSeniority,
+          company: negCompany,
+          location: negLocation,
+          currency: negCurrency,
+          offeredSalary: negOfferedSalary,
+          targetSalary: negTargetSalary,
+          leverageNotes: negLeverageNotes,
+          additionalBenefits: negAdditionalBenefits,
+          resumeContext: {
+            sourceLabel: resumeLeverageSnapshot.sourceLabel,
+            currentTitle: resumeLeverageSnapshot.currentTitle,
+            yearsOfExperience: resumeLeverageSnapshot.yearsOfExperience,
+            skills: resumeLeverageSnapshot.skills,
+            certifications: resumeLeverageSnapshot.certifications,
+            summary: resumeLeverageSnapshot.summary,
+            experiences: resumeLeverageSnapshot.experiences,
+          },
         }),
       });
 
-      if (res.ok) {
-        const text = await res.text();
-        const clean = text.replace(/```json/g, '').replace(/```/g, '').trim();
-        const data = JSON.parse(clean);
-        setNegotiationResult(data);
-      } else {
-        throw new Error('API failed');
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success || !json?.data) {
+        throw new Error(json?.error || `Negotiation analysis failed (${res.status}).`);
       }
-    } catch {
-      // High-quality data-backed fallback
-      const counterAmount = Math.round(negOfferedSalary * 1.16);
-      setNegotiationResult({
-        assessment: `Your initial offer of ${negCurrency} ${negOfferedSalary.toLocaleString()}/month is near the 50th percentile for ${negSeniority} ${negRole} roles in ${negLocation}. Given your specialized ledger and high-concurrency expertise, market data supports a counter at ${negCurrency} ${counterAmount.toLocaleString()} (+16%).`,
-        targetCounter: `${negCurrency} ${counterAmount.toLocaleString()} / month (or ${negCurrency} ${negOfferedSalary.toLocaleString()} with a ${negCurrency} ${(negOfferedSalary * 1.5).toLocaleString()} signing bonus)`,
-        talkingPoints: [
-          `Value Anchoring: Anchor on your proven record delivering zero-downtime ledger services and distributed PostgreSQL systems, which directly prevents costly financial discrepancies.`,
-          `Market Benchmark Data: Compensation surveys across African tech hubs indicate senior engineering roles with full lifecycle architecture command between ${negCurrency} ${(negOfferedSalary * 1.1).toLocaleString()} and ${(negOfferedSalary * 1.25).toLocaleString()}.`,
-          `Immediate Execution Velocity: Highlight that you require minimal onboarding time and can begin accelerating their core squad deliverables from Week 1.`,
-          `Mutually Aligned Incentives: Frame the adjustment not merely as an expense, but as securing critical engineering stewardship for their transaction infrastructure.`
-        ],
-        concessionStrategies: [
-          `Accelerated 6-Month Review: If budget is fixed for Q1, ask for a written 6-month salary review clause tied to quantifiable engineering milestones.`,
-          `Signing / Relocation Bonus: Propose a one-time signing bonus of ${negCurrency} ${(negOfferedSalary * 1.2).toLocaleString()} to bridge the gap without altering their internal compensation bands.`,
-          `Equity & Remote Stipend: Request an additional 0.15% equity grant or a monthly ${negCurrency} 350 hardware and coworking stipend.`
-        ],
-        emailDraft: `Subject: ${negRole} Offer — ${negCompany} / Compensation Discussion
 
-Dear Hiring Team,
-
-Thank you very much for extending the offer to join ${negCompany} as ${negRole}. I am genuinely excited about the mission and the opportunity to contribute to your engineering deliverables.
-
-After reviewing the comprehensive offer details and comparing them against market benchmarks for a ${negSeniority} role of this scope in ${negLocation}, I would like to discuss the base compensation. Given my 6+ years of specialized experience in high-concurrency systems, distributed databases, and squad leadership, I am targeting a base compensation of ${negCurrency} ${counterAmount.toLocaleString()} per month.
-
-I am confident that my background will allow me to deliver immediate impact and technical stability to your platform. If meeting this base is constrained by current band structures, I would be very open to exploring an accelerated 6-month performance review or adjusting the equity and signing components to reach an alignment.
-
-I look forward to discussing this and working together towards a mutual agreement.
-
-Warm regards,
-[Your Name]
-${negRole} Candidate`
-      });
+      setNegotiationResult(json.data);
+    } catch (err: any) {
+      setNegotiationError(
+        err?.message || 'Unable to generate AI negotiation strategy. Please verify your connection and try again.'
+      );
     } finally {
       setIsGeneratingNegotiation(false);
     }
@@ -332,8 +367,6 @@ ${negRole} Candidate`
       ],
     },
   ]);
-
-  if (!isOpen) return null;
 
   const toggleSkill = (skill: string) => {
     setSelectedSkills((prev) =>
@@ -475,8 +508,34 @@ ${negRole} Candidate`
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex justify-center p-3 sm:p-5 lg:p-6 animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-[#131D35] rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden my-auto flex flex-col h-[90vh] transition-colors duration-200">
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="ai-career-advisor-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="MsmeBooks AI Career Advisor"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+          className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex justify-center p-3 sm:p-5 lg:p-6"
+        >
+          <motion.div
+            key="ai-career-advisor-modal-content"
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: 12 }}
+            transition={{
+              duration: 0.24,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white dark:bg-[#131D35] rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden my-auto flex flex-col h-[90vh] transition-colors duration-200"
+          >
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -508,11 +567,11 @@ ${negRole} Candidate`
         </div>
 
         {/* Tab Navigation & Mode Switcher */}
-        <div className="px-6 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1527] flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2">
+        <div className="px-6 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1527] flex items-center justify-between gap-3 shrink-0">
+          <div className="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto pb-0.5">
             <button
               onClick={() => setActiveTab('criteria')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap ${
                 activeTab === 'criteria'
                   ? 'bg-white dark:bg-[#1A284A] text-[#0066CC] dark:text-[#38BDF8] shadow-xs border border-slate-200 dark:border-slate-700'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -523,7 +582,7 @@ ${negRole} Candidate`
             </button>
             <button
               onClick={() => setActiveTab('chat')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap ${
                 activeTab === 'chat'
                   ? 'bg-white dark:bg-[#1A284A] text-[#0066CC] dark:text-[#38BDF8] shadow-xs border border-slate-200 dark:border-slate-700'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -537,7 +596,7 @@ ${negRole} Candidate`
             </button>
             <button
               onClick={() => setActiveTab('skills-gap')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap ${
                 activeTab === 'skills-gap'
                   ? 'bg-white dark:bg-[#1A284A] text-[#0066CC] dark:text-[#38BDF8] shadow-xs border border-blue-300 dark:border-blue-700'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -551,7 +610,7 @@ ${negRole} Candidate`
             </button>
             <button
               onClick={() => setActiveTab('mock-interview')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap ${
                 activeTab === 'mock-interview'
                   ? 'bg-white dark:bg-[#1A284A] text-indigo-600 dark:text-indigo-400 shadow-xs border border-indigo-300 dark:border-indigo-700'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -565,7 +624,7 @@ ${negRole} Candidate`
             </button>
             <button
               onClick={() => setActiveTab('interview-tips')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap ${
                 activeTab === 'interview-tips'
                   ? 'bg-white dark:bg-[#1A284A] text-sky-600 dark:text-sky-400 shadow-xs border border-sky-300 dark:border-sky-700'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -576,7 +635,7 @@ ${negRole} Candidate`
             </button>
             <button
               onClick={() => setActiveTab('interview-prep')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap ${
                 activeTab === 'interview-prep'
                   ? 'bg-white dark:bg-[#1A284A] text-[#0066CC] dark:text-[#38BDF8] shadow-xs border border-blue-300 dark:border-blue-700'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -590,7 +649,7 @@ ${negRole} Candidate`
             </button>
             <button
               onClick={() => setActiveTab('negotiation')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap ${
                 activeTab === 'negotiation'
                   ? 'bg-white dark:bg-[#1A284A] text-emerald-600 dark:text-emerald-400 shadow-xs border border-emerald-300 dark:border-emerald-700'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -602,7 +661,7 @@ ${negRole} Candidate`
           </div>
 
           {/* Quick Preset Buttons */}
-          <div className="hidden md:flex items-center gap-1.5 text-xs">
+          <div className="hidden lg:flex items-center gap-1.5 text-xs shrink-0">
             <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">Quick Profiles:</span>
             {PRESET_PROFILES.map((preset) => (
               <button
@@ -1313,28 +1372,317 @@ ${negRole} Candidate`
                 </div>
 
                 {/* Submit Button */}
-                <div className="pt-2 flex justify-end">
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowResumeSourceDrawer((prev) => !prev)}
+                    className="px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-[#0D1527] hover:bg-slate-200/80 dark:hover:bg-[#1A284A] border border-slate-200 dark:border-slate-700 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer self-start sm:self-auto whitespace-nowrap shrink-0"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-[#0066CC] dark:text-[#38BDF8]" />
+                    <span>{showResumeSourceDrawer ? 'Hide Resume Input' : 'Paste or Inspect Resume'}</span>
+                  </button>
+
                   <button
                     type="button"
                     disabled={isGeneratingNegotiation}
                     onClick={handleGenerateNegotiation}
-                    className="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 disabled:opacity-50 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     {isGeneratingNegotiation ? (
                       <>
                         <RefreshCw className="w-4 h-4 animate-spin" />
-                        <span>Analyzing Market Data & Generating Counter-Offer...</span>
+                        <span>Scoring Leverage & Generating Strategy...</span>
                       </>
                     ) : (
                       <>
                         <Sparkles className="w-4 h-4 text-[#B5E61D]" />
-                        <span>Generate Counter-Offer Strategy & Talking Points</span>
+                        <span>Generate Leverage Score & Counter-Offer</span>
                         <ArrowRight className="w-4 h-4" />
                       </>
                     )}
                   </button>
                 </div>
+
+                {showResumeSourceDrawer && (
+                  <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5 animate-in fade-in">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div className="text-xs text-slate-600 dark:text-slate-300">
+                        <span className="font-semibold text-slate-900 dark:text-white">Active Resume Source:</span>{' '}
+                        <span>{resumeLeverageSnapshot.sourceLabel}</span>
+                        <span className="mx-1.5 text-slate-400" aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums">{resumeLeverageSnapshot.experiences.length} roles</span>
+                        <span className="mx-1.5 text-slate-400" aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums">{resumeLeverageSnapshot.skills.length} skills</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setResumeRefreshTick((prev) => prev + 1)}
+                        className="px-2.5 py-1 text-[11px] font-semibold text-[#0066CC] dark:text-[#38BDF8] hover:underline flex items-center gap-1 cursor-pointer"
+                      >
+                        <RefreshCw className="w-3 h-3" />
+                        <span>Refresh from Profile</span>
+                      </button>
+                    </div>
+
+                    <textarea
+                      rows={3}
+                      value={customResumeText}
+                      onChange={(e) => setCustomResumeText(e.target.value)}
+                      placeholder="Optional: paste bullet points or accomplishments from your CV (e.g. 'Reduced API p99 latency by 42% across 8.5M monthly ledger transactions') to recalculate your Leverage Score immediately..."
+                      className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0D1527] text-slate-900 dark:text-white rounded-xl border border-slate-200 dark:border-slate-700 outline-none text-xs leading-relaxed"
+                    />
+                  </div>
+                )}
+
+                {negotiationError && (
+                  <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 rounded-xl text-xs text-rose-800 dark:text-rose-200 flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                    <div className="flex-1">
+                      <span className="font-semibold">{negotiationError}</span>
+                    </div>
+                  </div>
+                )}
               </div>
+
+              {/* LEVERAGE SCORE & AUTOMATICALLY HIGHLIGHTED RESUME ACCOMPLISHMENTS */}
+              {(() => {
+                const activeScore = negotiationResult?.leverageScore ?? resumeLeverageSnapshot.leverageScore;
+                const activeTier = negotiationResult?.leverageTier ?? resumeLeverageSnapshot.leverageTier;
+                const activeSummary = negotiationResult?.leverageSummary ?? resumeLeverageSnapshot.leverageSummary;
+                const activeDimensions =
+                  negotiationResult?.leverageDimensions && negotiationResult.leverageDimensions.length > 0
+                    ? negotiationResult.leverageDimensions
+                    : resumeLeverageSnapshot.dimensions;
+                const activeHighlights =
+                  negotiationResult?.highlightedAccomplishments && negotiationResult.highlightedAccomplishments.length > 0
+                    ? negotiationResult.highlightedAccomplishments
+                    : resumeLeverageSnapshot.highlightedAccomplishments;
+
+                const isAiRefined = Boolean(negotiationResult?.leverageScore !== undefined);
+                const askSpreadPct =
+                  negOfferedSalary > 0
+                    ? Math.round(((negTargetSalary - negOfferedSalary) / negOfferedSalary) * 100)
+                    : 0;
+
+                const scoreStrokeClass =
+                  activeScore >= 80
+                    ? 'stroke-emerald-600 dark:stroke-emerald-400'
+                    : activeScore >= 65
+                    ? 'stroke-[#0066CC] dark:stroke-[#38BDF8]'
+                    : 'stroke-amber-600 dark:stroke-amber-400';
+
+                const scoreTextClass =
+                  activeScore >= 80
+                    ? 'text-emerald-700 dark:text-emerald-300'
+                    : activeScore >= 65
+                    ? 'text-[#0066CC] dark:text-[#38BDF8]'
+                    : 'text-amber-700 dark:text-amber-300';
+
+                return (
+                  <section
+                    aria-label="Negotiation Leverage Score and Resume Accomplishments"
+                    className="bg-white dark:bg-[#131D35] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-6"
+                  >
+                    {/* Header & Radial Leverage Score */}
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-5 border-b border-slate-200 dark:border-slate-800">
+                      <div className="flex items-center gap-4">
+                        <div className="relative w-20 h-20 shrink-0 flex items-center justify-center">
+                          <svg className="w-20 h-20 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                            <path
+                              className="stroke-slate-200 dark:stroke-slate-800"
+                              strokeWidth="3.2"
+                              fill="none"
+                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path
+                              className={`${scoreStrokeClass} transition-all duration-500`}
+                              strokeDasharray={`${Math.max(0, Math.min(100, activeScore))}, 100`}
+                              strokeWidth="3.2"
+                              strokeLinecap="round"
+                              fill="none"
+                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                          </svg>
+                          <div className="absolute inset-0 flex flex-col items-center justify-center">
+                            <span className={`font-mono tabular-nums text-xl font-extrabold leading-none ${scoreTextClass}`}>
+                              {activeScore}
+                            </span>
+                            <span className="font-mono tabular-nums text-[10px] text-slate-400 mt-0.5">/ 100</span>
+                          </div>
+                        </div>
+
+                        <div className="space-y-1 min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <Gauge className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
+                            <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                              Negotiation Leverage Score
+                            </h4>
+                            <span className={`text-xs font-bold ${scoreTextClass}`}>
+                              {activeTier}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
+                            <span>{isAiRefined ? 'AI Verified Analysis' : 'Live Resume Scan'}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>Source: {resumeLeverageSnapshot.sourceLabel}</span>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-mono tabular-nums">
+                              Target {negCurrency} {negTargetSalary.toLocaleString()}/mo ({askSpreadPct >= 0 ? `+${askSpreadPct}%` : `${askSpreadPct}%`})
+                            </span>
+                          </div>
+
+                          <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl">
+                            {activeSummary}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* 4-Column Score Breakdown */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                      {activeDimensions.map((dim, idx) => {
+                        const barColor =
+                          dim.score >= 80
+                            ? 'bg-emerald-600 dark:bg-emerald-400'
+                            : dim.score >= 65
+                            ? 'bg-[#0066CC] dark:bg-[#38BDF8]'
+                            : 'bg-amber-500 dark:bg-amber-400';
+
+                        return (
+                          <div key={`${dim.label}-${idx}`} className="space-y-1.5">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">
+                                {dim.label}
+                              </span>
+                              <span className="font-mono tabular-nums text-xs font-bold text-slate-900 dark:text-white shrink-0">
+                                {dim.score}%
+                              </span>
+                            </div>
+                            <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                              <div
+                                className={`h-full ${barColor} rounded-full transition-all duration-300`}
+                                style={{ width: `${Math.max(0, Math.min(100, dim.score))}%` }}
+                              />
+                            </div>
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                              {dim.note}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Highlighted Resume Accomplishments Justifying Target Range */}
+                    <div className="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div>
+                          <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                            Highlighted Resume Accomplishments Justifying {negCurrency} {negTargetSalary.toLocaleString()}/mo
+                          </h4>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                            Automatically extracted from your resume &amp; work history to anchor your counter-offer.
+                          </p>
+                        </div>
+                        <span className="font-mono tabular-nums text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                          {activeHighlights.length} proof point{activeHighlights.length === 1 ? '' : 's'} found
+                        </span>
+                      </div>
+
+                      {activeHighlights.length === 0 ? (
+                        <div className="py-6 px-4 bg-slate-50 dark:bg-[#0D1527] rounded-xl border border-slate-200 dark:border-slate-800 text-center space-y-2">
+                          <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+                            No work history bullets or resume accomplishments were found yet.
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => setShowResumeSourceDrawer(true)}
+                            className="px-3.5 py-1.5 bg-[#0066CC] hover:bg-[#0052A3] text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
+                          >
+                            Paste Resume Accomplishments
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="divide-y divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                          {activeHighlights.map((item, idx) => {
+                            const alreadyIncluded = negLeverageNotes
+                              .toLowerCase()
+                              .includes(item.accomplishment.toLowerCase().slice(0, 32));
+
+                            return (
+                              <div
+                                key={`${item.accomplishment.slice(0, 24)}-${idx}`}
+                                className="p-4 bg-slate-50/50 dark:bg-[#0D1527]/70 hover:bg-slate-50 dark:hover:bg-[#0D1527] transition-colors space-y-2"
+                              >
+                                <div className="flex items-start justify-between gap-3">
+                                  <div className="space-y-1 flex-1 min-w-0">
+                                    <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 flex-wrap">
+                                      <span className="font-mono tabular-nums font-bold text-slate-700 dark:text-slate-300">
+                                        0{idx + 1}.
+                                      </span>
+                                      <span>{item.sourceRole}</span>
+                                      <span aria-hidden="true">·</span>
+                                      <span>{item.impactCategory}</span>
+                                      <span aria-hidden="true">·</span>
+                                      <span
+                                        className={`font-semibold ${
+                                          item.weight === 'High Impact'
+                                            ? 'text-emerald-700 dark:text-emerald-400'
+                                            : 'text-slate-700 dark:text-slate-300'
+                                        }`}
+                                      >
+                                        {item.weight}
+                                      </span>
+                                    </div>
+                                    <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white leading-snug">
+                                      {item.accomplishment}
+                                    </p>
+                                  </div>
+
+                                  <button
+                                    type="button"
+                                    disabled={alreadyIncluded}
+                                    onClick={() => handleIncludeAccomplishmentInNotes(item.accomplishment)}
+                                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 shrink-0 whitespace-nowrap transition-colors ${
+                                      alreadyIncluded
+                                        ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 cursor-default'
+                                        : 'bg-white dark:bg-[#131D35] hover:bg-slate-100 dark:hover:bg-[#1A284A] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 cursor-pointer'
+                                    }`}
+                                    title={
+                                      alreadyIncluded
+                                        ? 'Already included in your negotiation leverage notes'
+                                        : 'Add this resume accomplishment into your negotiation leverage notes'
+                                    }
+                                  >
+                                    {alreadyIncluded ? (
+                                      <>
+                                        <Check className="w-3 h-3" />
+                                        <span>In Notes</span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <Plus className="w-3 h-3" />
+                                        <span>Add to Notes</span>
+                                      </>
+                                    )}
+                                  </button>
+                                </div>
+
+                                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pl-6">
+                                  <span className="font-semibold text-slate-800 dark:text-slate-200">
+                                    Why it justifies target range:
+                                  </span>{' '}
+                                  {item.justification}
+                                </p>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  </section>
+                );
+              })()}
 
               {/* Negotiation Strategy Output Card */}
               {negotiationResult && (
@@ -1509,7 +1857,9 @@ ${negRole} Candidate`
             </form>
           </div>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

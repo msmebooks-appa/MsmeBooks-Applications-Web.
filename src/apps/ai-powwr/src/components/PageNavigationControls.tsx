@@ -13,7 +13,6 @@ const SECTION_TARGETS: SectionTarget[] = [
   { id: 'faq-explorer', name: 'FAQ Explorer' },
   { id: 'industries', name: 'Industries' },
   { id: 'shared-faqs', name: 'Shared Hubs' },
-  { id: 'pricing', name: 'Pricing & Calculator' },
   { id: 'contact', name: 'Support Channels' },
   { id: 'footer', name: 'Footer' },
 ];

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   Layers, 
   ShieldCheck, 
@@ -7,10 +7,15 @@ import {
   Receipt, 
   Cpu,
   CheckCircle2,
-  Sparkles
+  Sparkles,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 export const WhyChooseSection: React.FC = () => {
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 3;
+
   const benefits = [
     {
       title: 'One Business Ecosystem',
@@ -50,6 +55,21 @@ export const WhyChooseSection: React.FC = () => {
     },
   ];
 
+  const totalSlides = Math.max(1, Math.ceil(benefits.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleBenefits = benefits.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
+
   return (
     <section className="py-20 bg-[#F5F9FD]/80 dark:bg-[#07111D] border-b border-slate-200 dark:border-slate-800 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -68,9 +88,46 @@ export const WhyChooseSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 6 Benefit Cards Grid */}
+        {/* Top-Right Slider Controls */}
+        {totalSlides > 1 && (
+          <div className="flex items-center justify-end gap-2 mb-6">
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Previous benefits slide"
+              className="p-2 rounded-xl bg-white dark:bg-[#0A1727] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1464C8] transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-1.5 px-1.5">
+              {Array.from({ length: totalSlides }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Benefits slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    safeSlideIndex === idx
+                      ? 'w-6 bg-[#1464C8] dark:bg-[#B7E532]'
+                      : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next benefits slide"
+              className="p-2 rounded-xl bg-white dark:bg-[#0A1727] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1464C8] transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {/* 6 Benefit Cards Slider (3 per slide) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {benefits.map((benefit, idx) => {
+          {visibleBenefits.map((benefit, idx) => {
             const Icon = benefit.icon;
             return (
               <div

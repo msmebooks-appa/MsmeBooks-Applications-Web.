@@ -12,6 +12,8 @@ import {
   Calculator,
   ArrowRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { INDUSTRIES } from '../data/mockData';
 
@@ -35,12 +37,16 @@ const iconIndustryMap: Record<string, any> = {
 
 export const Industries: React.FC<IndustriesProps> = ({ onOpenStartFree, onOpenBookDemo }) => {
   const [selectedIndustry, setSelectedIndustry] = useState(INDUSTRIES[0]);
+  const [page, setPage] = useState(0);
+  const pageSize = 5;
+  const totalPages = Math.ceil(INDUSTRIES.length / pageSize);
+  const displayedIndustries = INDUSTRIES.slice(page * pageSize, (page + 1) * pageSize);
 
   return (
     <section id="industries" className="py-20 lg:py-28 bg-[#F8FAFD] dark:bg-[#090E1A] border-b border-slate-200/70 dark:border-slate-800 relative transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-2">
             <Building2 className="w-3.5 h-3.5" />
             <span>Tailored Industry Blueprints</span>
@@ -53,16 +59,63 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenStartFree, onOpenB
           </p>
         </div>
 
-        {/* Industry Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-10">
-          {INDUSTRIES.map((ind) => {
+        {/* Carousel Navigation Bar */}
+        <div className="flex items-center justify-between mb-4 px-1">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span>Showing {page * pageSize + 1}–{Math.min((page + 1) * pageSize, INDUSTRIES.length)} of {INDUSTRIES.length} industry suites</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              disabled={page === 0}
+              aria-label="Previous industry slide"
+              className={`p-2 rounded-xl border transition-all flex items-center justify-center ${
+                page === 0
+                  ? 'bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
+                  : 'bg-white dark:bg-[#0E172A] border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 shadow-sm'
+              }`}
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-1.5 px-2">
+              {Array.from({ length: totalPages }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setPage(i)}
+                  aria-label={`Go to industry page ${i + 1}`}
+                  className={`h-2 rounded-full transition-all ${
+                    page === i
+                      ? 'w-6 bg-[#0866FF]'
+                      : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+              disabled={page === totalPages - 1}
+              aria-label="Next industry slide"
+              className={`p-2 rounded-xl border transition-all flex items-center justify-center ${
+                page === totalPages - 1
+                  ? 'bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
+                  : 'bg-white dark:bg-[#0E172A] border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 shadow-sm'
+              }`}
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Industry Cards Grid (5 cards per page) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-10 transition-all duration-300">
+          {displayedIndustries.map((ind) => {
             const Icon = iconIndustryMap[ind.id] || Store;
             const isSelected = selectedIndustry.id === ind.id;
             return (
               <button
                 key={ind.id}
                 onClick={() => setSelectedIndustry(ind)}
-                className={`p-4 rounded-2xl text-left transition-all duration-200 border flex flex-col justify-between group ${
+                className={`p-4 rounded-2xl text-left transition-all duration-200 border flex flex-col justify-between group min-h-[190px] ${
                   isSelected
                     ? 'bg-white dark:bg-[#131D31] border-[#0866FF] shadow-lg shadow-blue-500/10 ring-2 ring-[#0866FF]/20'
                     : 'bg-white/80 dark:bg-[#0E172A] border-slate-200/80 dark:border-slate-800 hover:bg-white dark:hover:bg-[#131D31] hover:shadow-md hover:border-blue-200 dark:hover:border-blue-900'

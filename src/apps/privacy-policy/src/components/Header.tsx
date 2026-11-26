@@ -33,6 +33,9 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenRightsModal,
   onOpenSearchFocus,
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isOnline, setIsOnline] = useState<boolean>(() => {

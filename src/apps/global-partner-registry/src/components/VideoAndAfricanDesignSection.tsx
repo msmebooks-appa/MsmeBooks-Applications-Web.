@@ -9,11 +9,15 @@ import {
   Printer, 
   Sparkles,
   ShieldCheck,
-  X
+  X,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 export const VideoAndAfricanDesignSection: React.FC = () => {
   const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 3;
 
   const pillars = [
     {
@@ -47,6 +51,21 @@ export const VideoAndAfricanDesignSection: React.FC = () => {
       icon: Globe2,
     },
   ];
+
+  const totalSlides = Math.max(1, Math.ceil(pillars.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visiblePillars = pillars.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   return (
     <>
@@ -137,8 +156,45 @@ export const VideoAndAfricanDesignSection: React.FC = () => {
             </p>
           </div>
 
+          {/* Top-Right Slider Controls */}
+          {totalSlides > 1 && (
+            <div className="flex items-center justify-end gap-2 mb-6">
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous African realities slide"
+                className="p-2 rounded-xl bg-white dark:bg-[#0b1e38] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-1.5 px-1.5">
+                {Array.from({ length: totalSlides }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`African realities slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      safeSlideIndex === idx
+                        ? 'w-6 bg-lime-500'
+                        : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next African realities slide"
+                className="p-2 rounded-xl bg-white dark:bg-[#0b1e38] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {pillars.map((p, idx) => {
+            {visiblePillars.map((p, idx) => {
               const Icon = p.icon;
               return (
                 <div

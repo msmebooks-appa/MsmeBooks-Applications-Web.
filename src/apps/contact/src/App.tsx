@@ -32,6 +32,16 @@ export default function App() {
   const [selectedEnquiryType, setSelectedEnquiryType] = useState<EnquiryType>('General Enquiry');
   const [demoModalOpen, setDemoModalOpen] = useState(false);
 
+  const navigateTo = (path: string) => {
+    window.history.pushState({}, '', path);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenUpdateForm = () => {
+    navigateTo('/get-started?screen=signup-personal');
+  };
+
   const scrollToForm = (type?: string) => {
     if (type) {
       setSelectedEnquiryType(type as EnquiryType);
@@ -62,7 +72,7 @@ export default function App() {
 
                 {/* Navigation Bar (Top Bar Contract) */}
                 <Navbar
-                onOpenDemo={() => setDemoModalOpen(true)}
+                onOpenDemo={handleOpenUpdateForm}
                 onScrollToForm={scrollToForm}
               />
 
@@ -70,13 +80,13 @@ export default function App() {
             {/* Section 3: Hero Section — Let's Grow Your Business Together */}
             <HeroSection
               onContactClick={() => scrollToForm('General Enquiry')}
-              onDemoClick={() => setDemoModalOpen(true)}
+              onDemoClick={handleOpenUpdateForm}
             />
 
             {/* Section 4: Quick Contact Options */}
             <QuickContactCards
               onSelectOption={handleSelectQuickOption}
-              onOpenDemo={() => setDemoModalOpen(true)}
+              onOpenDemo={handleOpenUpdateForm}
             />
 
             {/* Security and Compliance Standards & Trust Badges */}
@@ -100,7 +110,7 @@ export default function App() {
 
             {/* Client Success Stories — African Business Owners Carousel */}
             <ClientSuccessStories
-              onOpenDemo={() => setDemoModalOpen(true)}
+              onOpenDemo={handleOpenUpdateForm}
               onScrollToForm={scrollToForm}
             />
 
@@ -113,7 +123,7 @@ export default function App() {
             {/* Section 9: Product Support & Help Centre */}
             <HelpCentreResources
               onTechnicalSupportClick={() => scrollToForm('Technical Support')}
-              onOpenDemo={() => setDemoModalOpen(true)}
+              onOpenDemo={handleOpenUpdateForm}
             />
 
             {/* Section 10: Frequently Asked Questions */}
@@ -123,7 +133,7 @@ export default function App() {
 
             {/* Section 11: Final Call-to-Action Section */}
             <FinalCtaSection
-              onGetStartedClick={() => setDemoModalOpen(true)}
+              onGetStartedClick={handleOpenUpdateForm}
               onTalkToExpertClick={() => scrollToForm('Sales & Pricing')}
             />
           </main>
@@ -131,7 +141,7 @@ export default function App() {
           {/* Section 12: Professional Footer */}
           <Footer
             onScrollToForm={scrollToForm}
-            onOpenDemo={() => setDemoModalOpen(true)}
+            onOpenDemo={handleOpenUpdateForm}
           />
 
           {/* Interactive Free Demo Booking Modal */}
@@ -145,7 +155,7 @@ export default function App() {
 
           {/* Floating Live Chat Widget */}
           <LiveChatWidget
-            onOpenDemo={() => setDemoModalOpen(true)}
+            onOpenDemo={handleOpenUpdateForm}
             onScrollToForm={scrollToForm}
           />
         </div>

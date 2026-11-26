@@ -234,8 +234,8 @@ export const ReferralQRCodeModal: React.FC<ReferralQRCodeModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-[#101e35] rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto border border-slate-200 dark:border-slate-700 shadow-2xl relative my-8 animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-[9100] overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-start justify-center pt-24 pb-8 px-3 sm:px-4">
+      <div className="bg-white dark:bg-[#101e35] rounded-2xl max-w-2xl w-full max-h-[calc(100vh-8rem)] overflow-y-auto border border-slate-200 dark:border-slate-700 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="bg-[#142D4E] text-white p-6 rounded-t-2xl relative">
           <button

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import { CandidateWorkExperience, CandidateEducation } from '../types/auth';
+import { loadBuiltResume, saveBuiltResume } from '../utils/builtResumeStorage';
 
 export interface ResumeBuilderEducationEntry extends CandidateEducation {
   details?: string;
@@ -99,21 +100,31 @@ export const ResumeBuilderPanel: React.FC<ResumeBuilderPanelProps> = ({
   savedEducation,
   onSyncToProfile,
 }) => {
-  const [fullName, setFullName] = useState(initialFullName || '');
-  const [email, setEmail] = useState(initialEmail || '');
-  const [phone, setPhone] = useState(initialPhone || '');
-  const [city, setCity] = useState(initialCity || '');
-  const [country, setCountry] = useState(initialCountry || '');
-  const [targetRole, setTargetRole] = useState(initialTargetRole || 'Software Engineer');
-  const [skillsText, setSkillsText] = useState(initialSkillsText || '');
-  const [summaryInput, setSummaryInput] = useState(initialBio || '');
-  const [linkedinUrl, setLinkedinUrl] = useState(initialLinkedinUrl || '');
-  const [portfolioUrl, setPortfolioUrl] = useState(initialPortfolioUrl || '');
+  const initialStoredResume = useMemo(() => loadBuiltResume(initialEmail), [initialEmail]);
+
+  const [fullName, setFullName] = useState(initialStoredResume?.fullName || initialFullName || '');
+  const [email, setEmail] = useState(initialStoredResume?.email || initialEmail || '');
+  const [phone, setPhone] = useState(initialStoredResume?.phone || initialPhone || '');
+  const [city, setCity] = useState(initialStoredResume?.city || initialCity || '');
+  const [country, setCountry] = useState(initialStoredResume?.country || initialCountry || '');
+  const [targetRole, setTargetRole] = useState(
+    initialStoredResume?.targetRole || initialTargetRole || 'Software Engineer'
+  );
+  const [skillsText, setSkillsText] = useState(
+    initialStoredResume?.skills?.length ? initialStoredResume.skills.join(', ') : initialSkillsText || ''
+  );
+  const [summaryInput, setSummaryInput] = useState(initialStoredResume?.summary || initialBio || '');
+  const [linkedinUrl, setLinkedinUrl] = useState(initialStoredResume?.linkedinUrl || initialLinkedinUrl || '');
+  const [portfolioUrl, setPortfolioUrl] = useState(initialStoredResume?.portfolioUrl || initialPortfolioUrl || '');
   const [targetJobKeywords, setTargetJobKeywords] = useState('');
-  const [certificationsText, setCertificationsText] = useState('');
+  const [certificationsText, setCertificationsText] = useState(
+    initialStoredResume?.certifications?.length ? initialStoredResume.certifications.join(', ') : ''
+  );
 
   const [experiences, setExperiences] = useState<CandidateWorkExperience[]>(() =>
-    initialWorkHistory && initialWorkHistory.length > 0
+    initialStoredResume?.experiences && initialStoredResume.experiences.length > 0
+      ? initialStoredResume.experiences
+      : initialWorkHistory && initialWorkHistory.length > 0
       ? initialWorkHistory
       : [
           {
@@ -129,7 +140,9 @@ export const ResumeBuilderPanel: React.FC<ResumeBuilderPanelProps> = ({
   );
 
   const [educationList, setEducationList] = useState<ResumeBuilderEducationEntry[]>(() =>
-    initialEducation && initialEducation.length > 0
+    initialStoredResume?.education && initialStoredResume.education.length > 0
+      ? initialStoredResume.education
+      : initialEducation && initialEducation.length > 0
       ? initialEducation.map((ed) => ({ ...ed, details: '' }))
       : [
           {
@@ -144,13 +157,13 @@ export const ResumeBuilderPanel: React.FC<ResumeBuilderPanelProps> = ({
 
   // Keep synced if user imports LinkedIn PDF before switching tabs
   useEffect(() => {
-    if (initialWorkHistory && initialWorkHistory.length > 0) {
+    if (initialWorkHistory && initialWorkHistory.length > 0 && !initialStoredResume?.experiences?.length) {
       setExperiences(initialWorkHistory);
     }
-  }, [initialWorkHistory]);
+  }, [initialWorkHistory, initialStoredResume]);
 
   useEffect(() => {
-    if (initialEducation && initialEducation.length > 0) {
+    if (initialEducation && initialEducation.length > 0 && !initialStoredResume?.education?.length) {
       setEducationList((prev) =>
         initialEducation.map((ed, idx) => ({
           ...ed,
@@ -158,11 +171,13 @@ export const ResumeBuilderPanel: React.FC<ResumeBuilderPanelProps> = ({
         }))
       );
     }
-  }, [initialEducation]);
+  }, [initialEducation, initialStoredResume]);
 
   const [isBuilding, setIsBuilding] = useState(false);
   const [buildError, setBuildError] = useState<string | null>(null);
-  const [formattedResume, setFormattedResume] = useState<FormattedAtsResume | null>(null);
+  const [formattedResume, setFormattedResume] = useState<FormattedAtsResume | null>(
+    () => (initialStoredResume?.formattedResume as FormattedAtsResume | null) || null
+  );
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
   const [pdfToast, setPdfToast] = useState<string | null>(null);
   const [syncToast, setSyncToast] = useState(false);
@@ -333,6 +348,46 @@ export const ResumeBuilderPanel: React.FC<ResumeBuilderPanelProps> = ({
     setEducationList((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const persistBuiltResumeSnapshot = (
+    builtFormattedResume: FormattedAtsResume | null,
+    isBuiltWithAi = false,
+    expOverride?: CandidateWorkExperience[],
+    eduOverride?: ResumeBuilderEducationEntry[]
+  ) => {
+    const parsedSkills = skillsText
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const parsedCerts = certificationsText
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    saveBuiltResume({
+      fullName: fullName.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      city: city.trim(),
+      country: country.trim(),
+      targetRole: targetRole.trim(),
+      linkedinUrl: linkedinUrl.trim(),
+      portfolioUrl: portfolioUrl.trim(),
+      summary: builtFormattedResume?.professionalSummary || summaryInput.trim(),
+      skills: builtFormattedResume?.coreCompetencies?.length
+        ? builtFormattedResume.coreCompetencies
+        : parsedSkills,
+      certifications: builtFormattedResume?.certifications?.length
+        ? builtFormattedResume.certifications
+        : parsedCerts,
+      experiences: expOverride || experiences,
+      education: eduOverride || educationList,
+      formattedResume: builtFormattedResume,
+      atsScore: builtFormattedResume?.atsScore || resumeStrength.score,
+      isBuiltWithAi,
+      updatedAt: new Date().toISOString(),
+    });
+  };
+
   const handleGenerateAtsResume = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsBuilding(true);
@@ -370,10 +425,12 @@ export const ResumeBuilderPanel: React.FC<ResumeBuilderPanelProps> = ({
         throw new Error(data?.error || 'Could not generate ATS-optimized resume.');
       }
 
-      setFormattedResume({
+      const builtResult: FormattedAtsResume = {
         ...data.resume,
         source: data.source,
-      });
+      };
+      setFormattedResume(builtResult);
+      persistBuiltResumeSnapshot(builtResult, true);
     } catch (err: any) {
       setBuildError(err?.message || 'Failed to format resume with Gemini AI.');
     } finally {
@@ -382,6 +439,7 @@ export const ResumeBuilderPanel: React.FC<ResumeBuilderPanelProps> = ({
   };
 
   const handleSyncToProfile = async () => {
+    persistBuiltResumeSnapshot(formattedResume, Boolean(formattedResume));
     if (!onSyncToProfile) return;
     await onSyncToProfile({
       fullName,
@@ -725,6 +783,7 @@ export const ResumeBuilderPanel: React.FC<ResumeBuilderPanelProps> = ({
 
   const handleDownloadAtsPdf = () => {
     const resumeData = formattedResume || buildSnapshotFromEntries(experiences, educationList);
+    persistBuiltResumeSnapshot(resumeData, Boolean(formattedResume));
     exportAtsResumePdf(resumeData, 'ATS_Resume');
   };
 
@@ -735,6 +794,7 @@ export const ResumeBuilderPanel: React.FC<ResumeBuilderPanelProps> = ({
         ? effectiveSavedEducation.map((ed) => ({ ...ed, details: '' }))
         : educationList;
     const snapshot = buildSnapshotFromEntries(expSource, eduSource);
+    persistBuiltResumeSnapshot(snapshot, Boolean(formattedResume), expSource, eduSource);
     exportAtsResumePdf(snapshot, 'Saved_Profile_ATS_Resume');
   };
 

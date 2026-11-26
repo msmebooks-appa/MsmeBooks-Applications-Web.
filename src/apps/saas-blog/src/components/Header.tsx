@@ -38,6 +38,9 @@ export const Header: React.FC<HeaderProps> = ({
   onScrollToSection,
   onOpenLiveChat
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -334,9 +337,7 @@ export const Header: React.FC<HeaderProps> = ({
             </a>
 
             <a
-              href="https://www.msmebooks.org/register"
-              target="_blank"
-              rel="noreferrer"
+              href="/get-started?screen=signup-personal"
               className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold rounded-xl bg-lime-400 hover:bg-lime-500 text-slate-950 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               {t('nav.startFree')}
@@ -467,9 +468,7 @@ export const Header: React.FC<HeaderProps> = ({
               {t('nav.login')}
             </a>
             <a
-              href="https://www.msmebooks.org/register"
-              target="_blank"
-              rel="noreferrer"
+              href="/get-started?screen=signup-personal"
               className="w-full py-2.5 text-center text-sm font-bold text-slate-950 bg-lime-400 hover:bg-lime-500 rounded-xl shadow-sm"
             >
               {t('nav.startFree')}

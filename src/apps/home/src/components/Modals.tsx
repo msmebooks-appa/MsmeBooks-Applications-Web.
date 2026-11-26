@@ -94,15 +94,30 @@ export const Modals: React.FC<ModalsProps> = ({
                 <p className="text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto">
                   Your 14-day free workspace for <strong>{trialForm.businessName || 'Your Business'}</strong> is ready. Check your WhatsApp and email for your instant credentials.
                 </p>
-                <div className="pt-4">
+                <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
                     onClick={() => {
                       setTrialSubmitted(false);
                       onCloseStartFree();
+                      window.history.pushState({}, '', '/get-started?screen=signup-personal');
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="px-6 py-3 rounded-xl bg-[#0866FF] hover:bg-[#0752D4] text-white font-bold text-sm shadow-md"
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0866FF] hover:bg-[#0752D4] text-white font-bold text-sm shadow-md"
                   >
-                    Enter Your Dashboard
+                    Enter 5-Step Registration
+                  </button>
+                  <button
+                    onClick={() => {
+                      setTrialSubmitted(false);
+                      onCloseStartFree();
+                      window.history.pushState({}, '', '/get-started?screen=dashboard');
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                  >
+                    Go Directly to Dashboard
                   </button>
                 </div>
               </div>
@@ -271,13 +286,25 @@ export const Modals: React.FC<ModalsProps> = ({
                 <p className="text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto">
                   A calendar invite and Zoom/Google Meet link have been sent to <strong>{demoForm.email}</strong>. Our African solutions team will walk you through your exact industry workflow.
                 </p>
-                <div className="pt-4">
+                <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <button
+                    onClick={() => {
+                      setDemoSubmitted(false);
+                      onCloseBookDemo();
+                      window.history.pushState({}, '', '/get-started?screen=select-company');
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0866FF] hover:bg-[#0752D4] text-white font-bold text-sm shadow-md"
+                  >
+                    Launch Interactive Live Demo
+                  </button>
                   <button
                     onClick={() => {
                       setDemoSubmitted(false);
                       onCloseBookDemo();
                     }}
-                    className="px-6 py-3 rounded-xl bg-slate-900 dark:bg-[#0866FF] hover:bg-slate-800 dark:hover:bg-[#0752D4] text-white font-bold text-sm"
+                    className="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
                   >
                     Done
                   </button>

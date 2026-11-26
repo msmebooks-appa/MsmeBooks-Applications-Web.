@@ -19,6 +19,7 @@ import {
   Video, 
   ShieldCheck, 
   MapPin, 
+  ChevronLeft,
   ChevronRight,
   ExternalLink,
   RotateCcw,
@@ -82,6 +83,8 @@ export const ClientSpotlight: React.FC<ClientSpotlightProps> = ({
   const [selectedIndustry, setSelectedIndustry] = useState<string>('all');
   const [formatFilter, setFormatFilter] = useState<FormatFilter>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 3;
   
   // Submit Story Modal & Toast
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState<boolean>(false);
@@ -162,6 +165,21 @@ export const ClientSpotlight: React.FC<ClientSpotlightProps> = ({
 
     return matchesIndustry && matchesFormat && matchesSearch;
   });
+
+  const totalSlides = Math.max(1, Math.ceil(filteredStories.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleStories = filteredStories.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   // Open Video Modal
   const handleOpenVideo = (item: ClientTestimonial) => {
@@ -356,7 +374,10 @@ export const ClientSpotlight: React.FC<ClientSpotlightProps> = ({
                   <button
                     key={ind.id}
                     type="button"
-                    onClick={() => setSelectedIndustry(ind.id)}
+                    onClick={() => {
+                      setSelectedIndustry(ind.id);
+                      setSlideIndex(0);
+                    }}
                     aria-pressed={isSelected}
                     className={`whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-2 border ${
                       isSelected
@@ -412,9 +433,46 @@ export const ClientSpotlight: React.FC<ClientSpotlightProps> = ({
           </div>
         )}
 
-        {/* Spotlights Grid */}
+        {/* Top-Right Slider Controls */}
+        {totalSlides > 1 && (
+          <div className="flex items-center justify-end gap-2 mb-6">
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Previous spotlights slide"
+              className="p-2 rounded-xl bg-white dark:bg-[#0d223f] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-1.5 px-1.5">
+              {Array.from({ length: totalSlides }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Spotlights slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    safeSlideIndex === idx
+                      ? 'w-6 bg-lime-500'
+                      : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next spotlights slide"
+              className="p-2 rounded-xl bg-white dark:bg-[#0d223f] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-lime-500 transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {/* Spotlights Slider (3 per slide) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredStories.map((story) => (
+          {visibleStories.map((story) => (
             <article
               key={story.id}
               className={`bg-white dark:bg-[#0d223f] border ${
@@ -424,12 +482,15 @@ export const ClientSpotlight: React.FC<ClientSpotlightProps> = ({
               } rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group`}
             >
               {/* Media Card Header (Cover Image + Video Play Trigger or Badge) */}
-              <div className="relative h-48 w-full overflow-hidden bg-slate-900">
+              <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-slate-900 via-[#0a2342] to-slate-950">
                 <img
                   src={story.coverUrl}
                   alt={`${story.companyName} operations`}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-90"
                   loading="lazy"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = 'none';
+                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
 

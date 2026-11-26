@@ -36,6 +36,24 @@ function AppContent() {
   const [isBookDemoOpen, setIsBookDemoOpen] = useState(false);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
+  const navigateTo = (path: string) => {
+    window.history.pushState({}, '', path);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenStartFree = () => {
+    navigateTo('/get-started?screen=signup-personal');
+  };
+
+  const handleOpenBookDemo = () => {
+    navigateTo('/get-started?screen=select-company');
+  };
+
+  const handleOpenSignIn = () => {
+    navigateTo('/get-started?screen=signin');
+  };
+
   // Close modals on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -55,8 +73,9 @@ function AppContent() {
       <Navbar
         currentCurrency={currentCurrency}
         onSelectCurrency={setCurrency}
-        onOpenStartFree={() => setIsStartFreeOpen(true)}
-        onOpenBookDemo={() => setIsBookDemoOpen(true)}
+        onOpenStartFree={handleOpenStartFree}
+        onOpenBookDemo={handleOpenBookDemo}
+        onOpenSignIn={handleOpenSignIn}
       />
 
       {/* Floating Offline Notification Banner */}
@@ -67,8 +86,8 @@ function AppContent() {
         {/* 2. Hero Section */}
         <Hero
           currentCurrency={currentCurrency}
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
-          onOpenBookDemo={() => setIsBookDemoOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
+          onOpenBookDemo={handleOpenBookDemo}
           onOpenVideo={() => setIsVideoOpen(true)}
         />
 
@@ -78,20 +97,21 @@ function AppContent() {
         {/* 4. Interactive All-In-One Ecosystem & Real-Time Currency Converter */}
         <Ecosystem
           currentCurrency={currentCurrency}
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
-          onOpenBookDemo={() => setIsBookDemoOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
+          onOpenBookDemo={handleOpenBookDemo}
         />
 
         {/* 5. Interactive Demo Video & Walkthrough */}
         <HeroVideo
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
-          onOpenBookDemo={() => setIsBookDemoOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
+          onOpenBookDemo={handleOpenBookDemo}
         />
 
         {/* 6. Feature Showcase */}
         <FeatureShowcase
           currentCurrency={currentCurrency}
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
+          onOpenBookDemo={handleOpenBookDemo}
         />
 
         {/* 7. African Storytelling & Case Studies */}
@@ -99,43 +119,43 @@ function AppContent() {
 
         {/* 8. Tailored Industry Blueprints */}
         <Industries
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
-          onOpenBookDemo={() => setIsBookDemoOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
+          onOpenBookDemo={handleOpenBookDemo}
         />
 
         {/* 9. Multi-Branch & Head-Office Architecture */}
         <MultiBranch
           currentCurrency={currentCurrency}
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
         />
 
         {/* 10. Integrated Digital Storefront & E-commerce */}
         <EcommerceSection
           currentCurrency={currentCurrency}
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
         />
 
         {/* 11. AI Business Assistant */}
         <AiAssistant
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
         />
 
         {/* 12. Business Intelligence & Predictive Analytics */}
         <BusinessIntelligence
           currentCurrency={currentCurrency}
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
-          onOpenBookDemo={() => setIsBookDemoOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
+          onOpenBookDemo={handleOpenBookDemo}
         />
 
         {/* 13. Mobile Experience & Offline Engine */}
         <MobileExperience
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
         />
 
         {/* 14. Cinematic Video Case Study */}
         <VideoStorySection
           onOpenVideo={() => setIsVideoOpen(true)}
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
         />
 
         {/* 15. Customer Reviews & Social Proof */}
@@ -149,8 +169,8 @@ function AppContent() {
 
         {/* 18. Final Conversion CTA */}
         <FinalCta
-          onOpenStartFree={() => setIsStartFreeOpen(true)}
-          onOpenBookDemo={() => setIsBookDemoOpen(true)}
+          onOpenStartFree={handleOpenStartFree}
+          onOpenBookDemo={handleOpenBookDemo}
         />
       </main>
 

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Course } from '../types';
 import { COURSES } from '../data/mockData';
+import { InitialsBadge } from './InitialsBadge';
 import { SupportedCurrency, formatCurrency } from '../data/currencies';
 import { Language, getTranslation } from '../data/translations';
 
@@ -253,11 +254,7 @@ export const WishlistView: React.FC<WishlistViewProps> = ({
                     <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-2">
-                          <img
-                            src={course.instructor.avatar}
-                            alt={course.instructor.name}
-                            className="w-7 h-7 rounded-full object-cover border border-slate-200 dark:border-slate-700"
-                          />
+                          <InitialsBadge name={course.instructor.name} />
                           <p className="text-[11px] font-semibold text-slate-800 dark:text-slate-200 line-clamp-1">
                             {course.instructor.name}
                           </p>

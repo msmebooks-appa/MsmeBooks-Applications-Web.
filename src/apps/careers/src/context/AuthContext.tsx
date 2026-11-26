@@ -15,11 +15,20 @@ import {
   setDoc,
   deleteDoc,
   collection,
+  query,
+  where,
   onSnapshot,
 } from 'firebase/firestore';
 import { auth, db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { UserProfile, UserRole, RoleData } from '../types/auth';
 import { CandidateApplication, JobAlertSubscription } from '../types/career';
+import { ScheduledInterviewReminder } from '../types/interviewReminder';
+import {
+  buildFirestoreReminderPayload,
+  readStoredReminderQueue,
+  saveStoredReminderQueue,
+  saveStoredReminderSettings,
+} from '../utils/interviewReminders';
 
 interface AuthContextType {
   user: UserProfile | null;
@@ -30,12 +39,20 @@ interface AuthContextType {
   userApplications: CandidateApplication[];
   userJobAlerts: JobAlertSubscription[];
   userSavedJobIds: string[];
+  userInterviewReminders: ScheduledInterviewReminder[];
   signIn: (email: string, password: string, selectedRole?: UserRole) => Promise<{ success: boolean; error?: string }>;
   signUp: (data: Omit<UserProfile, 'id' | 'createdAt' | 'lastLoginAt' | 'isVerified'>, password: string) => Promise<{ success: boolean; error?: string }>;
   signInWithSocial: (
     provider: 'linkedin' | 'google' | 'facebook',
     role?: UserRole,
-    customData?: { email?: string; fullName?: string; avatarUrl?: string }
+    customData?: {
+      email?: string;
+      fullName?: string;
+      avatarUrl?: string;
+      country?: string;
+      linkedinUrl?: string;
+      isVerified?: boolean;
+    }
   ) => Promise<{ success: boolean; isNewUser: boolean; error?: string }>;
   signOut: () => Promise<void>;
   switchDemoUser: (role: UserRole) => void;
@@ -45,6 +62,8 @@ interface AuthContextType {
   saveApplication: (app: CandidateApplication) => Promise<void>;
   saveJobAlert: (alert: JobAlertSubscription) => Promise<void>;
   deleteJobAlert: (alertId: string) => Promise<void>;
+  saveInterviewReminder: (reminder: ScheduledInterviewReminder) => Promise<void>;
+  saveAllInterviewReminders: (reminders: ScheduledInterviewReminder[]) => Promise<void>;
   demoAccounts: { role: UserRole; title: string; email: string; name: string; description: string }[];
 }
 
@@ -240,6 +259,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [userApplications, setUserApplications] = useState<CandidateApplication[]>([]);
   const [userJobAlerts, setUserJobAlerts] = useState<JobAlertSubscription[]>([]);
   const [userSavedJobIds, setUserSavedJobIds] = useState<string[]>([]);
+  const [userInterviewReminders, setUserInterviewReminders] = useState<ScheduledInterviewReminder[]>(
+    () => readStoredReminderQueue()
+  );
 
   // Sync current user to localStorage for instant offline access
   useEffect(() => {
@@ -263,6 +285,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           if (userSnapshot.exists()) {
             const firestoreData = userSnapshot.data() as UserProfile;
             setUser(firestoreData);
+            if (firestoreData.interviewReminderSettings) {
+              saveStoredReminderSettings(firestoreData.interviewReminderSettings);
+            }
           } else {
             // First time Google sign-in: construct initial profile
             const nameParts = (fbUser.displayName || 'Candidate User').split(' ');
@@ -295,9 +320,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => unsubscribeAuth();
   }, []);
 
-  // Listen to User's Firestore Subcollections (Applications, Alerts, Saved Jobs)
+  // Listen to User's Firestore Subcollections (Applications, Alerts, Saved Jobs, Interview Reminders)
   useEffect(() => {
-    const currentUid = firebaseUser?.uid || (user && user.id.startsWith('usr-') ? null : user?.id);
+    const currentUid = firebaseUser?.uid;
 
     if (!currentUid) {
       // Load from local storage for demo account
@@ -308,6 +333,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (localAlerts) setUserJobAlerts(JSON.parse(localAlerts));
         const localSaved = localStorage.getItem('msmebooks_saved_jobs');
         if (localSaved) setUserSavedJobIds(JSON.parse(localSaved));
+        setUserInterviewReminders(readStoredReminderQueue());
       } catch (e) {
         console.error('Error loading local user items:', e);
       }
@@ -316,8 +342,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // 1. Applications Listener
     const appsPath = `users/${currentUid}/applications`;
-    const unsubscribeApps = onSnapshot(
+    const appsQuery = query(
       collection(db, 'users', currentUid, 'applications'),
+      where('userId', '==', currentUid)
+    );
+    const unsubscribeApps = onSnapshot(
+      appsQuery,
       (snapshot) => {
         const appsList: CandidateApplication[] = [];
         snapshot.forEach((d) => appsList.push(d.data() as CandidateApplication));
@@ -333,8 +363,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // 2. Alerts Listener
     const alertsPath = `users/${currentUid}/jobAlerts`;
-    const unsubscribeAlerts = onSnapshot(
+    const alertsQuery = query(
       collection(db, 'users', currentUid, 'jobAlerts'),
+      where('userId', '==', currentUid)
+    );
+    const unsubscribeAlerts = onSnapshot(
+      alertsQuery,
       (snapshot) => {
         const alertsList: JobAlertSubscription[] = [];
         snapshot.forEach((d) => alertsList.push(d.data() as JobAlertSubscription));
@@ -350,8 +384,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // 3. Saved Jobs Listener
     const savedPath = `users/${currentUid}/savedJobs`;
-    const unsubscribeSaved = onSnapshot(
+    const savedQuery = query(
       collection(db, 'users', currentUid, 'savedJobs'),
+      where('userId', '==', currentUid)
+    );
+    const unsubscribeSaved = onSnapshot(
+      savedQuery,
       (snapshot) => {
         const savedIds: string[] = [];
         snapshot.forEach((d) => savedIds.push(d.data().jobId || d.id));
@@ -365,10 +403,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     );
 
+    // 4. Interview Reminders Listener
+    const remindersPath = `users/${currentUid}/interviewReminders`;
+    const remindersQuery = query(
+      collection(db, 'users', currentUid, 'interviewReminders'),
+      where('userId', '==', currentUid)
+    );
+    const unsubscribeReminders = onSnapshot(
+      remindersQuery,
+      (snapshot) => {
+        const list: ScheduledInterviewReminder[] = [];
+        snapshot.forEach((d) => list.push(d.data() as ScheduledInterviewReminder));
+        if (list.length > 0) {
+          setUserInterviewReminders(list);
+          saveStoredReminderQueue(list);
+        }
+      },
+      (error) => {
+        handleFirestoreError(error, OperationType.GET, remindersPath);
+      }
+    );
+
     return () => {
       unsubscribeApps();
       unsubscribeAlerts();
       unsubscribeSaved();
+      unsubscribeReminders();
     };
   }, [firebaseUser, user?.id]);
 
@@ -500,11 +560,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  // Social Authentication (Google Popup & Federated Identity)
+  // Social Authentication (Google Popup, Real LinkedIn OAuth & Federated Identity)
   const signInWithSocial = async (
     provider: 'linkedin' | 'google' | 'facebook',
     role?: UserRole,
-    customData?: { email?: string; fullName?: string; avatarUrl?: string }
+    customData?: {
+      email?: string;
+      fullName?: string;
+      avatarUrl?: string;
+      country?: string;
+      linkedinUrl?: string;
+      isVerified?: boolean;
+    }
   ): Promise<{ success: boolean; isNewUser: boolean; error?: string }> => {
     setIsLoading(true);
 
@@ -555,11 +622,40 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setIsLoading(false);
         return { success: true, isNewUser: isNew };
       } else {
-        // LinkedIn / Facebook OAuth simulation with real profile sync
-        await new Promise((r) => setTimeout(r, 400));
-        let providerEmail = customData?.email || (provider === 'linkedin' ? 'talent.candidate@linkedin-africa.com' : 'partner.user@meta-africa.com');
-        let providerName = customData?.fullName || (provider === 'linkedin' ? 'Chidiebere Okonkwo' : 'Amara Nwosu');
-        let providerAvatar = customData?.avatarUrl || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80';
+        const providerEmail = (
+          customData?.email ||
+          (provider === 'linkedin' ? 'talent.candidate@linkedin-africa.com' : 'partner.user@meta-africa.com')
+        )
+          .trim()
+          .toLowerCase();
+        const providerName =
+          customData?.fullName?.trim() ||
+          (provider === 'linkedin' ? 'Chidiebere Okonkwo' : 'Amara Nwosu');
+        const providerAvatar =
+          customData?.avatarUrl ||
+          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80';
+        const providerCountry = customData?.country || 'Nigeria';
+
+        let baseRoleData = getInitialRoleData(targetRole, providerEmail);
+        if (customData?.linkedinUrl) {
+          if (baseRoleData.role === 'candidate') {
+            baseRoleData = {
+              role: 'candidate',
+              data: {
+                ...baseRoleData.data,
+                linkedinUrl: customData.linkedinUrl,
+              },
+            };
+          } else if (baseRoleData.role === 'headhunter') {
+            baseRoleData = {
+              role: 'headhunter',
+              data: {
+                ...baseRoleData.data,
+                linkedinUrl: customData.linkedinUrl,
+              },
+            };
+          }
+        }
 
         const customId = `usr-${provider.slice(0, 3)}-${Date.now().toString().slice(-6)}`;
         const finalProfile: UserProfile = {
@@ -569,12 +665,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           role: targetRole,
           authProvider: provider,
           avatarUrl: providerAvatar,
-          country: 'Nigeria',
-          city: 'Lagos',
-          isVerified: true,
+          country: providerCountry,
+          city: providerCountry === 'Nigeria' ? 'Lagos' : '',
+          isVerified: customData?.isVerified ?? true,
           createdAt: new Date().toISOString(),
           lastLoginAt: new Date().toISOString(),
-          roleData: getInitialRoleData(targetRole, providerEmail),
+          roleData: baseRoleData,
         };
 
         setUser(finalProfile);
@@ -724,6 +820,54 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  // Save Single Interview Reminder (1h prior Push/SMS)
+  const saveInterviewReminder = async (reminder: ScheduledInterviewReminder) => {
+    const updated = [
+      reminder,
+      ...userInterviewReminders.filter((r) => r.id !== reminder.id),
+    ];
+    setUserInterviewReminders(updated);
+    saveStoredReminderQueue(updated);
+
+    if (firebaseUser) {
+      try {
+        const payload = buildFirestoreReminderPayload(reminder, firebaseUser.uid);
+        const docId = String(payload.id);
+        const docRef = doc(db, 'users', firebaseUser.uid, 'interviewReminders', docId);
+        await setDoc(docRef, payload);
+      } catch (e) {
+        handleFirestoreError(
+          e,
+          OperationType.WRITE,
+          `users/${firebaseUser.uid}/interviewReminders/${reminder.id}`
+        );
+      }
+    }
+  };
+
+  // Sync All Interview Reminders (batch save to localStorage + Firestore)
+  const saveAllInterviewReminders = async (reminders: ScheduledInterviewReminder[]) => {
+    setUserInterviewReminders(reminders);
+    saveStoredReminderQueue(reminders);
+
+    if (firebaseUser) {
+      for (const rem of reminders) {
+        try {
+          const payload = buildFirestoreReminderPayload(rem, firebaseUser.uid);
+          const docId = String(payload.id);
+          const docRef = doc(db, 'users', firebaseUser.uid, 'interviewReminders', docId);
+          await setDoc(docRef, payload);
+        } catch (e) {
+          handleFirestoreError(
+            e,
+            OperationType.WRITE,
+            `users/${firebaseUser.uid}/interviewReminders/${rem.id}`
+          );
+        }
+      }
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -735,6 +879,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         userApplications,
         userJobAlerts,
         userSavedJobIds,
+        userInterviewReminders,
         signIn,
         signUp,
         signInWithSocial,
@@ -746,6 +891,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         saveApplication,
         saveJobAlert,
         deleteJobAlert,
+        saveInterviewReminder,
+        saveAllInterviewReminders,
         demoAccounts: DEMO_ACCOUNTS.map((d) => ({
           role: d.role,
           title: d.title,

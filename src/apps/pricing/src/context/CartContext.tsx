@@ -321,42 +321,45 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const closeCheckout = () => setIsCheckoutOpen(false);
 
   // Financial Computations in NGN
-  let subtotalNgn = 0;
+  let grossSubtotalNgn = 0;
   let planSavingsNgn = 0;
 
   items.forEach((item) => {
     const plan = PRICING_PLANS.find((p) => p.id === item.planId);
-    let itemBaseTotal = item.basePriceNgn * item.quantity;
+    // Standard baseline monthly price before cycle discount
+    const standardMonthlyRate =
+      plan && !plan.customPricing ? plan.monthlyPrice : item.basePriceNgn;
+    const itemGrossTotal = standardMonthlyRate * item.quantity;
 
     // Add-on costs per month * quantity (months)
     const branchesCost = (item.addOns?.extraBranches || 0) * 5000 * item.quantity;
     const warehousesCost = (item.addOns?.extraWarehouses || 0) * 8000 * item.quantity;
     const prioritySlaCost = (item.addOns?.priorityPhoneSla ? 12000 : 0) * item.quantity;
 
-    subtotalNgn += itemBaseTotal + branchesCost + warehousesCost + prioritySlaCost;
+    grossSubtotalNgn += itemGrossTotal + branchesCost + warehousesCost + prioritySlaCost;
 
-    // Calculate annual 20% plan discount savings
-    if (item.billingPeriod === 'yearly' && plan && !plan.customPricing) {
-      const standardMonthlyCost = plan.monthlyPrice * item.quantity;
-      const actualCost = item.basePriceNgn * item.quantity;
-      if (standardMonthlyCost > actualCost) {
-        planSavingsNgn += standardMonthlyCost - actualCost;
-      }
+    // Calculate billing cycle discount savings (quarterly 5%, bi-yearly 10%, yearly 20%, 1-month 0%)
+    const actualItemCost = item.basePriceNgn * item.quantity;
+    if (itemGrossTotal > actualItemCost) {
+      planSavingsNgn += itemGrossTotal - actualItemCost;
     }
   });
 
-  // Calculate Promo Code Discount
+  const subtotalNgn = grossSubtotalNgn;
+  const postPlanDiscountNgn = Math.max(0, subtotalNgn - planSavingsNgn);
+
+  // Calculate Promo Code Discount applied to post-plan subtotal
   let promoDiscountNgn = 0;
   if (appliedPromo) {
     if (appliedPromo.discountType === 'percentage') {
-      promoDiscountNgn = Math.round((subtotalNgn * appliedPromo.discountValue) / 100);
+      promoDiscountNgn = Math.round((postPlanDiscountNgn * appliedPromo.discountValue) / 100);
     } else {
-      promoDiscountNgn = Math.min(subtotalNgn, appliedPromo.discountValue);
+      promoDiscountNgn = Math.min(postPlanDiscountNgn, appliedPromo.discountValue);
     }
   }
 
   const applyPromoCode = (code: string): boolean => {
-    const res = validatePromoCode(code, subtotalNgn);
+    const res = validatePromoCode(code, postPlanDiscountNgn);
     if (res.valid && res.promo) {
       setAppliedPromo(res.promo);
       setPromoMessage(res.message);
@@ -373,7 +376,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   // 7.5% Exclusive VAT
-  const totalDiscountNgn = promoDiscountNgn;
+  const totalDiscountNgn = planSavingsNgn + promoDiscountNgn;
   const netTaxableAmountNgn = Math.max(0, subtotalNgn - totalDiscountNgn);
   const vatRatePercent = 7.5;
   const vatAmountNgn = Math.round(netTaxableAmountNgn * 0.075);

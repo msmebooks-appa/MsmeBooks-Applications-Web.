@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Job } from '../types/career';
 import { useCurrency } from '../context/CurrencyContext';
@@ -24,6 +25,7 @@ import {
   CheckCircle2,
   ArrowRight,
   Clock,
+  Timer,
   Share2,
   Check,
   Zap,
@@ -32,6 +34,10 @@ import {
   Linkedin,
   MessageCircle,
   GitBranch,
+  BellRing,
+  X,
+  Copy,
+  ExternalLink,
 } from 'lucide-react';
 
 interface JobCardProps {
@@ -39,61 +45,124 @@ interface JobCardProps {
   viewMode: 'grid' | 'list';
   isSaved: boolean;
   hasApplied?: boolean;
+  isRecommended?: boolean;
   onToggleSave: (jobId: string) => void;
   onViewDetails: (job: Job) => void;
   onApply: (job: Job) => void;
   onQuickApply?: (job: Job) => void;
   onViewCompanyProfile?: (companyName: string) => void;
   onFindSimilarRoles?: (job: Job) => void;
+  activeSearchQuery?: string;
+  onSkillTagClick?: (skill: string) => void;
 }
 
 // Dynamic countdown & deadline calculator
-export const getDeadlineCountdown = (deadlineIso?: string) => {
+export const getDeadlineCountdown = (deadlineIso?: string, nowMs: number = Date.now()) => {
   if (!deadlineIso) return null;
   try {
-    const deadlineMs = new Date(deadlineIso).getTime();
+    const normalizedIso = /^\d{4}-\d{2}-\d{2}$/.test(deadlineIso.trim())
+      ? `${deadlineIso.trim()}T23:59:59Z`
+      : deadlineIso;
+    const deadlineDate = new Date(normalizedIso);
+    const deadlineMs = deadlineDate.getTime();
     if (isNaN(deadlineMs)) return null;
-    const nowMs = Date.now();
     const diffMs = deadlineMs - nowMs;
 
     // ISO Date formatted: YYYY-MM-DD
-    const isoDateOnly = new Date(deadlineIso).toISOString().slice(0, 10);
+    const isoDateOnly = deadlineDate.toISOString().slice(0, 10);
 
     if (diffMs <= 0) {
       return {
         isClosed: true,
         isUrgent: true,
+        isApproaching: false,
+        isWithin24Hours: false,
         hoursLeft: 0,
         daysLeft: 0,
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        timerText: '00h 00m 00s',
         label: 'Closed',
         fullText: 'Applications Closed',
-        badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-300 dark:border-rose-800 font-bold',
+        badgeClass: 'bg-red-100 text-red-700 dark:bg-red-950/90 dark:text-red-300 border border-red-400 dark:border-red-700 font-bold',
       };
     }
 
-    const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    const pad = (n: number) => String(n).padStart(2, '0');
 
-    // If within 24 hours, change label to 'Closing Today'
-    if (totalHours <= 24) {
+    const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    const isWithin24Hours = diffMs <= 24 * 60 * 60 * 1000;
+    const isApproaching = daysLeft <= 14;
+    const timerText =
+      days === 0
+        ? `${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`
+        : `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+
+    // If within 24 hours, change label to 'Closing Today' (Critical Red)
+    if (isWithin24Hours) {
       return {
         isClosed: false,
         isUrgent: true,
+        isApproaching: true,
+        isWithin24Hours: true,
         hoursLeft: totalHours,
         daysLeft: 1,
+        days,
+        hours,
+        minutes,
+        seconds,
+        timerText,
         label: 'Closing Today',
-        fullText: '🚨 Closing Today · Apply immediately',
-        badgeClass: 'bg-rose-600 text-white dark:bg-rose-600 dark:text-white border border-rose-700 font-extrabold animate-pulse shadow-xs',
+        fullText: `Closing Today · ${timerText} remaining`,
+        badgeClass: 'bg-red-600 text-white dark:bg-red-600 dark:text-white border border-red-700 dark:border-red-500 font-extrabold animate-pulse shadow-xs',
+      };
+    }
+
+    // Within 3 days -> Red highlight for urgent closing soon
+    if (daysLeft <= 3) {
+      return {
+        isClosed: false,
+        isUrgent: true,
+        isApproaching: true,
+        isWithin24Hours: false,
+        hoursLeft: totalHours,
+        daysLeft,
+        days,
+        hours,
+        minutes,
+        seconds,
+        timerText,
+        label: `Closing in ${daysLeft}d · ${isoDateOnly}`,
+        fullText: `Closing Soon (${timerText} remaining) · ${isoDateOnly}`,
+        badgeClass: 'bg-red-50 text-red-700 dark:bg-red-950/80 dark:text-red-300 border border-red-300 dark:border-red-700 font-bold',
       };
     }
 
     return {
       isClosed: false,
       isUrgent: false,
+      isApproaching,
+      isWithin24Hours: false,
       hoursLeft: totalHours,
-      daysLeft: Math.ceil(totalHours / 24),
+      daysLeft,
+      days,
+      hours,
+      minutes,
+      seconds,
+      timerText,
       label: `Deadline: ${isoDateOnly}`,
-      fullText: `Deadline: ${isoDateOnly}`,
-      badgeClass: 'bg-slate-100 text-slate-700 dark:bg-[#1A284A] dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium',
+      fullText: isApproaching
+        ? `Deadline: ${isoDateOnly} · ${timerText} remaining`
+        : `Deadline: ${isoDateOnly}`,
+      badgeClass: 'bg-[#B5E61D]/40 text-[#14243A] dark:bg-[#B5E61D]/20 dark:text-[#D4F75E] border border-[#96C70E] dark:border-[#B5E61D]/60 font-bold',
     };
   } catch {
     return null;
@@ -105,16 +174,20 @@ export const JobCard: React.FC<JobCardProps> = ({
   viewMode,
   isSaved,
   hasApplied = false,
+  isRecommended = false,
   onToggleSave,
   onViewDetails,
   onApply,
   onQuickApply,
   onViewCompanyProfile,
   onFindSimilarRoles,
+  activeSearchQuery = '',
+  onSkillTagClick,
 }) => {
   const { tr } = useLanguage();
   const { formatSalaryRange } = useCurrency();
   const { user } = useAuth();
+  const [showAllSkills, setShowAllSkills] = useState(false);
   const [showVerifiedPopover, setShowVerifiedPopover] = useState(false);
   const [pinnedVerifiedPopover, setPinnedVerifiedPopover] = useState(false);
   const verifiedCloseTimerRef = useRef<number | null>(null);
@@ -218,9 +291,88 @@ export const JobCard: React.FC<JobCardProps> = ({
     };
   }, [user, job.skills]);
 
-  // Social share menu & toast
-  const [shareMenuAnchor, setShareMenuAnchor] = useState<'header' | 'footer' | null>(null);
+  // Subtle skills-match percentage chip using the user's profile skills data
+  const profileSkillsMatch = useMemo(() => {
+    let profileSkills: string[] = [];
+    if (user?.roleData?.role === 'candidate' && Array.isArray(user.roleData.data.skills)) {
+      profileSkills = user.roleData.data.skills.map((s) => s.trim()).filter(Boolean);
+    } else if (!user) {
+      try {
+        const cached = localStorage.getItem('msmebooks_candidate_profile');
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed.skills)) {
+            profileSkills = parsed.skills.map((s: string) => s.trim()).filter(Boolean);
+          }
+        }
+      } catch {}
+    }
+
+    const requiredSkills = (job.skills || []).map((s) => s.trim()).filter(Boolean);
+    if (profileSkills.length === 0 || requiredSkills.length === 0) {
+      return null;
+    }
+
+    const matchedSkills: string[] = [];
+    requiredSkills.forEach((reqSkill) => {
+      const reqLow = reqSkill.toLowerCase();
+      const hasSkill = profileSkills.some((ps) => {
+        const psLow = ps.toLowerCase();
+        return (
+          psLow === reqLow ||
+          (psLow.length > 1 && reqLow.length > 1 && (reqLow.includes(psLow) || psLow.includes(reqLow)))
+        );
+      });
+      if (hasSkill) {
+        matchedSkills.push(reqSkill);
+      }
+    });
+
+    const percentage = Math.round((matchedSkills.length / requiredSkills.length) * 100);
+    const isStrongMatch = percentage >= 50;
+
+    return {
+      percentage,
+      matchedCount: matchedSkills.length,
+      totalRequired: requiredSkills.length,
+      matchedSkills,
+      isStrongMatch,
+    };
+  }, [user, job.skills]);
+
+  const renderSkillsMatchChip = () => {
+    if (!profileSkillsMatch) return null;
+    const { percentage, matchedCount, totalRequired, matchedSkills, isStrongMatch } = profileSkillsMatch;
+    const tooltipText =
+      matchedCount > 0
+        ? `Skills match: ${matchedCount} of ${totalRequired} required skills (${matchedSkills.join(', ')})`
+        : `Skills match: 0 of ${totalRequired} required skills from your profile`;
+
+    return (
+      <span
+        data-testid="skills-match-chip"
+        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-colors shrink-0 ${
+          isStrongMatch
+            ? 'bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200/90 dark:border-emerald-800/70'
+            : 'bg-amber-50/90 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200/90 dark:border-amber-800/70'
+        }`}
+        title={tooltipText}
+      >
+        <span
+          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+            isStrongMatch ? 'bg-emerald-500 dark:bg-emerald-400' : 'bg-amber-500 dark:bg-amber-400'
+          }`}
+          aria-hidden="true"
+        />
+        <span className="tabular-nums">{percentage}% skills match</span>
+      </span>
+    );
+  };
+
+  // Share Modal State
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [shareToast, setShareToast] = useState(false);
+  const [copiedDirectLink, setCopiedDirectLink] = useState(false);
 
   // Detect first transition of hasApplied (false -> true) for celebratory scale-in + check animation
   const prevHasAppliedRef = useRef<boolean>(hasApplied);
@@ -391,50 +543,47 @@ export const JobCard: React.FC<JobCardProps> = ({
     } catch {}
   };
 
-  const handleQuickShare = async (e: React.MouseEvent, anchor: 'header' | 'footer' = 'header') => {
-    e.stopPropagation();
-    const jobUrl = getJobDeepLink();
-    const shareTitle = `${job.title} — ${job.company?.name || 'MsmeBooks'}`;
-    const shareText = `Check out this ${job.workArrangement} role: ${job.title} at ${job.company?.name || 'MsmeBooks'} (${job.location.city}, ${job.location.country})`;
-
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({
-          title: shareTitle,
-          text: shareText,
-          url: jobUrl,
-        });
-        return;
-      } catch (err: any) {
-        if (err?.name === 'AbortError') return;
+  useEffect(() => {
+    if (!isShareModalOpen) return;
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') {
+        setIsShareModalOpen(false);
       }
-    }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isShareModalOpen]);
 
-    // Fallback when native share sheet is unavailable: copy deep-link & toggle quick-share platform menu
-    await copyJobUrlToClipboard(jobUrl);
-    setShareToast(true);
-    setShareMenuAnchor((prev) => (prev === anchor ? null : anchor));
-    setTimeout(() => setShareToast(false), 2200);
+  const handleOpenShareModal = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCopiedDirectLink(false);
+    setIsShareModalOpen(true);
   };
 
   const handleCopyLink = async (e: React.MouseEvent) => {
     e.stopPropagation();
     const jobUrl = getJobDeepLink();
     await copyJobUrlToClipboard(jobUrl);
+    setCopiedDirectLink(true);
     setShareToast(true);
-    setShareMenuAnchor(null);
+    setTimeout(() => setCopiedDirectLink(false), 2200);
     setTimeout(() => setShareToast(false), 2200);
   };
 
-  const getSocialShareUrl = (platform: 'linkedin' | 'whatsapp' | 'sms' | 'twitter') => {
+  const getSocialShareUrl = (platform: 'linkedin' | 'whatsapp' | 'sms' | 'twitter' | 'telegram') => {
     const rawUrl = getJobDeepLink();
     const jobUrl = encodeURIComponent(rawUrl);
-    const jobText = encodeURIComponent(`Check out this role: ${job.title} at ${job.company?.name || 'MsmeBooks'}`);
+    const jobText = encodeURIComponent(
+      `We're hiring: ${job.title} at ${job.company?.name || 'MsmeBooks'} (${job.location.city}, ${job.location.country} · ${job.workArrangement}). Apply directly:`
+    );
     if (platform === 'linkedin') {
       return `https://www.linkedin.com/sharing/share-offsite/?url=${jobUrl}`;
     }
     if (platform === 'whatsapp') {
       return `https://api.whatsapp.com/send?text=${jobText}%20${jobUrl}`;
+    }
+    if (platform === 'telegram') {
+      return `https://t.me/share/url?url=${jobUrl}&text=${jobText}`;
     }
     if (platform === 'sms') {
       return `sms:?body=${jobText}%20${jobUrl}`;
@@ -442,49 +591,208 @@ export const JobCard: React.FC<JobCardProps> = ({
     return `https://twitter.com/intent/tweet?text=${jobText}&url=${jobUrl}`;
   };
 
-  const renderShareFallbackMenu = (positionClass: string) => (
-    <div
-      className={`absolute ${positionClass} w-44 bg-white dark:bg-[#131D35] border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl z-50 p-1.5 space-y-1 animate-in fade-in`}
-      onClick={(e) => e.stopPropagation()}
-    >
-      <button
-        type="button"
-        onClick={handleCopyLink}
-        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1A284A] flex items-center gap-2 cursor-pointer"
+  const renderShareModal = () => {
+    if (!isShareModalOpen || typeof document === 'undefined') return null;
+    const directUrl = getJobDeepLink();
+
+    return createPortal(
+      <div
+        className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+        onClick={(e) => {
+          e.stopPropagation();
+          setIsShareModalOpen(false);
+        }}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Share ${job.title}`}
+        data-testid={`job-share-modal-${job.id}`}
       >
-        <Share2 className="w-3.5 h-3.5 text-[#0066CC]" />
-        <span>Copy Deep Link</span>
-      </button>
-      <a
-        href={getSocialShareUrl('whatsapp')}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => setShareMenuAnchor(null)}
-        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1A284A] flex items-center gap-2"
-      >
-        <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
-        <span>WhatsApp</span>
-      </a>
-      <a
-        href={getSocialShareUrl('sms')}
-        onClick={() => setShareMenuAnchor(null)}
-        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1A284A] flex items-center gap-2"
-      >
-        <MessageCircle className="w-3.5 h-3.5 text-sky-500" />
-        <span>SMS Message</span>
-      </a>
-      <a
-        href={getSocialShareUrl('linkedin')}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => setShareMenuAnchor(null)}
-        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1A284A] flex items-center gap-2"
-      >
-        <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
-        <span>LinkedIn</span>
-      </a>
-    </div>
-  );
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="w-full max-w-md rounded-2xl bg-white dark:bg-[#131D35] border border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+        >
+          {/* Modal Header */}
+          <div className="px-5 py-4 bg-gradient-to-r from-[#14243A] to-[#0066CC] dark:from-[#091122] dark:to-[#0A4585] text-white flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                <Share2 className="w-4 h-4 text-[#B5E61D]" />
+              </div>
+              <div className="min-w-0">
+                <h4 className="text-sm font-bold text-white leading-tight">
+                  Share Position
+                </h4>
+                <p className="text-[11px] text-blue-100 truncate">
+                  Promote this role to your network or candidates
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsShareModalOpen(false)}
+              className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+              aria-label="Close share modal"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Modal Body */}
+          <div className="p-5 space-y-4">
+            {/* Position Summary Card */}
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#0D1527] border border-slate-200 dark:border-slate-800 space-y-1">
+              <div className="text-xs font-bold text-slate-900 dark:text-white">
+                {job.title}
+              </div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="font-semibold text-[#0066CC] dark:text-[#38BDF8]">
+                  {job.company?.name || 'MsmeBooks'}
+                </span>
+                <span>·</span>
+                <span>{job.location.city}, {job.location.country}</span>
+                <span>·</span>
+                <span>{job.workArrangement}</span>
+              </div>
+            </div>
+
+            {/* Copy Direct Job Link */}
+            <div className="space-y-1.5">
+              <label
+                htmlFor={`share-link-input-${job.id}`}
+                className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+              >
+                Direct Job Link
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  id={`share-link-input-${job.id}`}
+                  type="text"
+                  readOnly
+                  value={directUrl}
+                  onFocus={(e) => e.target.select()}
+                  className="flex-1 min-w-0 px-3 py-2 text-xs font-mono rounded-lg bg-slate-50 dark:bg-[#0D1527] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  data-testid={`copy-job-link-btn-${job.id}`}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+                    copiedDirectLink
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-[#0066CC] hover:bg-[#0052A3] text-white'
+                  }`}
+                >
+                  {copiedDirectLink ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy Link</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Direct Recruitment Marketing Channels: WhatsApp, LinkedIn, X (Twitter), Telegram */}
+            <div className="space-y-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                Share Directly Via
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <a
+                  href={getSocialShareUrl('whatsapp')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsShareModalOpen(false)}
+                  data-testid={`share-whatsapp-link-${job.id}`}
+                  className="p-3 rounded-xl border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/80 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors flex items-center justify-between gap-2 group"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                      <MessageCircle className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-slate-900 dark:text-white">WhatsApp</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">Send to contact</div>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+
+                <a
+                  href={getSocialShareUrl('linkedin')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsShareModalOpen(false)}
+                  data-testid={`share-linkedin-link-${job.id}`}
+                  className="p-3 rounded-xl border border-blue-200 dark:border-blue-800/80 bg-blue-50/80 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors flex items-center justify-between gap-2 group"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#0A66C2] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                      <Linkedin className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-slate-900 dark:text-white">LinkedIn</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">Post to feed</div>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#0A66C2] dark:text-[#38BDF8] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+
+                <a
+                  href={getSocialShareUrl('twitter')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsShareModalOpen(false)}
+                  data-testid={`share-twitter-link-${job.id}`}
+                  className="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0D1527] hover:bg-slate-100 dark:hover:bg-[#1A284A] transition-colors flex items-center justify-between gap-2 group"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center shrink-0 shadow-2xs">
+                      <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                      </svg>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-slate-900 dark:text-white">X (Twitter)</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">Post to followers</div>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+
+                <a
+                  href={getSocialShareUrl('telegram')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsShareModalOpen(false)}
+                  data-testid={`share-telegram-link-${job.id}`}
+                  className="p-3 rounded-xl border border-sky-200 dark:border-sky-800/80 bg-sky-50/80 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-900/50 transition-colors flex items-center justify-between gap-2 group"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#229ED9] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                      </svg>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-slate-900 dark:text-white">Telegram</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">Share to chat</div>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#38BDF8] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>,
+      document.body
+    );
+  };
 
   // Department icon helper
   const getDeptIcon = (dept: string) => {
@@ -546,7 +854,167 @@ export const JobCard: React.FC<JobCardProps> = ({
     return arr;
   };
 
-  const countdown = getDeadlineCountdown(job.applicationDeadline);
+  const activeSearchTokens = useMemo(
+    () =>
+      activeSearchQuery
+        .toLowerCase()
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean),
+    [activeSearchQuery]
+  );
+
+  const renderClickableSkillTags = (limit: number) => {
+    const visibleSkills = showAllSkills ? job.skills : job.skills.slice(0, limit);
+    const remainingCount = job.skills.length - limit;
+
+    return (
+      <>
+        {visibleSkills.map((skill) => {
+          const normalizedSkill = skill.toLowerCase().trim();
+          const isVerified = verifiedSkillMatch.matchedSkills.some(
+            (ms) => ms.toLowerCase().trim() === normalizedSkill
+          );
+          const isActiveFilter = activeSearchTokens.includes(normalizedSkill);
+
+          return (
+            <button
+              key={skill}
+              type="button"
+              aria-pressed={isActiveFilter}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSkillTagClick?.(skill);
+              }}
+              data-testid={`job-skill-tag-${job.id}-${normalizedSkill.replace(/[^a-z0-9]+/g, '-')}`}
+              className={`rounded-full px-2.5 py-0.5 text-[11px] inline-flex items-center gap-1 transition-all cursor-pointer select-none border ${
+                isActiveFilter
+                  ? 'bg-[#0066CC] text-white dark:bg-[#38BDF8] dark:text-[#0B1120] border-[#0052A3] dark:border-[#38BDF8] font-bold ring-2 ring-[#0066CC]/25 dark:ring-[#38BDF8]/30 shadow-2xs'
+                  : isVerified
+                  ? 'bg-blue-50 dark:bg-blue-950/70 text-[#0066CC] dark:text-[#38BDF8] border-blue-200/80 dark:border-blue-800/60 hover:bg-blue-100 dark:hover:bg-blue-900/80 hover:border-[#0066CC] font-semibold'
+                  : 'bg-slate-100/90 dark:bg-[#1A284A] text-slate-700 dark:text-slate-300 border-slate-200/80 dark:border-slate-700/80 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-[#0066CC] dark:hover:text-[#38BDF8] hover:border-[#0066CC]/40 font-medium'
+              }`}
+              title={
+                isActiveFilter
+                  ? `Filtering by ${skill} · Click to remove from search`
+                  : isVerified
+                  ? `Verified Skill · Click to filter job board by ${skill}`
+                  : `Click to filter job board by ${skill}`
+              }
+            >
+              {(isActiveFilter || isVerified) && (
+                <Check
+                  className={`w-2.5 h-2.5 shrink-0 ${
+                    isActiveFilter
+                      ? 'text-white dark:text-[#0B1120]'
+                      : 'text-[#0066CC] dark:text-[#38BDF8]'
+                  }`}
+                />
+              )}
+              <span>{skill}</span>
+            </button>
+          );
+        })}
+        {remainingCount > 0 && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowAllSkills((prev) => !prev);
+            }}
+            className="text-[11px] font-semibold text-slate-500 hover:text-[#0066CC] dark:text-slate-400 dark:hover:text-[#38BDF8] px-1.5 py-0.5 rounded-full hover:bg-slate-100 dark:hover:bg-[#1A284A] transition-colors cursor-pointer"
+            title={showAllSkills ? 'Show fewer skills' : `Show ${remainingCount} more required skills`}
+          >
+            {showAllSkills ? 'Show less' : `+${remainingCount} more`}
+          </button>
+        )}
+      </>
+    );
+  };
+
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const countdown = getDeadlineCountdown(job.applicationDeadline, nowMs);
+  const shouldTickCountdown = Boolean(countdown && !countdown.isClosed && countdown.isApproaching);
+
+  useEffect(() => {
+    if (!shouldTickCountdown) return;
+    const intervalId = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 1000);
+    return () => window.clearInterval(intervalId);
+  }, [shouldTickCountdown]);
+
+  const isBookmarkedUrgent24h = Boolean(
+    isSaved && countdown && !countdown.isClosed && countdown.isWithin24Hours
+  );
+  const [showBookmarkDeadlineToast, setShowBookmarkDeadlineToast] = useState(false);
+  const prevBookmarkedUrgentRef = useRef(false);
+
+  useEffect(() => {
+    if (isBookmarkedUrgent24h && !prevBookmarkedUrgentRef.current) {
+      setShowBookmarkDeadlineToast(true);
+    } else if (!isBookmarkedUrgent24h) {
+      setShowBookmarkDeadlineToast(false);
+    }
+    prevBookmarkedUrgentRef.current = isBookmarkedUrgent24h;
+  }, [isBookmarkedUrgent24h]);
+
+  useEffect(() => {
+    if (!showBookmarkDeadlineToast) return;
+    const timer = window.setTimeout(() => {
+      setShowBookmarkDeadlineToast(false);
+    }, 8000);
+    return () => window.clearTimeout(timer);
+  }, [showBookmarkDeadlineToast]);
+
+  const renderBookmarkDeadlineToast = (positionClass: string) => (
+    <AnimatePresence>
+      {showBookmarkDeadlineToast && countdown && (
+        <motion.div
+          key="bookmark-24h-toast"
+          role="status"
+          aria-live="polite"
+          initial={{ opacity: 0, y: -8, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -6, scale: 0.96 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          onClick={(e) => e.stopPropagation()}
+          className={`${positionClass} z-30 px-3 py-2 rounded-xl bg-red-600 text-white border border-red-700 shadow-lg flex items-center justify-between gap-2 text-xs`}
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <BellRing className="w-3.5 h-3.5 text-[#B5E61D] shrink-0 animate-bounce" />
+            <span className="truncate font-semibold">
+              Saved job closes in{' '}
+              <strong className="font-mono tabular-nums">{countdown.timerText}</strong>
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {!hasApplied && (
+              <button
+                type="button"
+                onClick={() => {
+                  setShowBookmarkDeadlineToast(false);
+                  onApply(job);
+                }}
+                className="px-2 py-0.5 rounded-md bg-white text-red-700 hover:bg-red-50 text-[10px] font-extrabold transition-colors cursor-pointer"
+              >
+                Apply
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setShowBookmarkDeadlineToast(false)}
+              className="p-0.5 rounded hover:bg-red-700/80 text-white/90 hover:text-white transition-colors cursor-pointer"
+              aria-label="Dismiss deadline notification"
+              title="Dismiss"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 
   // =========================================================================
   // VIEW MODE: LIST
@@ -554,17 +1022,30 @@ export const JobCard: React.FC<JobCardProps> = ({
   if (viewMode === 'list') {
     return (
       <motion.article
-        whileHover={{ scale: 1.008, y: -2 }}
-        transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-        className="group bg-white dark:bg-[#131D35] rounded-xl border border-slate-200/90 dark:border-slate-700/80 hover:border-[#0066CC]/60 dark:hover:border-[#38BDF8]/60 hover:shadow-xl transition-shadow duration-150 p-5 sm:p-6 relative"
+        initial={false}
+        animate={{
+          scale: 1,
+          y: 0,
+          boxShadow: '0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04)',
+        }}
+        whileHover={{
+          scale: 1.012,
+          y: -3,
+          boxShadow: '0 20px 30px -10px rgba(0, 102, 204, 0.16), 0 10px 16px -6px rgba(15, 23, 42, 0.12)',
+        }}
+        transition={{ type: 'spring', stiffness: 360, damping: 25, mass: 0.8 }}
+        className="group bg-white dark:bg-[#131D35] rounded-xl border border-slate-200/90 dark:border-slate-700/80 hover:border-[#0066CC]/60 dark:hover:border-[#38BDF8]/60 transition-colors duration-150 p-5 sm:p-6 relative"
       >
         {/* Toast confirmation for link copied */}
         {shareToast && (
-          <div className="absolute top-3 right-3 z-30 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shadow-lg flex items-center gap-1.5 animate-in fade-in slide-in-from-top-1">
+          <div className="absolute top-3 right-3 z-40 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shadow-lg flex items-center gap-1.5 animate-in fade-in slide-in-from-top-1">
             <Check className="w-3.5 h-3.5 text-[#B5E61D]" />
             <span>Link copied to clipboard!</span>
           </div>
         )}
+
+        {/* Toast alert when bookmarked job deadline is within 24 hours */}
+        {renderBookmarkDeadlineToast('absolute top-3 right-3 max-w-xs sm:max-w-sm')}
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           {/* Main Info */}
@@ -646,6 +1127,20 @@ export const JobCard: React.FC<JobCardProps> = ({
                 </>
               )}
 
+              {/* Recommended Profile Match Badge */}
+              {isRecommended && (
+                <>
+                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                  <span
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white dark:bg-indigo-500 border border-indigo-700/60 dark:border-indigo-400/50 shadow-2xs shrink-0"
+                    title="Recommended: Matches your target role and top skills from your profile"
+                  >
+                    <Sparkles className="w-2.5 h-2.5 text-[#B5E61D] fill-[#B5E61D]" />
+                    <span>Recommended</span>
+                  </span>
+                </>
+              )}
+
               {/* Verified Skill Badge with Persistent Top 3 Overlapping Skills Tooltip */}
               {verifiedSkillMatch.isMatched && (
                 <>
@@ -666,17 +1161,39 @@ export const JobCard: React.FC<JobCardProps> = ({
               <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
               <span>{job.employmentType}</span>
 
-              {/* Deadline Label (Closing Today or Deadline: YYYY-MM-DD) */}
+              {/* Deadline Badge & Live Countdown Timer for Approaching Deadlines */}
               {countdown && (
                 <>
                   <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
-                  <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] tracking-wide ${countdown.badgeClass}`}
-                    title={countdown.fullText}
-                  >
-                    <Clock className="w-3 h-3 shrink-0" />
-                    <span>{countdown.label}</span>
-                  </span>
+                  {countdown.isApproaching && !countdown.isClosed ? (
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] tracking-wide font-mono tabular-nums ${
+                        countdown.isUrgent
+                          ? countdown.hoursLeft <= 24
+                            ? 'bg-red-600 text-white border border-red-700 font-extrabold shadow-xs'
+                            : 'bg-red-100 text-red-800 dark:bg-red-950/90 dark:text-red-200 border border-red-400 dark:border-red-700 font-bold'
+                          : 'bg-[#B5E61D]/45 text-[#14243A] dark:bg-[#B5E61D]/20 dark:text-[#D4F75E] border border-[#8FC208] dark:border-[#B5E61D]/70 font-bold'
+                      }`}
+                      title={countdown.fullText}
+                    >
+                      {countdown.hoursLeft <= 24 ? (
+                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping shrink-0" />
+                      ) : (
+                        <Timer className="w-3 h-3 shrink-0" />
+                      )}
+                      <span>
+                        {countdown.hoursLeft <= 24 ? 'Closing in' : 'Closes in'} {countdown.timerText}
+                      </span>
+                    </span>
+                  ) : (
+                    <span
+                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] tracking-wide ${countdown.badgeClass}`}
+                      title={countdown.fullText}
+                    >
+                      <Clock className="w-3 h-3 shrink-0" />
+                      <span>{countdown.label}</span>
+                    </span>
+                  )}
                 </>
               )}
 
@@ -689,19 +1206,19 @@ export const JobCard: React.FC<JobCardProps> = ({
                 </>
               )}
 
-              {/* Header Quick Share Icon (opens native share sheet or deep-link menu) */}
+              {/* Header Share Icon Button (opens Share Modal) */}
               <div className="relative ml-auto">
                 <button
                   type="button"
-                  onClick={(e) => handleQuickShare(e, 'header')}
+                  onClick={handleOpenShareModal}
+                  data-testid={`job-share-btn-list-header-${job.id}`}
                   className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-[#1A284A]/70 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:border-[#0066CC]/40 text-slate-600 dark:text-slate-300 hover:text-[#0066CC] dark:hover:text-[#38BDF8] text-[10px] font-bold transition-colors cursor-pointer"
-                  title="Quick Share job deep-link via native share sheet, WhatsApp, SMS or Social"
-                  aria-label="Quick Share job"
+                  title="Share job link via Copy, WhatsApp, or LinkedIn"
+                  aria-label="Share job"
                 >
                   <Share2 className="w-3 h-3" />
-                  <span>Quick Share</span>
+                  <span>Share</span>
                 </button>
-                {shareMenuAnchor === 'header' && renderShareFallbackMenu('right-0 top-full mt-1.5')}
               </div>
             </div>
 
@@ -721,28 +1238,8 @@ export const JobCard: React.FC<JobCardProps> = ({
             {/* Skill tags & Salary with Market Estimate */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3.5 text-xs text-slate-500 dark:text-slate-400">
               <div className="flex flex-wrap items-center gap-1.5">
-                {job.skills.slice(0, 4).map((skill) => {
-                  const isVerified = verifiedSkillMatch.matchedSkills.some(
-                    (ms) => ms.toLowerCase().trim() === skill.toLowerCase().trim()
-                  );
-                  return (
-                    <span
-                      key={skill}
-                      className={
-                        isVerified
-                          ? 'bg-blue-50 dark:bg-blue-950/70 text-[#0066CC] dark:text-[#38BDF8] border border-blue-200/80 dark:border-blue-800/60 px-2 py-0.5 rounded text-[11px] font-semibold inline-flex items-center gap-1'
-                          : 'bg-slate-100/90 dark:bg-[#1A284A] text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded text-[11px] font-medium'
-                      }
-                      title={isVerified ? 'Verified Skill: AI benchmarked against candidate profile' : undefined}
-                    >
-                      {isVerified && <Check className="w-2.5 h-2.5 text-[#0066CC] dark:text-[#38BDF8]" />}
-                      {skill}
-                    </span>
-                  );
-                })}
-                {job.skills.length > 4 && (
-                  <span className="text-[11px] text-slate-400 dark:text-slate-500">+{job.skills.length - 4} more</span>
-                )}
+                {renderClickableSkillTags(4)}
+                {renderSkillsMatchChip()}
               </div>
 
               <span aria-hidden="true" className="hidden sm:inline text-slate-300 dark:text-slate-600">·</span>
@@ -791,20 +1288,17 @@ export const JobCard: React.FC<JobCardProps> = ({
 
           {/* Action Buttons on Right */}
           <div className="flex items-center gap-2 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800 relative">
-            {/* Quick Share Button & Fallback Deep-Link Popover */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={(e) => handleQuickShare(e, 'footer')}
-                className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#1A284A] text-slate-500 dark:text-slate-400 hover:text-[#0066CC] dark:hover:text-[#38BDF8] transition-colors cursor-pointer"
-                title="Quick Share deep-link via native share sheet"
-                aria-label="Quick Share Job"
-              >
-                <Share2 className="w-4 h-4" />
-              </button>
-
-              {shareMenuAnchor === 'footer' && renderShareFallbackMenu('right-0 bottom-full mb-2')}
-            </div>
+            {/* Share Icon Button */}
+            <button
+              type="button"
+              onClick={handleOpenShareModal}
+              data-testid={`job-share-btn-list-${job.id}`}
+              className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#1A284A] text-slate-500 dark:text-slate-400 hover:text-[#0066CC] dark:hover:text-[#38BDF8] transition-colors cursor-pointer"
+              title="Share job link via Copy, WhatsApp, or LinkedIn"
+              aria-label="Share Job"
+            >
+              <Share2 className="w-4 h-4" />
+            </button>
 
             {/* Bookmark */}
             <button
@@ -876,6 +1370,7 @@ export const JobCard: React.FC<JobCardProps> = ({
             )}
           </div>
         </div>
+        {renderShareModal()}
       </motion.article>
     );
   }
@@ -885,17 +1380,30 @@ export const JobCard: React.FC<JobCardProps> = ({
   // =========================================================================
   return (
     <motion.article
-      whileHover={{ scale: 1.015, y: -3 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-      className="group bg-white dark:bg-[#131D35] rounded-xl border border-slate-200/90 dark:border-slate-700/80 hover:border-[#0066CC]/60 dark:hover:border-[#38BDF8]/60 hover:shadow-xl transition-shadow duration-150 p-5 flex flex-col justify-between relative h-full"
+      initial={false}
+      animate={{
+        scale: 1,
+        y: 0,
+        boxShadow: '0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04)',
+      }}
+      whileHover={{
+        scale: 1.02,
+        y: -4,
+        boxShadow: '0 22px 34px -10px rgba(0, 102, 204, 0.18), 0 10px 18px -6px rgba(15, 23, 42, 0.14)',
+      }}
+      transition={{ type: 'spring', stiffness: 360, damping: 25, mass: 0.8 }}
+      className="group bg-white dark:bg-[#131D35] rounded-xl border border-slate-200/90 dark:border-slate-700/80 hover:border-[#0066CC]/60 dark:hover:border-[#38BDF8]/60 transition-colors duration-150 p-5 flex flex-col justify-between relative h-full"
     >
       {/* Toast confirmation for link copied */}
       {shareToast && (
-        <div className="absolute top-3 left-3 right-3 z-30 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shadow-lg flex items-center justify-center gap-1.5 animate-in fade-in">
+        <div className="absolute top-3 left-3 right-3 z-40 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shadow-lg flex items-center justify-center gap-1.5 animate-in fade-in">
           <Check className="w-3.5 h-3.5 text-[#B5E61D]" />
           <span>Link copied to clipboard!</span>
         </div>
       )}
+
+      {/* Toast alert when bookmarked job deadline is within 24 hours */}
+      {renderBookmarkDeadlineToast('absolute top-3 left-3 right-3')}
 
       {/* Top Header */}
       <div>
@@ -913,6 +1421,17 @@ export const JobCard: React.FC<JobCardProps> = ({
               </span>
             )}
 
+            {/* Recommended Profile Match Badge */}
+            {isRecommended && (
+              <span
+                className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-bold bg-indigo-600 text-white dark:bg-indigo-500 border border-indigo-700/60 dark:border-indigo-400/50 shadow-2xs shrink-0"
+                title="Recommended: Matches your target role and top skills from your profile"
+              >
+                <Sparkles className="w-2.5 h-2.5 text-[#B5E61D] fill-[#B5E61D]" />
+                <span>Recommended</span>
+              </span>
+            )}
+
             {/* Verified Skill Badge with Persistent Top 3 Overlapping Skills Tooltip */}
             {verifiedSkillMatch.isMatched && renderVerifiedSkillBadge('right', true)}
 
@@ -927,20 +1446,17 @@ export const JobCard: React.FC<JobCardProps> = ({
               </span>
             )}
 
-            {/* Quick Share header icon (Native Share Sheet + WhatsApp/SMS/LinkedIn fallback) */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={(e) => handleQuickShare(e, 'header')}
-                className="p-1.5 rounded-lg border border-transparent hover:border-slate-200 dark:hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#1A284A] text-slate-400 hover:text-[#0066CC] dark:hover:text-[#38BDF8] transition-colors cursor-pointer"
-                title="Quick Share deep-link via native share sheet (WhatsApp, SMS, Social)"
-                aria-label="Quick Share"
-              >
-                <Share2 className="w-3.5 h-3.5" />
-              </button>
-
-              {shareMenuAnchor === 'header' && renderShareFallbackMenu('right-0 top-full mt-1')}
-            </div>
+            {/* Share Icon Button (opens Share Modal) */}
+            <button
+              type="button"
+              onClick={handleOpenShareModal}
+              data-testid={`job-share-btn-grid-${job.id}`}
+              className="p-1.5 rounded-lg border border-transparent hover:border-slate-200 dark:hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#1A284A] text-slate-400 hover:text-[#0066CC] dark:hover:text-[#38BDF8] transition-colors cursor-pointer"
+              title="Share job link via Copy, WhatsApp, or LinkedIn"
+              aria-label="Share job"
+            >
+              <Share2 className="w-3.5 h-3.5" />
+            </button>
 
             {/* Bookmark */}
             <button
@@ -1043,31 +1559,43 @@ export const JobCard: React.FC<JobCardProps> = ({
 
       {/* Footer Area */}
       <div>
-        {/* Skills */}
-        <div className="flex flex-wrap gap-1 mb-3">
-          {job.skills.slice(0, 3).map((skill) => {
-            const isVerified = verifiedSkillMatch.matchedSkills.some(
-              (ms) => ms.toLowerCase().trim() === skill.toLowerCase().trim()
-            );
-            return (
-              <span
-                key={skill}
-                className={
-                  isVerified
-                    ? 'bg-blue-50 dark:bg-blue-950/70 text-[#0066CC] dark:text-[#38BDF8] border border-blue-200/80 dark:border-blue-800/60 px-2 py-0.5 rounded text-[11px] font-semibold inline-flex items-center gap-1'
-                    : 'bg-slate-100 dark:bg-[#1A284A] text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded text-[11px] font-medium'
-                }
-                title={isVerified ? 'Verified Skill: AI benchmarked against candidate profile' : undefined}
-              >
-                {isVerified && <Check className="w-2.5 h-2.5 text-[#0066CC] dark:text-[#38BDF8]" />}
-                {skill}
-              </span>
-            );
-          })}
-          {job.skills.length > 3 && (
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 self-center">+{job.skills.length - 3}</span>
-          )}
+        {/* Skills & Profile Skills-Match Chip */}
+        <div className="flex flex-wrap items-center gap-1.5 mb-3">
+          {renderClickableSkillTags(3)}
+          {renderSkillsMatchChip()}
         </div>
+
+        {/* Approaching Deadline Live Countdown Timer */}
+        {countdown && countdown.isApproaching && !countdown.isClosed && (
+          <div
+            className={`mb-3 px-2.5 py-1.5 rounded-lg border flex items-center justify-between gap-2 text-[11px] ${
+              countdown.isUrgent
+                ? countdown.hoursLeft <= 24
+                  ? 'bg-red-600 text-white border-red-700 shadow-xs'
+                  : 'bg-red-50 text-red-800 dark:bg-red-950/80 dark:text-red-200 border-red-300 dark:border-red-700'
+                : 'bg-[#B5E61D]/30 text-[#14243A] dark:bg-[#B5E61D]/15 dark:text-[#D4F75E] border-[#96C70E] dark:border-[#B5E61D]/60'
+            }`}
+            title={countdown.fullText}
+          >
+            <span className="inline-flex items-center gap-1.5 font-bold">
+              {countdown.hoursLeft <= 24 ? (
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping shrink-0" />
+              ) : (
+                <Timer
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    countdown.isUrgent
+                      ? 'text-red-600 dark:text-red-400'
+                      : 'text-[#5A7D00] dark:text-[#B5E61D]'
+                  }`}
+                />
+              )}
+              <span>{countdown.hoursLeft <= 24 ? 'Closing Soon' : 'Time Left'}</span>
+            </span>
+            <span className="font-mono tabular-nums font-extrabold tracking-tight">
+              {countdown.timerText}
+            </span>
+          </div>
+        )}
 
         {/* Salary & Market Estimate */}
         <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 mb-3 space-y-1">
@@ -1165,6 +1693,7 @@ export const JobCard: React.FC<JobCardProps> = ({
           </div>
         </div>
       </div>
+      {renderShareModal()}
     </motion.article>
   );
 };

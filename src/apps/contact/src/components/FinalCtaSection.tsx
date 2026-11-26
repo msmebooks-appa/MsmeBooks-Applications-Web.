@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, PhoneCall, Sparkles, CheckCircle2 } from 'lucide-react';
+import executivesPartnershipImg from '../assets/images/african_executives_partnership_1792327888590.jpg';
 
 interface FinalCtaSectionProps {
   onGetStartedClick: () => void;
@@ -15,7 +16,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({
       {/* Background African Entrepreneurs Collaboration Image with measured scrim */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/src/assets/images/african_executives_partnership_1792327888590.jpg"
+          src={executivesPartnershipImg}
           alt="African entrepreneurs collaborating with technology"
           className="w-full h-full object-cover object-center opacity-20 filter saturate-50"
           referrerPolicy="no-referrer"

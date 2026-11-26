@@ -35,6 +35,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   onSelectStory,
   onApplySearchFilter,
 }) => {
+  // Unified GlobalHeader rendered in src/App.tsx
+  return null;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const { t } = useLanguage();

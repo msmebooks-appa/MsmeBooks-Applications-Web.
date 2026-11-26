@@ -104,7 +104,7 @@ export const FaqSection: React.FC = () => {
             </div>
           </div>
           <a
-            href={`mailto:${POLICY_METADATA.dpoEmail}?subject=Enterprise Data Privacy Inquiry`}
+            href="/contact-us"
             className="px-4 py-2 text-xs font-semibold text-white bg-[#1455C0] hover:bg-[#0f449e] dark:bg-[#155de0] dark:hover:bg-[#114ebc] rounded-lg transition-colors shrink-0 shadow-xs"
           >
             {t('faq.emailDpo', 'Email DPO Team')}

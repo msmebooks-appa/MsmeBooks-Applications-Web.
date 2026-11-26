@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FAQ_CATEGORIES } from '../data/categories';
 import { FaqCategory, FaqItemData } from '../types/faq';
 import { DynamicIcon } from './DynamicIcon';
 import { useI18n } from '../context/I18nContext';
-import { ArrowRight, ChevronRight, Layers } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Layers } from 'lucide-react';
 
 interface CategoryGridProps {
   faqs: FaqItemData[];
@@ -17,6 +17,21 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
   onSelectCategory
 }) => {
   const { t } = useI18n();
+  const [slideIndex, setSlideIndex] = useState(0);
+  const pageSize = 4;
+  const totalSlides = Math.max(1, Math.ceil(FAQ_CATEGORIES.length / pageSize));
+  const visibleCategories = FAQ_CATEGORIES.slice(
+    slideIndex * pageSize,
+    (slideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   // Compute dynamic FAQ count per category
   const getFaqCount = (catId: string) => {
@@ -43,20 +58,57 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
             </p>
           </div>
 
-          {selectedCategoryId && (
-            <button
-              onClick={() => onSelectCategory('')}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1254B5] dark:text-[#B7E522] bg-blue-50 dark:bg-blue-950/60 px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition self-start cursor-pointer"
-            >
-              <span>{t('cat.clearSelection', 'Reset Category Filter')}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1254B5] dark:bg-[#B7E522]"></span>
-            </button>
-          )}
+          <div className="flex items-center gap-3 self-start sm:self-end">
+            {selectedCategoryId && (
+              <button
+                onClick={() => onSelectCategory('')}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1254B5] dark:text-[#B7E522] bg-blue-50 dark:bg-blue-950/60 px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition cursor-pointer"
+              >
+                <span>{t('cat.clearSelection', 'Reset Category Filter')}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1254B5] dark:bg-[#B7E522]"></span>
+              </button>
+            )}
+
+            {/* Top Carousel Pagination Controls (4 boxes per slide) */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous categories slide"
+                className="p-2 rounded-xl bg-[#F8FAFC] dark:bg-[#131E36] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-[#182645] hover:border-[#1254B5] transition-all shadow-2xs cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-1.5 px-1.5">
+                {Array.from({ length: totalSlides }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Category slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      slideIndex === idx
+                        ? 'w-6 bg-[#1254B5] dark:bg-[#B7E522]'
+                        : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next categories slide"
+                className="p-2 rounded-xl bg-[#F8FAFC] dark:bg-[#131E36] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-[#182645] hover:border-[#1254B5] transition-all shadow-2xs cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Responsive Grid of Category Cards (Section 5) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-          {FAQ_CATEGORIES.map((cat: FaqCategory) => {
+        {/* Responsive Slider of Category Cards (4 per slide) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 transition-all duration-300">
+          {visibleCategories.map((cat: FaqCategory) => {
             const count = getFaqCount(cat.id);
             const isSelected = selectedCategoryId === cat.id;
 

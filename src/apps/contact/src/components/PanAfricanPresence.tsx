@@ -3,6 +3,10 @@ import { Globe2, Check, ArrowRight, ShieldCheck, Landmark, Coins } from 'lucide-
 import { PAN_AFRICAN_MARKETS } from '../data/markets';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
+import retailerPosImg from '../assets/images/african_retailer_pos_1792327889659.jpg';
+import supportSpecialistImg from '../assets/images/support_african_specialist_1792327888097.jpg';
+import heroTechTeamImg from '../assets/images/hero_african_tech_team_1792327888460.jpg';
+import executivesPartnershipImg from '../assets/images/african_executives_partnership_1792327888590.jpg';
 
 interface PanAfricanPresenceProps {
   onExploreSolutions: () => void;
@@ -249,7 +253,7 @@ export const PanAfricanPresence: React.FC<PanAfricanPresenceProps> = ({ onExplor
           <div className="bg-white dark:bg-[#131E35] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xs group hover:shadow-md transition-all">
             <div className="relative aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800">
               <img
-                src="/src/assets/images/african_retailer_pos_1792327889659.jpg"
+                src={retailerPosImg}
                 alt="Nigerian retail entrepreneur using modern POS system in a boutique"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 referrerPolicy="no-referrer"
@@ -275,7 +279,7 @@ export const PanAfricanPresence: React.FC<PanAfricanPresenceProps> = ({ onExplor
           <div className="bg-white dark:bg-[#131E35] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xs group hover:shadow-md transition-all">
             <div className="relative aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800">
               <img
-                src="/src/assets/images/support_african_specialist_1792327888097.jpg"
+                src={supportSpecialistImg}
                 alt="Kenyan businesswoman reviewing financial reports on a laptop"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 referrerPolicy="no-referrer"
@@ -302,7 +306,7 @@ export const PanAfricanPresence: React.FC<PanAfricanPresenceProps> = ({ onExplor
           <div className="bg-white dark:bg-[#131E35] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xs group hover:shadow-md transition-all">
             <div className="relative aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800">
               <img
-                src="/src/assets/images/hero_african_tech_team_1792327888460.jpg"
+                src={heroTechTeamImg}
                 alt="Ghanaian accountant working with cloud accounting software"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 referrerPolicy="no-referrer"
@@ -329,7 +333,7 @@ export const PanAfricanPresence: React.FC<PanAfricanPresenceProps> = ({ onExplor
           <div className="bg-white dark:bg-[#131E35] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xs group hover:shadow-md transition-all">
             <div className="relative aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800">
               <img
-                src="/src/assets/images/african_executives_partnership_1792327888590.jpg"
+                src={executivesPartnershipImg}
                 alt="South African SME team collaborating in modern office"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 referrerPolicy="no-referrer"

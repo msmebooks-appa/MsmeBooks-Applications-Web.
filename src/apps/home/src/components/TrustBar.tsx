@@ -103,7 +103,7 @@ export const TrustBar: React.FC = () => {
                 <span className="text-[#B7F000]">Built for</span>
                 <span className="text-[#0866FF]">Africa</span>
               </div>
-              <div className="text-sm font-bold text-slate-200 mt-1">14+ African Markets</div>
+              <div className="text-sm font-bold text-slate-200 mt-1">20+ African Markets</div>
               <p className="text-xs text-slate-400 mt-0.5">Mobile money, VAT &amp; local banking</p>
             </div>
           </div>

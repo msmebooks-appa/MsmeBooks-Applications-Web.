@@ -25,6 +25,12 @@ export const HelpCentreResources: React.FC<HelpCentreResourcesProps> = ({
   const { tDict } = useLanguage();
   const [activeModal, setActiveModal] = useState<'help' | 'knowledge' | null>(null);
 
+  const navigateTo = (path: string) => {
+    window.history.pushState({}, '', path);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const resources = [
     {
       id: 'help-centre',
@@ -32,10 +38,8 @@ export const HelpCentreResources: React.FC<HelpCentreResourcesProps> = ({
       title: 'Help Centre',
       description: 'Find answers to frequently asked questions and product guidance.',
       actionText: 'Browse FAQs',
-      onClick: () => {
-        const el = document.getElementById('faqs');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      },
+      href: '/faq',
+      onClick: () => navigateTo('/faq'),
     },
     {
       id: 'knowledge-base',
@@ -43,7 +47,8 @@ export const HelpCentreResources: React.FC<HelpCentreResourcesProps> = ({
       title: 'Knowledge Base',
       description: 'Explore tutorials, user guides, and step-by-step instructions.',
       actionText: 'View Guides & Tutorials',
-      onClick: () => setActiveModal('knowledge'),
+      href: '/blog',
+      onClick: () => navigateTo('/blog'),
     },
     {
       id: 'product-demos',
@@ -51,6 +56,7 @@ export const HelpCentreResources: React.FC<HelpCentreResourcesProps> = ({
       title: 'Product Demonstrations',
       description: 'Discover how MsmeBooks features work through interactive guided sessions.',
       actionText: 'Watch / Request Demo',
+      href: '/get-started?screen=signup-personal',
       onClick: onOpenDemo,
     },
     {
@@ -59,6 +65,7 @@ export const HelpCentreResources: React.FC<HelpCentreResourcesProps> = ({
       title: 'Technical Support',
       description: 'Contact our team for assistance with your account or software.',
       actionText: 'Submit Support Ticket',
+      href: undefined as string | undefined,
       onClick: onTechnicalSupportClick,
     },
   ];
@@ -94,13 +101,23 @@ export const HelpCentreResources: React.FC<HelpCentreResourcesProps> = ({
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-6">{res.description}</p>
                 </div>
 
-                <button
-                  onClick={res.onClick}
-                  className="w-full py-2.5 px-3 rounded-lg text-xs font-bold text-[#0B3B82] dark:text-[#93C5FD] group-hover:text-white group-hover:bg-[#0B3B82] dark:group-hover:bg-[#1D4ED8] bg-white dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 group-hover:border-[#0B3B82] dark:group-hover:border-[#1D4ED8] transition-all flex items-center justify-between"
-                >
-                  <span>{res.actionText}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#70C038] group-hover:text-white transition-transform group-hover:translate-x-1" />
-                </button>
+                {res.href ? (
+                  <a
+                    href={res.href}
+                    className="w-full py-2.5 px-3 rounded-lg text-xs font-bold text-[#0B3B82] dark:text-[#93C5FD] group-hover:text-white group-hover:bg-[#0B3B82] dark:group-hover:bg-[#1D4ED8] bg-white dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 group-hover:border-[#0B3B82] dark:group-hover:border-[#1D4ED8] transition-all flex items-center justify-between"
+                  >
+                    <span>{res.actionText}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#70C038] group-hover:text-white transition-transform group-hover:translate-x-1" />
+                  </a>
+                ) : (
+                  <button
+                    onClick={res.onClick}
+                    className="w-full py-2.5 px-3 rounded-lg text-xs font-bold text-[#0B3B82] dark:text-[#93C5FD] group-hover:text-white group-hover:bg-[#0B3B82] dark:group-hover:bg-[#1D4ED8] bg-white dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 group-hover:border-[#0B3B82] dark:group-hover:border-[#1D4ED8] transition-all flex items-center justify-between"
+                  >
+                    <span>{res.actionText}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#70C038] group-hover:text-white transition-transform group-hover:translate-x-1" />
+                  </button>
+                )}
               </div>
             );
           })}

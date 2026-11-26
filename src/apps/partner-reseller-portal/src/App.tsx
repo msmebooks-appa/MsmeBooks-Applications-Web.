@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { PartnerCategoriesDirectory } from './components/PartnerCategoriesDirectory';
@@ -33,13 +33,29 @@ import {
 import { SignedAgreementRecord, PartnerLevelType, PartnerCategoryGroup } from './types/partner';
 
 export default function App() {
+  const shouldOpenOnboardingFromUrl = () => {
+    if (typeof window === 'undefined') return false;
+    const params = new URLSearchParams(window.location.search);
+    return params.get('apply') === 'true' || params.get('modal') === 'onboarding';
+  };
+
   // Navigation & Modal States
-  const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
+  const [isApplyModalOpen, setIsApplyModalOpen] = useState<boolean>(shouldOpenOnboardingFromUrl);
   const [isPortalModalOpen, setIsPortalModalOpen] = useState(false);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [isCertificateModalOpen, setIsCertificateModalOpen] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [activeScheduleLetter, setActiveScheduleLetter] = useState<'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | null>(null);
+
+  useEffect(() => {
+    const syncFromUrl = () => {
+      if (shouldOpenOnboardingFromUrl()) {
+        setIsApplyModalOpen(true);
+      }
+    };
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, []);
 
   // Prefilled category when clicking "Join this category"
   const [prefilledCategory, setPrefilledCategory] = useState<string>('');
@@ -214,7 +230,12 @@ export default function App() {
       {/* 1. 7-Step Onboarding & E-Signature Modal */}
       <PartnerOnboardingModal
         isOpen={isApplyModalOpen}
-        onClose={() => setIsApplyModalOpen(false)}
+        onClose={() => {
+          setIsApplyModalOpen(false);
+          if (typeof window !== 'undefined' && window.location.search) {
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+        }}
         categoryGroups={categoryGroups}
         prefilledCategory={prefilledCategory}
         prefilledGroupTitle={prefilledGroupTitle}

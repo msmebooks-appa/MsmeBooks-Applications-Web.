@@ -1,6 +1,18 @@
 import React, { useState } from 'react';
 import { Search, MapPin, Briefcase, ArrowRight, Building2, Plus, Bot, Handshake, Layers, SlidersHorizontal, ChevronDown, X } from 'lucide-react';
-import heroImage from '../assets/images/hero_african_tech_team_1792354230230.jpg';
+import heroLqipWebp from '../assets/images/hero/hero-lqip.webp';
+import heroMobile480Webp from '../assets/images/hero/hero-mobile-480.webp';
+import heroMobile768Webp from '../assets/images/hero/hero-mobile-768.webp';
+import heroMobile1024Webp from '../assets/images/hero/hero-mobile-1024.webp';
+import heroMobile480Jpg from '../assets/images/hero/hero-mobile-480.jpg';
+import heroMobile768Jpg from '../assets/images/hero/hero-mobile-768.jpg';
+import heroMobile1024Jpg from '../assets/images/hero/hero-mobile-1024.jpg';
+import heroDesktop640Webp from '../assets/images/hero/hero-desktop-640.webp';
+import heroDesktop960Webp from '../assets/images/hero/hero-desktop-960.webp';
+import heroDesktop1376Webp from '../assets/images/hero/hero-desktop-1376.webp';
+import heroDesktop640Jpg from '../assets/images/hero/hero-desktop-640.jpg';
+import heroDesktop960Jpg from '../assets/images/hero/hero-desktop-960.jpg';
+import heroDesktop1376Jpg from '../assets/images/hero/hero-desktop-1376.jpg';
 import { useLanguage } from '../context/LanguageContext';
 import { UserRole } from '../types/auth';
 import { PanAfricanHubsModal } from './PanAfricanHubsModal';
@@ -138,22 +150,65 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Hero Corporate Photography */}
+          {/* Right Column: Hero Corporate Photography (Responsive Art-Directed Picture) */}
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-100 dark:bg-[#131D35] aspect-[4/3] lg:aspect-[16/11]">
+              {/* Instantaneous blurred LQIP backdrop for zero-layout-shift perceived speed */}
               <img
-                src={heroImage}
-                alt="African technology professionals collaborating in a modern tech hub"
-                className="w-full h-full object-cover"
+                src={heroLqipWebp}
+                alt=""
+                aria-hidden="true"
                 referrerPolicy="no-referrer"
-                loading="eager"
+                className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl pointer-events-none select-none"
               />
 
+              <picture className="relative z-[1] block w-full h-full">
+                {/* Mobile & Tablet (<1024px): 4:3 art-directed crop matching aspect-[4/3] */}
+                <source
+                  media="(max-width: 1023px)"
+                  type="image/webp"
+                  srcSet={`${heroMobile480Webp} 480w, ${heroMobile768Webp} 768w, ${heroMobile1024Webp} 1024w`}
+                  sizes="(max-width: 639px) calc(100vw - 32px), calc(100vw - 48px)"
+                />
+                <source
+                  media="(max-width: 1023px)"
+                  type="image/jpeg"
+                  srcSet={`${heroMobile480Jpg} 480w, ${heroMobile768Jpg} 768w, ${heroMobile1024Jpg} 1024w`}
+                  sizes="(max-width: 639px) calc(100vw - 32px), calc(100vw - 48px)"
+                />
+
+                {/* Desktop (>=1024px): 16:9 widescreen crop matching lg:col-span-5 */}
+                <source
+                  media="(min-width: 1024px)"
+                  type="image/webp"
+                  srcSet={`${heroDesktop640Webp} 640w, ${heroDesktop960Webp} 960w, ${heroDesktop1376Webp} 1376w`}
+                  sizes="(min-width: 1280px) 512px, 41vw"
+                />
+                <source
+                  media="(min-width: 1024px)"
+                  type="image/jpeg"
+                  srcSet={`${heroDesktop640Jpg} 640w, ${heroDesktop960Jpg} 960w, ${heroDesktop1376Jpg} 1376w`}
+                  sizes="(min-width: 1280px) 512px, 41vw"
+                />
+
+                <img
+                  src={heroDesktop960Jpg}
+                  alt="African technology professionals collaborating in a modern tech hub"
+                  width={960}
+                  height={536}
+                  className="w-full h-full object-cover object-center"
+                  referrerPolicy="no-referrer"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </picture>
+
               {/* Scrim overlay with subtle branding accent */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#14243A]/85 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 z-[2] bg-gradient-to-t from-[#14243A]/85 via-transparent to-transparent pointer-events-none" />
 
               {/* Verified African Tech Workplace floating tag */}
-              <div className="absolute bottom-4 left-4 right-4 bg-white/95 dark:bg-[#0D1527]/95 backdrop-blur-md p-3.5 rounded-xl border border-white/60 dark:border-slate-700/70 shadow-lg flex items-center justify-between">
+              <div className="absolute bottom-4 left-4 right-4 z-[3] bg-white/95 dark:bg-[#0D1527]/95 backdrop-blur-md p-3.5 rounded-xl border border-white/60 dark:border-slate-700/70 shadow-lg flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-[#14243A] dark:text-white">MsmeBooks Talent Network</div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400">10,000+ MSMEs · Tech, Finance & Operations</div>

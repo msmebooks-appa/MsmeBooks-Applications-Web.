@@ -1,10 +1,10 @@
-// Merged page: `complete saas/`. Providers mirror the original complete saas/src/main.tsx.
+// Merged page: `complete saas/` / `authentication/`.
 import { StrictMode } from 'react';
-import App from '../apps/complete saas/src/App';
-import { ThemeProvider } from '../apps/complete saas/src/context/ThemeContext';
-import { LanguageProvider } from '../apps/complete saas/src/context/LanguageContext';
-import { ToastProvider } from '../apps/complete saas/src/context/ToastContext';
-import css from '../apps/complete saas/src/index.css?inline';
+import App from '../apps/authentication/src/App';
+import { ThemeProvider } from '../apps/authentication/src/context/ThemeContext';
+import { LanguageProvider } from '../apps/authentication/src/context/LanguageContext';
+import { ToastProvider } from '../apps/authentication/src/context/ToastContext';
+import css from '../apps/authentication/src/index.css?inline';
 import { definePage } from '../shell/definePage';
 
 export default definePage(css, () => (

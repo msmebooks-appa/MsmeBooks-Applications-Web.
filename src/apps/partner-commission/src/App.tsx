@@ -12,7 +12,9 @@ import { SalesEnablement } from './components/SalesEnablement';
 import { SuccessStories } from './components/SuccessStories';
 import { ComparisonTable } from './components/ComparisonTable';
 import { FAQSection } from './components/FAQSection';
-import { ApplicationModal } from './components/ApplicationModal';
+import { PartnerOnboardingModal } from '../../partner-reseller-portal/src/components/PartnerOnboardingModal';
+import { INITIAL_CATEGORY_GROUPS } from '../../partner-reseller-portal/src/data/categoriesData';
+import type { SignedAgreementRecord } from '../../partner-reseller-portal/src/types/partner';
 import { AdminControlModal } from './components/AdminControlModal';
 import { PartnerAgreementModal } from './components/PartnerAgreementModal';
 import { PartnerLeaderboard } from './components/PartnerLeaderboard';
@@ -259,14 +261,39 @@ export default function App() {
     }
   ]);
 
+  const CATEGORY_ID_TO_ONBOARDING_NAME: Record<string, string> = {
+    bookkeepers: 'Bookkeepers',
+    accountants: 'Accounting Firms',
+    tax_consultants: 'Tax Consultants',
+    audit_firms: 'Audit Firms',
+    pos_agents: 'POS Agents',
+    tech_it_companies: 'Technology and IT Companies',
+    software_distributors: 'Software Distributors',
+    computer_shops: 'Computer Shops & Hardware Vendors',
+    sme_advisers: 'SME Advisors & Mentors',
+    outsourcing_bpo: 'Outsourcing Firms',
+    business_associates: 'Business Associates',
+    fintech_payment: 'Fintech Companies',
+    training_centers: 'Business Training Centres',
+    erp_consultants: 'IT Implementation Companies',
+    digital_agencies: 'Digital Marketing Agencies',
+    industry_associations: 'Industry Associations & Chambers',
+    corporate_services: 'Business Consultants',
+    strategic_distributors: 'Strategic Alliance Partners',
+  };
+
   const handleOpenApply = (tierId?: PartnerTierId, categoryId?: string) => {
     if (tierId) setPreselectedTier(tierId);
-    if (categoryId) setPreselectedCategory(categoryId);
+    if (categoryId) {
+      setPreselectedCategory(CATEGORY_ID_TO_ONBOARDING_NAME[categoryId] || categoryId);
+    } else {
+      setPreselectedCategory(undefined);
+    }
     setIsApplyModalOpen(true);
   };
 
   const handleSelectCategory = (cat: PartnerCategory) => {
-    setPreselectedCategory(cat.id);
+    setPreselectedCategory(CATEGORY_ID_TO_ONBOARDING_NAME[cat.id] || cat.name);
     setPreselectedTier(cat.suggestedTier);
     setIsApplyModalOpen(true);
   };
@@ -278,6 +305,29 @@ export default function App() {
 
   const handleNewApplication = (newApp: PartnerApplication) => {
     setApplications((prev) => [newApp, ...prev]);
+  };
+
+  const handleOnboardingCompleted = (record: SignedAgreementRecord) => {
+    const newApp: PartnerApplication = {
+      id: record.applicationId,
+      fullName: record.partnerName,
+      businessName: record.businessName,
+      email: record.email,
+      phone: record.phone,
+      country: record.country,
+      city: record.city,
+      categoryId: record.primaryCategory,
+      preferredTier: preselectedTier,
+      website: record.website || '',
+      networkSize: '10–50 SMEs',
+      experience: `Registered Partner (${record.primaryCategory})`,
+      proposal: `Electronically executed Master Agreement ${record.agreementVersion}.`,
+      agreementAccepted: true,
+      privacyAccepted: true,
+      submittedAt: new Date().toISOString().slice(0, 10),
+      status: 'under_review',
+    };
+    handleNewApplication(newApp);
   };
 
   const handleUpdateAppStatus = (id: string, status: 'approved' | 'rejected') => {
@@ -361,20 +411,21 @@ export default function App() {
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
               <button
+                type="button"
                 onClick={() => handleOpenApply('gold')}
-                className="px-8 py-4 text-sm font-bold text-[#142D4E] bg-[#B9E51C] hover:bg-[#aadb14] active:scale-[0.98] transition-all rounded-xl shadow-xl shadow-[#B9E51C]/25 flex items-center gap-2"
+                className="px-8 py-4 text-sm font-bold text-[#142D4E] bg-[#B9E51C] hover:bg-[#aadb14] active:scale-[0.98] transition-all rounded-xl shadow-xl shadow-[#B9E51C]/25 flex items-center gap-2 cursor-pointer"
               >
                 <span>Become an MsmeBooks Partner — Earn Up to 40%</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <button
-                onClick={() => setIsAdminModalOpen(true)}
-                className="px-6 py-4 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-colors flex items-center gap-2"
+              <a
+                href="/partner-registry"
+                className="px-6 py-4 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4 text-[#B9E51C]" />
                 <span>Open Admin Portal Demo</span>
-              </button>
+              </a>
             </div>
 
             <div className="pt-4 text-xs text-slate-300">
@@ -396,14 +447,15 @@ export default function App() {
       />
 
       {/* Modals */}
-      <ApplicationModal
-        isOpen={isApplyModalOpen}
-        onClose={() => setIsApplyModalOpen(false)}
-        preselectedTier={preselectedTier}
-        preselectedCategory={preselectedCategory}
-        onSubmitted={handleNewApplication}
-        onOpenAgreement={() => setIsAgreementModalOpen(true)}
-      />
+      {isApplyModalOpen && (
+        <PartnerOnboardingModal
+          isOpen={isApplyModalOpen}
+          onClose={() => setIsApplyModalOpen(false)}
+          categoryGroups={INITIAL_CATEGORY_GROUPS}
+          prefilledCategory={preselectedCategory}
+          onApplicationCompleted={handleOnboardingCompleted}
+        />
+      )}
 
       <AdminControlModal
         isOpen={isAdminModalOpen}

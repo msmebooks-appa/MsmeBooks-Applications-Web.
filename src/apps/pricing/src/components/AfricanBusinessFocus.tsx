@@ -1,6 +1,11 @@
 import React from 'react';
 import { CheckCircle2, ShieldCheck, Smartphone, Landmark, Store, Globe, ArrowRight, Zap, ShoppingBag, Truck, Utensils, Pill } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import imgRetail from '../assets/images/case_study_agri_nairobi_1794604121519.jpg';
+import imgPharmacy from '../assets/images/case_study_pharmacy_lagos_1794604120671.jpg';
+import imgWholesale from '../assets/images/case_study_logistics_joburg_1794604122174.jpg';
+import imgBistro from '../assets/images/case_study_bistro_accra_1794604121687.jpg';
+import imgFashion from '../assets/images/case_study_textile_kano_1794604118761.jpg';
 
 export const AfricanBusinessFocus: React.FC<{ onOpenTrial: () => void }> = ({ onOpenTrial }) => {
   const { t, language } = useLanguage();
@@ -29,11 +34,11 @@ export const AfricanBusinessFocus: React.FC<{ onOpenTrial: () => void }> = ({ on
   ];
 
   const industries = [
-    { name: language === 'fr' ? 'Supermarchés & Détail' : language === 'pt' ? 'Supermercados e Retalho' : language === 'es' ? 'Supermercados y Comercio' : 'Supermarkets & Retail', icon: Store, image: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600&auto=format&fit=crop&q=80', metric: '10,000+ Barcodes' },
-    { name: language === 'fr' ? 'Pharmacies & Santé' : language === 'pt' ? 'Farmácias e Saúde' : language === 'es' ? 'Farmacias y Salud' : 'Pharmacies & Health', icon: Pill, image: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&auto=format&fit=crop&q=80', metric: 'Batch & Expiry Tracking' },
-    { name: language === 'fr' ? 'Grossistes & FMCG' : language === 'pt' ? 'Grossistas e Logística' : language === 'es' ? 'Mayoristas y Distribución' : 'Wholesale & FMCG', icon: Truck, image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&auto=format&fit=crop&q=80', metric: 'Multi-Warehouse Transfers' },
-    { name: language === 'fr' ? 'Restaurants & Traiteurs' : language === 'pt' ? 'Restauração e Cafés' : language === 'es' ? 'Restaurantes y Cafeterías' : 'Restaurants & Bistros', icon: Utensils, image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&fit=crop&q=80', metric: 'Offline POS & Tables' },
-    { name: language === 'fr' ? 'Mode & Textiles' : language === 'pt' ? 'Moda e Tecidos' : language === 'es' ? 'Moda y Confección' : 'Fashion & Textiles', icon: ShoppingBag, image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80', metric: 'Variants & Color Grids' },
+    { name: language === 'fr' ? 'Supermarchés & Détail' : language === 'pt' ? 'Supermercados e Retalho' : language === 'es' ? 'Supermercados y Comercio' : 'Supermarkets & Retail', icon: Store, image: imgRetail, metric: '10,000+ Barcodes' },
+    { name: language === 'fr' ? 'Pharmacies & Santé' : language === 'pt' ? 'Farmácias e Saúde' : language === 'es' ? 'Farmacias y Salud' : 'Pharmacies & Health', icon: Pill, image: imgPharmacy, metric: 'Batch & Expiry Tracking' },
+    { name: language === 'fr' ? 'Grossistes & FMCG' : language === 'pt' ? 'Grossistas e Logística' : language === 'es' ? 'Mayoristas y Distribución' : 'Wholesale & FMCG', icon: Truck, image: imgWholesale, metric: 'Multi-Warehouse Transfers' },
+    { name: language === 'fr' ? 'Restaurants & Traiteurs' : language === 'pt' ? 'Restauração e Cafés' : language === 'es' ? 'Restaurantes y Cafeterías' : 'Restaurants & Bistros', icon: Utensils, image: imgBistro, metric: 'Offline POS & Tables' },
+    { name: language === 'fr' ? 'Mode & Textiles' : language === 'pt' ? 'Moda e Tecidos' : language === 'es' ? 'Moda y Confección' : 'Fashion & Textiles', icon: ShoppingBag, image: imgFashion, metric: 'Variants & Color Grids' },
   ];
 
   return (
@@ -131,13 +136,12 @@ export const AfricanBusinessFocus: React.FC<{ onOpenTrial: () => void }> = ({ on
               Automatic payment link reconciliation ensures whenever customers pay via transfer or card, your invoice marks as paid and ledger updates instantly.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onOpenTrial}
+          <a
+            href="/get-started?screen=signup-personal"
             className="shrink-0 bg-[#84CC16] hover:bg-[#65A30D] text-[#0B192C] font-black text-sm px-6 py-3.5 rounded-xl shadow-md transition-all cursor-pointer"
           >
             Start Risk-Free Trial
-          </button>
+          </a>
         </div>
 
       </div>

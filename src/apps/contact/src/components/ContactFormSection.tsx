@@ -25,6 +25,7 @@ import { useToast } from './Toast';
 import { useLanguage } from '../context/LanguageContext';
 import { useConnection } from '../context/ConnectionContext';
 import { SecurityLogo } from './SecurityBadges';
+import supportSpecialistImg from '../assets/images/support_african_specialist_1792327888097.jpg';
 
 interface ContactFormSectionProps {
   selectedEnquiryType: EnquiryType;
@@ -347,7 +348,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
   return (
     <section id="contact-form" className="py-16 lg:py-24 bg-white dark:bg-[#0B1120] relative transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-stretch">
           {/* Left Column — Contact Form */}
           <div className="lg:col-span-7 bg-white dark:bg-[#131E35] rounded-2xl p-6 sm:p-8 md:p-10 border border-slate-200 dark:border-slate-800 shadow-sm relative transition-colors">
             <div className="mb-8">
@@ -950,14 +951,21 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
                     <span className="text-xs text-slate-600 dark:text-slate-300 leading-normal">
                       I agree to MsmeBooks processing my contact details in accordance with the{' '}
                       <a
-                        href="#privacy-policy"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          showToast('Privacy Policy', 'MsmeBooks complies with African & global data protection laws (NDPR, POPIA, GDPR).', 'info');
-                        }}
+                        href="/privacy-policy"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="text-[#0B3B82] dark:text-[#93C5FD] font-semibold underline hover:text-[#082d64] dark:hover:text-white"
                       >
                         Privacy Policy
+                      </a>{' '}
+                      and{' '}
+                      <a
+                        href="/terms-and-conditions"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#0B3B82] dark:text-[#93C5FD] font-semibold underline hover:text-[#082d64] dark:hover:text-white"
+                      >
+                        Terms &amp; Conditions
                       </a>{' '}
                       to address my business enquiry.
                     </span>
@@ -1052,12 +1060,12 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
           </div>
 
           {/* Right Column — African Customer Service Representative Photography & Floating Badge */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 aspect-4/3 group">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6 h-full">
+            <div className="relative flex-1 min-h-[460px] lg:min-h-[540px] rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 group">
               <img
-                src="/src/assets/images/support_african_specialist_1792327888097.jpg"
+                src={supportSpecialistImg}
                 alt="African female customer service specialist wearing a headset in modern corporate office"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102"
+                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-102"
                 referrerPolicy="no-referrer"
               />
 

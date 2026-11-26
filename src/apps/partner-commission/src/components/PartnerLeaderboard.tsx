@@ -475,8 +475,9 @@ export const PartnerLeaderboard: React.FC<PartnerLeaderboardProps> = ({
 
           <div className="flex flex-wrap items-center gap-3 relative z-10">
             <button
+              type="button"
               onClick={() => onOpenApplyModal('gold')}
-              className="px-6 py-3.5 bg-[#B9E51C] hover:bg-[#aadb14] text-[#142D4E] font-bold text-xs sm:text-sm rounded-xl transition-all shadow-lg shadow-[#B9E51C]/25 flex items-center gap-2"
+              className="px-6 py-3.5 bg-[#B9E51C] hover:bg-[#aadb14] text-[#142D4E] font-bold text-xs sm:text-sm rounded-xl transition-all shadow-lg shadow-[#B9E51C]/25 flex items-center gap-2 cursor-pointer"
             >
               <span>Apply for Partnership</span>
               <ArrowRight className="w-4 h-4" />

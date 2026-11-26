@@ -2,6 +2,7 @@ import React from 'react';
 import { Briefcase, Handshake, Check, ArrowRight, Coins } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
+import executivesPartnershipImg from '../assets/images/african_executives_partnership_1792327888590.jpg';
 
 interface SalesAndPartnershipsProps {
   onSalesClick: () => void;
@@ -15,9 +16,9 @@ export const SalesAndPartnerships: React.FC<SalesAndPartnershipsProps> = ({
   const { formatAmount } = useCurrency();
   const { tDict } = useLanguage();
   return (
-    <section id="partnerships" className="py-16 lg:py-24 bg-[#f8fafc] dark:bg-[#0B1120] border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <section id="partnerships" className="pt-10 pb-16 lg:pt-12 lg:pb-20 bg-[#f8fafc] dark:bg-[#0B1120] border-b border-slate-200 dark:border-slate-800 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <p className="text-xs font-bold text-[#70C038] dark:text-[#a1e670] uppercase tracking-wider mb-2">
             {tDict.partnerships.badge}
           </p>
@@ -29,26 +30,27 @@ export const SalesAndPartnerships: React.FC<SalesAndPartnershipsProps> = ({
           </p>
         </div>
 
-        {/* Feature Visual Banner: African Business Executives Collaborating */}
-        <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 mb-12 bg-slate-900 aspect-[16/7] max-h-96">
-          <img
-            src="/src/assets/images/african_executives_partnership_1792327888590.jpg"
-            alt="African business executives in boardroom agreeing on partnership"
-            className="w-full h-full object-cover object-top"
-            referrerPolicy="no-referrer"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B3B82]/90 via-[#0B3B82]/60 to-transparent flex items-center">
-            <div className="max-w-lg p-6 sm:p-10 text-white">
-              <span className="text-xs font-bold text-[#a1e670] uppercase tracking-wider">
-                PAN-AFRICAN ECOSYSTEM
-              </span>
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold mt-1 text-white leading-tight">
-                Empowering Business Leaders and Trusted Advisors
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
-                Connect directly with our corporate solutions leads to explore custom enterprise deployments and certified agency partner programs.
-              </p>
-            </div>
+        {/* Feature Visual Banner: Full-Width Split with African Business Executives Collaborating */}
+        <div className="w-full relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 mb-12 bg-[#062356] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-6 p-8 sm:p-10 lg:p-12 flex flex-col justify-center text-white relative z-10 bg-gradient-to-br from-[#0B3B82] via-[#072961] to-[#041B43]">
+            <span className="text-xs font-bold text-[#a1e670] uppercase tracking-wider">
+              PAN-AFRICAN ECOSYSTEM
+            </span>
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold mt-2 text-white leading-tight">
+              Empowering Business Leaders and Trusted Advisors
+            </h3>
+            <p className="mt-3 text-sm text-slate-200 leading-relaxed">
+              Connect directly with our corporate solutions leads to explore custom enterprise deployments and certified agency partner programs.
+            </p>
+          </div>
+          <div className="lg:col-span-6 relative min-h-[260px] lg:min-h-[340px] bg-slate-900 overflow-hidden">
+            <img
+              src={executivesPartnershipImg}
+              alt="African business executives in boardroom agreeing on partnership"
+              className="w-full h-full object-cover object-top"
+              referrerPolicy="no-referrer"
+            />
+            <div className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#041B43] to-transparent pointer-events-none" />
           </div>
         </div>
 

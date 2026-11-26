@@ -17,6 +17,7 @@ import {
 import { useToast } from './Toast';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
+import supportSpecialistImg from '../assets/images/support_african_specialist_1792327888097.jpg';
 
 interface Message {
   id: string;
@@ -175,7 +176,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({
               <div className="relative flex -space-x-2 overflow-hidden">
                 <div className="w-9 h-9 rounded-full border-2 border-white dark:border-slate-700 overflow-hidden bg-slate-200 dark:bg-slate-800">
                   <img
-                    src="/src/assets/images/support_african_specialist_1792327888097.jpg"
+                    src={supportSpecialistImg}
                     alt="Funke A. Customer Success"
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"

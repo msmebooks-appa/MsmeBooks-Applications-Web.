@@ -289,7 +289,7 @@ export const translations: Record<SupportedLanguage, TranslationDictionary> = {
   en: {
     nav: {
       bannerTitle: 'Pan-African Business Cloud',
-      bannerSub: 'Accounting, POS, Inventory & Management across 8+ African Markets',
+      bannerSub: 'Accounting, POS, Inventory & Management across 20+ African Markets',
       products: 'Products',
       panAfrica: 'Pan-Africa',
       partnerships: 'Partnerships',
@@ -406,7 +406,7 @@ export const translations: Record<SupportedLanguage, TranslationDictionary> = {
     },
     presence: {
       badge: 'CONTINENT-WIDE REACH',
-      title: 'Built for Africa, Trusted Across 8+ Key Markets',
+      title: 'Built for Africa, Trusted Across 20+ Key Markets',
       subtitle:
         'From Lagos to Nairobi, Johannesburg to Cairo, MsmeBooks powers micro, small, and mid-sized enterprises with localized tax compliance and multi-currency operations.',
       activeBusinesses: 'Active African Enterprises',
@@ -560,7 +560,7 @@ export const translations: Record<SupportedLanguage, TranslationDictionary> = {
   fr: {
     nav: {
       bannerTitle: 'Cloud d\'Entreprise Panafricain',
-      bannerSub: 'Comptabilité, Point de Vente, Stocks et Gestion dans 8+ Marchés Africains',
+      bannerSub: 'Comptabilité, Point de Vente, Stocks et Gestion dans 20+ Marchés Africains',
       products: 'Produits',
       panAfrica: 'Panafrique',
       partnerships: 'Partenariats',
@@ -677,7 +677,7 @@ export const translations: Record<SupportedLanguage, TranslationDictionary> = {
     },
     presence: {
       badge: 'RAYONNEMENT CONTINENTAL',
-      title: 'Conçu pour l\'Afrique, Adopté dans Plus de 8 Grands Marchés',
+      title: 'Conçu pour l\'Afrique, Adopté dans Plus de 20 Grands Marchés',
       subtitle:
         'De Lagos à Dakar, de Nairobi à Abidjan, MsmeBooks accompagne les PME et entreprises régionales avec une fiscalité locale certifiée et une gestion multidevise native.',
       activeBusinesses: 'Entreprises Africaines Actives',

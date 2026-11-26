@@ -1,9 +1,25 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { ShieldCheck, Database, RefreshCw, FileCheck, Lock, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Database, RefreshCw, FileCheck, Lock, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const TrustSecuritySection: React.FC = () => {
   const { t } = useLanguage();
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 2;
+
+  const totalSlides = Math.max(1, Math.ceil(t.trust_pillars.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visiblePillars = t.trust_pillars
+    .map((pillar, originalIdx) => ({ pillar, originalIdx }))
+    .slice(safeSlideIndex * pageSize, (safeSlideIndex + 1) * pageSize);
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   const getIcon = (idx: number) => {
     switch (idx) {
@@ -34,9 +50,46 @@ export const TrustSecuritySection: React.FC = () => {
           </p>
         </div>
 
-        {/* 4 Trust Pillars */}
+        {/* Top-Right Slider Controls */}
+        {totalSlides > 1 && (
+          <div className="flex items-center justify-end gap-2 mb-6">
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Previous trust pillars slide"
+              className="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-800 hover:border-[#0B4EA2] transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-1.5 px-1.5">
+              {Array.from({ length: totalSlides }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Trust pillars slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    safeSlideIndex === idx
+                      ? 'w-6 bg-[#0B4EA2] dark:bg-[#84CC16]'
+                      : 'w-2 bg-slate-300 dark:bg-zinc-700 hover:bg-slate-400'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next trust pillars slide"
+              className="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-800 hover:border-[#0B4EA2] transition-all shadow-xs cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {/* 4 Trust Pillars Slider (2 per slide) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {t.trust_pillars.map((pillar, idx) => (
+          {visiblePillars.map(({ pillar, originalIdx: idx }) => (
             <div
               key={idx}
               className="bg-white dark:bg-zinc-950 rounded-2xl p-7 border border-slate-200/90 dark:border-zinc-800 shadow-xs hover:border-[#0B4EA2]/40 dark:hover:border-[#38BDF8]/40 transition-all duration-200 flex flex-col justify-between"

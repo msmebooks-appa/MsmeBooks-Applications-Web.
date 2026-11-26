@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { Globe, MapPin, Compass } from 'lucide-react';
+import panAfricanTechImg from '../../assets/images/pan_african_tech_collaboration_1792324719375.jpg';
 
 export const PanAfricanSection: React.FC = () => {
   const [selectedHub, setSelectedHub] = useState<string>('west');
@@ -47,10 +48,9 @@ export const PanAfricanSection: React.FC = () => {
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
             <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-800">
               <img
-                src="/src/assets/images/pan_african_tech_collaboration_1792324719375.jpg"
+                src={panAfricanTechImg}
                 alt="African software engineering and business team collaborating in modern tech office"
                 className="w-full h-[360px] object-cover"
-                referrerPolicy="no-referrer"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent pointer-events-none" />

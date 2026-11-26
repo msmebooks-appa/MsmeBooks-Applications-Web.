@@ -86,6 +86,17 @@ function MainApp() {
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
+  useEffect(() => {
+    const onOpenPartner = () => setIsPartnerPortalOpen(true);
+    const onOpenOps = () => setIsAdminOpen(true);
+    window.addEventListener('msme:open-outsourcing-partner', onOpenPartner);
+    window.addEventListener('msme:open-outsourcing-ops', onOpenOps);
+    return () => {
+      window.removeEventListener('msme:open-outsourcing-partner', onOpenPartner);
+      window.removeEventListener('msme:open-outsourcing-ops', onOpenOps);
+    };
+  }, []);
+
   // Checkout configuration state
   const [checkoutPlan, setCheckoutPlan] = useState<PricingPlan | null>(PRICING_PLANS[1]); // Default to Growth
   const [customPlanConfig, setCustomPlanConfig] = useState<any | null>(null);

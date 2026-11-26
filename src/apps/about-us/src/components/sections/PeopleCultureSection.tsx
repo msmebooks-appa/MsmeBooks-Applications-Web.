@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { Users2, HeartHandshake, Shield, Sparkles } from 'lucide-react';
+import teamProfessionalsImg from '../../assets/images/team_african_professionals_meeting_1792324719569.jpg';
 
 export const PeopleCultureSection: React.FC = () => {
   const { t } = useLanguage();
@@ -9,7 +10,7 @@ export const PeopleCultureSection: React.FC = () => {
     <section id="people-and-thinking" className="py-16 md:py-24 bg-white dark:bg-black transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
           
           {/* Left Column: Narrative & Philosophy (6 cols) */}
           <div className="lg:col-span-6 space-y-6">
@@ -71,13 +72,12 @@ export const PeopleCultureSection: React.FC = () => {
           </div>
 
           {/* Right Column: Documentary Photography (6 cols) */}
-          <div className="lg:col-span-6">
-            <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-zinc-800 bg-slate-900">
+          <div className="lg:col-span-6 flex">
+            <div className="relative w-full min-h-[460px] rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-zinc-800 bg-slate-900">
               <img
-                src="/src/assets/images/team_african_professionals_meeting_1792324719569.jpg"
+                src={teamProfessionalsImg}
                 alt="Diverse African finance professionals, consultants, and developers in a modern collaborative workspace"
-                className="w-full h-[480px] object-cover"
-                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />

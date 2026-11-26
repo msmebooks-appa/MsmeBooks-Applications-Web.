@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ShieldCheck,
   CreditCard,
@@ -6,12 +6,17 @@ import {
   Calendar,
   RotateCcw,
   CheckCircle2,
-  Clock
+  Clock,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
 
 export const PayoutTransparency: React.FC = () => {
   const { formatFromNGN, currencyConfig } = useCurrency();
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const pageSize = 3;
+
   const lifecycleSteps = [
     { step: 1, title: 'Referral Registered', desc: 'Customer registers via partner link or enters partner code.' },
     { step: 2, title: 'Customer Subscribes', desc: 'SME selects and pays for qualifying MsmeBooks plan.' },
@@ -20,6 +25,90 @@ export const PayoutTransparency: React.FC = () => {
     { step: 5, title: 'Commission Approved', desc: 'Standard 30-day clearance period clears refund window.' },
     { step: 6, title: 'Payout Processed', desc: 'Disbursed to partner bank account on scheduled payout cycle.' }
   ];
+
+  const policyCards = [
+    {
+      id: 'calculation-basis',
+      title: 'Commission Calculation Basis',
+      icon: CreditCard,
+      iconBg: 'bg-blue-100/60 dark:bg-blue-950/60 text-[#1261B5] dark:text-[#B9E51C]',
+      body: (
+        <>
+          Commissions are calculated on <strong className="text-[#142D4E] dark:text-white">net eligible subscription revenue</strong> received by MsmeBooks. Statutory sales taxes (such as VAT or consumption tax) and payment processing gateway fees are deducted prior to rate application.
+        </>
+      )
+    },
+    {
+      id: 'eligible-products',
+      title: 'Eligible Products & Plans',
+      icon: CheckCircle2,
+      iconBg: 'bg-emerald-100/60 dark:bg-emerald-950/60 text-emerald-700 dark:text-[#B9E51C]',
+      body: (
+        <>
+          Eligible subscriptions include <strong className="text-[#142D4E] dark:text-white">MsmeBooks Accounting Pro, Point of Sale (POS) Retail, Multi-Location Inventory, and Payroll</strong> plans. Third-party add-ons and subsidized physical hardware are excluded unless specified.
+        </>
+      )
+    },
+    {
+      id: 'approval-conditions',
+      title: 'Approval Conditions & Cycles',
+      icon: Clock,
+      iconBg: 'bg-blue-100/60 dark:bg-blue-950/60 text-[#1261B5] dark:text-[#B9E51C]',
+      body: (
+        <>
+          Earned commissions clear into available balances following a <strong className="text-[#142D4E] dark:text-white">30-day clearance window</strong>. This standard reconciliation protocol ensures the customer transaction is settled and protects against early subscription cancellations.
+        </>
+      )
+    },
+    {
+      id: 'payout-cycles',
+      title: 'Payout Cycles & Minimums',
+      icon: Calendar,
+      iconBg: 'bg-purple-100/60 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300',
+      body: (
+        <>
+          Disbursements occur twice monthly (on the <strong className="text-[#142D4E] dark:text-white">15th and end of each month</strong>). The default minimum withdrawal threshold is <strong className="text-[#142D4E] dark:text-white">{formatFromNGN(20000)}</strong> ({currencyConfig.code}). Unclaimed balances roll forward automatically.
+        </>
+      )
+    },
+    {
+      id: 'payment-rails',
+      title: 'Supported Banking & Payout Rails',
+      icon: Building2,
+      iconBg: 'bg-emerald-100/60 dark:bg-emerald-950/60 text-emerald-700 dark:text-[#B9E51C]',
+      body: (
+        <>
+          Direct automated clearing into Nigerian commercial banks (via NIP/ACH), international wire transfer, mobile money (M-Pesa, MTN MoMo, Airtel Money), and verified regional payout partners (Flutterwave & Paystack).
+        </>
+      )
+    },
+    {
+      id: 'refunds-compliance',
+      title: 'Refunds, Reversals & Compliance',
+      icon: RotateCcw,
+      iconBg: 'bg-amber-100/60 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400',
+      body: (
+        <>
+          If an attributed customer requests a verified refund or issues a payment chargeback, the associated commission is debited from future balances. Withholding Tax (WHT) certificates are provided for corporate partners where required.
+        </>
+      )
+    }
+  ];
+
+  const totalSlides = Math.max(1, Math.ceil(policyCards.length / pageSize));
+  const safeSlideIndex = Math.min(slideIndex, totalSlides - 1);
+  const visibleCards = policyCards.slice(
+    safeSlideIndex * pageSize,
+    (safeSlideIndex + 1) * pageSize
+  );
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   return (
     <section id="payouts" className="py-20 lg:py-28 bg-white dark:bg-[#0E1A30] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
@@ -68,73 +157,60 @@ export const PayoutTransparency: React.FC = () => {
           </div>
         </div>
 
-        {/* 6 Core Informational Cards */}
+        {/* Top-Right Slider Controls */}
+        <div className="flex items-center justify-end gap-2 mb-6">
+          <button
+            type="button"
+            onClick={handlePrevSlide}
+            aria-label="Previous payout transparency slide"
+            className="p-2 rounded-xl bg-slate-50 dark:bg-[#14233c] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1261B5] transition-all shadow-xs cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <div className="flex items-center gap-1.5 px-1.5">
+            {Array.from({ length: totalSlides }).map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setSlideIndex(idx)}
+                aria-label={`Payout transparency slide ${idx + 1}`}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  safeSlideIndex === idx
+                    ? 'w-6 bg-[#1261B5] dark:bg-[#B9E51C]'
+                    : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                }`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={handleNextSlide}
+            aria-label="Next payout transparency slide"
+            className="p-2 rounded-xl bg-slate-50 dark:bg-[#14233c] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1261B5] transition-all shadow-xs cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* 6 Core Informational Cards Slider (3 per slide) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Card 1: Calculation Basis */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 bg-[#F7FAFC] dark:bg-[#14233c] space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-100/60 dark:bg-blue-950/60 flex items-center justify-center text-[#1261B5] dark:text-[#B9E51C]">
-              <CreditCard className="w-5 h-5" />
-            </div>
-            <h4 className="text-base font-bold text-[#142D4E] dark:text-white">Commission Calculation Basis</h4>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Commissions are calculated on <strong className="text-[#142D4E] dark:text-white">net eligible subscription revenue</strong> received by MsmeBooks. Statutory sales taxes (such as VAT or consumption tax) and payment processing gateway fees are deducted prior to rate application.
-            </p>
-          </div>
-
-          {/* Card 2: Eligible Products */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 bg-[#F7FAFC] dark:bg-[#14233c] space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100/60 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-[#B9E51C]">
-              <CheckCircle2 className="w-5 h-5" />
-            </div>
-            <h4 className="text-base font-bold text-[#142D4E] dark:text-white">Eligible Products & Plans</h4>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Eligible subscriptions include <strong className="text-[#142D4E] dark:text-white">MsmeBooks Accounting Pro, Point of Sale (POS) Retail, Multi-Location Inventory, and Payroll</strong> plans. Third-party add-ons and subsidized physical hardware are excluded unless specified.
-            </p>
-          </div>
-
-          {/* Card 3: Clearance & Approval */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 bg-[#F7FAFC] dark:bg-[#14233c] space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-100/60 dark:bg-blue-950/60 flex items-center justify-center text-[#1261B5] dark:text-[#B9E51C]">
-              <Clock className="w-5 h-5" />
-            </div>
-            <h4 className="text-base font-bold text-[#142D4E] dark:text-white">Approval Conditions & Cycles</h4>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Earned commissions clear into available balances following a <strong className="text-[#142D4E] dark:text-white">30-day clearance window</strong>. This standard reconciliation protocol ensures the customer transaction is settled and protects against early subscription cancellations.
-            </p>
-          </div>
-
-          {/* Card 4: Payout Schedule & Thresholds */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 bg-[#F7FAFC] dark:bg-[#14233c] space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-100/60 dark:bg-purple-950/60 flex items-center justify-center text-purple-700 dark:text-purple-300">
-              <Calendar className="w-5 h-5" />
-            </div>
-            <h4 className="text-base font-bold text-[#142D4E] dark:text-white">Payout Cycles & Minimums</h4>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Disbursements occur twice monthly (on the <strong className="text-[#142D4E] dark:text-white">15th and end of each month</strong>). The default minimum withdrawal threshold is <strong className="text-[#142D4E] dark:text-white">{formatFromNGN(20000)}</strong> ({currencyConfig.code}). Unclaimed balances roll forward automatically.
-            </p>
-          </div>
-
-          {/* Card 5: Supported Payment Rails */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 bg-[#F7FAFC] dark:bg-[#14233c] space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100/60 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-[#B9E51C]">
-              <Building2 className="w-5 h-5" />
-            </div>
-            <h4 className="text-base font-bold text-[#142D4E] dark:text-white">Supported Banking & Payout Rails</h4>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Direct automated clearing into Nigerian commercial banks (via NIP/ACH), international wire transfer, mobile money (M-Pesa, MTN MoMo, Airtel Money), and verified regional payout partners (Flutterwave & Paystack).
-            </p>
-          </div>
-
-          {/* Card 6: Refunds & Dispute Integrity */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 bg-[#F7FAFC] dark:bg-[#14233c] space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-100/60 dark:bg-amber-950/60 flex items-center justify-center text-amber-700 dark:text-amber-400">
-              <RotateCcw className="w-5 h-5" />
-            </div>
-            <h4 className="text-base font-bold text-[#142D4E] dark:text-white">Refunds, Reversals & Compliance</h4>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              If an attributed customer requests a verified refund or issues a payment chargeback, the associated commission is debited from future balances. Withholding Tax (WHT) certificates are provided for corporate partners where required.
-            </p>
-          </div>
+          {visibleCards.map((card) => {
+            const CardIcon = card.icon;
+            return (
+              <div
+                key={card.id}
+                className="rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 bg-[#F7FAFC] dark:bg-[#14233c] space-y-3"
+              >
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${card.iconBg}`}>
+                  <CardIcon className="w-5 h-5" />
+                </div>
+                <h4 className="text-base font-bold text-[#142D4E] dark:text-white">{card.title}</h4>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {card.body}
+                </p>
+              </div>
+            );
+          })}
         </div>
 
         {/* Policy Notice Footer */}
