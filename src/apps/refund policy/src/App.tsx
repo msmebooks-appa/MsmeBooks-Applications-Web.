@@ -120,10 +120,9 @@ function PolicyAppContent() {
   };
 
   const handleContactSupport = () => {
-    const element = document.getElementById('customer-support');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    window.history.pushState({}, '', '/contact-us');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (

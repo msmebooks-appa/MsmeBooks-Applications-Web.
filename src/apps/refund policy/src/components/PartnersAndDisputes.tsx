@@ -177,7 +177,7 @@ export const PartnersAndDisputes: React.FC = () => {
               In accordance with the Nigeria Data Protection Act (NDPA) and NDPR regulations, subscribers may submit a formal "Right to Erasure" request for non-financial personal data (marketing preferences, operational cookies, staff contact cards).
             </p>
             <a
-              href="mailto:privacy@msmebooks.org?subject=Data%20Erasure%20Request"
+              href="/contact-us"
               className="text-xs font-semibold text-blue-900 dark:text-lime-400 hover:underline block pt-2"
             >
               Contact Data Protection Officer →

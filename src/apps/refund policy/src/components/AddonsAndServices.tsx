@@ -196,7 +196,7 @@ export const AddonsAndServices: React.FC = () => {
             </div>
           </div>
           <a
-            href="mailto:services@msmebooks.org?subject=Professional%20Services%20Inquiry"
+            href="/contact-us"
             className="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:text-blue-900 dark:hover:text-white hover:border-blue-900 dark:hover:border-lime-400 rounded-lg font-semibold shrink-0 transition-colors text-center"
           >
             Request Service Support

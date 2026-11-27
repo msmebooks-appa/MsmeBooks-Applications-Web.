@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { POLICY_METADATA } from '../data/policyData';
 import { useLanguage } from '../context/LanguageContext';
+import billingHeroImg from '../assets/images/msmebooks_billing_hero_1792627916173.jpg';
 
 interface HeroProps {
   onContactSupportClick: () => void;
@@ -73,24 +74,26 @@ export const Hero: React.FC<HeroProps> = ({ onContactSupportClick, onRequestRefu
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
+                type="button"
                 onClick={onContactSupportClick}
-                className="px-6 py-3 text-sm font-semibold text-blue-950 bg-lime-400 hover:bg-lime-300 active:bg-lime-500 rounded-lg shadow-sm hover:shadow transition-all duration-150 flex items-center gap-2.5 whitespace-nowrap"
+                className="px-6 py-3 text-sm font-semibold text-blue-950 bg-lime-400 hover:bg-lime-300 active:bg-lime-500 rounded-lg shadow-sm hover:shadow transition-all duration-150 flex items-center gap-2.5 whitespace-nowrap cursor-pointer"
               >
                 <span>{t('hero.contactSupport', 'Contact Billing Support')}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <a
-                href="#subscriptions"
-                className="px-6 py-3 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 active:bg-white/5 border border-white/20 rounded-lg transition-colors flex items-center gap-2 whitespace-nowrap"
+                href="/pricing"
+                className="px-6 py-3 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 active:bg-white/5 border border-white/20 rounded-lg transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-lime-400" />
                 <span>{t('hero.viewPlans', 'View Subscription Plans')}</span>
               </a>
 
               <button
+                type="button"
                 onClick={onRequestRefundClick}
-                className="text-xs font-medium text-slate-300 hover:text-white underline underline-offset-4 decoration-lime-400/60 transition-colors"
+                className="text-xs font-medium text-slate-300 hover:text-white underline underline-offset-4 decoration-lime-400/60 transition-colors cursor-pointer"
               >
                 {t('hero.submitDisputeLink', 'Already have an invoice dispute? Submit Refund Request →')}
               </button>
@@ -101,10 +104,9 @@ export const Hero: React.FC<HeroProps> = ({ onContactSupportClick, onRequestRefu
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-slate-900 group">
               <img
-                src="/src/assets/images/msmebooks_billing_hero_1792627916173.jpg"
+                src={billingHeroImg}
                 alt="MsmeBooks Financial Dashboard and Transparent Billing Ledger"
                 className="w-full h-auto object-cover transform transition-transform duration-500 group-hover:scale-102"
-                referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
               

@@ -49,9 +49,7 @@ export const ClosingCta: React.FC<ClosingCtaProps> = ({ onContactSupportClick })
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
           <a
-            href="https://www.msmebooks.org"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/get-started?screen=signup-personal"
             className="px-6 py-3 text-sm font-semibold text-blue-950 bg-lime-400 hover:bg-lime-300 active:bg-lime-500 rounded-lg shadow-sm transition-all duration-150 flex items-center gap-2 whitespace-nowrap cursor-pointer"
           >
             <span>{t('cta.getStarted', 'Get Started for Free')}</span>
@@ -59,9 +57,7 @@ export const ClosingCta: React.FC<ClosingCtaProps> = ({ onContactSupportClick })
           </a>
 
           <a
-            href="https://www.msmebooks.org"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/pricing"
             className="px-6 py-3 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 active:bg-white/5 border border-white/20 rounded-lg transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer"
           >
             <span>{t('cta.explorePricing', 'Explore Pricing')}</span>
@@ -69,6 +65,7 @@ export const ClosingCta: React.FC<ClosingCtaProps> = ({ onContactSupportClick })
           </a>
 
           <button
+            type="button"
             onClick={onContactSupportClick}
             className="px-6 py-3 text-sm font-semibold text-slate-200 hover:text-white bg-transparent hover:bg-white/5 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >

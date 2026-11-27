@@ -108,9 +108,7 @@ export const SubscriptionCards: React.FC = () => {
 
           <div className="pt-6 mt-4 border-t border-slate-100 dark:border-slate-800">
             <a
-              href="https://www.msmebooks.org"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/pricing"
               className="w-full py-2.5 px-4 text-xs font-semibold text-blue-900 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-transparent dark:border-blue-800/40 rounded-lg flex items-center justify-center gap-2 transition-colors"
             >
               <span>{t('subscriptions.freeCta', 'Explore Free Plan')}</span>
@@ -272,7 +270,7 @@ export const SubscriptionCards: React.FC = () => {
 
           <div className="pt-6 mt-4 border-t border-slate-100 dark:border-slate-800">
             <a
-              href="mailto:enterprise@msmebooks.org"
+              href="/contact-us"
               className="w-full py-2.5 px-4 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-transparent dark:border-slate-700 rounded-lg flex items-center justify-center gap-2 transition-colors"
             >
               <span>Contact Enterprise Legal Desk</span>

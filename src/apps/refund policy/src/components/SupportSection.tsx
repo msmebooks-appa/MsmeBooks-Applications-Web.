@@ -95,9 +95,7 @@ export const SupportSection: React.FC = () => {
 
           {/* Card 3: Help Center */}
           <a
-            href="https://www.msmebooks.org"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/faq"
             className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-900 dark:hover:border-blue-600 transition-all duration-200 flex flex-col justify-between group shadow-xs"
           >
             <div className="space-y-3">

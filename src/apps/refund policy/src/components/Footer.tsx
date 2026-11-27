@@ -47,12 +47,12 @@ export const Footer: React.FC = () => {
               Platform & Features
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Cloud Accounting</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Point of Sale (POS)</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Inventory & Warehouses</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Payroll & Staff</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Hospitality & Dining</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Marketplace Add-ons</a></li>
+              <li><a href="/" className="hover:text-lime-400 transition-colors">Cloud Accounting</a></li>
+              <li><a href="/" className="hover:text-lime-400 transition-colors">Point of Sale (POS)</a></li>
+              <li><a href="/" className="hover:text-lime-400 transition-colors">Inventory & Warehouses</a></li>
+              <li><a href="/outsourcing" className="hover:text-lime-400 transition-colors">Payroll & Staff</a></li>
+              <li><a href="/use-cases-success-stories" className="hover:text-lime-400 transition-colors">Hospitality & Dining</a></li>
+              <li><a href="/apps-marketplace" className="hover:text-lime-400 transition-colors">Marketplace Add-ons</a></li>
             </ul>
           </div>
 
@@ -62,12 +62,12 @@ export const Footer: React.FC = () => {
               Company & Services
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">About Us</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Pricing & Plans</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Industries Served</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Professional Services</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Certified Partners & VARs</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Help Center & Docs</a></li>
+              <li><a href="/about-us" className="hover:text-lime-400 transition-colors">About Us</a></li>
+              <li><a href="/pricing" className="hover:text-lime-400 transition-colors">Pricing & Plans</a></li>
+              <li><a href="/use-cases-success-stories" className="hover:text-lime-400 transition-colors">Industries Served</a></li>
+              <li><a href="/professional-services" className="hover:text-lime-400 transition-colors">Professional Services</a></li>
+              <li><a href="/partners" className="hover:text-lime-400 transition-colors">Certified Partners & VARs</a></li>
+              <li><a href="/faq" className="hover:text-lime-400 transition-colors">Help Center & Docs</a></li>
             </ul>
           </div>
 
@@ -82,11 +82,11 @@ export const Footer: React.FC = () => {
                   Refund & Cancellation Policy
                 </a>
               </li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Terms & Conditions</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Privacy Policy</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Data Protection (NDPR)</a></li>
+              <li><a href="/terms-and-conditions" className="hover:text-lime-400 transition-colors">Terms & Conditions</a></li>
+              <li><a href="/privacy-policy" className="hover:text-lime-400 transition-colors">Privacy Policy</a></li>
+              <li><a href="/privacy-policy" className="hover:text-lime-400 transition-colors">Data Protection (NDPR)</a></li>
               <li><a href="#faq-section" className="hover:text-lime-400 transition-colors">Policy FAQs</a></li>
-              <li><a href="https://www.msmebooks.org" className="hover:text-lime-400 transition-colors">Contact Us</a></li>
+              <li><a href="/contact-us" className="hover:text-lime-400 transition-colors">Contact Us</a></li>
             </ul>
           </div>
 
