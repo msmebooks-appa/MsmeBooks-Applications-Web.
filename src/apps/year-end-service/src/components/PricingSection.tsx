@@ -26,8 +26,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   const plans = [
     {
       id: 'starter',
-      name: t.pricing.starterTitle,
-      tagline: t.pricing.starterTagline,
+      name: t('pricing.starterTitle', 'Starter'),
+      tagline: t('pricing.starterTagline', 'Ideal for sole proprietors, micro-businesses, and early-stage traders.'),
       usdMonthly: 15,
       usdAnnual: 12,
       popular: false,
@@ -42,8 +42,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
     },
     {
       id: 'growth',
-      name: t.pricing.growthTitle,
-      tagline: t.pricing.growthTagline,
+      name: t('pricing.growthTitle', 'Growth'),
+      tagline: t('pricing.growthTagline', 'For growing businesses needing multi-user access, bank feeds, and tax readiness.'),
       usdMonthly: 35,
       usdAnnual: 28,
       popular: true,
@@ -59,8 +59,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
     },
     {
       id: 'professional',
-      name: t.pricing.proTitle,
-      tagline: t.pricing.proTagline,
+      name: t('pricing.proTitle', 'Professional'),
+      tagline: t('pricing.proTagline', 'For multi-branch enterprises, high transaction volume, and full CPA collaboration.'),
       usdMonthly: 70,
       usdAnnual: 56,
       popular: false,
@@ -75,8 +75,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
     },
     {
       id: 'practice',
-      name: t.pricing.enterpriseTitle,
-      tagline: t.pricing.enterpriseTagline,
+      name: t('pricing.enterpriseTitle', 'Accounting Practice'),
+      tagline: t('pricing.enterpriseTagline', 'For audit firms, CPAs, and advisory agencies managing multiple client businesses.'),
       usdMonthly: 120,
       usdAnnual: 96,
       popular: false,
@@ -92,16 +92,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   ];
 
   const formatPrice = (usdAmount: number) => {
-    // If selected currency is NGN
     if (selectedCurrency === 'NGN') {
       const ngn = usdAmount * 1450;
       return curr.format(ngn, { compact: false });
     }
-    // If selected currency is USD
     if (selectedCurrency === 'USD') {
       return `$${usdAmount}`;
     }
-    // Other currencies converted proportionally via rateToNGN
     const ngnEquiv = usdAmount * 1450;
     const localAmount = ngnEquiv / (curr.rateToNGN || 1);
     return curr.format(localAmount, { compact: false });
@@ -114,13 +111,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-[#0f2b5c] dark:text-blue-300 border border-blue-300 dark:border-blue-700/60 uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            {t.pricing.badge}
+            {t('pricing.badge', 'Transparent Pan-African Pricing')}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            {t.pricing.heading}
+            {t('pricing.heading', 'Simple, predictable plans tailored to your growth stage.')}
           </h2>
           <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
-            {t.pricing.subtitle}
+            {t('pricing.subtitle', 'Pay in your local African currency or USD. All plans include automated bank reconciliation, mobile money feeds, and year-end closing support.')}
           </p>
 
           {/* Billing Switcher */}
@@ -134,7 +131,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
-              {t.pricing.billingMonthly}
+              {t('pricing.billingMonthly', 'Monthly Billing')}
             </button>
             <button
               type="button"
@@ -145,9 +142,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
-              <span>{t.pricing.billingAnnual}</span>
+              <span>{t('pricing.billingAnnual', 'Annual Billing')}</span>
               <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-lime-400 text-slate-950">
-                {t.pricing.saveBadge}
+                {t('pricing.saveBadge', 'Save 20%')}
               </span>
             </button>
           </div>
@@ -169,7 +166,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 {p.popular && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
                     <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-lime-400 text-slate-950 shadow-md">
-                      {t.pricing.popular}
+                      {t('pricing.popular', 'MOST POPULAR')}
                     </span>
                   </div>
                 )}
@@ -188,11 +185,11 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                         {formatPrice(price)}
                       </span>
                       <span className="text-xs text-slate-500 dark:text-slate-400">
-                        {t.pricing.perMonth}
+                        {t('pricing.perMonth', '/ month')}
                       </span>
                     </div>
                     <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block">
-                      {billingCycle === 'annual' ? t.pricing.billedAnnually : 'Flexible monthly cancel'}
+                      {billingCycle === 'annual' ? t('pricing.billedAnnually', 'billed annually') : 'Flexible monthly cancel'}
                     </span>
                   </div>
 
@@ -216,7 +213,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                         : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200'
                     }`}
                   >
-                    <span>{t.pricing.getStarted} {p.name}</span>
+                    <span>{t('pricing.getStarted', 'Get Started with')} {p.name}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -231,10 +228,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             <Building2 className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             <div>
               <p className="text-sm font-bold text-slate-900 dark:text-white">
-                {t.pricing.needCustom}
+                {t('pricing.needCustom', 'Need a customized plan for a multi-entity group or enterprise conglomerate?')}
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                {t.pricing.moneyBackGuarantee}
+                {t('pricing.moneyBackGuarantee', '14-day risk-free money-back guarantee. No questions asked.')}
               </p>
             </div>
           </div>

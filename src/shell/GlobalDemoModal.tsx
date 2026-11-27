@@ -1,0 +1,605 @@
+import React, { useEffect, useState } from 'react';
+import {
+  X,
+  Check,
+  Calendar,
+  Building2,
+  Video,
+  Phone,
+  User,
+  ArrowRight,
+  Sparkles,
+  CheckCircle2,
+  Layers,
+  MessageSquare,
+  Copy,
+} from 'lucide-react';
+import {
+  DEMO_BOOKED_EVENT,
+  DemoBookingPayload,
+  OPEN_DEMO_MODAL_EVENT,
+  OpenDemoModalOptions,
+} from './demoModalBus';
+
+const BASE_SECTORS = [
+  'Retail & Supermarkets',
+  'Pharmacies & Health Clinics',
+  'Wholesale & FMCG Distribution',
+  'Restaurants & Hospitality',
+  'Manufacturing & Agro-Processing',
+  'Multi-Branch Chain / Other',
+];
+
+const TIME_SLOTS = [
+  '10:00 AM WAT (Morning)',
+  '01:00 PM WAT (Midday)',
+  '03:30 PM WAT (Afternoon)',
+  '05:00 PM WAT (Late Afternoon)',
+];
+
+const PLATFORMS = [
+  { id: 'Google Meet', label: 'Google Meet (Browser / Instant)', icon: Video },
+  { id: 'Zoom', label: 'Zoom Video Conference', icon: Video },
+  { id: 'WhatsApp Video', label: 'WhatsApp Video Call', icon: Phone },
+  { id: 'In-Person (HQ)', label: 'In-Person (Lagos or Abuja Office)', icon: Building2 },
+] as const;
+
+const POPULAR_MODULE_OPTIONS = [
+  { id: 'mod-adv-pos', label: 'Touch POS & Cash Registers' },
+  { id: 'mod-adv-inventory', label: 'Multi-Warehouse Inventory' },
+  { id: 'mod-adv-accounting', label: 'Bulk/Batch Accounting' },
+  { id: 'mod-barcode-management', label: 'Barcode & Expiry Tracking' },
+  { id: 'mod-tax-wht', label: 'FIRS / KRA Tax & WHT' },
+  { id: 'mod-payroll-hrms', label: 'Automated Payroll & HR' },
+  { id: 'mod-purchase-orders', label: 'Purchase Orders & Supplier Bills' },
+  { id: 'mod-branch-transfer', label: 'Inter-Branch Stock Transfers' },
+];
+
+const CURRENCY_TO_COUNTRY: Record<string, string> = {
+  NGN: 'Nigeria',
+  GHS: 'Ghana',
+  KES: 'Kenya',
+  RWF: 'Rwanda',
+  ZAR: 'South Africa',
+  UGX: 'Uganda',
+  GBP: 'United Kingdom',
+  USD: 'United States / Global',
+  EUR: 'United States / Global',
+};
+
+function defaultTomorrowDate(): string {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  return tomorrow.toISOString().split('T')[0];
+}
+
+function defaultCountryFromStorage(): string {
+  try {
+    const code = localStorage.getItem('msmebooks-currency')?.toUpperCase();
+    if (code && CURRENCY_TO_COUNTRY[code]) return CURRENCY_TO_COUNTRY[code];
+  } catch {
+    // ignore storage errors
+  }
+  return 'Nigeria';
+}
+
+function matchIndustrySector(raw?: string): string {
+  if (!raw || !raw.trim()) return BASE_SECTORS[0];
+  const lower = raw.toLowerCase();
+  if (lower.includes('retail') || lower.includes('supermarket') || lower.includes('store')) {
+    return 'Retail & Supermarkets';
+  }
+  if (lower.includes('pharm') || lower.includes('health') || lower.includes('clinic') || lower.includes('hospital')) {
+    return 'Pharmacies & Health Clinics';
+  }
+  if (lower.includes('wholesale') || lower.includes('distrib') || lower.includes('fmcg') || lower.includes('logistics')) {
+    return 'Wholesale & FMCG Distribution';
+  }
+  if (lower.includes('restaur') || lower.includes('hospitality') || lower.includes('hotel') || lower.includes('food')) {
+    return 'Restaurants & Hospitality';
+  }
+  if (lower.includes('manufact') || lower.includes('agro') || lower.includes('production') || lower.includes('factory')) {
+    return 'Manufacturing & Agro-Processing';
+  }
+  return raw.trim();
+}
+
+export const GlobalDemoModal: React.FC = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [createdRef, setCreatedRef] = useState('');
+  const [sourceTag, setSourceTag] = useState<string>('website');
+
+  const [formData, setFormData] = useState({
+    fullName: '',
+    businessName: '',
+    email: '',
+    phone: '',
+    country: defaultCountryFromStorage(),
+    industry: BASE_SECTORS[0],
+    branchesCount: '2-5 Outlets',
+    preferredDate: defaultTomorrowDate(),
+    preferredTimeSlot: TIME_SLOTS[0],
+    meetingPlatform: 'Google Meet' as 'Google Meet' | 'Zoom' | 'WhatsApp Video' | 'In-Person (HQ)',
+    selectedModules: ['mod-adv-pos', 'mod-adv-inventory', 'mod-adv-accounting'] as string[],
+    notes: '',
+  });
+
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const detail = (event as CustomEvent<OpenDemoModalOptions>).detail ?? {};
+      setSubmitted(false);
+      setCopiedLink(false);
+      setSourceTag(detail.source || window.location.pathname || 'website');
+      setFormData((prev) => ({
+        ...prev,
+        country: detail.country || defaultCountryFromStorage(),
+        industry: detail.industry ? matchIndustrySector(detail.industry) : prev.industry,
+        preferredDate: prev.preferredDate || defaultTomorrowDate(),
+        selectedModules:
+          detail.modules && detail.modules.length > 0 ? detail.modules : prev.selectedModules,
+        notes: detail.notes !== undefined ? detail.notes : prev.notes,
+      }));
+      setIsOpen(true);
+    };
+
+    window.addEventListener(OPEN_DEMO_MODAL_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_DEMO_MODAL_EVENT, onOpen);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  const sectorOptions = BASE_SECTORS.includes(formData.industry)
+    ? BASE_SECTORS
+    : [formData.industry, ...BASE_SECTORS];
+
+  const handleModuleToggle = (moduleId: string) => {
+    setFormData((prev) => {
+      const exists = prev.selectedModules.includes(moduleId);
+      return {
+        ...prev,
+        selectedModules: exists
+          ? prev.selectedModules.filter((id) => id !== moduleId)
+          : [...prev.selectedModules, moduleId],
+      };
+    });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+    const generatedRef = `MB-DEMO-${randomSuffix}`;
+
+    const booking: DemoBookingPayload = {
+      bookingRef: generatedRef,
+      fullName: formData.fullName,
+      businessName: formData.businessName,
+      email: formData.email,
+      phone: formData.phone,
+      country: formData.country,
+      industry: formData.industry,
+      interestedModules: formData.selectedModules,
+      preferredDate: formData.preferredDate,
+      preferredTimeSlot: formData.preferredTimeSlot,
+      meetingPlatform: formData.meetingPlatform,
+      branchesCount: formData.branchesCount,
+      notes: formData.notes,
+      status: 'Scheduled',
+      source: sourceTag,
+      createdAt: new Date().toISOString(),
+    };
+
+    try {
+      const existing = JSON.parse(localStorage.getItem('msmebooks_demo_bookings') || '[]');
+      const next = Array.isArray(existing) ? [booking, ...existing] : [booking];
+      localStorage.setItem('msmebooks_demo_bookings', JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+
+    window.dispatchEvent(new CustomEvent<DemoBookingPayload>(DEMO_BOOKED_EVENT, { detail: booking }));
+
+    setCreatedRef(generatedRef);
+    setSubmitted(true);
+  };
+
+  const handleClose = () => {
+    setSubmitted(false);
+    setIsOpen(false);
+  };
+
+  const getGoogleCalendarUrl = () => {
+    const title = encodeURIComponent(`MsmeBooks Executive Walkthrough (${formData.businessName})`);
+    const details = encodeURIComponent(
+      `Personalized MsmeBooks Walkthrough\nBooking Ref: ${createdRef}\nAttendee: ${formData.fullName} (${formData.businessName})\nPlatform: ${formData.meetingPlatform}\nTime Slot: ${formData.preferredTimeSlot}\nModules: ${formData.selectedModules.join(', ')}\nHotline / WhatsApp: +234 915 848 2622`
+    );
+    const location = encodeURIComponent(formData.meetingPlatform);
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}`;
+  };
+
+  const whatsappUrl = `https://wa.me/2349158482622?text=${encodeURIComponent(
+    `Hello MsmeBooks Team! I have just booked an executive product walkthrough for ${formData.businessName}.\nBooking Ref: ${createdRef}\nPreferred Date: ${formData.preferredDate} at ${formData.preferredTimeSlot}\nLooking forward to meeting your solutions architect!`
+  )}`;
+
+  const handleCopyInvite = () => {
+    const summary = `MsmeBooks Walkthrough Booking:
+Ref: ${createdRef}
+Business: ${formData.businessName}
+Contact: ${formData.fullName} (${formData.phone})
+Date: ${formData.preferredDate} (${formData.preferredTimeSlot})
+Platform: ${formData.meetingPlatform}
+Hotline: +234 915 848 2622`;
+    navigator.clipboard?.writeText(summary).catch(() => {});
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2500);
+  };
+
+  return (
+    <div
+      id="msme-global-demo-modal"
+      className="msme-dm-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="msme-dm-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) handleClose();
+      }}
+    >
+      <div className="msme-dm-card">
+        {/* Modal Header */}
+        <div className="msme-dm-header">
+          <div>
+            <div className="msme-dm-badge">
+              <Calendar className="msme-dm-ico-sm" />
+              <span>Personalized Walkthrough · 30 Minutes</span>
+            </div>
+            <h2 id="msme-dm-title" className="msme-dm-title">
+              Schedule Your MsmeBooks Demo
+            </h2>
+            <p className="msme-dm-subtitle">
+              Get a live, 1-on-1 walkthrough customized with your industry&apos;s workflow, multi-branch setup, and grandfathered 40% bulk discount review.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleClose}
+            className="msme-dm-close"
+            aria-label="Close demo booking modal"
+          >
+            <X className="msme-dm-ico-md" />
+          </button>
+        </div>
+
+        {/* Modal Body */}
+        <div className="msme-dm-body">
+          {submitted ? (
+            <div className="msme-dm-success">
+              <div className="msme-dm-success-icon">
+                <Check style={{ width: 34, height: 34, strokeWidth: 3 }} />
+              </div>
+
+              <div className="msme-dm-success-head">
+                <span className="msme-dm-ref-label">Confirmation Reference</span>
+                <div className="msme-dm-ref-code">{createdRef}</div>
+                <h3 className="msme-dm-success-title">Walkthrough Scheduled Successfully!</h3>
+                <p className="msme-dm-success-desc">
+                  Thank you, <strong>{formData.fullName}</strong>. We have allocated an MsmeBooks Senior Solutions Architect for{' '}
+                  <strong>{formData.businessName}</strong>.
+                </p>
+              </div>
+
+              <div className="msme-dm-summary-box">
+                <div className="msme-dm-summary-row">
+                  <span>Date &amp; Time:</span>
+                  <strong>
+                    <Calendar className="msme-dm-ico-sm" />
+                    {formData.preferredDate} ({formData.preferredTimeSlot})
+                  </strong>
+                </div>
+                <div className="msme-dm-summary-row">
+                  <span>Meeting Format:</span>
+                  <strong>{formData.meetingPlatform}</strong>
+                </div>
+                <div className="msme-dm-summary-row">
+                  <span>Assigned Specialists:</span>
+                  <strong>Eng. Tunde &amp; Chioma (Enterprise SME Team)</strong>
+                </div>
+                <div className="msme-dm-summary-row is-last">
+                  <span>Target Modules:</span>
+                  <strong className="is-accent">{formData.selectedModules.length} Modules in Scope</strong>
+                </div>
+              </div>
+
+              <div className="msme-dm-success-actions">
+                <a
+                  href={getGoogleCalendarUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="msme-dm-btn-cal"
+                >
+                  <Calendar className="msme-dm-ico-sm" />
+                  <span>Add to Google Calendar</span>
+                </a>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="msme-dm-btn-wa"
+                >
+                  <MessageSquare className="msme-dm-ico-sm" />
+                  <span>Confirm on WhatsApp</span>
+                </a>
+              </div>
+
+              <div className="msme-dm-success-footer">
+                <button type="button" onClick={handleCopyInvite} className="msme-dm-link-btn">
+                  <Copy className="msme-dm-ico-sm" />
+                  <span>{copiedLink ? 'Booking Copied!' : 'Copy Booking Details'}</span>
+                </button>
+                <span className="msme-dm-sep">•</span>
+                <button type="button" onClick={handleClose} className="msme-dm-link-btn is-primary">
+                  Close Window
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="msme-dm-form">
+              {/* Info Callout */}
+              <div className="msme-dm-callout">
+                <Sparkles className="msme-dm-callout-ico" />
+                <span>
+                  Our specialists will prepare a simulation pre-populated with your sector&apos;s inventory units, cashier registers, and local African tax settings.
+                </span>
+              </div>
+
+              {/* 1. Business Owner & Contact Details */}
+              <div className="msme-dm-section">
+                <h3 className="msme-dm-sec-heading">
+                  <User className="msme-dm-ico-sm" />
+                  <span>1. Business Owner &amp; Contact Details</span>
+                </h3>
+
+                <div className="msme-dm-grid-2">
+                  <div className="msme-dm-field">
+                    <label>
+                      Your Full Name <span className="msme-dm-req">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.fullName}
+                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                      placeholder="e.g. Alhaji Ibrahim Danladi"
+                    />
+                  </div>
+
+                  <div className="msme-dm-field">
+                    <label>
+                      Company / Business Name <span className="msme-dm-req">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.businessName}
+                      onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
+                      placeholder="e.g. Apex Supermarkets Ltd"
+                    />
+                  </div>
+
+                  <div className="msme-dm-field">
+                    <label>
+                      Work Email <span className="msme-dm-req">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="e.g. ibrahim@apexmart.ng"
+                    />
+                  </div>
+
+                  <div className="msme-dm-field">
+                    <label>
+                      Phone / WhatsApp Number <span className="msme-dm-req">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="e.g. +234 803 123 4567"
+                      className="is-mono"
+                    />
+                  </div>
+                </div>
+
+                <div className="msme-dm-grid-3">
+                  <div className="msme-dm-field">
+                    <label>Country / Market</label>
+                    <select
+                      value={formData.country}
+                      onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                    >
+                      <option value="Nigeria">Nigeria 🇳🇬</option>
+                      <option value="Ghana">Ghana 🇬🇭</option>
+                      <option value="Kenya">Kenya 🇰🇪</option>
+                      <option value="Rwanda">Rwanda 🇷🇼</option>
+                      <option value="South Africa">South Africa 🇿🇦</option>
+                      <option value="Uganda">Uganda 🇺🇬</option>
+                      <option value="United Kingdom">United Kingdom 🇬🇧</option>
+                      <option value="United States / Global">United States / Global 🌐</option>
+                    </select>
+                  </div>
+
+                  <div className="msme-dm-field">
+                    <label>Industry Sector</label>
+                    <select
+                      value={formData.industry}
+                      onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
+                    >
+                      {sectorOptions.map((sector) => (
+                        <option key={sector} value={sector}>
+                          {sector}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="msme-dm-field">
+                    <label>Store / Branch Footprint</label>
+                    <select
+                      value={formData.branchesCount}
+                      onChange={(e) => setFormData({ ...formData, branchesCount: e.target.value })}
+                    >
+                      <option value="Single Location">Single Location / Main Store</option>
+                      <option value="2-5 Outlets">2 – 5 Outlets / Warehouses</option>
+                      <option value="6-15 Outlets">6 – 15 Outlets / Chain</option>
+                      <option value="16+ Outlets">16+ Outlets / Regional Network</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              {/* 2. Modules You Want to See in the Walkthrough */}
+              <div className="msme-dm-section">
+                <div className="msme-dm-sec-row">
+                  <h3 className="msme-dm-sec-heading">
+                    <Layers className="msme-dm-ico-sm" />
+                    <span>2. Modules You Want to See in the Walkthrough</span>
+                  </h3>
+                  <span className="msme-dm-count">{formData.selectedModules.length} selected</span>
+                </div>
+
+                <div className="msme-dm-modules-grid">
+                  {POPULAR_MODULE_OPTIONS.map((mod) => {
+                    const isSelected = formData.selectedModules.includes(mod.id);
+                    return (
+                      <button
+                        type="button"
+                        key={mod.id}
+                        onClick={() => handleModuleToggle(mod.id)}
+                        className={`msme-dm-module-chip ${isSelected ? 'is-selected' : ''}`}
+                      >
+                        <span className="msme-dm-truncate">{mod.label}</span>
+                        {isSelected && <CheckCircle2 className="msme-dm-chip-check" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 3. Preferred Date, Time & Format */}
+              <div className="msme-dm-section">
+                <h3 className="msme-dm-sec-heading">
+                  <Calendar className="msme-dm-ico-sm" />
+                  <span>3. Preferred Date, Time &amp; Format</span>
+                </h3>
+
+                <div className="msme-dm-grid-2">
+                  <div className="msme-dm-field">
+                    <label>
+                      Preferred Date <span className="msme-dm-req">*</span>
+                    </label>
+                    <input
+                      type="date"
+                      required
+                      value={formData.preferredDate}
+                      onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
+                    />
+                  </div>
+
+                  <div className="msme-dm-field">
+                    <label>Preferred Time Slot</label>
+                    <select
+                      value={formData.preferredTimeSlot}
+                      onChange={(e) =>
+                        setFormData({ ...formData, preferredTimeSlot: e.target.value })
+                      }
+                    >
+                      {TIME_SLOTS.map((slot) => (
+                        <option key={slot} value={slot}>
+                          {slot}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="msme-dm-field">
+                  <label>Preferred Meeting Platform</label>
+                  <div className="msme-dm-grid-2 is-tight">
+                    {PLATFORMS.map((platform) => {
+                      const isChosen = formData.meetingPlatform === platform.id;
+                      const Icon = platform.icon;
+                      return (
+                        <button
+                          type="button"
+                          key={platform.id}
+                          onClick={() => setFormData({ ...formData, meetingPlatform: platform.id })}
+                          className={`msme-dm-platform-btn ${isChosen ? 'is-selected' : ''}`}
+                        >
+                          <Icon className="msme-dm-platform-ico" />
+                          <span className="msme-dm-truncate">{platform.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="msme-dm-field">
+                  <label>Specific Operational Questions or Challenges (Optional)</label>
+                  <textarea
+                    rows={2}
+                    value={formData.notes}
+                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    placeholder="e.g. How does offline POS cache sales when Lagos internet drops? How do we migrate 12,000 SKUs from QuickBooks?"
+                  />
+                </div>
+              </div>
+
+              {/* Submit Button & Trust Bar */}
+              <div className="msme-dm-submit-wrap">
+                <button type="submit" className="msme-dm-submit-btn">
+                  <Calendar className="msme-dm-ico-md" />
+                  <span>Confirm &amp; Schedule Personalized Walkthrough</span>
+                  <ArrowRight className="msme-dm-ico-md" />
+                </button>
+
+                <div className="msme-dm-trust-bar">
+                  <span>
+                    <CheckCircle2 className="msme-dm-trust-ico" />
+                    Zero commitment
+                  </span>
+                  <span className="msme-dm-sep">•</span>
+                  <span>
+                    <CheckCircle2 className="msme-dm-trust-ico" />
+                    Senior architect guided
+                  </span>
+                  <span className="msme-dm-sep">•</span>
+                  <span>
+                    <CheckCircle2 className="msme-dm-trust-ico" />
+                    Instant calendar confirmation
+                  </span>
+                </div>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

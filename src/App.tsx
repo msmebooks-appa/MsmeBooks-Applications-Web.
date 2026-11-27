@@ -4,6 +4,8 @@ import type { PageProps } from './shell/definePage';
 import { applyDocumentMeta } from './shell/definePage';
 import { GlobalHeader } from './shell/GlobalHeader';
 import { PageTopBar } from './shell/PageTopBar';
+import { GlobalDemoModal } from './shell/GlobalDemoModal';
+import { openBookDemoModal } from './shell/demoModalBus';
 import './shell/shell.css';
 
 const PAGES: Record<string, ComponentType<PageProps>> = Object.fromEntries(
@@ -213,6 +215,18 @@ export default function App() {
       } catch {
         return;
       }
+      // Intercept any #demo, /demo, /book-demo, or /request-demo links site-wide to open the unified Book a Demo modal.
+      const normalizedPath = url.pathname.replace(/\/+$/, '').toLowerCase();
+      if (
+        url.hash.toLowerCase() === '#demo' ||
+        normalizedPath === '/demo' ||
+        normalizedPath === '/book-demo' ||
+        normalizedPath === '/request-demo'
+      ) {
+        e.preventDefault();
+        openBookDemoModal({ source: window.location.pathname });
+        return;
+      }
       // Pure in-page anchors (#section) are left to the page itself.
       if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.hash) return;
       const internal = internalPathForUrl(url);
@@ -258,6 +272,7 @@ export default function App() {
         )}
       </div>
       <PageSwitcher active={route} onNavigate={navigate} />
+      <GlobalDemoModal />
     </>
   );
 }

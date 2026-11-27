@@ -266,7 +266,7 @@ export const CustomerSuccessStoriesSection: React.FC = () => {
             </p>
           </div>
 
-          {/* Controls: Play/Pause, Counter, Arrows */}
+          {/* Autoplay Toggle */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={() => setIsAutoPlaying(prev => !prev)}
@@ -286,32 +286,6 @@ export const CustomerSuccessStoriesSection: React.FC = () => {
                 </>
               )}
             </button>
-
-            <div className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 px-2">
-              <span className="text-slate-900 dark:text-white font-extrabold">
-                {String(currentIndex + 1).padStart(2, '0')}
-              </span>
-              {' / '}
-              <span>{String(totalStories).padStart(2, '0')}</span>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={handlePrev}
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-750 transition-colors cursor-pointer shadow-2xs"
-                aria-label="Previous story"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              
-              <button
-                onClick={handleNext}
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-750 transition-colors cursor-pointer shadow-2xs"
-                aria-label="Next story"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
           </div>
         </div>
 
@@ -489,6 +463,47 @@ export const CustomerSuccessStoriesSection: React.FC = () => {
             </div>
           </div>
         )}
+
+        {/* Downward Slider Navigation: Arrow Buttons + Pagination Dots together */}
+        <div className="flex items-center justify-center gap-4 my-6">
+          <button
+            type="button"
+            onClick={handlePrev}
+            className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 text-slate-700 dark:text-slate-200 hover:bg-lime-400 hover:text-slate-950 transition-all cursor-pointer shadow-sm flex items-center justify-center"
+            aria-label="Previous story"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          {/* Pagination Dots (strictly dots, not numbers) */}
+          <div className="flex items-center gap-2">
+            {filteredStories.map((_, dotIdx) => (
+              <button
+                type="button"
+                key={dotIdx}
+                onClick={() => {
+                  setCurrentIndex(dotIdx);
+                  setIsAutoPlaying(false);
+                }}
+                aria-label={`Go to story ${dotIdx + 1}`}
+                className={`transition-all duration-300 rounded-full cursor-pointer ${
+                  currentIndex === dotIdx
+                    ? 'w-7 h-2.5 bg-lime-500 dark:bg-lime-400'
+                    : 'w-2.5 h-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 text-slate-700 dark:text-slate-200 hover:bg-lime-400 hover:text-slate-950 transition-all cursor-pointer shadow-sm flex items-center justify-center"
+            aria-label="Next story"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
 
         {/* Thumbnail Selector Strip (Fast Jump to Any Story) */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6">

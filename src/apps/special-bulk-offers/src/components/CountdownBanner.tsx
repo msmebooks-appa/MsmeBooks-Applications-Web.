@@ -104,9 +104,10 @@ export const CountdownBanner: React.FC<CountdownBannerProps> = ({
     <div className="bg-gradient-to-r from-blue-900 via-blue-900 to-blue-950 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-white py-3 px-4 border-b border-blue-800 dark:border-slate-850 shadow-inner">
       <div className="max-w-7xl mx-auto space-y-2.5">
         {countdown.enabled && (
-          <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
-            <div className="flex items-center gap-2.5">
-              <span className="p-1.5 rounded-lg bg-blue-800/80 dark:bg-slate-800 text-lime-400">
+          <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-3 text-center md:text-left">
+            {/* Left: Banner Info */}
+            <div className="flex items-center gap-2.5 justify-center md:justify-start">
+              <span className="p-1.5 rounded-lg bg-blue-800/80 dark:bg-slate-800 text-lime-400 shrink-0">
                 <Clock className="w-4 h-4" />
               </span>
               <div>
@@ -120,8 +121,8 @@ export const CountdownBanner: React.FC<CountdownBannerProps> = ({
               </div>
             </div>
 
-            {/* Digits Display */}
-            <div className="flex items-center gap-2">
+            {/* Middle: Centered Digits Display (Exactly where user highlighted) */}
+            <div className="flex items-center justify-center">
               <div className="flex items-center gap-1.5">
                 <div className="bg-slate-900/90 dark:bg-slate-950 border border-blue-700/50 dark:border-slate-750 rounded-lg px-2.5 py-1 text-center min-w-12 shadow-xs">
                   <span className="text-base font-extrabold text-lime-400 font-mono">
@@ -151,6 +152,21 @@ export const CountdownBanner: React.FC<CountdownBannerProps> = ({
                   <span className="block text-[9px] uppercase tracking-wider text-slate-400">Secs</span>
                 </div>
               </div>
+            </div>
+
+            {/* Right: Quick Action / Lock In Rate Button */}
+            <div className="flex items-center justify-center md:justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById('package-builder');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-lime-400 hover:bg-lime-300 text-slate-950 font-bold text-xs transition-colors shadow-xs cursor-pointer"
+              >
+                <span>Lock In Rate</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
         )}

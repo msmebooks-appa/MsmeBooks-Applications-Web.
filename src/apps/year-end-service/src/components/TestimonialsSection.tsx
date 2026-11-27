@@ -12,13 +12,13 @@ export const TestimonialsSection: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-lime-100 dark:bg-lime-950/60 text-lime-800 dark:text-lime-300 border border-lime-300 dark:border-lime-700/60 uppercase tracking-wider mb-3">
             <ShieldCheck className="w-3.5 h-3.5" />
-            {t.testimonials.badge}
+            {t('testimonials.badge', 'Verified Success Stories')}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            {t.testimonials.heading}
+            {t('testimonials.heading', 'Loved by business owners and certified accountants across Africa.')}
           </h2>
           <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
-            {t.testimonials.subtitle}
+            {t('testimonials.subtitle', 'See how enterprises cut reconciliation time by 85% and eliminate year-end closing stress.')}
           </p>
         </div>
 

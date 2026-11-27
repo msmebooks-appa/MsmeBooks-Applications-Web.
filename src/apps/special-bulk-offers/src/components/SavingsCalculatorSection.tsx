@@ -81,10 +81,10 @@ export const SavingsCalculatorSection: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
-          {/* Sliders Input Panel (Left) */}
-          <div className="lg:col-span-6 bg-slate-800/80 dark:bg-slate-900/90 rounded-2xl p-6 sm:p-8 border border-slate-700 dark:border-slate-800 space-y-6 backdrop-blur-xs">
+          {/* Sliders Input Panel (Left) - Equal height & perfectly aligned with right box */}
+          <div className="lg:col-span-6 bg-slate-800/80 dark:bg-slate-900/90 rounded-2xl p-6 sm:p-8 border border-slate-700 dark:border-slate-800 flex flex-col justify-between backdrop-blur-xs h-full space-y-6">
             
             {/* 1. Modules count */}
             <div>
@@ -186,8 +186,8 @@ export const SavingsCalculatorSection: React.FC = () => {
 
           </div>
 
-          {/* Results Display Panel (Right) */}
-          <div className="lg:col-span-6 bg-gradient-to-b from-blue-950 to-slate-950 dark:from-slate-900 dark:to-slate-950 rounded-2xl p-6 sm:p-8 border border-blue-700/80 dark:border-slate-800 shadow-2xl relative">
+          {/* Results Display Panel (Right) - Equal height & perfectly aligned with left box */}
+          <div className="lg:col-span-6 bg-gradient-to-b from-blue-950 to-slate-950 dark:from-slate-900 dark:to-slate-950 rounded-2xl p-6 sm:p-8 border border-blue-700/80 dark:border-slate-800 shadow-2xl relative h-full flex flex-col justify-between">
             
             {/* Big Lemon-Green Highlight Pill */}
             <div className="p-6 rounded-2xl bg-slate-900 dark:bg-slate-950 border border-lime-400/40 text-center mb-6 shadow-inner relative overflow-hidden">

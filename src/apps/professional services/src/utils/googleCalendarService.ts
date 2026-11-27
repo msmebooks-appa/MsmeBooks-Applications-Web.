@@ -13,7 +13,8 @@ export const SCOPES = [
   'https://www.googleapis.com/auth/calendar.events',
 ];
 
-const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+const APP_NAME = 'msmebooks-prof-services';
+const app = getApps().find((a) => a.name === APP_NAME) || initializeApp(firebaseConfig, APP_NAME);
 const auth = getAuth(app);
 
 const provider = new GoogleAuthProvider();

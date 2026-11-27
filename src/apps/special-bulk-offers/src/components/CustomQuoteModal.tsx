@@ -406,7 +406,7 @@ ${detected.length > 0 ? `â€¢ Modules requested: ${detected.join(', ')}\n` : ''}â
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 animate-fade-in">
+    <div className="fixed inset-0 z-[100] overflow-y-auto bg-slate-950/75 backdrop-blur-xs flex items-start justify-center pt-4 sm:pt-6 pb-8 px-4 sm:px-6 animate-fade-in">
       <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 relative transition-colors">
         
         {/* Header */}

@@ -6,9 +6,42 @@ import { ThemeToggle } from './ThemeToggle';
 import {
   ShieldCheck, Server, RefreshCw, Headphones,
   GraduationCap, Code, CheckCircle, ChevronDown,
-  ChevronUp, Phone, Mail, Globe, ArrowRight,
+  ChevronUp, ChevronLeft, ChevronRight, Phone, Mail, Globe, ArrowRight,
   Lock, Gift, Users, MessageCircle, MessageSquarePlus, Lightbulb
 } from 'lucide-react';
+
+const TRUST_CARDS = [
+  {
+    icon: Lock,
+    title: '256-Bit Bank-Grade Encryption',
+    desc: 'All business records, bank feeds, ledger postings, and cashier transactions are encrypted in transit and at rest with ISO-aligned security standards.'
+  },
+  {
+    icon: Server,
+    title: '99.9% Cloud Uptime Guarantee',
+    desc: 'High-availability cloud infrastructure distributed across multiple availability zones guarantees your store cashiers can ring up customers without downtime.'
+  },
+  {
+    icon: RefreshCw,
+    title: 'Continuous Automated Backups',
+    desc: 'Automated hourly snapshot backups ensure your critical business inventory, accounts, and tax data can be restored in minutes in any eventuality.'
+  },
+  {
+    icon: Headphones,
+    title: 'Dedicated African Business Support',
+    desc: 'Reach certified business accountants and technical specialists via WhatsApp, telephone hotline, and direct screen-share sessions in African business hours.'
+  },
+  {
+    icon: GraduationCap,
+    title: 'Onboarding & Staff Training',
+    desc: "We don't just sell software—our implementation team trains your cashiers, store managers, and accounts officers until your team operates with total confidence."
+  },
+  {
+    icon: Code,
+    title: 'Custom Module Development',
+    desc: 'Need specialized workflows or legacy ERP integration? Our in-house engineering team crafts bespoke add-ons tailored specifically to your enterprise requirements.'
+  }
+];
 
 export const FAQS_BY_LANG: Record<string, Array<{ q: string; a: string }>> = {
   en: [
@@ -177,6 +210,23 @@ export const TrustFaqFooterSection: React.FC = () => {
 
   const currentFaqs = FAQS_BY_LANG[currentLanguage] || FAQS_BY_LANG.en;
 
+  const [trustPage, setTrustPage] = React.useState(0);
+  const trustItemsPerPage = 3;
+  const totalTrustPages = Math.ceil(TRUST_CARDS.length / trustItemsPerPage);
+
+  const handlePrevTrust = () => {
+    setTrustPage((prev) => (prev > 0 ? prev - 1 : totalTrustPages - 1));
+  };
+
+  const handleNextTrust = () => {
+    setTrustPage((prev) => (prev < totalTrustPages - 1 ? prev + 1 : 0));
+  };
+
+  const currentTrustCards = TRUST_CARDS.slice(
+    trustPage * trustItemsPerPage,
+    (trustPage + 1) * trustItemsPerPage
+  );
+
   const scrollToMarketplace = () => {
     const el = document.getElementById('marketplace');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -201,65 +251,68 @@ export const TrustFaqFooterSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-lime-400 flex items-center justify-center mb-4">
-                <Lock className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">256-Bit Bank-Grade Encryption</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                All business records, bank feeds, ledger postings, and cashier transactions are encrypted in transit and at rest with ISO-aligned security standards.
-              </p>
+          {/* Carousel Slider with Downward Arrow Buttons & Pagination Dots */}
+          <div className="relative">
+            {/* Cards Grid for current page */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-300">
+              {currentTrustCards.map((card, idx) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-lime-400 flex items-center justify-center mb-4">
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+                        {card.title}
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        {card.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-lime-400 flex items-center justify-center mb-4">
-                <Server className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">99.9% Cloud Uptime Guarantee</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                High-availability cloud infrastructure distributed across multiple availability zones guarantees your store cashiers can ring up customers without downtime.
-              </p>
-            </div>
+            {/* Bottom Navigation: Arrow Buttons + Pagination Dots together (no side arrows) */}
+            <div className="flex items-center justify-center gap-4 mt-8">
+              <button
+                type="button"
+                onClick={handlePrevTrust}
+                aria-label="Previous trust feature slide"
+                className="w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 text-slate-800 dark:text-slate-100 shadow-sm flex items-center justify-center hover:bg-lime-400 hover:text-slate-950 transition-all cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
 
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-lime-400 flex items-center justify-center mb-4">
-                <RefreshCw className="w-6 h-6" />
+              <div className="flex items-center gap-2">
+                {Array.from({ length: totalTrustPages }).map((_, dotIdx) => (
+                  <button
+                    type="button"
+                    key={dotIdx}
+                    onClick={() => setTrustPage(dotIdx)}
+                    aria-label={`Go to trust slide ${dotIdx + 1}`}
+                    className={`transition-all duration-300 rounded-full cursor-pointer ${
+                      trustPage === dotIdx
+                        ? 'w-7 h-2.5 bg-lime-500 dark:bg-lime-400'
+                        : 'w-2.5 h-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
+                    }`}
+                  />
+                ))}
               </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">Continuous Automated Backups</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Automated hourly snapshot backups ensure your critical business inventory, accounts, and tax data can be restored in minutes in any eventuality.
-              </p>
-            </div>
 
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-lime-400 flex items-center justify-center mb-4">
-                <Headphones className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">Dedicated African Business Support</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Reach certified business accountants and technical specialists via WhatsApp, telephone hotline, and direct screen-share sessions in African business hours.
-              </p>
-            </div>
-
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-lime-400 flex items-center justify-center mb-4">
-                <GraduationCap className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">Onboarding & Staff Training</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                We don't just sell software—our implementation team trains your cashiers, store managers, and accounts officers until your team operates with total confidence.
-              </p>
-            </div>
-
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-lime-400 flex items-center justify-center mb-4">
-                <Code className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">Custom Module Development</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Need specialized workflows or legacy ERP integration? Our in-house engineering team crafts bespoke add-ons tailored specifically to your enterprise requirements.
-              </p>
+              <button
+                type="button"
+                onClick={handleNextTrust}
+                aria-label="Next trust feature slide"
+                className="w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 text-slate-800 dark:text-slate-100 shadow-sm flex items-center justify-center hover:bg-lime-400 hover:text-slate-950 transition-all cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
             </div>
           </div>
 

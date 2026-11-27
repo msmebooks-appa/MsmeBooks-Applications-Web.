@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, ShieldCheck, Mail, Phone, MapPin, Globe } from 'lucide-react';
+import { openBookDemoModal } from '../../../../shell/demoModalBus';
 
 interface FooterProps {
   onOpenApplyModal: () => void;
@@ -120,7 +121,13 @@ export const Footer: React.FC<FooterProps> = ({
                 <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">SME Pricing Plans</a>
               </li>
               <li>
-                <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Book a Product Demo</a>
+                <button
+                  type="button"
+                  onClick={() => openBookDemoModal({ source: 'partner-commission' })}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Book a Product Demo
+                </button>
               </li>
             </ul>
           </div>

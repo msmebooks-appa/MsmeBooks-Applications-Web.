@@ -15,6 +15,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { ConnectionProvider } from './context/ConnectionContext';
 import { CurrencyProvider } from './context/CurrencyContext';
 import { OfflineBanner } from './components/OfflineBanner';
+import { openBookDemoModal } from '../../../shell/demoModalBus';
 
 export default function App() {
   // 1. Stories State with LocalStorage Persistence
@@ -224,8 +225,8 @@ export default function App() {
     navigateTo(`/use-cases-success-stories/${slug}`);
   };
 
-  const handleOpenDemo = (_industry?: string) => {
-    navigateTo('/get-started?screen=signup-personal');
+  const handleOpenDemo = (industry?: string) => {
+    openBookDemoModal({ industry, source: 'use-cases' });
   };
 
   const handleApplySearchFilter = () => {

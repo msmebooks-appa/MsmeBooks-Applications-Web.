@@ -38,6 +38,7 @@ import { RegionalComplianceSidebar } from './components/RegionalComplianceSideba
 import { GrowthMilestonesModal } from './components/GrowthMilestonesModal';
 import { PlanUpgradeSuggestionModal } from './components/PlanUpgradeSuggestionModal';
 import { CelebrationToast, MilestoneCelebrationData } from './components/CelebrationToast';
+import { openBookDemoModal } from '../../../shell/demoModalBus';
 import {
   SUPPORTED_CURRENCIES,
   detectUserCurrency,
@@ -119,9 +120,7 @@ export default function App() {
   };
 
   const handleOpenDemo = () => {
-    setSelectedPlanForModal('enterprise');
-    setIsDemoMode(true);
-    setIsModalOpen(true);
+    openBookDemoModal({ source: 'pricing' });
   };
 
   return (

@@ -53,7 +53,9 @@ export const ROUTES: RouteDef[] = [
   {
     id: 'careers',
     path: '/careers',
-    label: 'Careers',
+    aliases: ['/career', '/recruitment', '/career-recruitment', '/careers-recruitment', '/jobs'],
+    ownedPrefixes: ['/careers', '/jobs'],
+    label: 'Careers & Recruitment',
     group: 'Company',
     folder: 'careers',
     meta: {

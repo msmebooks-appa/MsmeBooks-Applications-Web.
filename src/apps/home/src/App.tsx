@@ -28,6 +28,7 @@ import { Modals } from './components/Modals';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { FloatingScrollNav } from './components/FloatingScrollNav';
 import { UserProfileModal } from './components/UserProfileModal';
+import { openBookDemoModal } from '../../../shell/demoModalBus';
 
 function AppContent() {
   const { currentCurrency, setCurrency } = useCurrency();
@@ -46,8 +47,12 @@ function AppContent() {
     navigateTo('/get-started?screen=signup-personal');
   };
 
-  const handleOpenBookDemo = () => {
+  const handleOpenExploreDemo = () => {
     navigateTo('/get-started?screen=select-company');
+  };
+
+  const handleOpenBookDemo = () => {
+    openBookDemoModal({ source: 'home' });
   };
 
   const handleOpenSignIn = () => {
@@ -87,7 +92,7 @@ function AppContent() {
         <Hero
           currentCurrency={currentCurrency}
           onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenBookDemo}
+          onOpenBookDemo={handleOpenExploreDemo}
           onOpenVideo={() => setIsVideoOpen(true)}
         />
 

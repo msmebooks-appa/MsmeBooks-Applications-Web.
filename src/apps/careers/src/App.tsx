@@ -112,32 +112,56 @@ export default function App() {
 
   // 1. Persistent State
   const [jobs, setJobs] = useState<Job[]>(() => {
-    const saved = localStorage.getItem('msmebooks_jobs');
-    return saved ? JSON.parse(saved) : INITIAL_JOBS;
+    try {
+      const saved = localStorage.getItem('msmebooks_jobs');
+      return saved ? JSON.parse(saved) : INITIAL_JOBS;
+    } catch {
+      return INITIAL_JOBS;
+    }
   });
 
   const [applications, setApplications] = useState<CandidateApplication[]>(() => {
-    const saved = localStorage.getItem('msmebooks_applications');
-    return saved ? JSON.parse(saved) : INITIAL_APPLICATIONS;
+    try {
+      const saved = localStorage.getItem('msmebooks_applications');
+      return saved ? JSON.parse(saved) : INITIAL_APPLICATIONS;
+    } catch {
+      return INITIAL_APPLICATIONS;
+    }
   });
 
   const [talentMembers, setTalentMembers] = useState<TalentCommunityMember[]>(() => {
-    const saved = localStorage.getItem('msmebooks_talent_community');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('msmebooks_talent_community');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
   });
 
   const [jobAlerts, setJobAlerts] = useState<JobAlertSubscription[]>(() => {
-    const saved = localStorage.getItem('msmebooks_job_alerts');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('msmebooks_job_alerts');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
   });
 
   const [savedJobIds, setSavedJobIds] = useState<string[]>(() => {
-    const saved = localStorage.getItem('msmebooks_saved_jobs');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('msmebooks_saved_jobs');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
   });
 
   const [viewMode, setViewMode] = useState<'grid' | 'list'>(() => {
-    return (localStorage.getItem('msmebooks_view_mode') as 'grid' | 'list') || 'grid';
+    try {
+      return (localStorage.getItem('msmebooks_view_mode') as 'grid' | 'list') || 'grid';
+    } catch {
+      return 'grid';
+    }
   });
 
   const [isAdminMode, setIsAdminMode] = useState(false);

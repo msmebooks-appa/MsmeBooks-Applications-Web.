@@ -29,10 +29,13 @@ import { PromptBlueprintModal } from './components/modals/PromptBlueprintModal';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { LeftScrollNav } from './components/LeftScrollNav';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
+import { openBookDemoModal } from '../../../shell/demoModalBus';
 
 export default function App() {
-  // Modal states
-  const [demoOpen, setDemoOpen] = useState(false);
+  // Modal states (Book a Demo delegates to the unified global demo modal)
+  const setDemoOpen = (open: boolean) => {
+    if (open) openBookDemoModal({ source: 'about-us' });
+  };
   const [getStartedOpen, setGetStartedOpen] = useState(false);
   const [partnerOpen, setPartnerOpen] = useState(false);
   const [promptOpen, setPromptOpen] = useState(false);
@@ -139,12 +142,7 @@ export default function App() {
         onOpenPrompt={() => setPromptOpen(true)}
       />
 
-      {/* Interactive Functional Modals */}
-      <DemoModal
-        isOpen={demoOpen}
-        onClose={() => setDemoOpen(false)}
-      />
-
+      {/* Interactive Functional Modals (Demo Modal rendered globally in shell) */}
       <GetStartedModal
         isOpen={getStartedOpen}
         onClose={() => setGetStartedOpen(false)}

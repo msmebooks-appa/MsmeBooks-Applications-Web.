@@ -4,6 +4,7 @@ import { FaqItemData } from '../types/faq';
 import { FaqItem } from './FaqItem';
 import { DynamicIcon } from './DynamicIcon';
 import { Building2, ArrowRight, Calendar, Sparkles, CheckCircle2 } from 'lucide-react';
+import { openBookDemoModal } from '../../../../shell/demoModalBus';
 
 interface IndustryFaqDirectoryProps {
   faqs: FaqItemData[];
@@ -101,13 +102,19 @@ export const IndustryFaqDirectory: React.FC<IndustryFaqDirectoryProps> = ({
 
             {/* Contextual CTAs (Section 13) */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-shrink-0">
-              <a
-                href="#demo"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#1254B5] hover:bg-[#0A3D87] shadow-xs transition"
+              <button
+                type="button"
+                onClick={() =>
+                  openBookDemoModal({
+                    industry: activeIndustry.shortTitle,
+                    source: 'faq',
+                  })
+                }
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#1254B5] hover:bg-[#0A3D87] shadow-xs transition cursor-pointer"
               >
                 <Calendar className="w-3.5 h-3.5 text-[#B7E522]" />
                 <span>Book an Industry Demo</span>
-              </a>
+              </button>
 
               <a
                 href="#solutions"

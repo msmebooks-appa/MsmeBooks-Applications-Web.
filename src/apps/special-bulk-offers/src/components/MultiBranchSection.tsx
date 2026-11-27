@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useMsmeBooks } from '../context/MsmeBooksContext';
 import {
   Network, GitBranch, Warehouse, Users,
   Lock, BarChart3, Building2, Layers,
-  RefreshCw, ShieldCheck, ArrowRight, CheckCircle2
+  RefreshCw, ShieldCheck, ArrowRight, CheckCircle2,
+  ChevronLeft, ChevronRight
 } from 'lucide-react';
 
 const MULTI_BRANCH_CAPABILITIES = [
@@ -66,6 +67,17 @@ const MULTI_BRANCH_CAPABILITIES = [
 
 export const MultiBranchSection: React.FC = () => {
   const { setPackageBuilder } = useMsmeBooks();
+  const [currentPage, setCurrentPage] = useState(0);
+  const itemsPerPage = 3;
+  const totalPages = Math.ceil(MULTI_BRANCH_CAPABILITIES.length / itemsPerPage);
+
+  const handlePrev = () => {
+    setCurrentPage((prev) => (prev > 0 ? prev - 1 : totalPages - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentPage((prev) => (prev < totalPages - 1 ? prev + 1 : 0));
+  };
 
   const handleBuildMultiBranch = () => {
     setPackageBuilder(prev => ({
@@ -77,6 +89,11 @@ export const MultiBranchSection: React.FC = () => {
     const el = document.getElementById('package-builder');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
+
+  const currentItems = MULTI_BRANCH_CAPABILITIES.slice(
+    currentPage * itemsPerPage,
+    (currentPage + 1) * itemsPerPage
+  );
 
   return (
     <section id="multi-branch" className="py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 relative transition-colors duration-200">
@@ -96,33 +113,73 @@ export const MultiBranchSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 11 Highlights Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {MULTI_BRANCH_CAPABILITIES.map((item, idx) => {
-            const IconComp = item.icon;
-            return (
-              <div
-                key={idx}
-                className="rounded-2xl bg-white dark:bg-slate-900 p-6 border border-slate-200/90 dark:border-slate-800 shadow-2xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-lime-400 flex items-center justify-center mb-4">
-                    <IconComp className="w-5 h-5" />
+        {/* Carousel Slider with Downward Arrow Buttons & Pagination Dots */}
+        <div className="relative mb-12">
+          {/* Cards Grid for current page */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-300">
+            {currentItems.map((item, idx) => {
+              const IconComp = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="rounded-2xl bg-white dark:bg-slate-900 p-6 border border-slate-200/90 dark:border-slate-800 shadow-2xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-lime-400 flex items-center justify-center mb-4">
+                      <IconComp className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {item.desc}
-                  </p>
+                  <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-1.5 text-[11px] font-bold text-lime-700 dark:text-lime-400">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-lime-600 dark:text-lime-400" />
+                    <span>Certified Enterprise Feature</span>
+                  </div>
                 </div>
-                <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-1.5 text-[11px] font-bold text-lime-700 dark:text-lime-400">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-lime-600 dark:text-lime-400" />
-                  <span>Certified Enterprise Feature</span>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          {/* Bottom Navigation: Arrow Buttons + Pagination Dots together (no side arrows) */}
+          <div className="flex items-center justify-center gap-4 mt-8">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous capabilities slide"
+              className="w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 text-slate-800 dark:text-slate-100 shadow-sm flex items-center justify-center hover:bg-lime-400 hover:text-slate-950 transition-all cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-2">
+              {Array.from({ length: totalPages }).map((_, dotIdx) => (
+                <button
+                  type="button"
+                  key={dotIdx}
+                  onClick={() => setCurrentPage(dotIdx)}
+                  aria-label={`Go to slide ${dotIdx + 1}`}
+                  className={`transition-all duration-300 rounded-full cursor-pointer ${
+                    currentPage === dotIdx
+                      ? 'w-7 h-2.5 bg-lime-500 dark:bg-lime-400'
+                      : 'w-2.5 h-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next capabilities slide"
+              className="w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-750 text-slate-800 dark:text-slate-100 shadow-sm flex items-center justify-center hover:bg-lime-400 hover:text-slate-950 transition-all cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Callout Action Banner */}
