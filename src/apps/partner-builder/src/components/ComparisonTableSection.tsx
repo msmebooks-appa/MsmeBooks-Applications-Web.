@@ -62,8 +62,8 @@ export const ComparisonTableSection: React.FC<ComparisonTableSectionProps> = ({
                 </th>
 
                 {/* Gold (Highlighted Milestone) */}
-                <th className="p-5 text-center w-1/6 border-l border-r border-[#F59E0B]/50 dark:border-[#F59E0B]/40 bg-amber-50/40 dark:bg-amber-950/30 relative">
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#D97706] text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shadow">
+                <th className="p-5 text-center w-1/6 border-l border-r border-[#F59E0B]/50 dark:border-[#F59E0B]/40 bg-amber-50/40 dark:bg-amber-950/30 relative align-bottom">
+                  <div className="inline-block mb-2 bg-[#D97706] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow">
                     Growth Milestone
                   </div>
                   <div className="text-base font-black text-[#D97706] dark:text-amber-400">Gold</div>

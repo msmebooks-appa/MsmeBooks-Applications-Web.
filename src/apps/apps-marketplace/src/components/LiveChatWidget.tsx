@@ -139,7 +139,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ workspace }) => 
 
       {/* Floating Help Dialog Window */}
       {isOpen && (
-        <div className="fixed bottom-6 left-4 sm:left-6 z-50 w-full max-w-[380px] sm:max-w-[410px] max-h-[85vh] h-[580px] bg-white dark:bg-[#0B152B] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
+        <div className="fixed bottom-16 right-4 sm:bottom-6 sm:left-6 sm:right-auto z-50 w-[calc(100vw-2rem)] max-w-[380px] sm:max-w-[410px] max-h-[80dvh] h-[580px] bg-white dark:bg-[#0B152B] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
           {/* Header */}
           <div className="p-4 bg-[#0A58CA] dark:bg-[#073C8A] text-white flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">

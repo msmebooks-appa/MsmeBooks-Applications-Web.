@@ -449,7 +449,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
           role="dialog"
           aria-labelledby="live-chat-header"
           aria-modal="true"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[95vw] sm:w-[440px] h-[640px] max-h-[88vh] bg-white dark:bg-[#0B1E36] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[440px] h-[640px] max-h-[84dvh] bg-white dark:bg-[#0B1E36] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200"
         >
           {/* Header */}
           <div className="p-4 bg-blue-950 dark:bg-[#050E1A] text-white flex items-center justify-between border-b border-blue-900/50 dark:border-slate-800">

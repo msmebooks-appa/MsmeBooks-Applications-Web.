@@ -1,14 +1,29 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SUCCESS_STORIES } from '../data/partnersData';
-import { MapPin, Quote, TrendingUp, CheckCircle, Award, Globe, Sparkles } from 'lucide-react';
+import { MapPin, TrendingUp, Sparkles } from 'lucide-react';
+import { SliderBottomControls, useSlidesPerView } from './SliderControls';
+import fallbackAccountantImg from '../assets/images/african_accountant_consultant_1793445549640.jpg';
+import fallbackRetailTechImg from '../assets/images/african_pos_retail_tech_1793445549072.jpg';
 
 export const SuccessStoriesSection: React.FC = () => {
   const [selectedCountry, setSelectedCountry] = useState<string>('all');
+  const [page, setPage] = useState<number>(0);
+  const slidesPerView = useSlidesPerView(3, 2, 1);
 
   const filteredStories = SUCCESS_STORIES.filter((story) => {
     if (selectedCountry === 'all') return true;
     return story.country?.toLowerCase() === selectedCountry.toLowerCase();
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredStories.length / slidesPerView));
+
+  useEffect(() => {
+    setPage(0);
+  }, [selectedCountry, slidesPerView]);
+
+  const safePage = Math.min(page, totalPages - 1);
+  const startIdx = safePage * slidesPerView;
+  const visibleStories = filteredStories.slice(startIdx, startIdx + slidesPerView);
 
   const countries = [
     { id: 'all', name: 'All Stories', flag: '🌍', count: SUCCESS_STORIES.length },
@@ -32,7 +47,7 @@ export const SuccessStoriesSection: React.FC = () => {
             Partner Success Stories Across Africa
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal">
-            Discover how chartered accountants, ERP consultants, and retail POS agents in Nigeria, Kenya, Senegal, Côte d'Ivoire, Uganda, and Tanzania build predictable recurring monthly revenue on MsmeBooks.
+            Discover how chartered accountants, ERP consultants, and retail POS agents in Nigeria, Kenya, Senegal, Côte d&apos;Ivoire, Uganda, and Tanzania build predictable recurring monthly revenue on MsmeBooks.
           </p>
         </div>
 
@@ -43,6 +58,7 @@ export const SuccessStoriesSection: React.FC = () => {
             return (
               <button
                 key={c.id}
+                type="button"
                 onClick={() => setSelectedCountry(c.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer border ${
                   isActive
@@ -53,7 +69,7 @@ export const SuccessStoriesSection: React.FC = () => {
                 <span className="text-sm select-none">{c.flag}</span>
                 <span>{c.name}</span>
                 {c.count !== undefined && (
-                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-black/10 dark:bg-white/10 ml-0.5">
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 ml-0.5">
                     {c.count}
                   </span>
                 )}
@@ -62,16 +78,22 @@ export const SuccessStoriesSection: React.FC = () => {
           })}
         </div>
 
-        {/* Case Studies Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredStories.map((story, idx) => {
-            const imgPath = story.imageUrl || (story.imageType === 'accountant'
-              ? '/src/assets/images/african_accountant_consultant_1793445549640.jpg'
-              : '/src/assets/images/african_pos_retail_tech_1793445549072.jpg');
+        {/* Case Studies Slider */}
+        <div
+          className={`grid grid-cols-1 ${
+            visibleStories.length === 1
+              ? 'max-w-xl mx-auto'
+              : 'md:grid-cols-2 lg:grid-cols-3'
+          } gap-8`}
+        >
+          {visibleStories.map((story, idx) => {
+            const imgPath =
+              story.imageUrl ||
+              (story.imageType === 'accountant' ? fallbackAccountantImg : fallbackRetailTechImg);
 
             return (
               <div
-                key={idx}
+                key={`${story.name}-${idx}`}
                 className="bg-white dark:bg-[#0A2552] rounded-3xl border border-slate-200 dark:border-blue-800/80 shadow-sm overflow-hidden hover:shadow-xl dark:hover:border-[#8CE600]/60 transition-all flex flex-col justify-between group"
               >
                 <div>
@@ -84,7 +106,7 @@ export const SuccessStoriesSection: React.FC = () => {
                       referrerPolicy="no-referrer"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                    
+
                     {/* Top Country Flag Tag */}
                     <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white text-xs font-bold px-2.5 py-1 rounded-full border border-white/20 flex items-center gap-1.5">
                       <span>{story.countryFlag || '🌍'}</span>
@@ -105,17 +127,15 @@ export const SuccessStoriesSection: React.FC = () => {
 
                   {/* Body Content */}
                   <div className="p-5 sm:p-6 space-y-4">
-                    {/* Tier Pill */}
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] font-bold text-[#0A3981] dark:text-[#8CE600] bg-blue-50 dark:bg-[#061F4A] px-2.5 py-1 rounded-full border border-blue-100 dark:border-blue-800/80">
                         {story.tier}
                       </span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                      <span className="text-xs text-slate-500 dark:text-slate-400 font-medium text-right">
                         {story.founder}
                       </span>
                     </div>
 
-                    {/* Quantified Outcomes */}
                     <div>
                       <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-sky-300 mb-2">
                         Verified Outcomes:
@@ -133,7 +153,6 @@ export const SuccessStoriesSection: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Attributable Quote */}
                     <div className="relative border-l-2 border-[#0A3981] dark:border-[#8CE600] pl-3 py-1 italic text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                       &ldquo;{story.quote}&rdquo;
                     </div>
@@ -141,13 +160,30 @@ export const SuccessStoriesSection: React.FC = () => {
                 </div>
 
                 <div className="px-5 sm:px-6 py-3 border-t border-slate-100 dark:border-blue-900/50 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50/50 dark:bg-[#081e42]/50">
-                  <span className="font-semibold text-slate-700 dark:text-slate-300">Verified Practice</span>
-                  <span className="font-mono text-[#0A3981] dark:text-[#8CE600] font-bold">Active Accreditation</span>
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">
+                    Verified Practice
+                  </span>
+                  <span className="font-mono text-[#0A3981] dark:text-[#8CE600] font-bold">
+                    Active Accreditation
+                  </span>
                 </div>
               </div>
             );
           })}
         </div>
+
+        {/* Bottom Slider Navigation Arrows & Dots */}
+        <SliderBottomControls
+          currentPage={safePage}
+          totalPages={totalPages}
+          onPrev={() => setPage((p) => (p - 1 + totalPages) % totalPages)}
+          onNext={() => setPage((p) => (p + 1) % totalPages)}
+          onGoToPage={setPage}
+          itemCount={filteredStories.length}
+          visibleStart={startIdx + 1}
+          visibleEnd={Math.min(startIdx + slidesPerView, filteredStories.length)}
+          label="partner success stories"
+        />
       </div>
     </section>
   );

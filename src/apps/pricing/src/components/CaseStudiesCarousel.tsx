@@ -332,7 +332,7 @@ export const CaseStudiesCarousel: React.FC<CaseStudiesCarouselProps> = ({
                     </h4>
 
                     {/* 3 Quantified KPI Strip */}
-                    <div className="mt-5 py-4 border-y border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-4">
+                    <div className="mt-5 py-4 border-y border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
                       {study.metrics.map((metric) => (
                         <div key={metric.label}>
                           <div className="text-lg sm:text-2xl font-extrabold text-[#0A4FD5] dark:text-blue-400 tabular-nums tracking-tight">

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   CheckCircle2,
   Building2,
@@ -19,6 +19,8 @@ import {
   Smartphone,
   Check,
   Plus,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { PricingPlan, BillingCycle, PostingScope, PricingTargetAudience, Currency } from '../types/pricing';
 import { PRICING_PLANS, BILLING_DISCOUNTS } from '../data/pricingPlans';
@@ -46,7 +48,28 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   const [gatewayPreviewRegion, setGatewayPreviewRegion] = useState<PaymentRegionId>('west-africa');
   const [isCurrencyModalOpen, setIsCurrencyModalOpen] = useState(false);
   const [showAddCountryModal, setShowAddCountryModal] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [cardsPerView, setCardsPerView] = useState(() => {
+    if (typeof window === 'undefined') return 3;
+    if (window.innerWidth < 768) return 1;
+    if (window.innerWidth < 1024) return 2;
+    return 3;
+  });
   const { currentCurrency, currentConfig, formatAmount, setCurrency: setGlobalCurrency, currencies } = useCurrency();
+
+  useEffect(() => {
+    const updateCardsPerView = () => {
+      if (window.innerWidth < 768) setCardsPerView(1);
+      else if (window.innerWidth < 1024) setCardsPerView(2);
+      else setCardsPerView(3);
+    };
+    window.addEventListener('resize', updateCardsPerView);
+    return () => window.removeEventListener('resize', updateCardsPerView);
+  }, []);
+
+  useEffect(() => {
+    setSlideIndex(0);
+  }, [activeCategory, selectedScope, selectedAudience, cardsPerView]);
 
   const candidateQuota = getCandidateApplicationQuota();
   const employerWeeklyStatus = getEmployerWeeklyPostStatus();
@@ -68,7 +91,11 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
     return true;
   });
 
-  // Calculate pricing per period
+  const totalSlidePages = Math.max(1, Math.ceil(filteredPlans.length / cardsPerView));
+  const safeSlidePage = Math.min(slideIndex, totalSlidePages - 1);
+  const employerTierCount = PRICING_PLANS.filter((p) => p.planCategory === 'employer').length;
+
+  // Calculate pricing per period (preserving exact promotional strike-through & cycle discounts)
   const getPlanPricing = (plan: PricingPlan) => {
     let totalUSD = plan.priceMonthlyUSD;
     let monthlyRateUSD = plan.priceMonthlyUSD;
@@ -80,25 +107,37 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
         break;
       case 'quarterly':
         totalUSD = plan.priceQuarterlyUSD;
-        monthlyRateUSD = Math.round(plan.priceQuarterlyUSD / 3);
+        monthlyRateUSD = plan.priceQuarterlyUSD / 3;
         break;
       case 'biyearly':
         totalUSD = plan.priceBiYearlyUSD;
-        monthlyRateUSD = Math.round(plan.priceBiYearlyUSD / 6);
+        monthlyRateUSD = plan.priceBiYearlyUSD / 6;
         break;
       case 'yearly':
         totalUSD = plan.priceYearlyUSD;
-        monthlyRateUSD = Math.round(plan.priceYearlyUSD / 12);
+        monthlyRateUSD = plan.priceYearlyUSD / 12;
         break;
     }
 
     const regularTotalUSD = plan.priceMonthlyUSD * currentDiscount.periodMonths;
     const savingsUSD = Math.max(0, regularTotalUSD - totalUSD);
+    const promoMonthlySavingsUSD =
+      plan.originalPriceMonthlyUSD && plan.originalPriceMonthlyUSD > plan.priceMonthlyUSD
+        ? plan.originalPriceMonthlyUSD - plan.priceMonthlyUSD
+        : 0;
+    const strikeMonthlyUSD =
+      plan.originalPriceMonthlyUSD && plan.originalPriceMonthlyUSD > monthlyRateUSD
+        ? plan.originalPriceMonthlyUSD
+        : savingsUSD > 0
+        ? plan.priceMonthlyUSD
+        : 0;
 
     return {
       totalUSD,
       monthlyRateUSD,
       savingsUSD,
+      promoMonthlySavingsUSD,
+      strikeMonthlyUSD,
       regularMonthlyUSD: plan.priceMonthlyUSD,
     };
   };
@@ -323,7 +362,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                       : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1A284A]'
                   }`}
                 >
-                  All Employer Tiers (5)
+                  All Employer Tiers ({employerTierCount})
                 </button>
                 <button
                   type="button"
@@ -334,7 +373,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                       : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1A284A]'
                   }`}
                 >
-                  Single & Monthly Posts
+                  Monthly Starter &amp; Client Packs
                 </button>
                 <button
                   type="button"
@@ -554,158 +593,229 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
         </div>
 
         {/* =========================================================================
-            PRICING CARDS GRID
+            PRICING CARDS SLIDER (CONTROLS & PAGINATION AT BOTTOM)
            ========================================================================= */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-          {filteredPlans.map((plan) => {
-            const pricing = getPlanPricing(plan);
-            const aud = getAudienceBadge(plan.targetAudience);
-            const AudIcon = aud.icon;
+        <div className="relative">
+          <div className="overflow-hidden pt-5 pb-3 -mx-2 px-2">
+            <div
+              className="flex transition-transform duration-500 ease-out"
+              style={{
+                transform: `translateX(-${safeSlidePage * 100}%)`,
+              }}
+            >
+              {filteredPlans.map((plan) => {
+                const pricing = getPlanPricing(plan);
+                const aud = getAudienceBadge(plan.targetAudience);
+                const AudIcon = aud.icon;
+                const scopeBadgeLabel =
+                  plan.planCategory === 'candidate'
+                    ? plan.applicationsLimitMonthly === 'unlimited'
+                      ? 'Unlimited Apps'
+                      : `${plan.applicationsLimitMonthly} Apps/Mo`
+                    : plan.postingScope === 'free'
+                    ? 'Free Weekly'
+                    : plan.jobPostCredits === 'unlimited'
+                    ? 'Unlimited Pack'
+                    : `${plan.jobPostCredits} Posts/Mo`;
 
-            return (
-              <div
-                key={plan.id}
-                className={`bg-white dark:bg-[#131D35] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between transition-all relative ${
-                  plan.isPopular
-                    ? 'border-2 border-[#0066CC] dark:border-[#38BDF8] shadow-xl hover:shadow-2xl ring-4 ring-[#0066CC]/10 dark:ring-[#38BDF8]/10'
-                    : 'border-slate-200 dark:border-slate-700/80 shadow-sm hover:shadow-lg'
-                }`}
-              >
-                {/* Popular / Feature Ribbon */}
-                {plan.popularBadge && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#B5E61D] text-[#14243A] text-[11px] font-extrabold uppercase tracking-wider shadow-sm flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 fill-current" />
-                    <span>{plan.popularBadge}</span>
-                  </div>
-                )}
-
-                <div>
-                  {/* Top Badges */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border ${aud.color}`}>
-                      <AudIcon className="w-3.5 h-3.5" />
-                      <span>{aud.label}</span>
-                    </span>
-
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
-                      {plan.postingScope === 'single' ? 'Single Post' : 'Bulk Pack'}
-                    </span>
-                  </div>
-
-                  {/* Plan Name & Tagline */}
-                  <h3 className="text-xl font-bold text-[#14243A] dark:text-white leading-tight mb-2">
-                    {plan.name}
-                  </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-5 min-h-[36px]">
-                    {plan.tagline}
-                  </p>
-
-                  {/* Price Block */}
-                  <div className="p-4 bg-slate-50 dark:bg-[#0D1527] rounded-2xl border border-slate-200 dark:border-slate-800/80 mb-6">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-3xl sm:text-4xl font-extrabold text-[#14243A] dark:text-white tracking-tight font-mono">
-                        {formatAmount(pricing.monthlyRateUSD)}
-                      </span>
-                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                        / month
-                      </span>
-                      {pricing.savingsUSD > 0 && (
-                        <span className="text-xs line-through text-slate-400 dark:text-slate-500 font-mono">
-                          {formatAmount(pricing.regularMonthlyUSD)}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="mt-1 flex items-center justify-between text-[11px]">
-                      <span className="text-slate-500 dark:text-slate-400">
-                        {selectedCycle === 'monthly'
-                          ? 'Billed monthly · Qty: 1 Mo'
-                          : `Billed ${formatAmount(pricing.totalUSD)} · Qty: ${currentDiscount.quantity || currentDiscount.periodMonths} Mo`}
-                      </span>
-
-                      {pricing.savingsUSD > 0 && (
-                        <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
-                          <TrendingDown className="w-3 h-3" />
-                          <span>Save {formatAmount(pricing.savingsUSD)}</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="mt-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between text-[11px]">
-                      <span className="text-slate-500 dark:text-slate-400 font-medium">Subscription Term:</span>
-                      <span className="px-2 py-0.5 rounded-md bg-blue-100/70 dark:bg-blue-950/70 text-[#0066CC] dark:text-[#38BDF8] font-mono font-bold">
-                        Quantity: {selectedCycle === 'monthly' ? '1 Month' : selectedCycle === 'yearly' ? '12 Months' : `${currentDiscount.quantity || currentDiscount.periodMonths} Months`}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Feature Highlights Pills */}
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {plan.highlights.map((h) => (
-                      <span
-                        key={h}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/50 text-[#0066CC] dark:text-[#38BDF8] border border-blue-100 dark:border-blue-900/50"
-                      >
-                        {h}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Bullet list of features */}
-                  <div className="space-y-2.5 text-xs text-slate-700 dark:text-slate-200 mb-6">
-                    {plan.features.map((feat) => (
-                      <div key={feat} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                        <span className="leading-snug">{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Card Action Button */}
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-                  {plan.id === 'employer-free-weekly' ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (onOpenPostJob) onOpenPostJob();
-                        else onSelectPlan(plan, selectedCycle, currentCurrency as any);
-                      }}
-                      className="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-md cursor-pointer"
-                    >
-                      <Sparkles className="w-4 h-4 text-[#B5E61D]" />
-                      <span>{employerWeeklyStatus.isAvailable ? 'Post Free Weekly Job' : 'View Free Slot Rules'}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  ) : plan.id === 'candidate-free' ? (
-                    <button
-                      type="button"
-                      onClick={() => onSelectPlan(plan, selectedCycle, currentCurrency as any)}
-                      className="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 cursor-pointer"
-                    >
-                      <Check className="w-4 h-4 text-emerald-500" />
-                      <span>{candidateQuota.planId === 'free' ? 'Current Active Plan (10 Apps/mo)' : 'Switch to Free Plan'}</span>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => onSelectPlan(plan, selectedCycle, currentCurrency as any)}
-                      className={`w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                return (
+                  <div
+                    key={plan.id}
+                    className="shrink-0 px-3 flex"
+                    style={{ width: `${100 / cardsPerView}%` }}
+                  >
+                    <div
+                      className={`w-full bg-white dark:bg-[#131D35] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between transition-all relative ${
                         plan.isPopular
-                          ? 'bg-[#0066CC] hover:bg-[#0052A3] active:bg-[#004080] text-white shadow-md'
-                          : plan.planCategory === 'candidate'
-                          ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
-                          : 'bg-[#14243A] dark:bg-[#1A284A] hover:bg-slate-800 dark:hover:bg-[#20325A] text-white border border-slate-700/60'
+                          ? 'border-2 border-[#0066CC] dark:border-[#38BDF8] shadow-xl hover:shadow-2xl ring-4 ring-[#0066CC]/10 dark:ring-[#38BDF8]/10'
+                          : 'border-slate-200 dark:border-slate-700/80 shadow-sm hover:shadow-lg'
                       }`}
                     >
-                      <span>{plan.ctaText}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
+                      {/* Popular / Feature Ribbon */}
+                      {plan.popularBadge && (
+                        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#B5E61D] text-[#14243A] text-[11px] font-extrabold uppercase tracking-wider shadow-sm flex items-center gap-1 whitespace-nowrap">
+                          <Sparkles className="w-3 h-3 fill-current" />
+                          <span>{plan.popularBadge}</span>
+                        </div>
+                      )}
+
+                      <div>
+                        {/* Top Badges */}
+                        <div className="flex items-center justify-between gap-2 mb-4">
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border ${aud.color}`}>
+                            <AudIcon className="w-3.5 h-3.5" />
+                            <span>{aud.label}</span>
+                          </span>
+
+                          <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 whitespace-nowrap">
+                            {scopeBadgeLabel}
+                          </span>
+                        </div>
+
+                        {/* Plan Name & Tagline */}
+                        <h3 className="text-xl font-bold text-[#14243A] dark:text-white leading-tight mb-2">
+                          {plan.name}
+                        </h3>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-5 min-h-[36px]">
+                          {plan.tagline}
+                        </p>
+
+                        {/* Price Block (Strike-through original + New active price + Cycle discounts) */}
+                        <div className="p-4 bg-slate-50 dark:bg-[#0D1527] rounded-2xl border border-slate-200 dark:border-slate-800/80 mb-6">
+                          {pricing.strikeMonthlyUSD > 0 && (
+                            <div className="flex items-center gap-2 mb-1">
+                              <span className="text-sm font-bold line-through text-slate-400 dark:text-slate-500 font-mono">
+                                {formatAmount(pricing.strikeMonthlyUSD)}
+                              </span>
+                              {pricing.promoMonthlySavingsUSD > 0 && (
+                                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">
+                                  Save {formatAmount(pricing.promoMonthlySavingsUSD)}/mo
+                                </span>
+                              )}
+                            </div>
+                          )}
+
+                          <div className="flex items-baseline gap-2 flex-wrap">
+                            <span className="text-3xl sm:text-4xl font-extrabold text-[#14243A] dark:text-white tracking-tight font-mono">
+                              {formatAmount(pricing.monthlyRateUSD)}
+                            </span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                              / month
+                            </span>
+                          </div>
+
+                          <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] flex-wrap">
+                            <span className="text-slate-500 dark:text-slate-400">
+                              {selectedCycle === 'monthly'
+                                ? 'Billed monthly · Qty: 1 Mo'
+                                : `Billed ${formatAmount(pricing.totalUSD)} · Qty: ${currentDiscount.quantity || currentDiscount.periodMonths} Mo`}
+                            </span>
+
+                            {pricing.savingsUSD > 0 && (
+                              <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
+                                <TrendingDown className="w-3 h-3" />
+                                <span>Extra {currentDiscount.discountPercent}% Off ({formatAmount(pricing.savingsUSD)})</span>
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="mt-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between text-[11px]">
+                            <span className="text-slate-500 dark:text-slate-400 font-medium">Subscription Term:</span>
+                            <span className="px-2 py-0.5 rounded-md bg-blue-100/70 dark:bg-blue-950/70 text-[#0066CC] dark:text-[#38BDF8] font-mono font-bold">
+                              Quantity: {selectedCycle === 'monthly' ? '1 Month' : selectedCycle === 'yearly' ? '12 Months' : `${currentDiscount.quantity || currentDiscount.periodMonths} Months`}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Feature Highlights Pills */}
+                        <div className="flex flex-wrap gap-1.5 mb-5">
+                          {plan.highlights.map((h) => (
+                            <span
+                              key={h}
+                              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/50 text-[#0066CC] dark:text-[#38BDF8] border border-blue-100 dark:border-blue-900/50"
+                            >
+                              {h}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* Bullet list of features */}
+                        <div className="space-y-2.5 text-xs text-slate-700 dark:text-slate-200 mb-6">
+                          {plan.features.map((feat) => (
+                            <div key={feat} className="flex items-start gap-2.5">
+                              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                              <span className="leading-snug">{feat}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Card Action Button */}
+                      <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+                        {plan.id === 'employer-free-weekly' ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (onOpenPostJob) onOpenPostJob();
+                              else onSelectPlan(plan, selectedCycle, currentCurrency as any);
+                            }}
+                            className="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-md cursor-pointer"
+                          >
+                            <Sparkles className="w-4 h-4 text-[#B5E61D]" />
+                            <span>{employerWeeklyStatus.isAvailable ? 'Post Free Weekly Job' : 'View Free Slot Rules'}</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </button>
+                        ) : plan.id === 'candidate-free' ? (
+                          <button
+                            type="button"
+                            onClick={() => onSelectPlan(plan, selectedCycle, currentCurrency as any)}
+                            className="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 cursor-pointer"
+                          >
+                            <Check className="w-4 h-4 text-emerald-500" />
+                            <span>{candidateQuota.planId === 'free' ? 'Current Active Plan (10 Apps/mo)' : 'Switch to Free Plan'}</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => onSelectPlan(plan, selectedCycle, currentCurrency as any)}
+                            className={`w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                              plan.isPopular
+                                ? 'bg-[#0066CC] hover:bg-[#0052A3] active:bg-[#004080] text-white shadow-md'
+                                : plan.planCategory === 'candidate'
+                                ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                                : 'bg-[#14243A] dark:bg-[#1A284A] hover:bg-slate-800 dark:hover:bg-[#20325A] text-white border border-slate-700/60'
+                            }`}
+                          >
+                            <span>{plan.ctaText}</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Bottom Slider Controls & Pagination Dots (slides 3 cards at a time on desktop) */}
+          {totalSlidePages > 1 && (
+            <div className="mt-6 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                aria-label="Previous pricing plans"
+                onClick={() => setSlideIndex((prev) => (prev <= 0 ? totalSlidePages - 1 : prev - 1))}
+                className="w-10 h-10 rounded-full bg-white dark:bg-[#131D35] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0066CC] hover:text-[#0066CC] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8] shadow-sm flex items-center justify-center transition-all cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center gap-2">
+                {Array.from({ length: totalSlidePages }).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-label={`View pricing page ${idx + 1} of ${totalSlidePages}`}
+                    onClick={() => setSlideIndex(idx)}
+                    className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                      safeSlidePage === idx
+                        ? 'w-8 bg-[#0066CC] dark:bg-[#38BDF8]'
+                        : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
               </div>
-            );
-          })}
+
+              <button
+                type="button"
+                aria-label="Next pricing plans"
+                onClick={() => setSlideIndex((prev) => (prev >= totalSlidePages - 1 ? 0 : prev + 1))}
+                className="w-10 h-10 rounded-full bg-white dark:bg-[#131D35] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0066CC] hover:text-[#0066CC] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8] shadow-sm flex items-center justify-center transition-all cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* =========================================================================

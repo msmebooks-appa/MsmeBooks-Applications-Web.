@@ -37,7 +37,7 @@ export const ScrollControls: React.FC = () => {
 
   return (
     <div
-      className="fixed left-3 sm:left-5 bottom-5 sm:bottom-6 z-40 flex flex-col bg-white/95 dark:bg-[#0B1E36]/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 rounded-2xl shadow-lg overflow-hidden"
+      className="hidden lg:flex fixed left-3 sm:left-5 bottom-5 sm:bottom-6 z-40 flex-col bg-white/95 dark:bg-[#0B1E36]/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 rounded-2xl shadow-lg overflow-hidden"
       role="group"
       aria-label="Page scroll controls"
     >

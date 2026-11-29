@@ -168,7 +168,7 @@ export default function App() {
               </MotionSection>
 
               {/* 2. Monthly / Yearly Billing Toggle */}
-              <div className="sticky top-20 z-30 bg-white/90 dark:bg-[#070F1B]/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800/80 shadow-xs py-2 transition-colors duration-300">
+              <div className="sticky top-[60px] md:top-[68px] z-30 bg-white/90 dark:bg-[#070F1B]/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800/80 shadow-xs py-2 transition-colors duration-300">
                 <BillingToggle
                   billingPeriod={billingPeriod}
                   onChange={setBillingPeriod}

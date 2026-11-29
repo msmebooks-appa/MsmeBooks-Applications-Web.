@@ -355,7 +355,7 @@ export const PartnerAIAssistant: React.FC<PartnerAIAssistantProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="fixed right-3 sm:right-6 bottom-22 sm:bottom-24 z-50 w-[94vw] sm:w-[440px] max-h-[82vh] h-[640px] bg-white dark:bg-[#072457] rounded-3xl shadow-2xl border border-slate-200 dark:border-blue-800 flex flex-col overflow-hidden text-slate-800 dark:text-slate-100"
+            className="fixed right-3 sm:right-6 bottom-20 sm:bottom-24 z-50 w-[calc(100vw-1.5rem)] sm:w-[440px] max-h-[80dvh] h-[640px] bg-white dark:bg-[#072457] rounded-3xl shadow-2xl border border-slate-200 dark:border-blue-800 flex flex-col overflow-hidden text-slate-800 dark:text-slate-100"
           >
             {/* Header */}
             <div className="bg-gradient-to-r from-[#0A3981] via-[#072557] to-[#0A3981] p-4 text-white flex items-center justify-between shrink-0 border-b border-blue-900/60">

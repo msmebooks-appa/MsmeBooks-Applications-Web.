@@ -574,7 +574,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           Organization: {caseStudy.firmName}
         </p>
 
-        <div className="grid grid-cols-3 gap-3 my-6 text-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6 text-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
           {caseStudy.growthStats.map((st, i) => (
             <div key={i}>
               <span className="text-xl font-extrabold text-[#0F4C81] block">{st.value}</span>

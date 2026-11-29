@@ -265,7 +265,7 @@ export const PageScrollNav: React.FC = () => {
     {/* Mobile Floating Up/Down Navigation (Left Side) */}
     <aside
       aria-label="Mobile page navigation"
-      className="fixed bottom-6 left-4 z-40 flex sm:hidden flex-col gap-2 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md rounded-2xl p-1.5 border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-900/15"
+      className="hidden fixed bottom-6 left-4 z-40 flex-col gap-2 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md rounded-2xl p-1.5 border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-900/15"
     >
       <button
         onClick={handleScrollUp}

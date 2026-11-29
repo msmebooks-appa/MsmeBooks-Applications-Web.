@@ -231,7 +231,7 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
         <div
           role="dialog"
           aria-label="Loyalty Points & Marketplace Rewards"
-          className="absolute right-0 top-full mt-2.5 w-[360px] sm:w-[400px] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-50 overflow-hidden"
+          className="absolute right-0 top-full mt-2.5 w-[calc(100vw-1.5rem)] max-w-[360px] sm:w-[400px] sm:max-w-[400px] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-50 overflow-hidden"
         >
           {/* Header Banner */}
           <div className="bg-slate-900 dark:bg-slate-950 text-white p-4 border-b border-slate-800">

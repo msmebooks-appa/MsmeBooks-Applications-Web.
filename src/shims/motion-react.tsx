@@ -175,7 +175,19 @@ const componentCache = new Map<string, any>();
 export const motion: any = new Proxy(
   {},
   {
-    get: (_target, prop: string) => {
+    get: (target, prop: string | symbol) => {
+      if (
+        typeof prop !== 'string' ||
+        prop === 'then' ||
+        prop === '$$typeof' ||
+        prop === 'prototype' ||
+        prop === '__esModule' ||
+        prop === 'toString' ||
+        prop === 'valueOf' ||
+        prop === 'constructor'
+      ) {
+        return Reflect.get(target, prop);
+      }
       if (!componentCache.has(prop)) {
         componentCache.set(prop, createMotionComponent(prop));
       }

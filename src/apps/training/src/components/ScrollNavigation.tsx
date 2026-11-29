@@ -34,7 +34,7 @@ export const ScrollNavigation: React.FC = () => {
   return (
     <div 
       aria-label="Quick Page Navigation"
-      className="fixed left-4 bottom-8 z-40 flex flex-col items-center gap-1.5 p-1.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-full shadow-lg shadow-slate-900/10 transition-all duration-300"
+      className="hidden lg:flex fixed left-4 bottom-8 z-40 flex-col items-center gap-1.5 p-1.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-full shadow-lg shadow-slate-900/10 transition-all duration-300"
     >
       <button
         onClick={scrollToTop}

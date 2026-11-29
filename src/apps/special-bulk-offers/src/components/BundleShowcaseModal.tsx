@@ -92,7 +92,7 @@ export const BundleShowcaseModal: React.FC<BundleShowcaseModalProps> = ({
 
         <div className="p-6 overflow-y-auto space-y-5">
           {/* Metrics Highlight */}
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60">
               <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" /> Coverage

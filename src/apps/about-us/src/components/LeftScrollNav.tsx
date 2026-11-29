@@ -114,7 +114,7 @@ export const LeftScrollNav: React.FC = () => {
   return (
     <aside
       aria-label="Page navigation controls"
-      className="fixed left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-40 select-none print:hidden transition-all duration-300"
+      className="hidden lg:block fixed left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-40 select-none print:hidden transition-all duration-300"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
         setIsHovered(false);

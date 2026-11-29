@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   CalendarDays,
+  Check,
   ChevronDown,
+  Globe,
   Menu,
   Moon,
   Sun,
@@ -80,23 +82,55 @@ const COMPANY_GROUPS = [
 ];
 
 const CURRENCY_OPTIONS = [
-  { code: 'USD', country: 'US', label: 'US Dollar ($)' },
-  { code: 'NGN', country: 'NG', label: 'Nigerian Naira (₦)' },
-  { code: 'KES', country: 'KE', label: 'Kenyan Shilling (KSh)' },
-  { code: 'GHS', country: 'GH', label: 'Ghanaian Cedi (GH₵)' },
-  { code: 'ZAR', country: 'ZA', label: 'South African Rand (R)' },
-  { code: 'RWF', country: 'RW', label: 'Rwandan Franc (FRw)' },
-  { code: 'UGX', country: 'UG', label: 'Ugandan Shilling (USh)' },
-  { code: 'GBP', country: 'GB', label: 'British Pound (£)' },
-  { code: 'EUR', country: 'EU', label: 'Euro (€)' },
+  { code: 'USD', country: 'US', symbol: '$', label: 'USD ($)' },
+  { code: 'NGN', country: 'NG', symbol: '₦', label: 'NGN (₦)' },
+  { code: 'KES', country: 'KE', symbol: 'KSh', label: 'KES (KSh)' },
+  { code: 'EUR', country: 'EU', symbol: '€', label: 'EUR (€)' },
+  { code: 'GBP', country: 'GB', symbol: '£', label: 'GBP (£)' },
 ];
 
-const LANGUAGE_OPTIONS = [
-  { code: 'EN', country: 'GB', label: 'English' },
-  { code: 'FR', country: 'FR', label: 'Français' },
-  { code: 'SW', country: 'KE', label: 'Kiswahili' },
-  { code: 'PT', country: 'PT', label: 'Português' },
-  { code: 'AR', country: 'EG', label: 'العربية' },
+type LanguageBadgeTone = 'amber' | 'green' | 'rose';
+
+interface LanguageOption {
+  code: string;
+  country: string;
+  label: string;
+  subtitle: string;
+  badge?: string;
+  badgeTone?: LanguageBadgeTone;
+}
+
+const LANGUAGE_OPTIONS: LanguageOption[] = [
+  {
+    code: 'EN',
+    country: 'GB',
+    label: 'English',
+    subtitle: 'Pan-African & Global',
+  },
+  {
+    code: 'FR',
+    country: 'FR',
+    label: 'Français',
+    subtitle: 'Afrique Francophone & International',
+    badge: 'Afrique Francophone',
+    badgeTone: 'amber',
+  },
+  {
+    code: 'PT',
+    country: 'PT',
+    label: 'Português',
+    subtitle: 'Angola, Moçambique & Lusofonia',
+    badge: 'Lusofonia',
+    badgeTone: 'green',
+  },
+  {
+    code: 'ES',
+    country: 'ES',
+    label: 'Español',
+    subtitle: 'Guinea Ecuatorial & Mercado Global',
+    badge: 'Guinea Ecuatorial',
+    badgeTone: 'rose',
+  },
 ];
 
 const TAX_CALENDAR_ENTRIES = [
@@ -142,6 +176,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
   const [openMenu, setOpenMenu] = useState<'industries' | 'company' | 'currency' | 'language' | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<'industries' | 'company' | null>(null);
+  const [mobilePicker, setMobilePicker] = useState<'currency' | 'language' | null>(null);
   const [taxCalendarOpen, setTaxCalendarOpen] = useState(false);
   const [isOnline, setIsOnline] = useState<boolean>(
     typeof navigator !== 'undefined' ? navigator.onLine : true
@@ -175,11 +210,25 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
     const onOffline = () => setIsOnline(false);
+    const onCurrencySync = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      const found = CURRENCY_OPTIONS.find((c) => c.code === code);
+      if (found) setCurrency(found);
+    };
+    const onLanguageSync = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      const found = LANGUAGE_OPTIONS.find((l) => l.code === code);
+      if (found) setLanguage(found);
+    };
     window.addEventListener('online', onOnline);
     window.addEventListener('offline', onOffline);
+    window.addEventListener('msme:currency', onCurrencySync);
+    window.addEventListener('msme:language', onLanguageSync);
     return () => {
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
+      window.removeEventListener('msme:currency', onCurrencySync);
+      window.removeEventListener('msme:language', onLanguageSync);
     };
   }, []);
 
@@ -193,6 +242,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
       if (e.key === 'Escape') {
         setOpenMenu(null);
         setMobileOpen(false);
+        setMobilePicker(null);
         setTaxCalendarOpen(false);
       }
     };
@@ -223,6 +273,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
     localStorage.setItem('msmebooks-currency', item.code);
     window.dispatchEvent(new CustomEvent('msme:currency', { detail: item.code }));
     setOpenMenu(null);
+    setMobilePicker(null);
   };
 
   const handleSelectLanguage = (item: (typeof LANGUAGE_OPTIONS)[number]) => {
@@ -230,11 +281,13 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
     localStorage.setItem('msmebooks-language', item.code.toLowerCase());
     window.dispatchEvent(new CustomEvent('msme:language', { detail: item.code.toLowerCase() }));
     setOpenMenu(null);
+    setMobilePicker(null);
   };
 
   const go = (to: string) => {
     setOpenMenu(null);
     setMobileOpen(false);
+    setMobilePicker(null);
     onNavigate(to);
   };
 
@@ -242,6 +295,84 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
     if (path === '/') return currentPath === '/' || currentPath === '/home';
     return currentPath === path || currentPath.startsWith(path + '/');
   };
+
+  const renderCurrencyMenu = (inline = false) => (
+    <div
+      className={`msme-gh-curr-menu ${inline ? 'is-inline' : ''}`}
+      role="menu"
+      aria-label="Currency options"
+    >
+      {CURRENCY_OPTIONS.map((c) => {
+        const selected = currency.code === c.code;
+        return (
+          <button
+            key={c.code}
+            type="button"
+            role="menuitemradio"
+            aria-checked={selected}
+            className={`msme-gh-curr-item ${selected ? 'is-selected' : ''}`}
+            onClick={() => handleSelectCurrency(c)}
+          >
+            <span className="msme-gh-curr-country">{c.country}</span>
+            <span className="msme-gh-curr-label">{c.label}</span>
+            {selected && <Check className="msme-gh-curr-check" strokeWidth={2.5} />}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  const renderLanguageMenu = (inline = false) => (
+    <div
+      className={`msme-gh-lang-menu ${inline ? 'is-inline' : ''}`}
+      role="menu"
+      aria-label="Language and region options"
+    >
+      <div className="msme-gh-lang-head">
+        <span className="msme-gh-lang-head-title">MARKET / REGION</span>
+        <span className="msme-gh-lang-head-count">{LANGUAGE_OPTIONS.length} AVAILABLE</span>
+      </div>
+
+      <div className="msme-gh-lang-list">
+        {LANGUAGE_OPTIONS.map((l) => {
+          const selected = language.code === l.code;
+          return (
+            <button
+              key={l.code}
+              type="button"
+              role="menuitemradio"
+              aria-checked={selected}
+              className={`msme-gh-lang-item ${selected ? 'is-selected' : ''}`}
+              onClick={() => handleSelectLanguage(l)}
+            >
+              <span className="msme-gh-lang-country">{l.country}</span>
+              <span className="msme-gh-lang-body">
+                <span className="msme-gh-lang-top">
+                  <span className="msme-gh-lang-title">{l.label}</span>
+                  {l.badge && l.badgeTone && (
+                    <span className={`msme-gh-lang-badge is-${l.badgeTone}`}>
+                      {l.badge}
+                    </span>
+                  )}
+                </span>
+                <span className="msme-gh-lang-sub">{l.subtitle}</span>
+              </span>
+              {selected && (
+                <span className="msme-gh-lang-check-circle" aria-hidden="true">
+                  <Check className="msme-gh-lang-check-ico" strokeWidth={2.75} />
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="msme-gh-lang-foot">
+        <Globe className="msme-gh-lang-globe" />
+        <span>Full Pan-African &amp; Global localization</span>
+      </div>
+    </div>
+  );
 
   return (
     <>
@@ -277,11 +408,11 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
             </a>
 
             <a
-              href="/#features"
-              className="msme-gh-link"
+              href="/pay-terminal"
+              className={`msme-gh-link ${isActive('/pay-terminal') ? 'is-active' : ''}`}
               onClick={(e) => {
                 e.preventDefault();
-                go('/#features');
+                go('/pay-terminal');
               }}
             >
               Payterminal
@@ -428,62 +559,32 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
             <div className="msme-gh-picker-wrap">
               <button
                 type="button"
-                className="msme-gh-pill-btn"
+                className={`msme-gh-pill-btn ${openMenu === 'currency' ? 'is-open' : ''}`}
                 aria-label="Select Currency"
                 aria-expanded={openMenu === 'currency'}
                 onClick={() => setOpenMenu(openMenu === 'currency' ? null : 'currency')}
               >
                 <span className="msme-gh-code-sub">{currency.country}</span>
                 <span className="msme-gh-code-main">{currency.code}</span>
-                <ChevronDown className="msme-gh-ico-xs" />
+                <ChevronDown className={`msme-gh-ico-xs msme-gh-chevron ${openMenu === 'currency' ? 'is-rotated' : ''}`} />
               </button>
-              {openMenu === 'currency' && (
-                <div className="msme-gh-small-menu" role="menu">
-                  {CURRENCY_OPTIONS.map((c) => (
-                    <button
-                      key={c.code}
-                      type="button"
-                      className={`msme-gh-small-item ${currency.code === c.code ? 'is-selected' : ''}`}
-                      onClick={() => handleSelectCurrency(c)}
-                    >
-                      <span className="msme-gh-code-sub">{c.country}</span>
-                      <strong>{c.code}</strong>
-                      <span className="msme-gh-small-desc">{c.label}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+              {openMenu === 'currency' && renderCurrencyMenu(false)}
             </div>
 
             {/* Language Picker */}
             <div className="msme-gh-picker-wrap">
               <button
                 type="button"
-                className="msme-gh-pill-btn"
+                className={`msme-gh-pill-btn ${openMenu === 'language' ? 'is-open' : ''}`}
                 aria-label="Select Language"
                 aria-expanded={openMenu === 'language'}
                 onClick={() => setOpenMenu(openMenu === 'language' ? null : 'language')}
               >
                 <span className="msme-gh-code-sub">{language.country}</span>
                 <span className="msme-gh-code-main">{language.code}</span>
-                <ChevronDown className="msme-gh-ico-xs" />
+                <ChevronDown className={`msme-gh-ico-xs msme-gh-chevron ${openMenu === 'language' ? 'is-rotated' : ''}`} />
               </button>
-              {openMenu === 'language' && (
-                <div className="msme-gh-small-menu" role="menu">
-                  {LANGUAGE_OPTIONS.map((l) => (
-                    <button
-                      key={l.code}
-                      type="button"
-                      className={`msme-gh-small-item ${language.code === l.code ? 'is-selected' : ''}`}
-                      onClick={() => handleSelectLanguage(l)}
-                    >
-                      <span className="msme-gh-code-sub">{l.country}</span>
-                      <strong>{l.code}</strong>
-                      <span className="msme-gh-small-desc">{l.label}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+              {openMenu === 'language' && renderLanguageMenu(false)}
             </div>
 
             {/* Theme Toggle */}
@@ -572,9 +673,9 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
           <div className="msme-gh-drawer">
             <div className="msme-gh-drawer-links">
               <a href="/" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/'); }}>Home</a>
-              <a href="/#features" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/#features'); }}>Payterminal</a>
+              <a href="/pay-terminal" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/pay-terminal'); }}>Payterminal</a>
               <a href="/pricing" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/pricing'); }}>Prices</a>
-              <a href="/pricing#offers" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/pricing#offers'); }}>Special Offers</a>
+              <a href="/special-bulk-offers" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/special-bulk-offers'); }}>Special Offers</a>
               <a href="/partners" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/partners'); }}>Partner</a>
 
               {/* Mobile Industries Accordion */}
@@ -644,37 +745,36 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
             {/* Mobile Utility Pickers & Buttons */}
             <div className="msme-gh-drawer-footer">
               <div className="msme-gh-drawer-row">
-                <select
-                  aria-label="Currency"
-                  value={currency.code}
-                  onChange={(e) => {
-                    const found = CURRENCY_OPTIONS.find((c) => c.code === e.target.value);
-                    if (found) handleSelectCurrency(found);
-                  }}
-                  className="msme-gh-drawer-select"
+                <button
+                  type="button"
+                  aria-label="Select Currency"
+                  aria-expanded={mobilePicker === 'currency'}
+                  onClick={() => setMobilePicker(mobilePicker === 'currency' ? null : 'currency')}
+                  className={`msme-gh-drawer-picker-btn ${mobilePicker === 'currency' ? 'is-open' : ''}`}
                 >
-                  {CURRENCY_OPTIONS.map((c) => (
-                    <option key={c.code} value={c.code}>
-                      {c.country} {c.code} — {c.label}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  aria-label="Language"
-                  value={language.code}
-                  onChange={(e) => {
-                    const found = LANGUAGE_OPTIONS.find((l) => l.code === e.target.value);
-                    if (found) handleSelectLanguage(found);
-                  }}
-                  className="msme-gh-drawer-select"
+                  <span className="msme-gh-drawer-picker-val">
+                    <span className="msme-gh-code-sub">{currency.country}</span>
+                    <span>{currency.label}</span>
+                  </span>
+                  <ChevronDown className={`msme-gh-ico-xs msme-gh-chevron ${mobilePicker === 'currency' ? 'is-rotated' : ''}`} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Select Language"
+                  aria-expanded={mobilePicker === 'language'}
+                  onClick={() => setMobilePicker(mobilePicker === 'language' ? null : 'language')}
+                  className={`msme-gh-drawer-picker-btn ${mobilePicker === 'language' ? 'is-open' : ''}`}
                 >
-                  {LANGUAGE_OPTIONS.map((l) => (
-                    <option key={l.code} value={l.code}>
-                      {l.country} {l.code} — {l.label}
-                    </option>
-                  ))}
-                </select>
+                  <span className="msme-gh-drawer-picker-val">
+                    <span className="msme-gh-code-sub">{language.country}</span>
+                    <span>{language.label}</span>
+                  </span>
+                  <ChevronDown className={`msme-gh-ico-xs msme-gh-chevron ${mobilePicker === 'language' ? 'is-rotated' : ''}`} />
+                </button>
               </div>
+
+              {mobilePicker === 'currency' && renderCurrencyMenu(true)}
+              {mobilePicker === 'language' && renderLanguageMenu(true)}
 
               <div className="msme-gh-drawer-row">
                 <button

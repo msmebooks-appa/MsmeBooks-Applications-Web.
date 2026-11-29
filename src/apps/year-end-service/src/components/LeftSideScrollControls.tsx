@@ -43,7 +43,7 @@ export const LeftSideScrollControls: React.FC = () => {
   return (
     <nav
       aria-label="Page vertical scroll controls"
-      className="fixed left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center rounded-2xl bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 shadow-lg p-1 gap-1 transition-colors"
+      className="hidden lg:flex fixed left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center rounded-2xl bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 shadow-lg p-1 gap-1 transition-colors"
     >
       <button
         id="left-scroll-up-button"

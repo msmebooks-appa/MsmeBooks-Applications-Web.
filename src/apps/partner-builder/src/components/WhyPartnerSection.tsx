@@ -1,6 +1,17 @@
-import React from 'react';
-import { DollarSign, Layers, Award, Megaphone, GraduationCap, Headphones, Briefcase, LayoutDashboard, CheckCircle2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  DollarSign,
+  Layers,
+  Award,
+  Megaphone,
+  GraduationCap,
+  Headphones,
+  Briefcase,
+  LayoutDashboard,
+  CheckCircle2
+} from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { SliderBottomControls, useSlidesPerView } from './SliderControls';
 
 interface WhyPartnerSectionProps {
   onOpenApply: () => void;
@@ -8,6 +19,9 @@ interface WhyPartnerSectionProps {
 
 export const WhyPartnerSection: React.FC<WhyPartnerSectionProps> = ({ onOpenApply }) => {
   const { t } = useLanguage();
+  const slidesPerView = useSlidesPerView(4, 2, 1);
+  const [page, setPage] = useState(0);
+
   const benefits = [
     {
       icon: DollarSign,
@@ -59,10 +73,27 @@ export const WhyPartnerSection: React.FC<WhyPartnerSectionProps> = ({ onOpenAppl
     }
   ];
 
+  const totalPages = Math.max(1, Math.ceil(benefits.length / slidesPerView));
+
+  useEffect(() => {
+    if (page >= totalPages) {
+      setPage(0);
+    }
+  }, [page, totalPages]);
+
+  const startIdx = page * slidesPerView;
+  const visibleBenefits = benefits.slice(startIdx, startIdx + slidesPerView);
+
+  const handlePrev = () => setPage((p) => (p - 1 + totalPages) % totalPages);
+  const handleNext = () => setPage((p) => (p + 1) % totalPages);
+
   return (
-    <section id="benefits" className="py-20 lg:py-28 bg-slate-50/60 dark:bg-[#04183A] border-b border-slate-200 dark:border-blue-900/60 transition-colors duration-200">
+    <section
+      id="benefits"
+      className="py-20 lg:py-28 bg-slate-50/60 dark:bg-[#04183A] border-b border-slate-200 dark:border-blue-900/60 transition-colors duration-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 text-[#0A3981] dark:text-[#8CE600] border border-blue-200 dark:border-blue-800 text-xs font-bold uppercase tracking-wider mb-4">
             {t('why.tag', 'Programme Advantages')}
           </div>
@@ -70,17 +101,20 @@ export const WhyPartnerSection: React.FC<WhyPartnerSectionProps> = ({ onOpenAppl
             {t('why.title', 'Why Partner with MsmeBooks?')}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-blue-100/80 font-normal">
-            {t('why.desc', 'Whether you are an independent accountant, an IT system integrator, or an established business advisory firm, MsmeBooks equips your team with everything required to scale recurring revenues.')}
+            {t(
+              'why.desc',
+              'Whether you are an independent accountant, an IT system integrator, or an established business advisory firm, MsmeBooks equips your team with everything required to scale recurring revenues.'
+            )}
           </p>
         </div>
 
-        {/* 8 Benefit Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-          {benefits.map((b, idx) => {
+        {/* 8 Benefit Cards Horizontal Slider */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {visibleBenefits.map((b, idx) => {
             const Icon = b.icon;
             return (
               <div
-                key={idx}
+                key={`${b.title}-${idx}`}
                 className="bg-white dark:bg-[#0A2552] rounded-2xl p-6 border border-slate-200 dark:border-blue-800/60 shadow-sm hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all flex flex-col justify-between group"
               >
                 <div>
@@ -95,7 +129,7 @@ export const WhyPartnerSection: React.FC<WhyPartnerSectionProps> = ({ onOpenAppl
                   </p>
                 </div>
                 <div className="pt-3 border-t border-slate-100 dark:border-blue-900/60 flex items-center gap-2 text-xs font-bold text-[#0A3981] dark:text-[#8CE600]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#8CE600]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#8CE600] shrink-0" />
                   <span>{b.kpi}</span>
                 </div>
               </div>
@@ -103,11 +137,25 @@ export const WhyPartnerSection: React.FC<WhyPartnerSectionProps> = ({ onOpenAppl
           })}
         </div>
 
+        {/* Bottom Slider Navigation Arrows & Dots */}
+        <SliderBottomControls
+          currentPage={page}
+          totalPages={totalPages}
+          onPrev={handlePrev}
+          onNext={handleNext}
+          onGoToPage={setPage}
+          itemCount={benefits.length}
+          visibleStart={startIdx + 1}
+          visibleEnd={Math.min(startIdx + slidesPerView, benefits.length)}
+          label="partner benefits"
+        />
+
         {/* Call to action anchor banner */}
-        <div className="text-center">
+        <div className="text-center mt-12">
           <button
+            type="button"
             onClick={onOpenApply}
-            className="inline-flex items-center gap-2 px-8 py-3.5 text-sm sm:text-base font-bold text-white bg-[#0A3981] hover:bg-[#072c66] active:bg-[#051f47] dark:bg-blue-600 dark:hover:bg-blue-500 rounded-xl shadow-md transition-all"
+            className="inline-flex items-center gap-2 px-8 py-3.5 text-sm sm:text-base font-bold text-white bg-[#0A3981] hover:bg-[#072c66] active:bg-[#051f47] dark:bg-blue-600 dark:hover:bg-blue-500 rounded-xl shadow-md transition-all cursor-pointer"
           >
             Apply to Become an Official Partner Today
           </button>

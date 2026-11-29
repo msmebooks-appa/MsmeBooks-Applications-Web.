@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import JSZip from 'jszip';
 import { Download, FileText, Image as ImageIcon, Shield, Check, Lock, ExternalLink, Archive, Sparkles, FolderArchive, FileCode, CheckCircle2, Loader2 } from 'lucide-react';
 import { downloadBadgeSvg } from './OfficialPartnerBadge';
 import { ReferAPeer } from './ReferAPeer';
 import { CoBrandedAssetsGenerator } from './CoBrandedAssetsGenerator';
+import { SliderBottomControls, useSlidesPerView } from './SliderControls';
 
 interface ResourcesSectionProps {
   onOpenApply?: () => void;
@@ -13,6 +14,8 @@ export const ResourcesSection: React.FC<ResourcesSectionProps> = ({ onOpenApply 
   const [downloadedId, setDownloadedId] = useState<string | null>(null);
   const [isZipping, setIsZipping] = useState(false);
   const [zipSuccess, setZipSuccess] = useState(false);
+  const slidesPerView = useSlidesPerView(3, 2, 1);
+  const [resourcePage, setResourcePage] = useState(0);
 
   // Generate full ZIP archive of email templates, logo packs, and brand guidelines
   const handleDownloadAssetsZip = async () => {
@@ -291,6 +294,14 @@ When displaying your firm logo alongside MsmeBooks, use the "In Partnership with
     setTimeout(() => setDownloadedId(null), 3000);
   };
 
+  const totalResourcePages = Math.max(1, Math.ceil(resources.length / slidesPerView));
+  useEffect(() => {
+    if (resourcePage >= totalResourcePages) setResourcePage(0);
+  }, [resourcePage, totalResourcePages]);
+
+  const resStartIdx = resourcePage * slidesPerView;
+  const visibleResources = resources.slice(resStartIdx, resStartIdx + slidesPerView);
+
   return (
     <section id="resources" className="py-20 lg:py-28 bg-slate-50/70 dark:bg-[#04183A] border-b border-slate-200 dark:border-blue-900/60 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -373,9 +384,9 @@ When displaying your firm logo alongside MsmeBooks, use the "In Partnership with
           </div>
         </div>
 
-        {/* 6 Resources Grid */}
+        {/* 6 Resources Horizontal Slider */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {resources.map((res) => (
+          {visibleResources.map((res) => (
             <div
               key={res.id}
               className="bg-white dark:bg-[#0A2552] rounded-2xl p-6 border border-slate-200 dark:border-blue-800/80 shadow-sm hover:shadow-md hover:border-blue-300 dark:hover:border-blue-500 transition-all flex flex-col justify-between"
@@ -403,6 +414,7 @@ When displaying your firm logo alongside MsmeBooks, use the "In Partnership with
                   Accredited Distribution
                 </span>
                 <button
+                  type="button"
                   onClick={() => handleDownload(res)}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-[#0A3981] dark:text-sky-200 bg-blue-50 dark:bg-[#061F4A] hover:bg-blue-100 dark:hover:bg-[#08285c] rounded-lg transition-colors cursor-pointer"
                 >
@@ -422,6 +434,19 @@ When displaying your firm logo alongside MsmeBooks, use the "In Partnership with
             </div>
           ))}
         </div>
+
+        {/* Bottom Slider Navigation Arrows & Dots for Resources */}
+        <SliderBottomControls
+          currentPage={resourcePage}
+          totalPages={totalResourcePages}
+          onPrev={() => setResourcePage((p) => (p - 1 + totalResourcePages) % totalResourcePages)}
+          onNext={() => setResourcePage((p) => (p + 1) % totalResourcePages)}
+          onGoToPage={setResourcePage}
+          itemCount={resources.length}
+          visibleStart={resStartIdx + 1}
+          visibleEnd={Math.min(resStartIdx + slidesPerView, resources.length)}
+          label="partner resources"
+        />
 
         {/* Co-Branded Assets Generator Studio */}
         <CoBrandedAssetsGenerator />

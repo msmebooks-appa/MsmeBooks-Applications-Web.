@@ -20,6 +20,7 @@ import {
   ChevronRight,
   Printer,
   Users,
+  User,
   Target,
   AlertCircle,
   Plus,
@@ -75,10 +76,32 @@ export const PricingCheckoutModal: React.FC<PricingCheckoutModalProps> = ({
       ? 3
       : 1;
 
-  // Target Role for subscription (Employers, Recruiters / Agencies, Headhunters)
-  const [subscriberRole, setSubscriberRole] = useState<'employer' | 'agency' | 'headhunter'>(
-    (user?.role === 'agency' || user?.role === 'headhunter' ? user.role : 'employer') as any
+  // Target Role for subscription (Job Seeker / Candidates, Employers, Recruiters / Agencies, Headhunters)
+  const isCandidatePlan = Boolean(
+    plan && (plan.planCategory === 'candidate' || plan.targetAudience === 'candidate' || plan.applicationsLimitMonthly)
   );
+
+  const [subscriberRole, setSubscriberRole] = useState<'employer' | 'agency' | 'headhunter' | 'candidate'>(() => {
+    if (plan?.planCategory === 'candidate' || plan?.targetAudience === 'candidate') return 'candidate';
+    if (plan?.targetAudience === 'agency') return 'agency';
+    if (plan?.targetAudience === 'headhunter') return 'headhunter';
+    if (user?.role === 'agency' || user?.role === 'headhunter' || user?.role === 'candidate') return user.role;
+    return 'employer';
+  });
+
+  React.useEffect(() => {
+    if (!plan) return;
+    if (plan.planCategory === 'candidate' || plan.targetAudience === 'candidate' || plan.applicationsLimitMonthly) {
+      setSubscriberRole('candidate');
+    } else if (plan.targetAudience === 'agency') {
+      setSubscriberRole('agency');
+    } else if (plan.targetAudience === 'headhunter') {
+      setSubscriberRole('headhunter');
+    } else {
+      setSubscriberRole('employer');
+    }
+    setIsCompleted(false);
+  }, [plan, isOpen]);
 
   // Region and Gateway Selection
   const [selectedRegionId, setSelectedRegionId] = useState<PaymentRegionId>('west-africa');
@@ -403,7 +426,25 @@ export const PricingCheckoutModal: React.FC<PricingCheckoutModalProps> = ({
                   <span className="text-[10px] text-slate-400 font-semibold">Configured for your recruitment tier</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSubscriberRole('candidate')}
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      subscriberRole === 'candidate'
+                        ? 'bg-emerald-50/90 dark:bg-emerald-950/60 border-emerald-500 dark:border-emerald-400 shadow-xs ring-1 ring-emerald-500/20'
+                        : 'bg-white dark:bg-[#131D35] border-slate-200 dark:border-slate-700/80 hover:border-slate-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
+                      <User className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <span>Job Seeker / Candidates</span>
+                    </div>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">
+                      Job applications, AI career coach &amp; priority placement
+                    </p>
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => setSubscriberRole('employer')}
@@ -414,11 +455,11 @@ export const PricingCheckoutModal: React.FC<PricingCheckoutModalProps> = ({
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
-                      <Building2 className="w-4 h-4 text-[#0066CC] dark:text-[#38BDF8]" />
+                      <Building2 className="w-4 h-4 text-[#0066CC] dark:text-[#38BDF8] shrink-0" />
                       <span>Employer / Company</span>
                     </div>
                     <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">
-                      Direct MSME requisitions & ATS payroll sync
+                      Direct MSME requisitions &amp; ATS payroll sync
                     </p>
                   </button>
 
@@ -432,11 +473,11 @@ export const PricingCheckoutModal: React.FC<PricingCheckoutModalProps> = ({
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
-                      <Users className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                      <Users className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
                       <span>Recruitment Agency</span>
                     </div>
                     <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">
-                      Multi-client pipeline & candidate rosters
+                      Multi-client pipeline &amp; candidate rosters
                     </p>
                   </button>
 
@@ -450,11 +491,11 @@ export const PricingCheckoutModal: React.FC<PricingCheckoutModalProps> = ({
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
-                      <Target className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                      <Target className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                       <span>Executive Headhunter</span>
                     </div>
                     <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">
-                      Confidential executive mandates & search
+                      Confidential executive mandates &amp; search
                     </p>
                   </button>
                 </div>
@@ -570,9 +611,17 @@ export const PricingCheckoutModal: React.FC<PricingCheckoutModalProps> = ({
 
                 <div className="pt-3 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                   <div>
-                    <span className="text-slate-400 block text-[10px]">Posting Capacity</span>
+                    <span className="text-slate-400 block text-[10px]">
+                      {isCandidatePlan ? 'Application Quota' : 'Posting Capacity'}
+                    </span>
                     <span className="font-bold text-slate-800 dark:text-slate-200">
-                      {plan.jobPostCredits === 'unlimited' ? 'Unlimited Vacancies' : `${plan.jobPostCredits} Vacancies`}
+                      {isCandidatePlan
+                        ? plan.applicationsLimitMonthly === 'unlimited'
+                          ? 'Unlimited Applications/mo'
+                          : `${plan.applicationsLimitMonthly} Applications/mo`
+                        : plan.jobPostCredits === 'unlimited'
+                        ? 'Unlimited Vacancies'
+                        : `${plan.jobPostCredits} Vacancies`}
                     </span>
                   </div>
                   <div>
@@ -960,13 +1009,19 @@ export const PricingCheckoutModal: React.FC<PricingCheckoutModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Organization / Agency / Headhunting Practice
+                    {subscriberRole === 'candidate'
+                      ? 'Target Role / Profession (Optional)'
+                      : 'Organization / Agency / Headhunting Practice'}
                   </label>
                   <input
                     type="text"
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
-                    placeholder="e.g. Sahara Commerce Technologies Ltd"
+                    placeholder={
+                      subscriberRole === 'candidate'
+                        ? 'e.g. Senior Full-Stack Engineer / Finance Director'
+                        : 'e.g. Sahara Commerce Technologies Ltd'
+                    }
                     className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#0D1527] rounded-xl border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-[#16233F] text-slate-900 dark:text-white outline-none"
                   />
                 </div>
@@ -1010,10 +1065,12 @@ export const PricingCheckoutModal: React.FC<PricingCheckoutModalProps> = ({
                   <span>✓ Billed via {selectedGateway.name} ({selectedGateway.regionName})</span>
                 </div>
                 <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-                  Subscription & Requisition Slots Active!
+                  {isCandidatePlan || subscriberRole === 'candidate'
+                    ? 'Candidate Subscription Active!'
+                    : 'Subscription & Requisition Slots Active!'}
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-md mx-auto">
-                  Your <strong className="text-[#0066CC] dark:text-[#38BDF8]">{plan.name}</strong> has been successfully credited for {billingName || companyName || 'your organization'}.
+                  Your <strong className="text-[#0066CC] dark:text-[#38BDF8]">{plan.name}</strong> has been successfully credited for {billingName || companyName || (isCandidatePlan ? 'your candidate account' : 'your organization')}.
                 </p>
               </div>
 
@@ -1029,8 +1086,14 @@ export const PricingCheckoutModal: React.FC<PricingCheckoutModalProps> = ({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Subscriber Category:</span>
-                  <span className="font-bold text-slate-800 dark:text-slate-200 capitalize">
-                    {subscriberRole === 'employer' ? 'Employer / Company' : subscriberRole === 'agency' ? 'Recruiter / Agency' : 'Executive Headhunter'}
+                  <span className="font-bold text-slate-800 dark:text-slate-200">
+                    {subscriberRole === 'candidate' || isCandidatePlan
+                      ? 'Job Seeker / Candidates'
+                      : subscriberRole === 'employer'
+                      ? 'Employer / Company'
+                      : subscriberRole === 'agency'
+                      ? 'Recruiter / Agency'
+                      : 'Executive Headhunter'}
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -1040,9 +1103,17 @@ export const PricingCheckoutModal: React.FC<PricingCheckoutModalProps> = ({
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Credited Vacancies:</span>
+                  <span className="text-slate-500">
+                    {isCandidatePlan || subscriberRole === 'candidate' ? 'Credited Applications:' : 'Credited Vacancies:'}
+                  </span>
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                    {plan.jobPostCredits === 'unlimited' ? 'Unlimited Postings' : `${plan.jobPostCredits} Active Requisitions`}
+                    {isCandidatePlan || subscriberRole === 'candidate'
+                      ? plan.applicationsLimitMonthly === 'unlimited'
+                        ? 'Unlimited Applications / Month'
+                        : `${plan.applicationsLimitMonthly} Applications / Month`
+                      : plan.jobPostCredits === 'unlimited'
+                      ? 'Unlimited Postings'
+                      : `${plan.jobPostCredits} Active Requisitions`}
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -1067,10 +1138,17 @@ export const PricingCheckoutModal: React.FC<PricingCheckoutModalProps> = ({
 
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={() => {
+                    onClose();
+                    if (isCandidatePlan || subscriberRole === 'candidate') {
+                      document.getElementById('job-board')?.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
                   className="px-6 py-2.5 bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-xs rounded-xl shadow-md transition-colors cursor-pointer"
                 >
-                  Start Posting Vacancies
+                  {isCandidatePlan || subscriberRole === 'candidate'
+                    ? 'Start Applying for Jobs'
+                    : 'Start Posting Vacancies'}
                 </button>
               </div>
             </div>

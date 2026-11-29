@@ -139,7 +139,7 @@ export const LiveChat: React.FC = () => {
 
       {/* Support Chat Dialog Window at bottom-right */}
       {isOpen && (
-        <div className="fixed bottom-4 sm:bottom-6 right-2 sm:right-6 w-[94vw] sm:w-[380px] max-h-[85vh] h-[520px] bg-white dark:bg-[#0B192C] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col z-50 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="fixed bottom-4 sm:bottom-6 right-3 sm:right-6 w-[calc(100vw-1.5rem)] sm:w-[380px] max-h-[82dvh] h-[520px] bg-white dark:bg-[#0B192C] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col z-50 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
           {/* Header */}
           <div className="bg-gradient-to-r from-[#0A4FD5] to-[#0E62F7] text-white p-4 flex items-center justify-between shrink-0 shadow-sm">
             <div className="flex items-center gap-3">

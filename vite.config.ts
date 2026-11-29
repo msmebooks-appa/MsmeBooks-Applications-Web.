@@ -18,6 +18,12 @@ export default defineConfig({
       'motion/react': path.resolve(__dirname, 'src/shims/motion-react.tsx'),
       motion: path.resolve(__dirname, 'src/shims/motion-react.tsx'),
       'framer-motion': path.resolve(__dirname, 'src/shims/motion-react.tsx'),
+      '@vis.gl/react-google-maps': path.resolve(__dirname, 'src/shims/react-google-maps.tsx'),
+    },
+  },
+  optimizeDeps: {
+    esbuildOptions: {
+      sourcemap: false,
     },
   },
   build: {

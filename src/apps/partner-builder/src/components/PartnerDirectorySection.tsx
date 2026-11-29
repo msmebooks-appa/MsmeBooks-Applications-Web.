@@ -1,10 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { CertifiedPartner } from '../types';
 import { INITIAL_CERTIFIED_PARTNERS } from '../data/partnersData';
 import { ALL_WORLD_COUNTRIES, findCountry, getStatesForCountry, WorldCountry } from '../data/worldCountriesAndStates';
 import { OfficialPartnerBadge } from './OfficialPartnerBadge';
 import { AfricaPartnerDensityMap } from './AfricaPartnerDensityMap';
-import { Search, MapPin, ShieldCheck, Star, ExternalLink, Mail, Phone, Filter, LayoutGrid, List, CheckCircle, MessageSquare, MessageCircle, Globe, X, Sparkles, Building2, UserPlus, RefreshCw } from 'lucide-react';
+import { Search, MapPin, ShieldCheck, Star, ExternalLink, Mail, Phone, Filter, LayoutGrid, List, CheckCircle, MessageSquare, MessageCircle, Globe, X, Sparkles, Building2, UserPlus, RefreshCw, ChevronLeft, ChevronRight, ArrowRight, PlusCircle } from 'lucide-react';
 import { buildWhatsAppBookingUrl } from '../utils/whatsapp';
 
 interface PartnerDirectorySectionProps {
@@ -24,6 +24,9 @@ const PartnerDirectorySectionComponent: React.FC<PartnerDirectorySectionProps> =
   const [selectedKeyword, setSelectedKeyword] = useState<string>('');
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [extraLoaded, setExtraLoaded] = useState(0);
+  const pageSize = 6;
 
   // Modals for partner details and contact
   const [activePartnerModal, setActivePartnerModal] = useState<CertifiedPartner | null>(null);
@@ -119,6 +122,19 @@ const PartnerDirectorySectionComponent: React.FC<PartnerDirectorySectionProps> =
       return matchesSearch && matchesKeyword && matchesCountry && matchesState && matchesTier && matchesVerified;
     });
   }, [partners, searchQuery, selectedKeyword, selectedCountry, selectedState, selectedTier, verifiedOnly]);
+
+  // Reset pagination whenever filters change
+  useEffect(() => {
+    setCurrentPage(1);
+    setExtraLoaded(0);
+  }, [searchQuery, selectedKeyword, selectedCountry, selectedState, selectedTier, verifiedOnly]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredPartners.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * pageSize;
+  const endIndex = Math.min(filteredPartners.length, startIndex + pageSize + extraLoaded);
+  const displayedPartners = filteredPartners.slice(startIndex, endIndex);
+  const remainingToLoad = Math.max(0, filteredPartners.length - endIndex);
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
@@ -421,13 +437,6 @@ const PartnerDirectorySectionComponent: React.FC<PartnerDirectorySectionProps> =
                 </button>
               )}
             </div>
-
-            <div className="font-medium text-xs">
-              Showing <span className="font-bold text-[#0A3981] dark:text-[#8CE600]">{filteredPartners.length}</span> certified practices
-              {selectedCountry !== 'all' && (
-                <span> in <strong className="text-slate-900 dark:text-white">{selectedCountry}</strong></span>
-              )}
-            </div>
           </div>
         </div>
 
@@ -470,42 +479,41 @@ const PartnerDirectorySectionComponent: React.FC<PartnerDirectorySectionProps> =
         {/* Directory Results (Grid View) */}
         {viewMode === 'grid' && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPartners.map((partner) => (
+            {displayedPartners.map((partner) => (
               <div
                 key={partner.id}
-                className={`bg-white dark:bg-[#0A2552] rounded-2xl border border-slate-200 dark:border-blue-700/60 shadow-sm hover:shadow-lg transition-all duration-300 p-6 flex flex-col justify-between relative group ${
+                className={`bg-white dark:bg-[#0A2552] rounded-2xl border border-slate-200 dark:border-blue-700/60 shadow-sm hover:shadow-lg transition-all duration-300 p-6 flex flex-col justify-between relative group overflow-hidden ${
                   partner.isVerified
                     ? 'dark:border-blue-600/70 dark:shadow-[0_0_18px_rgba(10,57,129,0.35)] dark:hover:border-[#8CE600]/80 dark:hover:shadow-[0_0_26px_rgba(140,230,0,0.22)]'
                     : 'dark:border-blue-800/60 dark:hover:border-blue-500'
                 }`}
               >
                 <div>
-                  {/* Top Header: Badge, Code & Verification */}
-                  <div className="flex items-start justify-between gap-4 mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0A3981] to-[#1E40AF] dark:from-blue-600 dark:to-blue-800 text-white font-extrabold flex items-center justify-center text-base shadow-sm">
+                  {/* Top Header: Aligned Firm Info + Compact Metallic Badge */}
+                  <div className="flex items-start justify-between gap-3 mb-4">
+                    <div className="flex items-start gap-3 min-w-0 flex-1">
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0A3981] to-[#1E40AF] dark:from-blue-600 dark:to-blue-800 text-white font-extrabold flex items-center justify-center text-sm shadow-sm shrink-0">
                         {partner.companyName.substring(0, 2).toUpperCase()}
                       </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <h3 className="text-base font-bold text-slate-900 dark:text-white leading-tight">
-                            {partner.companyName}
-                          </h3>
-                        </div>
-                        <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-blue-200 mt-0.5">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug line-clamp-2">
+                          {partner.companyName}
+                        </h3>
+                        <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-blue-200 mt-1 min-w-0">
                           <MapPin className="w-3.5 h-3.5 text-slate-400 dark:text-blue-300 shrink-0" />
                           <span className="truncate">
-                            {findCountry(partner.country)?.flag || '🌍'} {partner.city}{partner.state ? `, ${partner.state}` : ''}, {partner.country}
+                            {findCountry(partner.country)?.flag || '🌍'} {partner.city}
+                            {partner.state ? `, ${partner.state}` : ''}, {partner.country}
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Official Tier Badge Icon */}
-                    <div className="shrink-0">
+                    {/* Official Tier Badge Icon — cleanly aligned inside card */}
+                    <div className="shrink-0 flex items-center justify-center -mt-1">
                       <OfficialPartnerBadge
                         tier={partner.tier}
-                        size="sm"
+                        size="xs"
                         showId={false}
                         interactive
                         onClick={() => onVerifyPartnerCode(partner.partnerCode)}
@@ -604,7 +612,7 @@ const PartnerDirectorySectionComponent: React.FC<PartnerDirectorySectionProps> =
         {/* Directory Results (List View) */}
         {viewMode === 'list' && (
           <div className="space-y-4">
-            {filteredPartners.map((partner) => (
+            {displayedPartners.map((partner) => (
               <div
                 key={partner.id}
                 className={`bg-white dark:bg-[#0A2552] rounded-2xl border border-slate-200 dark:border-blue-700/60 p-6 pb-16 flex flex-col md:flex-row items-center justify-between gap-6 hover:shadow-md transition-all duration-300 relative group ${
@@ -613,12 +621,12 @@ const PartnerDirectorySectionComponent: React.FC<PartnerDirectorySectionProps> =
                     : 'dark:border-blue-800/60 dark:hover:border-blue-500'
                 }`}
               >
-                <div className="flex items-start gap-4 flex-1">
+                <div className="flex items-start gap-4 flex-1 min-w-0">
                   <div className="w-14 h-14 rounded-2xl bg-[#0A3981] dark:bg-blue-600 text-white font-extrabold flex items-center justify-center text-lg shrink-0">
                     {partner.companyName.substring(0, 2).toUpperCase()}
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-lg font-bold text-slate-900 dark:text-white">{partner.companyName}</h3>
                       {partner.isVerified && (
                         <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-[#8CE600]" />
@@ -640,9 +648,15 @@ const PartnerDirectorySectionComponent: React.FC<PartnerDirectorySectionProps> =
                   </div>
                 </div>
 
-                <div className="flex items-center gap-6 shrink-0">
-                  <div className="hidden sm:block">
-                    <OfficialPartnerBadge tier={partner.tier} size="sm" showId={false} />
+                <div className="flex items-center gap-5 shrink-0">
+                  <div className="hidden sm:flex items-center justify-center">
+                    <OfficialPartnerBadge
+                      tier={partner.tier}
+                      size="xs"
+                      showId={false}
+                      interactive
+                      onClick={() => onVerifyPartnerCode(partner.partnerCode)}
+                    />
                   </div>
                   <div className="flex flex-col gap-2 w-36">
                     <button
@@ -676,6 +690,107 @@ const PartnerDirectorySectionComponent: React.FC<PartnerDirectorySectionProps> =
             ))}
           </div>
         )}
+
+        {/* Directory Pagination, Load More & Explore More Controls */}
+        {filteredPartners.length > 0 && (
+          <div className="mt-10 flex items-center justify-center gap-4 pt-6 border-t border-slate-200 dark:border-blue-900/60">
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              {remainingToLoad > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setExtraLoaded((prev) => prev + pageSize)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#0A3981] dark:text-[#061F4A] bg-blue-50 dark:bg-[#8CE600] hover:bg-blue-100 dark:hover:bg-[#9be81c] border border-blue-200 dark:border-transparent rounded-xl transition-colors cursor-pointer"
+                >
+                  <PlusCircle className="w-3.5 h-3.5" />
+                  <span>Load More ({Math.min(pageSize, remainingToLoad)})</span>
+                </button>
+              )}
+
+              <a
+                href="/partner-registry"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white dark:text-[#061F4A] bg-[#0A3981] hover:bg-[#072c66] dark:bg-sky-300 dark:hover:bg-sky-200 rounded-xl shadow-xs transition-colors"
+              >
+                <span>Explore More</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+
+              {filteredPartners.length > pageSize && (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={safePage <= 1}
+                    onClick={() => {
+                      setCurrentPage((p) => Math.max(1, p - 1));
+                      setExtraLoaded(0);
+                    }}
+                    aria-label="Previous partner page"
+                    className="w-9 h-9 rounded-xl bg-white dark:bg-[#0A2552] border border-slate-200 dark:border-blue-800 text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-blue-900/50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+
+                  {Array.from({ length: totalPages }).map((_, idx) => {
+                    const pageNum = idx + 1;
+                    const isActive = pageNum === safePage;
+                    return (
+                      <button
+                        key={pageNum}
+                        type="button"
+                        onClick={() => {
+                          setCurrentPage(pageNum);
+                          setExtraLoaded(0);
+                        }}
+                        className={`w-9 h-9 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                          isActive
+                            ? 'bg-[#0A3981] dark:bg-[#8CE600] text-white dark:text-[#061F4A] shadow-sm'
+                            : 'bg-white dark:bg-[#0A2552] border border-slate-200 dark:border-blue-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-blue-900/50'
+                        }`}
+                      >
+                        {pageNum}
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    type="button"
+                    disabled={safePage >= totalPages}
+                    onClick={() => {
+                      setCurrentPage((p) => Math.min(totalPages, p + 1));
+                      setExtraLoaded(0);
+                    }}
+                    aria-label="Next partner page"
+                    className="w-9 h-9 rounded-xl bg-white dark:bg-[#0A2552] border border-slate-200 dark:border-blue-800 text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-blue-900/50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Explore More / Learn More -> Global Partner Registry Box */}
+        <div className="mt-10 rounded-2xl bg-gradient-to-r from-[#0A3981] via-[#0F4C81] to-[#061F4A] p-6 sm:p-8 text-white border border-blue-500/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="max-w-2xl text-center md:text-left">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8CE600]/20 text-[#8CE600] border border-[#8CE600]/40 text-[11px] font-bold uppercase tracking-wider mb-2.5">
+              <Globe className="w-3.5 h-3.5" />
+              <span>Global Partner Registry</span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+              Explore More Verified Partners Across Africa &amp; Worldwide
+            </h3>
+            <p className="text-xs sm:text-sm text-blue-100 mt-1.5 leading-relaxed">
+              Visit the dedicated MsmeBooks Global Partner Registry to search the complete international directory of accredited accountants, POS installers, tax consultants, and enterprise ERP firms.
+            </p>
+          </div>
+          <a
+            href="/partner-registry"
+            className="w-full md:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#8CE600] hover:bg-[#9be81c] text-[#061F4A] font-extrabold text-sm shadow-lg shadow-[#8CE600]/20 transition-all"
+          >
+            <span>Explore More</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
 
         {/* Empty State with Territory Expansion & Apply CTA */}
         {filteredPartners.length === 0 && (

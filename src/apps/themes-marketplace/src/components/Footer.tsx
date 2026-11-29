@@ -55,12 +55,12 @@ export const Footer: React.FC<FooterProps> = ({
             >
               Partner Onboarding Form
             </button>
-            <button
-              onClick={onOpenVendorPortal}
-              className="px-4 py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold rounded-xl border border-white/20 transition-colors cursor-pointer"
+            <a
+              href="/get-started?screen=signin"
+              className="px-4 py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold rounded-xl border border-white/20 transition-colors cursor-pointer inline-flex items-center justify-center"
             >
               Vendor Portal
-            </button>
+            </a>
             <button
               onClick={onOpenCustomizer}
               className="px-4 py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold rounded-xl border border-white/20 transition-colors cursor-pointer"

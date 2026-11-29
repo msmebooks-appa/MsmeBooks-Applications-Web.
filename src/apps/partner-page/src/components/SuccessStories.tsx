@@ -16,26 +16,45 @@ import { CaseStudy } from '../types';
 
 interface SuccessStoriesProps {
   onOpenCaseStudyModal: (caseStudy: CaseStudy) => void;
+  compact?: boolean;
 }
 
-export const SuccessStories: React.FC<SuccessStoriesProps> = ({ onOpenCaseStudyModal }) => {
+export const SuccessStories: React.FC<SuccessStoriesProps> = ({
+  onOpenCaseStudyModal,
+  compact = false
+}) => {
   return (
-    <section id="success-stories" className="py-20 bg-white relative">
+    <section
+      id={compact ? 'partner-case-studies' : 'success-stories'}
+      className={`${compact ? 'pt-6 pb-20 bg-slate-50/70 dark:bg-[#04183A]' : 'py-20 bg-white dark:bg-[#061F4A]'} relative border-b border-slate-200 dark:border-blue-900/60 transition-colors`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F4C81]/10 text-[#0F4C81] text-xs font-bold uppercase tracking-wider mb-3">
-            <TrendingUp className="w-3.5 h-3.5 text-[#65A30D]" />
-            Measurable Transformation
+        {compact ? (
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F4C81]/10 dark:bg-blue-950/80 text-[#0F4C81] dark:text-[#8CE600] text-xs font-bold uppercase tracking-wider mb-2 border border-blue-200/60 dark:border-blue-800">
+              <TrendingUp className="w-3.5 h-3.5 text-[#65A30D] dark:text-[#8CE600]" />
+              Before · Solution · Outcome Deep Dives
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0A192F] dark:text-white tracking-tight font-display">
+              Featured Partner Transformation Case Studies
+            </h3>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0A192F] tracking-tight font-display">
-            Partner Success Stories
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-            Real organizational transformation. Discover how African accounting firms, tech resellers, and consulting practices turn client relationships into predictable recurring revenue.
-          </p>
-        </div>
+        ) : (
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F4C81]/10 text-[#0F4C81] text-xs font-bold uppercase tracking-wider mb-3">
+              <TrendingUp className="w-3.5 h-3.5 text-[#65A30D]" />
+              Measurable Transformation
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0A192F] dark:text-white tracking-tight font-display">
+              Partner Success Stories
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+              Real organizational transformation. Discover how African accounting firms, tech resellers, and consulting practices turn client relationships into predictable recurring revenue.
+            </p>
+          </div>
+        )}
 
         {/* 3 Case Study Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">

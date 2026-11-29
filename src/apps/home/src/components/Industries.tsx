@@ -59,55 +59,8 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenStartFree, onOpenB
           </p>
         </div>
 
-        {/* Carousel Navigation Bar */}
-        <div className="flex items-center justify-between mb-4 px-1">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
-            <span>Showing {page * pageSize + 1}–{Math.min((page + 1) * pageSize, INDUSTRIES.length)} of {INDUSTRIES.length} industry suites</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setPage((p) => Math.max(0, p - 1))}
-              disabled={page === 0}
-              aria-label="Previous industry slide"
-              className={`p-2 rounded-xl border transition-all flex items-center justify-center ${
-                page === 0
-                  ? 'bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
-                  : 'bg-white dark:bg-[#0E172A] border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 shadow-sm'
-              }`}
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <div className="flex items-center gap-1.5 px-2">
-              {Array.from({ length: totalPages }).map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setPage(i)}
-                  aria-label={`Go to industry page ${i + 1}`}
-                  className={`h-2 rounded-full transition-all ${
-                    page === i
-                      ? 'w-6 bg-[#0866FF]'
-                      : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
-                  }`}
-                />
-              ))}
-            </div>
-            <button
-              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-              disabled={page === totalPages - 1}
-              aria-label="Next industry slide"
-              className={`p-2 rounded-xl border transition-all flex items-center justify-center ${
-                page === totalPages - 1
-                  ? 'bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
-                  : 'bg-white dark:bg-[#0E172A] border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 shadow-sm'
-              }`}
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
         {/* Industry Cards Grid (5 cards per page) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-10 transition-all duration-300">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-6 transition-all duration-300">
           {displayedIndustries.map((ind) => {
             const Icon = iconIndustryMap[ind.id] || Store;
             const isSelected = selectedIndustry.id === ind.id;
@@ -151,6 +104,51 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenStartFree, onOpenB
               </button>
             );
           })}
+        </div>
+
+        {/* Bottom Carousel Navigation Bar */}
+        <div className="flex items-center justify-center gap-2 mb-10">
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            disabled={page === 0}
+            aria-label="Previous industry slide"
+            className={`p-2 rounded-xl border transition-all flex items-center justify-center ${
+              page === 0
+                ? 'bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
+                : 'bg-white dark:bg-[#0E172A] border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 shadow-sm cursor-pointer'
+            }`}
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <div className="flex items-center gap-1.5 px-2">
+            {Array.from({ length: totalPages }).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setPage(i)}
+                aria-label={`Go to industry page ${i + 1}`}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  page === i
+                    ? 'w-6 bg-[#0866FF]'
+                    : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                }`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+            disabled={page === totalPages - 1}
+            aria-label="Next industry slide"
+            className={`p-2 rounded-xl border transition-all flex items-center justify-center ${
+              page === totalPages - 1
+                ? 'bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
+                : 'bg-white dark:bg-[#0E172A] border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 shadow-sm cursor-pointer'
+            }`}
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
 
         {/* Selected Industry Spotlight Modal / Banner */}

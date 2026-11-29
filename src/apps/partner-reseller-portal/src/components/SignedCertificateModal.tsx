@@ -107,7 +107,7 @@ export const SignedCertificateModal: React.FC<SignedCertificateModalProps> = ({
             </p>
 
             {/* Signatures & Seal */}
-            <div className="pt-8 grid grid-cols-3 gap-6 items-end text-xs">
+            <div className="pt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 items-end text-xs">
               <div className="text-left space-y-1">
                 <div className="border-b border-slate-400 pb-1 font-serif italic text-slate-800 text-sm">
                   Francis Erikefe

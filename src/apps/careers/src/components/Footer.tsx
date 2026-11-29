@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="#why-msmebooks" className="hover:text-white transition-colors">
+                <a href="/about-us" className="hover:text-white transition-colors">
                   About Us
                 </a>
               </li>
@@ -49,9 +49,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://www.msmebooks.org/contact"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/contact-us"
                   className="hover:text-white transition-colors inline-flex items-center gap-1"
                 >
                   <span>Contact Us</span>
@@ -137,12 +135,12 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="#top" className="hover:text-white transition-colors">
+                <a href="/privacy-policy" className="hover:text-white transition-colors">
                   Applicant Privacy Notice
                 </a>
               </li>
               <li>
-                <a href="#top" className="hover:text-white transition-colors">
+                <a href="/terms-and-conditions" className="hover:text-white transition-colors">
                   Terms of Service
                 </a>
               </li>

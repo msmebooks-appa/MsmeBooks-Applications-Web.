@@ -1831,7 +1831,7 @@ ${persona.applicationHook}`;
                           {editEducation.map((ed, idx) => (
                             <div
                               key={ed.id}
-                              className="p-2.5 bg-white dark:bg-[#131D35] rounded-xl border border-slate-200 dark:border-slate-700 grid grid-cols-12 gap-2 items-center text-xs"
+                              className="p-2.5 bg-white dark:bg-[#131D35] rounded-xl border border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-xs"
                             >
                               <input
                                 type="text"

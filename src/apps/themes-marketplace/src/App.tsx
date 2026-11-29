@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import {
   ArrowRight,
   Tag,
@@ -435,6 +435,27 @@ export default function App() {
   const [customizerTemplateId, setCustomizerTemplateId] = useState<string | undefined>(undefined);
   const [isSupportModalOpen, setIsSupportModalOpen] = useState<boolean>(false);
   const [supportModalTab, setSupportModalTab] = useState<'docs' | 'support' | 'legal'>('docs');
+
+  // Navigate to unified Sign In / Sign Up screen when clicking Vendor Portal
+  const navigateToVendorAuth = useCallback(() => {
+    window.history.pushState({}, '', '/get-started?screen=signin');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  }, []);
+
+  // Listen for actions triggered from the retained Themes Marketplace top utility bar
+  useEffect(() => {
+    const onOpenOnboarding = () => setIsPartnerOnboardingOpen(true);
+    const onOpenAdmin = () => setIsAdminPanelOpen(true);
+    const onOpenSupport = () => setIsSupportModalOpen(true);
+    window.addEventListener('msme:open-themes-partner-onboarding', onOpenOnboarding);
+    window.addEventListener('msme:open-themes-admin', onOpenAdmin);
+    window.addEventListener('msme:open-themes-support', onOpenSupport);
+    return () => {
+      window.removeEventListener('msme:open-themes-partner-onboarding', onOpenOnboarding);
+      window.removeEventListener('msme:open-themes-admin', onOpenAdmin);
+      window.removeEventListener('msme:open-themes-support', onOpenSupport);
+    };
+  }, []);
 
   // Standalone Live Presentation Page routing (?live=<template.slug>)
   const [livePresentationSlug, setLivePresentationSlug] = useState<string | null>(() => {
@@ -1572,7 +1593,7 @@ export default function App() {
           setDashboardTab('purchases');
           setIsCustomerDashboardOpen(true);
         }}
-        onOpenVendorPortal={() => setIsVendorDashboardOpen(true)}
+        onOpenVendorPortal={navigateToVendorAuth}
         onOpenPartnerOnboarding={() => setIsPartnerOnboardingOpen(true)}
         onOpenAdminPanel={() => setIsAdminPanelOpen(true)}
         onOpenSupport={() => setIsSupportModalOpen(true)}
@@ -2087,7 +2108,7 @@ export default function App() {
             catalogEl.scrollIntoView({ behavior: 'smooth' });
           }
         }}
-        onOpenVendorPortal={() => setIsVendorDashboardOpen(true)}
+        onOpenVendorPortal={navigateToVendorAuth}
         onOpenPartnerOnboarding={() => setIsPartnerOnboardingOpen(true)}
         onOpenAdminPanel={() => setIsAdminPanelOpen(true)}
         onOpenSupport={() => setIsSupportModalOpen(true)}
@@ -2304,7 +2325,7 @@ export default function App() {
         onClose={() => setIsPartnerOnboardingOpen(false)}
         selectedCurrency={selectedCurrency}
         existingApplication={partnerApplication}
-        onOpenVendorPortal={() => setIsVendorDashboardOpen(true)}
+        onOpenVendorPortal={navigateToVendorAuth}
         onSubmitApplication={(application) => {
           setPartnerApplication(application);
           try {

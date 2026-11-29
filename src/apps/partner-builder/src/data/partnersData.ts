@@ -1,4 +1,18 @@
 import { PartnerTierInfo, PartnerCategory, CertifiedPartner, SuccessStory } from '../types';
+import imgNigeriaStory from '../assets/images/nigeria_partner_story_1794143923812.jpg';
+import imgKenyaStory from '../assets/images/kenya_partner_story_1794143936293.jpg';
+import imgSenegalStory from '../assets/images/senegal_partner_story_1794143949864.jpg';
+import imgIvoryCoastStory from '../assets/images/ivorycoast_partner_story_1794143963639.jpg';
+import imgUgandaStory from '../assets/images/uganda_partner_story_1794143977854.jpg';
+import imgTanzaniaStory from '../assets/images/tanzania_partner_story_1794143995684.jpg';
+
+export type FaqCategory = 'General' | 'Commissions' | 'Support & Tools' | 'Requirements';
+
+export interface PartnerFaqItem {
+  q: string;
+  a: string;
+  category: FaqCategory;
+}
 
 export const PARTNER_TIERS: Record<string, PartnerTierInfo> = {
   bronze: {
@@ -163,6 +177,14 @@ export const PARTNER_CATEGORIES: PartnerCategory[] = [
     shortDesc: 'Specialized enterprise architects migrating medium-sized companies from legacy on-premise systems.',
     opportunities: ['Deliver end-to-end data migration and team training', 'Charge professional consulting fees directly to clients', 'Highest partner tier commissions with dedicated account managers'],
     icon: 'Workflow'
+  },
+  {
+    id: 'fintech_digital_banks',
+    title: 'Fintech Companies & Digital Banks',
+    group: 'technology',
+    shortDesc: 'Integrate or partner with MsmeBooks to deliver broader financial and business technology solutions.',
+    opportunities: ['Strategic API partnership & embedded finance integration', 'Revenue share on co-branded SME accounting & POS', 'Automated bank feed sync, credit scoring & merchant settlement'],
+    icon: 'Landmark'
   }
 ];
 
@@ -713,66 +735,96 @@ export const COMPARISON_CRITERIA = [
   }
 ];
 
-export const FAQ_ITEMS = [
+export const FAQ_ITEMS: PartnerFaqItem[] = [
   {
-    q: 'Who can become a MsmeBooks partner?',
-    a: 'Any qualified accounting firm, chartered accountant, independent bookkeeper, tax consultant, POS hardware vendor, IT services firm, software reseller, business consultant, or enterprise implementation specialist across Africa and globally can apply to join the MsmeBooks Partner Ecosystem.'
+    q: 'Who can become a MsmeBooks Partner?',
+    a: 'The MsmeBooks Partner Program is open to any professional or organization that serves African Micro, Small, and Medium Enterprises. This includes accountants, bookkeepers, tax advisors, IT service companies, computer retailers, POS agents, business consultants, SME training hubs, BPOs, and Fintech companies across Africa.',
+    category: 'General'
+  },
+  {
+    q: 'Can accountants and accounting firms become partners?',
+    a: 'Yes! Accountants and chartered accounting firms are among our most strategic partners. Our multi-tenant Accountant Console lets you switch between all your SME clients with a single login, run batch ledgers, generate tax schedules, and export management reports while earning up to 40% recurring monthly commissions.',
+    category: 'General'
+  },
+  {
+    q: 'Can IT and technology companies join the program?',
+    a: 'Absolutely. IT service firms, software vendors, and web agencies can bundle MsmeBooks into their existing solutions, integrate client systems via our REST APIs, and create a lucrative, predictable recurring SaaS revenue stream alongside hardware and infrastructure services.',
+    category: 'General'
+  },
+  {
+    q: 'Can POS agents become MsmeBooks Partners?',
+    a: 'Yes. Merchant aggregators and POS agents can introduce MsmeBooks to their terminal merchants. This empowers shopkeepers to track inventory, reduce store theft, and reconcile daily card and cash sales while the agent earns an ongoing monthly software commission on every active merchant.',
+    category: 'General'
+  },
+  {
+    q: 'How does recurring commission work?',
+    a: 'Whenever a business registers and maintains an active paid subscription on MsmeBooks through your partner referral code or management portal, you earn an agreed percentage (15% to 40%) of their subscription fee every single billing cycle (monthly or annually) for as long as they stay subscribed.',
+    category: 'Commissions'
+  },
+  {
+    q: 'What are the Bronze, Silver, Partner and Platinum tiers?',
+    a: 'The tiers reward partner growth: Bronze partners start with 15% commission and foundational onboarding resources; Silver partners receive 20% commission and marketing assets; Partner (Gold) tier grants 30% commission, priority support, and growth workshops; Platinum partners earn 40% commission with dedicated relationship managers and co-marketing funds.',
+    category: 'Commissions'
+  },
+  {
+    q: 'How do I move to a higher partner tier?',
+    a: 'Tier progression is based on the number of active, verified business clients in your partner portfolio, partner training completion, and client retention. As your client base expands, your tier automatically updates, unlocking higher commission rates on all your active accounts.',
+    category: 'Commissions'
+  },
+  {
+    q: 'Do partners receive sales and marketing support?',
+    a: 'Yes. All partners gain access to the MsmeBooks Partner Resource Hub containing pitch presentations, product demo scripts, comparison sheets, social media graphics, client intake questionnaires, and co-brandable promotional collateral to help close deals with confidence.',
+    category: 'Support & Tools'
+  },
+  {
+    q: 'Can I manage multiple customers from a partner dashboard?',
+    a: 'Yes! The MsmeBooks Partner Console allows you to view all your referred businesses, see subscription status, toggle directly into client books (with client permission), monitor commission accruals, and initiate support tickets on their behalf in one centralized hub.',
+    category: 'Support & Tools'
+  },
+  {
+    q: 'Is MsmeBooks available across Africa?',
+    a: 'Yes. MsmeBooks is engineered specifically for the African business reality. It supports multiple local currencies (NGN, KES, GHS, ZAR, RWF, TZS, UGX, and USD), accommodates local tax frameworks (VAT, WHT, PAYE), and runs seamlessly on standard low-bandwidth mobile and desktop connections.',
+    category: 'General'
+  },
+  {
+    q: 'How do partner commissions get calculated and paid?',
+    a: 'Commissions are calculated automatically at the end of each billing calendar month based on active, settled subscriptions. Payouts are transferred directly to your verified commercial bank account or business mobile money wallet on the 10th of every month without hidden administrative fees.',
+    category: 'Commissions'
+  },
+  {
+    q: 'Are there partner-program terms and qualification requirements?',
+    a: 'Yes. To maintain partner active status and commission eligibility, partners must adhere to standard ethical marketing guidelines, complete periodic product update briefings, and keep client accounts in good standing in accordance with the MsmeBooks Partner Agreement.',
+    category: 'Requirements'
   },
   {
     q: 'Is partner registration free?',
-    a: 'Yes, initial registration and onboarding to the MsmeBooks Partner Programme are completely free. We invest in our partners with complimentary enablement training, marketing assets, and a fully functional partner dashboard.'
+    a: 'Yes, initial registration and onboarding to the MsmeBooks Partner Programme are completely free. We invest in our partners with complimentary enablement training, marketing assets, and a fully functional partner dashboard.',
+    category: 'General'
   },
   {
-    q: 'How do I earn recurring commissions?',
-    a: 'You earn your tier percentage (from 15% up to 40%) every single time an introduced customer pays or renews their MsmeBooks subscription for as long as their account remains active and in good standing.'
-  },
-  {
-    q: 'What are the four membership levels?',
-    a: 'The four official membership tiers are: Bronze Partner (15% recurring commission), Silver Partner (20%), Gold Partner (30%), and Platinum Partner (40%). Each level comes with its distinctive metallic official badge, elevated visibility, and deeper enablement benefits.'
-  },
-  {
-    q: 'How is my partner tier determined?',
-    a: 'Your starting tier is evaluated during your application review based on your existing client base, team certifications, and business model. As you onboard and retain active subscriptions, you automatically qualify for upgrades to Silver, Gold, and Platinum status.'
-  },
-  {
-    q: 'When are commissions paid?',
-    a: 'Approved commissions are calculated at the end of each billing cycle and disbursed directly to your bank account, mobile money wallet, or via international wire transfer in your preferred currency (USD, NGN, KES, GHS, ZAR, etc.) on our bi-weekly or monthly disbursement schedules.'
-  },
-  {
-    q: 'Can I refer customers outside my country?',
-    a: 'Yes. MsmeBooks is a cloud-native platform serving businesses across all 54 African countries and internationally. You can refer and implement customers across borders and manage them through your central partner console.'
-  },
-  {
-    q: 'How do I obtain my official partner badge?',
-    a: 'Upon review and tier approval, your official partner badge is immediately generated and made available inside your Partner Portal. You can download vector SVGs and transparent PNGs for your website, email signature, proposals, and social profiles.'
-  },
-  {
-    q: 'Can I display my badge on my website?',
-    a: 'Absolutely! Verified partners receive a one-click embed code snippet and SVG assets to proudly showcase their official MsmeBooks partnership badge on their website, proposals, and promotional banners.'
+    q: 'How do I obtain and display my official partner badge?',
+    a: 'Upon review and tier approval, your official metallic partner badge is immediately generated inside your Partner Portal. You receive downloadable vector SVGs, transparent PNGs, and a one-click website embed code snippet.',
+    category: 'Support & Tools'
   },
   {
     q: 'How do customers verify my partner status?',
-    a: 'Every approved partner has a unique Partner ID (e.g. MSME-PT-8421). Prospective customers can look up this ID on our public verification portal to confirm active status, tier level, service specialisations, and certified credentials.'
-  },
-  {
-    q: 'Can I become a certified implementation partner?',
-    a: 'Yes. Through the MsmeBooks Training Academy, your team can complete structured coursework and practical exams to earn the "MsmeBooks Certified Implementation Specialist" (CIS) accreditation.'
-  },
-  {
-    q: 'What happens when a customer cancels?',
-    a: 'Commissions are paid on active qualifying subscription payments. If a customer cancels or receives a refund, commissions for future unpaid cycles cease or adjustments are reflected transparently in your earnings dashboard per the Partner Agreement.'
+    a: 'Every approved partner has a unique Partner ID (e.g. MSME-PT-8421). Prospective customers can look up this ID on our Official Partner Verification console or Global Partner Registry to confirm active status, tier level, and certified credentials.',
+    category: 'Requirements'
   },
   {
     q: 'Can partners offer independent implementation services?',
-    a: 'Yes! Partners retain 100% of the fees they charge clients for hardware sales, onsite POS installation, data migration, staff training, and monthly accounting retainers. Recurring commissions are purely an added software revenue stream.'
+    a: 'Yes! Partners retain 100% of the fees they charge clients for hardware sales, onsite POS installation, data migration, staff training, and monthly accounting retainers. Recurring commissions are purely an added software revenue stream.',
+    category: 'Commissions'
   },
   {
-    q: 'How do I access partner training?',
-    a: 'Once approved, you receive immediate access to the MsmeBooks Partner Academy containing video modules, setup checklists, demo playbooks, and downloadable exam guides.'
+    q: 'Can I become a certified implementation partner?',
+    a: 'Yes. Through the MsmeBooks Training Academy, your team can complete structured coursework and practical exams to earn the "MsmeBooks Certified Implementation Specialist" (CIS) accreditation.',
+    category: 'Requirements'
   },
   {
-    q: 'How do I upgrade my membership level?',
-    a: 'As your active portfolio grows (e.g., reaching 51 active clients for Gold, or 151 for Platinum), our Partner Operations team reviews your metrics and issues your upgraded metallic badge, increased commission rates, and priority benefits.'
+    q: 'What happens when a customer cancels?',
+    a: 'Commissions are paid on active qualifying subscription payments. If a customer cancels or receives a refund, commissions for future unpaid cycles cease or adjustments are reflected transparently in your earnings dashboard per the Partner Agreement.',
+    category: 'Requirements'
   }
 ];
 
@@ -792,7 +844,7 @@ export const SUCCESS_STORIES: SuccessStory[] = [
     ],
     quote: 'MsmeBooks transformed our practice from billing one-off yearly audit fees to building a predictable monthly recurring revenue stream. The official Gold Partner badge immediately established trust with retail chains across Nigeria.',
     imageType: 'accountant',
-    imageUrl: '/src/assets/images/nigeria_partner_story_1794143923812.jpg'
+    imageUrl: imgNigeriaStory
   },
   {
     name: 'Apex Point POS Solutions',
@@ -809,7 +861,7 @@ export const SUCCESS_STORIES: SuccessStory[] = [
     ],
     quote: 'Pairing our touch POS terminals with MsmeBooks cloud inventory created the most competitive retail package in East Africa. The recurring software commissions now exceed our hardware margins.',
     imageType: 'retail_tech',
-    imageUrl: '/src/assets/images/kenya_partner_story_1794143936293.jpg'
+    imageUrl: imgKenyaStory
   },
   {
     name: 'Teranga Digital Compta',
@@ -826,7 +878,7 @@ export const SUCCESS_STORIES: SuccessStory[] = [
     ],
     quote: 'Deploying MsmeBooks in Dakar enabled us to automate OHADA financial reports and electronic tax filings for French-speaking companies across West Africa. The seamless French localization and local bank feeds are second to none.',
     imageType: 'accountant',
-    imageUrl: '/src/assets/images/senegal_partner_story_1794143949864.jpg'
+    imageUrl: imgSenegalStory
   },
   {
     name: 'Ivoire Retail & Cloud Systems',
@@ -843,7 +895,7 @@ export const SUCCESS_STORIES: SuccessStory[] = [
     ],
     quote: 'Integrating touch-screen POS hardware with MsmeBooks cloud inventory and local mobile money in Abidjan has been transformative. Our clients experience zero downtime even during internet dropouts.',
     imageType: 'retail_tech',
-    imageUrl: '/src/assets/images/ivorycoast_partner_story_1794143963639.jpg'
+    imageUrl: imgIvoryCoastStory
   },
   {
     name: 'Kazinga Advisory & POS Solutions',
@@ -860,7 +912,7 @@ export const SUCCESS_STORIES: SuccessStory[] = [
     ],
     quote: 'MsmeBooks bridges daily supermarket and clinic operations directly into Uganda Revenue Authority EFRIS electronic tax invoicing. Our advisory practice now earns recurring monthly income alongside retainer fees.',
     imageType: 'accountant',
-    imageUrl: '/src/assets/images/uganda_partner_story_1794143977854.jpg'
+    imageUrl: imgUgandaStory
   },
   {
     name: 'Kilimanjaro Cloud Partners',
@@ -877,7 +929,7 @@ export const SUCCESS_STORIES: SuccessStory[] = [
     ],
     quote: 'Equipping safari tour operators and retail chains with real-time multi-currency accounting in USD and Tanzanian Shillings transformed our agency into the premier technology consultancy in the region.',
     imageType: 'retail_tech',
-    imageUrl: '/src/assets/images/tanzania_partner_story_1794143995684.jpg'
+    imageUrl: imgTanzaniaStory
   }
 ];
 

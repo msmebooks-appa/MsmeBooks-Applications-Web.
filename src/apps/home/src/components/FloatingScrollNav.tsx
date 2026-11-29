@@ -83,7 +83,7 @@ export const FloatingScrollNav: React.FC = () => {
   return (
     <aside
       aria-label="Scroll Navigation"
-      className="fixed left-2 sm:left-4 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center select-none"
+      className="hidden lg:flex fixed left-2 sm:left-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center select-none"
     >
       <div className="bg-white/95 dark:bg-[#0B132B]/95 backdrop-blur-md p-1 rounded-full border border-slate-200/90 dark:border-slate-800 shadow-lg shadow-slate-900/10 dark:shadow-black/50 flex flex-col items-center gap-1 transition-all">
         {/* Compact Up Button */}

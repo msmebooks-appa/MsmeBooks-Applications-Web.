@@ -100,7 +100,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Regional Trust Markers & Quick Stats */}
-            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-4 text-left">
+            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
               <div>
                 <p className="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">40%</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Top Tier Recurring</p>

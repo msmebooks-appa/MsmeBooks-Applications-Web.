@@ -79,6 +79,7 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
   // Active slide index (0: SME 1-3 users, 1: Enterprise 10-20 users, 2: Ultimate 30-50+ users)
   const [activeSlideIndex, setActiveSlideIndex] = useState<number>(0);
   const [activePlanIndex, setActivePlanIndex] = useState<number>(1);
+  const [highlightedPlanId, setHighlightedPlanId] = useState<string | null>(null);
   const [planCategory, setPlanCategory] = useState<PlanFilterCategory>('all');
   const [viewMode, setViewMode] = useState<'slider' | 'grid'>('slider');
   // Contextual tooltip state: tracks hovered and clicked/pinned tooltips
@@ -181,6 +182,55 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
       plans: ['ultimate', 'ultimate_prime', 'custom'],
     },
   ];
+
+  // Focus & scroll to a specific pricing card when selected from the Comparison Table
+  useEffect(() => {
+    let clearHighlightTimer: ReturnType<typeof setTimeout> | null = null;
+    let scrollTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const handleFocusPricingCard = (event: Event) => {
+      const planId = (event as CustomEvent<{ planId?: string }>).detail?.planId;
+      if (!planId) return;
+
+      const slideGroups = [
+        ['starter', 'growth', 'business'],
+        ['premium', 'enterprise', 'superior'],
+        ['ultimate', 'ultimate_prime', 'custom'],
+      ];
+      const slideIdx = slideGroups.findIndex((group) => group.includes(planId));
+      if (slideIdx !== -1) {
+        setActiveSlideIndex(slideIdx);
+        const idxInSlide = slideGroups[slideIdx].indexOf(planId);
+        if (idxInSlide !== -1) {
+          setActivePlanIndex(idxInSlide);
+        }
+      }
+      setPlanCategory('all');
+      setHighlightedPlanId(planId);
+
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const cardEl = document.getElementById(`pricing-card-${planId}`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+        } else {
+          document.getElementById('plans')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 90);
+
+      if (clearHighlightTimer) clearTimeout(clearHighlightTimer);
+      clearHighlightTimer = setTimeout(() => {
+        setHighlightedPlanId(null);
+      }, 2600);
+    };
+
+    window.addEventListener('msmebooks:focus-pricing-card', handleFocusPricingCard);
+    return () => {
+      window.removeEventListener('msmebooks:focus-pricing-card', handleFocusPricingCard);
+      if (clearHighlightTimer) clearTimeout(clearHighlightTimer);
+      if (scrollTimer) clearTimeout(scrollTimer);
+    };
+  }, []);
 
   // Filter plans based on category
   const filteredPlans = PRICING_PLANS.filter((plan) => {
@@ -475,14 +525,18 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
               const totalWithVatNgn = isZeroPrice ? 0 : activeMonthlyRateNgn + vatAmountNgn;
 
               const isFocusedInSlider = activePlanIndex === pIdx;
+              const isHighlightedFromTable = highlightedPlanId === plan.id;
 
               return (
                 <div
                   key={plan.id}
-                  className={`relative flex flex-col rounded-2xl lg:rounded-3xl transition-all duration-300 ${
-                    viewMode === 'slider' ? 'min-w-[320px] sm:min-w-[360px] snap-center shrink-0' : ''
+                  id={`pricing-card-${plan.id}`}
+                  className={`relative flex flex-col rounded-2xl lg:rounded-3xl scroll-mt-28 transition-all duration-300 min-w-0 w-full ${
+                    viewMode === 'slider' ? 'snap-center' : ''
                   } ${
-                    isCurrencyFlashing
+                    isHighlightedFromTable
+                      ? 'ring-4 ring-[#84CC16] shadow-2xl shadow-lime-400/30 scale-[1.02] z-10'
+                      : isCurrencyFlashing
                       ? 'ring-4 ring-[#0A4FD5]/50 dark:ring-blue-400/50 shadow-xl shadow-blue-500/25 scale-[1.015] bg-blue-50/20 dark:bg-blue-950/20'
                       : ''
                   } ${

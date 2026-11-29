@@ -16,6 +16,7 @@ import {
   LayoutGrid,
   Coins,
   ChevronDown,
+  Store,
 } from 'lucide-react';
 
 interface PageTopBarProps {
@@ -26,19 +27,16 @@ interface PageTopBarProps {
 const LANGUAGES = [
   { code: 'EN', country: 'GB', name: 'English' },
   { code: 'FR', country: 'FR', name: 'Français' },
-  { code: 'SW', country: 'KE', name: 'Kiswahili' },
   { code: 'PT', country: 'PT', name: 'Português' },
-  { code: 'AR', country: 'EG', name: 'العربية' },
+  { code: 'ES', country: 'ES', name: 'Español' },
 ];
 
 const CURRENCIES = [
   { code: 'USD', symbol: '$', country: 'US' },
   { code: 'NGN', symbol: '₦', country: 'NG' },
   { code: 'KES', symbol: 'KSh', country: 'KE' },
-  { code: 'GHS', symbol: 'GH₵', country: 'GH' },
-  { code: 'ZAR', symbol: 'R', country: 'ZA' },
-  { code: 'GBP', symbol: '£', country: 'GB' },
   { code: 'EUR', symbol: '€', country: 'EU' },
+  { code: 'GBP', symbol: '£', country: 'GB' },
 ];
 
 const COUNTRIES = [
@@ -57,9 +55,27 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
   const [isDark, setIsDark] = useState<boolean>(() =>
     typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
   );
-  const [language, setLanguage] = useState<string>('EN');
-  const [currency, setCurrency] = useState<string>('NGN');
-  const [faqCurrency, setFaqCurrency] = useState<string>('USD');
+  const [language, setLanguage] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('msmebooks-language')?.toUpperCase();
+      if (saved && LANGUAGES.some((l) => l.code === saved)) return saved;
+    }
+    return 'EN';
+  });
+  const [currency, setCurrency] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('msmebooks-currency')?.toUpperCase();
+      if (saved && CURRENCIES.some((c) => c.code === saved)) return saved;
+    }
+    return 'NGN';
+  });
+  const [faqCurrency, setFaqCurrency] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('msmebooks-currency')?.toUpperCase();
+      if (saved && CURRENCIES.some((c) => c.code === saved)) return saved;
+    }
+    return 'USD';
+  });
   const [countryCode, setCountryCode] = useState<string>('NG');
 
   useEffect(() => {
@@ -69,13 +85,28 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
       const detail = (e as CustomEvent<string>).detail;
       setIsDark(detail === 'dark');
     };
+    const onLanguage = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      if (LANGUAGES.some((l) => l.code === code)) setLanguage(code);
+    };
+    const onCurrency = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      if (CURRENCIES.some((c) => c.code === code)) {
+        setCurrency(code);
+        setFaqCurrency(code);
+      }
+    };
     window.addEventListener('online', onOnline);
     window.addEventListener('offline', onOffline);
     window.addEventListener('msme:theme', onTheme);
+    window.addEventListener('msme:language', onLanguage);
+    window.addEventListener('msme:currency', onCurrency);
     return () => {
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
       window.removeEventListener('msme:theme', onTheme);
+      window.removeEventListener('msme:language', onLanguage);
+      window.removeEventListener('msme:currency', onCurrency);
     };
   }, []);
 
@@ -387,7 +418,7 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
             <div className="msme-tb-currency-strip">
               <Coins size={12} className="msme-tb-icon-lime" />
               <span className="msme-tb-muted-light">Currency:</span>
-              {(['NGN', 'KES', 'GHS', 'USD'] as const).map((code) => (
+              {(['USD', 'NGN', 'KES', 'EUR', 'GBP'] as const).map((code) => (
                 <button
                   key={code}
                   type="button"
@@ -397,17 +428,6 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
                   {code}
                 </button>
               ))}
-              <select
-                aria-label="More currencies"
-                value={currency}
-                onChange={(e) => changeCurrency(e.target.value)}
-                className="msme-tb-select msme-tb-select-more"
-              >
-                <option value={currency}>More</option>
-                {CURRENCIES.map((c) => (
-                  <option key={c.code} value={c.code}>{c.code} ({c.symbol})</option>
-                ))}
-              </select>
             </div>
 
             <a
@@ -617,21 +637,49 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
       <div id="msme-page-topbar" className="msme-tb msme-tb-themes" role="region" aria-label="Themes marketplace utility bar">
         <div className="msme-tb-inner">
           <div className="msme-tb-group">
-            <span className="msme-tb-badge-new">NEW THEMES</span>
-            <span className="msme-tb-lime-bold">Themes &amp; Templates Marketplace</span>
-            <span className="msme-tb-sep">•</span>
-            <span>SaaS Themes, E-Commerce Storefronts &amp; 1-Click Install</span>
+            <span className="msme-tb-badge-new">NEW</span>
+            <span className="msme-tb-strong">Integrated with MsmeBooks Accounting &amp; POS ecosystem • Direct 1-Click Installation</span>
           </div>
 
-          <div className="msme-tb-group">
-            <a href="tel:+2349158482622" className="msme-tb-link">
-              <Phone size={13} className="msme-tb-icon-lime" />
-              <strong>Hotline: +234 915 848 2622</strong>
-            </a>
+          <div className="msme-tb-group msme-tb-controls">
+            <span className="msme-tb-pill msme-tb-pill-blue">
+              <span className={`msme-tb-dot ${isOnline ? 'msme-tb-dot-emerald' : 'msme-tb-dot-amber'}`} />
+              {isOnline ? <Wifi size={12} /> : <WifiOff size={12} />}
+              <span>{isOnline ? 'Online' : 'Offline'}</span>
+            </span>
             <span className="msme-tb-sep">|</span>
-            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
-              {isDark ? <Sun size={12} /> : <Moon size={12} />}
-              <span>{isDark ? 'Light' : 'Dark'}</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('msme:open-themes-partner-onboarding'))}
+              className="msme-tb-link-btn"
+            >
+              <Store size={13} className="msme-tb-icon-lime" />
+              <span>Become a Vendor</span>
+            </button>
+            <span className="msme-tb-sep">|</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('/get-started?screen=signin')}
+              className="msme-tb-link-btn"
+            >
+              <span>Vendor Portal</span>
+            </button>
+            <span className="msme-tb-sep">|</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('msme:open-themes-admin'))}
+              className="msme-tb-link-btn"
+            >
+              <ShieldCheck size={13} className="msme-tb-icon-sky" />
+              <span>Admin</span>
+            </button>
+            <span className="msme-tb-sep">|</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('msme:open-themes-support'))}
+              className="msme-tb-link-btn"
+            >
+              <span>Docs &amp; Support</span>
             </button>
           </div>
         </div>
@@ -667,7 +715,35 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     );
   }
 
-  /* 13. Default utility topbar for all other pages */
+  /* 13. PayTerminal */
+  if (routeId === 'pay-terminal') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-pricing" role="region" aria-label="PayTerminal utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group">
+            <span className="msme-tb-dot msme-tb-dot-lime" />
+            <span className="msme-tb-strong">MsmeBooks Universal Payment Terminal Ecosystem</span>
+            <span className="msme-tb-sep">|</span>
+            <span className="msme-tb-badge-fx">
+              <ShieldCheck size={12} className="msme-tb-icon-lime" />
+              PCI PTS 6.x &amp; Smart Gateway Orchestration
+            </span>
+          </div>
+
+          <div className="msme-tb-group">
+            <a href="tel:+2349158482622" className="msme-tb-link">
+              <Phone size={13} className="msme-tb-icon-lime" />
+              <strong>+234 915 848 2622</strong>
+            </a>
+            <span className="msme-tb-sep">|</span>
+            <span className="msme-tb-badge-new">LIVE v3.4</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 14. Default utility topbar for all other pages */
   return (
     <div id="msme-page-topbar" className="msme-tb msme-tb-default" role="region" aria-label="MsmeBooks utility topbar">
       <div className="msme-tb-inner">

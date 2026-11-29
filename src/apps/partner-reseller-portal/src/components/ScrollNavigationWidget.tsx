@@ -195,7 +195,7 @@ export const ScrollNavigationWidget: React.FC = () => {
       {/* Floating Left-Side Scroll Controller Dock */}
       <aside
         aria-label="Page scroll and section navigation"
-        className="fixed left-3 sm:left-6 bottom-6 sm:bottom-8 z-30 select-none print:hidden"
+        className="hidden lg:block fixed left-3 sm:left-6 bottom-6 sm:bottom-8 z-30 select-none print:hidden"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >

@@ -206,7 +206,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
           className={`absolute z-50 mt-2 bg-white dark:bg-[#0A1727] rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150 ${
             variant === 'mobile'
               ? 'right-0 w-[calc(100vw-32px)] max-w-[380px]'
-              : 'right-0 w-[380px] sm:w-[420px]'
+              : 'right-0 w-[calc(100vw-1.5rem)] max-w-[380px] sm:w-[420px] sm:max-w-[420px]'
           }`}
         >
           {/* Header */}

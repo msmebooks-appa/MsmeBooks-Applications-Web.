@@ -64,7 +64,7 @@ export const ScrollNavigationController: React.FC = () => {
   return (
     <nav
       aria-label={t('scrollGuide.controllerTitle')}
-      className="fixed left-3 sm:left-4 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center select-none"
+      className="hidden lg:flex fixed left-3 sm:left-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center select-none"
     >
       <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl p-1.5 border border-slate-200 dark:border-slate-750 shadow-xl flex flex-col items-center gap-1 transition-colors duration-200">
         <button

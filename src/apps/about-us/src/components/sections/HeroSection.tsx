@@ -64,7 +64,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDemo, onOpenGetS
             </div>
 
             {/* Quiet Trust Bar */}
-            <div className="pt-6 border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-4 max-w-xl text-xs text-slate-600 dark:text-slate-400">
+            <div className="pt-6 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl text-xs text-slate-600 dark:text-slate-400">
               <div>
                 <span className="block font-bold text-slate-900 dark:text-white text-sm">{t.hero_trust_allinone}</span>
                 <span className="text-slate-500 dark:text-slate-400">{t.hero_trust_allinone_sub}</span>

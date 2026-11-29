@@ -242,7 +242,7 @@ export const CohortCountdownBanner: React.FC<CohortCountdownBannerProps> = ({
               </div>
 
               {/* 4 Digit Boxes */}
-              <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 text-center">
                 {/* DAYS */}
                 <div className="bg-[#0A2552] border border-blue-400/40 rounded-xl p-2.5 sm:p-3 shadow-md">
                   <div className="font-mono text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight tabular-nums">

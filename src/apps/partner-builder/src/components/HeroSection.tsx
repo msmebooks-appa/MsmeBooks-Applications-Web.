@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { OfficialPartnerBadge } from './OfficialPartnerBadge';
 import { useLanguage } from '../context/LanguageContext';
+import heroAfricanTeamImg from '../assets/images/hero_african_business_team_1793445604973.jpg';
 
 interface HeroSectionProps {
   onOpenApply: () => void;
@@ -154,7 +155,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApply, onOpenVer
               {/* Main Photo Container */}
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-white dark:border-blue-900 bg-slate-900 aspect-[4/3] sm:aspect-[16/11]">
                 <img
-                  src="/src/assets/images/hero_african_business_team_1793445604973.jpg"
+                  src={heroAfricanTeamImg}
                   alt="African business and technology partnership team collaborating in modern office"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"

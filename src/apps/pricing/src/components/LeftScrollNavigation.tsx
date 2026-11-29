@@ -71,7 +71,7 @@ export const LeftScrollNavigation: React.FC = () => {
 
   return (
     <div
-      className="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-2 select-none"
+      className="hidden lg:flex fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2 select-none"
       role="navigation"
       aria-label="Vertical Page Navigation"
     >

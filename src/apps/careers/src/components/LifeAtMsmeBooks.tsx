@@ -8,6 +8,7 @@ import {
   Laptop,
   Maximize2,
   X,
+  ChevronLeft,
   ChevronRight,
   ArrowUpRight,
   Award,
@@ -95,6 +96,36 @@ export const LifeAtMsmeBooks: React.FC = () => {
   const [activeVideoCategory, setActiveVideoCategory] = useState<string>('all');
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
+  const [videoSlideIndex, setVideoSlideIndex] = useState<number>(0);
+  const [videoCardsPerView, setVideoCardsPerView] = useState<number>(() => {
+    if (typeof window === 'undefined') return 3;
+    if (window.innerWidth < 768) return 1;
+    if (window.innerWidth < 1024) return 2;
+    return 3;
+  });
+
+  useEffect(() => {
+    const updateCards = () => {
+      if (window.innerWidth < 768) setVideoCardsPerView(1);
+      else if (window.innerWidth < 1024) setVideoCardsPerView(2);
+      else setVideoCardsPerView(3);
+    };
+    window.addEventListener('resize', updateCards);
+    return () => window.removeEventListener('resize', updateCards);
+  }, []);
+
+  useEffect(() => {
+    setVideoSlideIndex(0);
+  }, [activeVideoCategory, videoCardsPerView]);
+
+  const getSpeakerInitials = (name: string) => {
+    const primary = name.split('&')[0].trim();
+    const parts = primary.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+    }
+    return primary.slice(0, 2).toUpperCase();
+  };
 
   // Video playback simulation state
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
@@ -567,6 +598,9 @@ export const LifeAtMsmeBooks: React.FC = () => {
     return v.category === activeVideoCategory;
   });
 
+  const totalVideoSlidePages = Math.max(1, Math.ceil(filteredVideos.length / videoCardsPerView));
+  const safeVideoSlidePage = Math.min(videoSlideIndex, totalVideoSlidePages - 1);
+
   const filteredPhotos = galleryItems.filter((item) => {
     if (activePhotoCategory === 'all') return true;
     return item.category === activePhotoCategory;
@@ -756,95 +790,144 @@ export const LifeAtMsmeBooks: React.FC = () => {
               </div>
             </div>
 
-            {/* Video Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {filteredVideos.map((video) => (
-                <div
-                  key={video.id}
-                  onClick={() => handleOpenVideo(video)}
-                  className="group relative rounded-3xl overflow-hidden bg-white dark:bg-[#0D1527] border border-slate-200 dark:border-slate-800/80 shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
-                >
-                  {/* Video Poster & Play Button Container */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
-                    <img
-                      src={video.thumbnail}
-                      alt={video.title}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out brightness-90 group-hover:brightness-100"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#14243A]/90 via-[#14243A]/30 to-transparent pointer-events-none" />
+            {/* Video Cards Horizontal Slider (slides 3 cards at a time on desktop) */}
+            <div className="overflow-hidden -mx-3 py-2">
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{
+                  transform: `translateX(-${safeVideoSlidePage * 100}%)`,
+                }}
+              >
+                {filteredVideos.map((video) => (
+                  <div
+                    key={video.id}
+                    className="shrink-0 px-3 flex"
+                    style={{ width: `${100 / videoCardsPerView}%` }}
+                  >
+                    <div
+                      onClick={() => handleOpenVideo(video)}
+                      className="w-full group relative rounded-3xl overflow-hidden bg-white dark:bg-[#0D1527] border border-slate-200 dark:border-slate-800/80 shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                    >
+                      {/* Video Poster & Play Button Container */}
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                        <img
+                          src={video.thumbnail}
+                          alt={video.title}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out brightness-90 group-hover:brightness-100"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#14243A]/90 via-[#14243A]/30 to-transparent pointer-events-none" />
 
-                    {/* Top Badges */}
-                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between text-xs font-semibold text-white">
-                      <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] flex items-center gap-1.5 font-bold">
-                        {video.category === 'culture' && <Heart className="w-3 h-3 text-rose-400" />}
-                        {video.category === 'testimonials' && <Users className="w-3 h-3 text-sky-400" />}
-                        {video.category === 'day-to-day' && <Laptop className="w-3 h-3 text-emerald-400" />}
-                        <span>{video.categoryLabel}</span>
-                      </span>
+                        {/* Top Badges */}
+                        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between text-xs font-semibold text-white">
+                          <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] flex items-center gap-1.5 font-bold">
+                            {video.category === 'culture' && <Heart className="w-3 h-3 text-rose-400" />}
+                            {video.category === 'testimonials' && <Users className="w-3 h-3 text-sky-400" />}
+                            {video.category === 'day-to-day' && <Laptop className="w-3 h-3 text-emerald-400" />}
+                            <span>{video.categoryLabel}</span>
+                          </span>
 
-                      <span className="px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md text-[11px] font-mono font-bold flex items-center gap-1 text-white">
-                        <Clock className="w-3 h-3 text-[#B5E61D]" />
-                        <span>{video.duration}</span>
-                      </span>
-                    </div>
-
-                    {/* Center Animated Play Button */}
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <div className="w-14 h-14 rounded-full bg-white/90 dark:bg-[#14243A]/90 backdrop-blur-md text-[#0066CC] dark:text-[#38BDF8] flex items-center justify-center shadow-2xl group-hover:scale-115 group-hover:bg-[#0066CC] group-hover:text-white transition-all duration-300">
-                        <Play className="w-6 h-6 fill-current translate-x-0.5" />
-                      </div>
-                    </div>
-
-                    {/* Bottom Location Indicator */}
-                    <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center gap-1.5 text-[11px] font-medium text-slate-200">
-                      <MapPin className="w-3.5 h-3.5 text-[#B5E61D] shrink-0" />
-                      <span className="truncate">{video.location}</span>
-                    </div>
-                  </div>
-
-                  {/* Video Content & Speaker Card */}
-                  <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
-                    <div>
-                      <h4 className="text-base sm:text-lg font-bold text-[#14243A] dark:text-white leading-snug group-hover:text-[#0066CC] dark:group-hover:text-[#38BDF8] transition-colors mb-2">
-                        {video.title}
-                      </h4>
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal line-clamp-2">
-                        {video.description}
-                      </p>
-                    </div>
-
-                    {/* Speaker Metadata */}
-                    <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-200">
-                          <img
-                            src={video.speaker.avatar}
-                            alt={video.speaker.name}
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover"
-                          />
+                          <span className="px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md text-[11px] font-mono font-bold flex items-center gap-1 text-white">
+                            <Clock className="w-3 h-3 text-[#B5E61D]" />
+                            <span>{video.duration}</span>
+                          </span>
                         </div>
+
+                        {/* Center Animated Play Button */}
+                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                          <div className="w-14 h-14 rounded-full bg-white/90 dark:bg-[#14243A]/90 backdrop-blur-md text-[#0066CC] dark:text-[#38BDF8] flex items-center justify-center shadow-2xl group-hover:scale-115 group-hover:bg-[#0066CC] group-hover:text-white transition-all duration-300">
+                            <Play className="w-6 h-6 fill-current translate-x-0.5" />
+                          </div>
+                        </div>
+
+                        {/* Bottom Location Indicator */}
+                        <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center gap-1.5 text-[11px] font-medium text-slate-200">
+                          <MapPin className="w-3.5 h-3.5 text-[#B5E61D] shrink-0" />
+                          <span className="truncate">{video.location}</span>
+                        </div>
+                      </div>
+
+                      {/* Video Content & Speaker Card */}
+                      <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
                         <div>
-                          <div className="text-xs font-bold text-[#14243A] dark:text-white leading-tight">
-                            {video.speaker.name}
+                          <h4 className="text-base sm:text-lg font-bold text-[#14243A] dark:text-white leading-snug group-hover:text-[#0066CC] dark:group-hover:text-[#38BDF8] transition-colors mb-2">
+                            {video.title}
+                          </h4>
+                          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal line-clamp-2">
+                            {video.description}
+                          </p>
+                        </div>
+
+                        {/* Speaker Metadata with Name Initials Avatar */}
+                        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div
+                              aria-hidden="true"
+                              className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0066CC] to-[#14243A] text-white font-extrabold text-xs tracking-wide flex items-center justify-center border border-blue-400/30 shadow-xs shrink-0"
+                            >
+                              {getSpeakerInitials(video.speaker.name)}
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-xs font-bold text-[#14243A] dark:text-white leading-tight truncate">
+                                {video.speaker.name}
+                              </div>
+                              <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight truncate">
+                                {video.speaker.role}
+                              </div>
+                            </div>
                           </div>
-                          <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
-                            {video.speaker.role}
+
+                          <div className="text-xs font-bold text-[#0066CC] dark:text-[#38BDF8] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform shrink-0">
+                            <span>Watch</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
                           </div>
                         </div>
                       </div>
-
-                      <div className="text-xs font-bold text-[#0066CC] dark:text-[#38BDF8] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        <span>Watch</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
+
+            {/* Bottom Video Slider Controls & Pagination Dots */}
+            {totalVideoSlidePages > 1 && (
+              <div className="mt-6 flex items-center justify-center gap-4">
+                <button
+                  type="button"
+                  aria-label="Previous video stories"
+                  onClick={() => setVideoSlideIndex((prev) => (prev <= 0 ? totalVideoSlidePages - 1 : prev - 1))}
+                  className="w-10 h-10 rounded-full bg-white dark:bg-[#0D1527] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0066CC] hover:text-[#0066CC] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8] shadow-sm flex items-center justify-center transition-all cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <div className="flex items-center gap-2">
+                  {Array.from({ length: totalVideoSlidePages }).map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      aria-label={`View video stories page ${idx + 1} of ${totalVideoSlidePages}`}
+                      onClick={() => setVideoSlideIndex(idx)}
+                      className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                        safeVideoSlidePage === idx
+                          ? 'w-8 bg-[#0066CC] dark:bg-[#38BDF8]'
+                          : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  aria-label="Next video stories"
+                  onClick={() => setVideoSlideIndex((prev) => (prev >= totalVideoSlidePages - 1 ? 0 : prev + 1))}
+                  className="w-10 h-10 rounded-full bg-white dark:bg-[#0D1527] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0066CC] hover:text-[#0066CC] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8] shadow-sm flex items-center justify-center transition-all cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -1314,13 +1397,11 @@ export const LifeAtMsmeBooks: React.FC = () => {
 
                   {/* Speaker Details */}
                   <div className="p-4 bg-slate-900/60 rounded-2xl border border-slate-800 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl overflow-hidden border border-slate-700 shrink-0">
-                      <img
-                        src={selectedVideo.speaker.avatar}
-                        alt={selectedVideo.speaker.name}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
+                    <div
+                      aria-hidden="true"
+                      className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0066CC] to-[#14243A] text-white font-extrabold text-sm tracking-wide flex items-center justify-center border border-blue-400/40 shrink-0"
+                    >
+                      {getSpeakerInitials(selectedVideo.speaker.name)}
                     </div>
                     <div>
                       <div className="text-sm font-bold text-white">{selectedVideo.speaker.name}</div>

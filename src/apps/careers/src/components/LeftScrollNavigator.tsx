@@ -67,7 +67,7 @@ export const LeftScrollNavigator: React.FC = () => {
   return (
     <aside
       aria-label="Left side page scroll controls"
-      className="fixed left-3 sm:left-5 bottom-8 z-40 flex flex-col items-center select-none"
+      className="hidden lg:flex fixed left-3 sm:left-5 bottom-8 z-40 flex-col items-center select-none"
     >
       <div className="bg-white/90 dark:bg-[#131D35]/90 backdrop-blur-md rounded-2xl p-1.5 shadow-xl border border-slate-200/90 dark:border-slate-700/80 flex flex-col items-center gap-1 transition-all duration-200">
         {/* Scroll To Absolute Top (Visible when scrolled down) */}

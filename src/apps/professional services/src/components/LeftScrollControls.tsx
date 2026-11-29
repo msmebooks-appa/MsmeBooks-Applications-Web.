@@ -62,7 +62,7 @@ export const LeftScrollControls: React.FC = () => {
   return (
     <aside
       aria-label="Page scroll navigation"
-      className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-40 select-none print:hidden animate-in fade-in slide-in-from-left duration-300"
+      className="hidden lg:block fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-40 select-none print:hidden animate-in fade-in slide-in-from-left duration-300"
     >
       <div className="flex flex-col items-center bg-white/95 dark:bg-[#0A1727]/95 backdrop-blur-md rounded-2xl p-1.5 shadow-2xl border border-slate-200/90 dark:border-slate-800 hover:border-[#1464C8]/50 dark:hover:border-[#1464C8] transition-all group">
         

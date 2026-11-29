@@ -502,7 +502,7 @@ Registry Validation: https://www.msmebooks.org/partners#verify?id=${credentialId
                 </div>
 
                 {/* Bottom Badges, QR Code & Signatures */}
-                <div className="grid grid-cols-3 gap-4 items-end pt-6 border-t border-slate-200 mt-6 relative z-10">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-6 border-t border-slate-200 mt-6 relative z-10">
                   {/* Seal 1: Left Authority Signature */}
                   <div className="text-center">
                     <div className="font-serif italic text-base text-[#0A3981] font-bold border-b border-slate-300 pb-0.5 mb-1">

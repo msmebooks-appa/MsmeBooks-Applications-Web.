@@ -185,7 +185,7 @@ export const LeftScrollControls: React.FC = () => {
             onClick={scrollToTop}
             title="Back to Top"
             aria-label="Back to Top"
-            className="md:hidden fixed left-3.5 bottom-6 z-40 w-10 h-10 rounded-full bg-[#0A3981]/90 dark:bg-[#072457]/95 text-white dark:text-[#8CE600] border border-white/20 dark:border-blue-700 shadow-xl backdrop-blur-sm flex items-center justify-center active:scale-90 transition-transform"
+            className="hidden fixed left-3.5 bottom-6 z-40 w-10 h-10 rounded-full bg-[#0A3981]/90 dark:bg-[#072457]/95 text-white dark:text-[#8CE600] border border-white/20 dark:border-blue-700 shadow-xl backdrop-blur-sm items-center justify-center active:scale-90 transition-transform"
           >
             <ChevronsUp className="w-5 h-5" />
           </motion.button>

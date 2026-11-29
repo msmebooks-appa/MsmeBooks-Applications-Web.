@@ -125,7 +125,7 @@ export const NewsletterSection: React.FC = () => {
           )}
 
           {/* Social Proof metrics */}
-          <div className="grid grid-cols-3 gap-4 pt-10 mt-10 border-t border-slate-800 text-center">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-10 mt-10 border-t border-slate-800 text-center">
             <div>
               <div className="text-xl sm:text-2xl font-extrabold text-white">14,000+</div>
               <div className="text-xs text-slate-400 mt-0.5">SME Readers</div>

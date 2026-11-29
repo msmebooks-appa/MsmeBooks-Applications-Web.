@@ -3,7 +3,7 @@ import { PartnerTierId } from '../types';
 
 interface OfficialPartnerBadgeProps {
   tier: PartnerTierId;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   partnerCode?: string;
   showId?: boolean;
   className?: string;
@@ -22,6 +22,7 @@ export const OfficialPartnerBadge: React.FC<OfficialPartnerBadgeProps> = ({
 }) => {
   // Dimension definitions
   const dimensions = {
+    xs: { width: 62, height: 72, viewBox: '0 0 280 320' },
     sm: { width: 140, height: 160, viewBox: '0 0 280 320' },
     md: { width: 220, height: 250, viewBox: '0 0 280 320' },
     lg: { width: 300, height: 342, viewBox: '0 0 280 320' },

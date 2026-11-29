@@ -150,37 +150,17 @@ export const TestimonialScroll: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950/80 text-[#0A3981] dark:text-[#8CE600] border border-blue-200 dark:border-blue-800 text-xs font-bold uppercase tracking-wider mb-4">
-              <Award className="w-3.5 h-3.5 text-[#0A3981] dark:text-[#8CE600]" />
-              Verified Partner Testimonials
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A3981] dark:text-white tracking-tight mb-4">
-              What Top African Partners Say About MsmeBooks
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal">
-              Hear directly from chartered accounting principals, POS hardware distributors, and systems consultants scaling recurring SaaS commissions across Africa.
-            </p>
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950/80 text-[#0A3981] dark:text-[#8CE600] border border-blue-200 dark:border-blue-800 text-xs font-bold uppercase tracking-wider mb-4">
+            <Award className="w-3.5 h-3.5 text-[#0A3981] dark:text-[#8CE600]" />
+            Verified Partner Testimonials
           </div>
-
-          {/* Carousel Navigation Buttons */}
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handlePrev}
-              className="w-12 h-12 rounded-2xl bg-white dark:bg-[#072457] border border-slate-200 dark:border-blue-800 text-slate-700 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/50 flex items-center justify-center transition-all shadow-sm hover:scale-105 active:scale-95 cursor-pointer"
-              aria-label="Previous testimonial"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={handleNext}
-              className="w-12 h-12 rounded-2xl bg-[#0A3981] dark:bg-[#8CE600] text-white dark:text-[#061F4A] hover:bg-[#082a61] dark:hover:bg-[#9be81c] flex items-center justify-center transition-all shadow-md hover:scale-105 active:scale-95 cursor-pointer"
-              aria-label="Next testimonial"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A3981] dark:text-white tracking-tight mb-4">
+            What Top African Partners Say About MsmeBooks
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal">
+            Hear directly from chartered accounting principals, POS hardware distributors, and systems consultants scaling recurring SaaS commissions across Africa.
+          </p>
         </div>
 
         {/* Animated Carousel Entry using Framer Motion */}
@@ -269,23 +249,44 @@ export const TestimonialScroll: React.FC = () => {
           </AnimatePresence>
         </div>
 
-        {/* Carousel Indicators / Dot Navigation */}
-        <div className="flex items-center justify-center gap-2 mt-8">
-          {TESTIMONIALS.map((t, idx) => (
-            <button
-              key={t.id}
-              onClick={() => {
-                setIsAutoPlaying(false);
-                setCurrentIndex(idx);
-              }}
-              className={`transition-all rounded-full cursor-pointer ${
-                currentIndex === idx
-                  ? 'w-8 h-2.5 bg-[#0A3981] dark:bg-[#8CE600]'
-                  : 'w-2.5 h-2.5 bg-slate-300 dark:bg-blue-900 hover:bg-slate-400'
-              }`}
-              aria-label={`Go to slide ${idx + 1}`}
-            />
-          ))}
+        {/* Bottom Carousel Arrows & Dot Navigation */}
+        <div className="flex items-center justify-center gap-3 mt-8">
+          <button
+            type="button"
+            onClick={handlePrev}
+            className="w-11 h-11 rounded-xl bg-white dark:bg-[#072457] border border-slate-200 dark:border-blue-800 text-slate-700 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/50 flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer"
+            aria-label="Previous testimonial"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          <div className="flex items-center gap-2 px-2">
+            {TESTIMONIALS.map((t, idx) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setIsAutoPlaying(false);
+                  setCurrentIndex(idx);
+                }}
+                className={`transition-all rounded-full cursor-pointer ${
+                  currentIndex === idx
+                    ? 'w-8 h-2.5 bg-[#0A3981] dark:bg-[#8CE600]'
+                    : 'w-2.5 h-2.5 bg-slate-300 dark:bg-blue-900 hover:bg-slate-400'
+                }`}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            className="w-11 h-11 rounded-xl bg-[#0A3981] dark:bg-[#8CE600] text-white dark:text-[#061F4A] hover:bg-[#082a61] dark:hover:bg-[#9be81c] flex items-center justify-center transition-all shadow-md active:scale-95 cursor-pointer"
+            aria-label="Next testimonial"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Infinite Marquee Strip of Partner Firm Names */}

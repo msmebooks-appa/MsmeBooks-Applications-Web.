@@ -64,7 +64,7 @@ export const PageScrollNav: React.FC<PageScrollNavProps> = ({ sections }) => {
   return (
     <aside
       aria-label="Page scroll navigation"
-      className="fixed left-3 sm:left-6 bottom-8 z-40 flex flex-col items-center gap-1.5 p-1.5 bg-blue-950/90 hover:bg-blue-950 dark:bg-slate-900/90 dark:hover:bg-slate-900 text-white rounded-2xl shadow-xl border border-blue-800/80 dark:border-slate-700/80 backdrop-blur-md transition-all duration-200"
+      className="hidden lg:flex fixed left-3 sm:left-6 bottom-8 z-40 flex-col items-center gap-1.5 p-1.5 bg-blue-950/90 hover:bg-blue-950 dark:bg-slate-900/90 dark:hover:bg-slate-900 text-white rounded-2xl shadow-xl border border-blue-800/80 dark:border-slate-700/80 backdrop-blur-md transition-all duration-200"
     >
       {/* Up Button */}
       <button

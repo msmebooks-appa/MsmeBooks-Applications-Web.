@@ -82,6 +82,21 @@ export const ROUTES: RouteDef[] = [
 
   // ---------------------------------------------------------------- Product
   {
+    id: 'pay-terminal',
+    path: '/pay-terminal',
+    aliases: ['/payterminal', '/pos-terminal', '/terminal'],
+    label: 'PayTerminal',
+    group: 'Product',
+    folder: 'pay-terminal',
+    meta: {
+      title: 'MsmeBooks PayTerminal | Universal Smart Payment Terminal Ecosystem',
+      htmlClass: 'scroll-smooth',
+      bodyClass:
+        'bg-slate-50 dark:bg-[#070D1E] text-slate-900 dark:text-slate-100 antialiased font-sans selection:bg-[#84CC16] selection:text-[#0F172A] transition-colors duration-200',
+    },
+    load: () => import('./pages/pay-terminal'),
+  },
+  {
     id: 'pricing',
     path: '/pricing',
     label: 'Pricing',
@@ -205,26 +220,12 @@ export const ROUTES: RouteDef[] = [
   {
     id: 'partners',
     path: '/partners',
-    aliases: ['/partner'],
-    label: 'Partner Ecosystem',
-    group: 'Partners',
-    folder: 'partner-page',
-    meta: {
-      title: 'MsmeBooks - African Business Management & Partner Ecosystem',
-      htmlClass: 'scroll-smooth',
-      bodyClass: 'bg-[#F8FAFC] text-[#0F172A] font-sans antialiased selection:bg-[#84CC16]/25 selection:text-[#0F172A]',
-    },
-    load: () => import('./pages/partner-page'),
-  },
-  {
-    id: 'partner-programme',
-    path: '/partner-programme',
-    aliases: ['/partner-builder'],
-    label: 'Partner Programme',
+    aliases: ['/partner', '/partner-programme', '/partner-builder'],
+    label: 'Partner Programme & Ecosystem',
     group: 'Partners',
     folder: 'partner-builder',
     meta: {
-      title: 'MsmeBooks Partner Programme',
+      title: 'MsmeBooks Partner Programme & African Business Ecosystem',
       htmlClass: 'scroll-smooth',
       bodyClass: 'bg-white text-slate-900 antialiased selection:bg-[#8CE600]/30 selection:text-[#0A3981]',
     },

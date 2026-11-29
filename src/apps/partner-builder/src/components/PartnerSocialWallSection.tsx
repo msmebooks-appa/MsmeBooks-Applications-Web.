@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Heart, 
   Share2, 
@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
+import { SliderBottomControls, useSlidesPerView } from './SliderControls';
 
 export type SocialPlatform = 'all' | 'linkedin' | 'twitter' | 'instagram';
 
@@ -182,11 +183,17 @@ export const PartnerSocialWallSection: React.FC = () => {
   const [platformFilter, setPlatformFilter] = useState<SocialPlatform>('all');
   const [likedPosts, setLikedPosts] = useState<Record<string, boolean>>({});
   const [copiedHashtag, setCopiedHashtag] = useState(false);
+  const slidesPerView = useSlidesPerView(3, 2, 1);
+  const [page, setPage] = useState(0);
 
   const filteredPosts = useMemo(() => {
     if (platformFilter === 'all') return posts;
     return posts.filter((p) => p.platform === platformFilter);
   }, [posts, platformFilter]);
+
+  useEffect(() => {
+    setPage(0);
+  }, [platformFilter, slidesPerView]);
 
   const handleToggleLike = (postId: string) => {
     setLikedPosts((prev) => {
@@ -303,10 +310,18 @@ export const PartnerSocialWallSection: React.FC = () => {
           })}
         </div>
 
-        {/* Responsive Grid of Social Wall Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence>
-            {filteredPosts.map((post) => {
+        {/* Responsive Slider of Social Wall Cards */}
+        {(() => {
+          const totalPages = Math.max(1, Math.ceil(filteredPosts.length / slidesPerView));
+          const safePage = Math.min(page, totalPages - 1);
+          const startIdx = safePage * slidesPerView;
+          const visiblePosts = filteredPosts.slice(startIdx, startIdx + slidesPerView);
+
+          return (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <AnimatePresence>
+                  {visiblePosts.map((post) => {
               const isLiked = !!likedPosts[post.id];
               return (
                 <motion.div
@@ -433,8 +448,23 @@ export const PartnerSocialWallSection: React.FC = () => {
                 </motion.div>
               );
             })}
-          </AnimatePresence>
-        </div>
+                </AnimatePresence>
+              </div>
+
+              <SliderBottomControls
+                currentPage={safePage}
+                totalPages={totalPages}
+                onPrev={() => setPage((p) => (p - 1 + totalPages) % totalPages)}
+                onNext={() => setPage((p) => (p + 1) % totalPages)}
+                onGoToPage={setPage}
+                itemCount={filteredPosts.length}
+                visibleStart={startIdx + 1}
+                visibleEnd={Math.min(startIdx + slidesPerView, filteredPosts.length)}
+                label="community posts"
+              />
+            </>
+          );
+        })()}
       </div>
     </section>
   );

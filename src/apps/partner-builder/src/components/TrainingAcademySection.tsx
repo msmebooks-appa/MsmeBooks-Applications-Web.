@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TRAINING_MODULES } from '../data/partnersData';
 import { CertificatePreviewModal } from './CertificatePreviewModal';
 import { OfficialPartnerBadge } from './OfficialPartnerBadge';
 import { TrainingCohortCountdown } from './TrainingCohortCountdown';
 import { CertificatePreview } from './CertificatePreview';
 import { useLanguage } from '../context/LanguageContext';
+import { SliderBottomControls, useSlidesPerView } from './SliderControls';
+import trainingAcademyImg from '../assets/images/partner_training_academy_1793445607501.jpg';
 import { 
   GraduationCap, 
   Award, 
@@ -31,6 +33,16 @@ export const TrainingAcademySection: React.FC<TrainingAcademySectionProps> = ({ 
   const [companyName, setCompanyName] = useState('Apex Financial Advisory');
   const [selectedTrack, setSelectedTrack] = useState('Certified Implementation Specialist (CIS)');
   const [previewTier, setPreviewTier] = useState<'bronze' | 'silver' | 'gold' | 'platinum'>('gold');
+  const slidesPerView = useSlidesPerView(3, 2, 1);
+  const [modulePage, setModulePage] = useState(0);
+
+  const totalPages = Math.max(1, Math.ceil(TRAINING_MODULES.length / slidesPerView));
+  useEffect(() => {
+    if (modulePage >= totalPages) setModulePage(0);
+  }, [modulePage, totalPages]);
+
+  const startIdx = modulePage * slidesPerView;
+  const visibleModules = TRAINING_MODULES.slice(startIdx, startIdx + slidesPerView);
 
   const handleOpenStudio = (customName?: string, customTrack?: string, customTier?: 'bronze' | 'silver' | 'gold' | 'platinum') => {
     if (customName) setCandidateName(customName);
@@ -75,7 +87,7 @@ export const TrainingAcademySection: React.FC<TrainingAcademySectionProps> = ({ 
           <div className="lg:col-span-5">
             <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-blue-800/80 aspect-[16/10] bg-slate-900">
               <img
-                src="/src/assets/images/partner_training_academy_1793445607501.jpg"
+                src={trainingAcademyImg}
                 alt="African professionals attending MsmeBooks training seminar"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
@@ -113,9 +125,9 @@ export const TrainingAcademySection: React.FC<TrainingAcademySectionProps> = ({ 
           </p>
         </div>
 
-        {/* 6 Structured Course Modules */}
+        {/* 6 Structured Course Modules Slider */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {TRAINING_MODULES.map((mod) => (
+          {visibleModules.map((mod) => (
             <div
               key={mod.id}
               className="bg-white dark:bg-[#0A2552] rounded-2xl border border-slate-200 dark:border-blue-800/80 p-6 shadow-sm hover:border-[#0A3981]/40 dark:hover:border-blue-500 hover:shadow-md transition-all flex flex-col justify-between"
@@ -150,13 +162,15 @@ export const TrainingAcademySection: React.FC<TrainingAcademySectionProps> = ({ 
               </div>
 
               <div className="pt-4 border-t border-slate-100 dark:border-blue-900/50 flex items-center justify-between">
-                <button 
+                <button
+                  type="button"
                   onClick={() => handleOpenStudio(candidateName, mod.title)}
                   className="text-xs font-semibold text-[#0A3981] dark:text-[#8CE600] hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Eye className="w-3 h-3" /> Preview Badge
                 </button>
-                <button 
+                <button
+                  type="button"
                   onClick={onOpenApply}
                   className="text-xs font-bold text-[#0A3981] dark:text-sky-300 hover:underline cursor-pointer"
                 >
@@ -166,6 +180,19 @@ export const TrainingAcademySection: React.FC<TrainingAcademySectionProps> = ({ 
             </div>
           ))}
         </div>
+
+        {/* Bottom Slider Controls for Curriculum Modules */}
+        <SliderBottomControls
+          currentPage={modulePage}
+          totalPages={totalPages}
+          onPrev={() => setModulePage((p) => (p - 1 + totalPages) % totalPages)}
+          onNext={() => setModulePage((p) => (p + 1) % totalPages)}
+          onGoToPage={setModulePage}
+          itemCount={TRAINING_MODULES.length}
+          visibleStart={startIdx + 1}
+          visibleEnd={Math.min(startIdx + slidesPerView, TRAINING_MODULES.length)}
+          label="training modules"
+        />
       </div>
 
       {/* Comprehensive Interactive Certificate & Badge Studio Modal */}

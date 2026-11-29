@@ -69,7 +69,7 @@ export const ScrollNavigationButton: React.FC = () => {
   return (
     <aside
       aria-label={isFrench ? "Navigation de défilement haut et bas" : "Page scroll navigation up and down"}
-      className="fixed left-3 sm:left-6 bottom-6 sm:bottom-8 z-30 select-none"
+      className="hidden lg:block fixed left-3 sm:left-6 bottom-6 sm:bottom-8 z-30 select-none"
       onMouseEnter={() => setShowQuickJumps(true)}
       onMouseLeave={() => setShowQuickJumps(false)}
     >

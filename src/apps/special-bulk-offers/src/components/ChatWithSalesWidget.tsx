@@ -340,7 +340,7 @@ export const ChatWithSalesWidget: React.FC = () => {
 
       {/* AI Sales Assistant Drawer */}
       {isChatOpen && (
-        <div className="fixed bottom-20 right-4 sm:bottom-22 sm:right-6 z-40 w-[94vw] sm:w-[460px] max-h-[85vh] h-[640px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-fade-in transition-colors duration-200">
+        <div className="fixed bottom-20 right-4 sm:bottom-22 sm:right-6 z-40 w-[calc(100vw-2rem)] sm:w-[460px] max-h-[80dvh] h-[640px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-fade-in transition-colors duration-200">
           {/* Header */}
           <div className="bg-gradient-to-r from-blue-950 via-blue-900 to-slate-900 text-white p-4 flex items-center justify-between border-b border-blue-800/60 shrink-0">
             <div className="flex items-center gap-3">

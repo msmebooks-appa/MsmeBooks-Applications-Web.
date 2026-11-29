@@ -114,9 +114,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenApply, onOpenVerify }) => 
             © {new Date().getFullYear()} MsmeBooks Inc. {t('footer.rights', 'All rights reserved. MsmeBooks is registered across Africa and the United Kingdom.')}
           </div>
           <div className="flex items-center gap-6">
-            <span className="hover:text-slate-400 cursor-pointer">Partner Agreement</span>
-            <span className="hover:text-slate-400 cursor-pointer">Commission Policy</span>
-            <span className="hover:text-slate-400 cursor-pointer">Privacy & Terms</span>
+            <a href="/partner-reseller-portal" className="hover:text-slate-200 transition-colors">Partner Agreement</a>
+            <a href="/partner-commission" className="hover:text-slate-200 transition-colors">Commission Policy</a>
+            <a href="/privacy-policy" className="hover:text-slate-200 transition-colors">Privacy &amp; Terms</a>
           </div>
         </div>
       </div>

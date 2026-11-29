@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Deep Navy & Charcoal Palette for Dark Mode */
+  --color-slate-950: #070d1e; /* Deepest Navy canvas */
+  --color-slate-900: #0b1528; /* Rich Navy section & card background */
+  --color-slate-850: #0e1b34; /* Elevated Navy card surface */
+  --color-slate-800: #112244; /* Charcoal-Navy border and subtle surface */
+  --color-slate-700: #1a315e; /* Navy active hover state */
+
+  /* Brand Colors */
+  --color-brand-blue: #0f4c81;
+  --color-brand-blue-dark: #072a4c;
+  --color-lemon-green: #84cc16;
+  --color-lemon-green-light: #a3e635;
+}
+
+/* Graceful color and background transitions across theme toggle */
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Apply smooth transition to body */
+body {
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1), color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Graceful transitions for cards, sections, headers, and container backgrounds */
+header,
+main,
+section,
+footer,
+nav,
+div[class*="bg-"],
+div[class*="border"] {
+  transition-property: background-color, border-color, color;
+  transition-duration: 250ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dedicated Clean Print Styles for Digital Thermal Receipts */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-receipt,
+  #printable-receipt * {
+    visibility: visible !important;
+  }
+  #printable-receipt {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    margin: 0 auto !important;
+    padding: 16px !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
+
+
+

@@ -56,7 +56,7 @@ export const FloatingScrollControls: React.FC = () => {
   return (
     <aside
       aria-label="Page scroll navigation"
-      className="fixed left-4 sm:left-6 bottom-8 z-40 flex flex-col items-center select-none no-print transition-all duration-200"
+      className="hidden lg:flex fixed left-4 sm:left-6 bottom-8 z-40 flex-col items-center select-none no-print transition-all duration-200"
     >
       <div className="bg-white/95 dark:bg-[#111C30]/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-xl p-1.5 flex flex-col items-center gap-1 text-slate-700 dark:text-slate-200">
         {/* Scroll To Very Top Button */}

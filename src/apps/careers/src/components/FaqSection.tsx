@@ -905,9 +905,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
               </button>
             )}
             <a
-              href="https://www.msmebooks.org/contact"
-              target="_blank"
-              rel="noreferrer"
+              href="/contact-us"
               className="text-xs font-bold text-[#0066CC] dark:text-[#38BDF8] hover:underline flex items-center gap-1.5"
             >
               <span>{ui.speakSpecialist}</span>

@@ -39,6 +39,7 @@ import {
   sortStaffPicksFirst,
 } from '../utils/staffPick';
 import { VendorProfileModal } from './VendorProfileModal';
+import auramartStorefrontImg from '../assets/auramart_supermarket_storefront.jpg';
 
 interface HeroSlideItem {
   id: string;
@@ -75,8 +76,8 @@ const HERO_SLIDES: HeroSlideItem[] = [
     rating: 4.95,
     reviewsCount: 148,
     downloadsCount: 3820,
-    image: 'https://images.unsplash.com/photo-1555529771-835f59fc5efe?w=1200&auto=format&fit=crop&q=80',
-    thumb: 'https://images.unsplash.com/photo-1555529771-835f59fc5efe?w=200&auto=format&fit=crop&q=80',
+    image: auramartStorefrontImg,
+    thumb: auramartStorefrontImg,
     modules: ['MsmeBooks POS', 'Inventory Sync', 'Multi-Currency'],
     features: ['Barcode Scanner POS', 'Live Stock Ledgers', 'Mobile Money Pay'],
   },

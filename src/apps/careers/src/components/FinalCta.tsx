@@ -39,9 +39,7 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onExplorePositions }) => {
           </button>
 
           <a
-            href="https://www.msmebooks.org"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/about-us"
             className="px-7 py-3.5 bg-[#004C99] dark:bg-[#132A50] hover:bg-[#003D7A] dark:hover:bg-[#193769] text-white font-semibold text-sm rounded-xl border border-white/20 transition-all flex items-center gap-2"
           >
             <span>Learn About MsmeBooks</span>

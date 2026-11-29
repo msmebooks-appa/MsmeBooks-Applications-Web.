@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { PARTNER_CATEGORIES, PARTNER_TIERS } from '../data/partnersData';
 import { PartnerTierId } from '../types';
 import { ALL_WORLD_COUNTRIES, getStatesForCountry, findCountry } from '../data/worldCountriesAndStates';
@@ -10,6 +10,13 @@ interface ApplicationModalProps {
   initialCategory?: string;
   initialTier?: PartnerTierId;
 }
+
+const TIER_TO_CLIENT_BASE: Record<PartnerTierId, string> = {
+  bronze: 'Bronze 🥉 1–15 Clients',
+  silver: 'Silver 🥈 16–50 Clients',
+  gold: 'Gold 🥇 51–150 Clients',
+  platinum: 'Platinum 🏆 151+ Clients'
+};
 
 export const ApplicationModal: React.FC<ApplicationModalProps> = ({
   isOpen,
@@ -31,13 +38,26 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
     contactEmail: '',
     contactPhone: '',
     yearsInBusiness: '3-5 years',
-    clientBaseCount: 'Bronze 🥉 1–15 Clients',
+    clientBaseCount: TIER_TO_CLIENT_BASE[initialTier] || 'Gold 🥇 51–150 Clients',
     softwareExperience: '',
-    interests: ['Referral sales', 'Implementation & onboarding'],
+    interests: ['Referral sales & commission earning', 'Client staff onboarding & ongoing training'],
     agreePartnerTerms: false,
     agreeCommissionPolicy: false,
     agreePrivacyPolicy: false
   });
+
+  // Sync incoming category/tier props whenever the modal is opened
+  useEffect(() => {
+    if (!isOpen) return;
+    setCurrentStep(1);
+    setSubmittedRef(null);
+    setFormData((prev) => ({
+      ...prev,
+      partnerType: initialCategory || prev.partnerType || PARTNER_CATEGORIES[0].title,
+      preferredTier: initialTier || 'gold',
+      clientBaseCount: TIER_TO_CLIENT_BASE[initialTier || 'gold']
+    }));
+  }, [isOpen, initialCategory, initialTier]);
 
   // Dynamic states list based on chosen country
   const availableStates = React.useMemo(() => {
@@ -76,9 +96,20 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
     if (currentStep < 5) {
       setCurrentStep(currentStep + 1);
     } else if (currentStep === 5) {
-      // Generate unique application tracking reference
+      // Generate unique application tracking reference & persist to localStorage
       const randomNum = Math.floor(1000 + Math.random() * 9000);
       const trackingCode = `APP-MSME-2026-${randomNum}`;
+      try {
+        const existing = JSON.parse(localStorage.getItem('msmebooks_partner_applications') || '[]');
+        existing.unshift({
+          ref: trackingCode,
+          submittedAt: new Date().toISOString(),
+          ...formData
+        });
+        localStorage.setItem('msmebooks_partner_applications', JSON.stringify(existing));
+      } catch {
+        // Ignore storage quota / sandbox restrictions
+      }
       setSubmittedRef(trackingCode);
       setCurrentStep(6);
     }
@@ -122,19 +153,69 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
           </div>
         </div>
 
-        {/* Step 1: Partner Type */}
+        {/* Step 1: Desired Partner Tier & Primary Category */}
         {currentStep === 1 && (
           <form onSubmit={handleNext}>
-            <div className="mb-6">
+            <div className="mb-5">
               <h3 className="text-xl sm:text-2xl font-black text-[#0A3981] dark:text-white">
-                Select Your Primary Partner Category
+                Choose Desired Tier &amp; Partner Category
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-                Choose the operational category that best represents your core services.
+                Select your target partnership tier (15%–40% recurring commission) and operational category.
               </p>
             </div>
 
-            <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1 mb-8">
+            {/* Desired Partner Tier Selector (unified with previous Partner Ecosystem form) */}
+            <div className="mb-5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                Desired Partner Tier *
+              </label>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {(
+                  [
+                    { id: 'bronze' as PartnerTierId, label: 'Bronze', rate: '15%', clients: '1–15 SMEs' },
+                    { id: 'silver' as PartnerTierId, label: 'Silver', rate: '20%', clients: '16–50 SMEs' },
+                    { id: 'gold' as PartnerTierId, label: 'Gold / Partner', rate: '30%', clients: '51–150 SMEs' },
+                    { id: 'platinum' as PartnerTierId, label: 'Platinum', rate: '40%', clients: '151+ SMEs' }
+                  ] as const
+                ).map((tierOpt) => {
+                  const isSelected = formData.preferredTier === tierOpt.id;
+                  return (
+                    <button
+                      key={tierOpt.id}
+                      type="button"
+                      onClick={() =>
+                        setFormData({
+                          ...formData,
+                          preferredTier: tierOpt.id,
+                          clientBaseCount: TIER_TO_CLIENT_BASE[tierOpt.id]
+                        })
+                      }
+                      className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                        isSelected
+                          ? 'border-[#0A3981] dark:border-[#8CE600] bg-blue-50 dark:bg-[#061F4A] ring-1 ring-[#0A3981]/30 dark:ring-[#8CE600]/40 shadow-xs'
+                          : 'border-slate-200 dark:border-blue-900/60 hover:bg-slate-50 dark:hover:bg-[#0A2552]'
+                      }`}
+                    >
+                      <div className="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">
+                        {tierOpt.label}
+                      </div>
+                      <div className="text-sm font-black font-mono text-[#0A3981] dark:text-[#8CE600] mt-0.5">
+                        {tierOpt.rate}
+                      </div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                        {tierOpt.clients}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              Primary Partner Category ({PARTNER_CATEGORIES.length} Tracks) *
+            </label>
+            <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1 mb-6">
               {PARTNER_CATEGORIES.map((cat) => (
                 <label
                   key={cat.id}
@@ -584,17 +665,40 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
               Thank you for applying to the MsmeBooks Partner Ecosystem. Your application dossier is now undergoing review by our Partner Operations Directorate.
             </p>
 
-            {/* Application Tracking Badge */}
-            <div className="bg-slate-50 dark:bg-[#061F4A] border border-slate-200 dark:border-blue-800 rounded-2xl p-4 max-w-sm mx-auto mb-6 text-left">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 mb-1">
-                Application Tracking Reference:
+            {/* Application Tracking Badge & Summary */}
+            <div className="bg-slate-50 dark:bg-[#061F4A] border border-slate-200 dark:border-blue-800 rounded-2xl p-4 max-w-md mx-auto mb-6 text-left space-y-2">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-blue-900">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Application Tracking Reference
+                  </div>
+                  <div className="text-lg font-mono font-bold text-[#0A3981] dark:text-[#8CE600]">
+                    {submittedRef}
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-[#8CE600] text-[11px] font-bold uppercase">
+                  {PARTNER_TIERS[formData.preferredTier]?.name || formData.preferredTier} ({PARTNER_TIERS[formData.preferredTier]?.commissionRate || 30}%)
+                </span>
               </div>
-              <div className="text-lg font-mono font-bold text-[#0A3981] dark:text-[#8CE600] mb-2">
-                {submittedRef}
+
+              <div className="grid grid-cols-2 gap-2 text-xs pt-1">
+                <div>
+                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Applicant / Firm</span>
+                  <span className="font-bold text-slate-800 dark:text-white">{formData.companyName || formData.contactName || 'Submitted Firm'}</span>
+                </div>
+                <div>
+                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Country / Region</span>
+                  <span className="font-semibold text-slate-700 dark:text-slate-200">{formData.country}</span>
+                </div>
+                <div className="col-span-2">
+                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Partner Category</span>
+                  <span className="font-semibold text-slate-700 dark:text-slate-200">{formData.partnerType}</span>
+                </div>
               </div>
-              <div className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
+
+              <div className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2 pt-1 border-t border-slate-200/70 dark:border-blue-900">
                 <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
-                <span>Status: <strong className="text-slate-800 dark:text-white">Under Initial Review (Pending Assignment)</strong></span>
+                <span>Status: <strong className="text-slate-800 dark:text-white">Under Initial Review (24h SLA)</strong></span>
               </div>
             </div>
 

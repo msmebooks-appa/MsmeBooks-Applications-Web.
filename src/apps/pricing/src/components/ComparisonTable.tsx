@@ -537,7 +537,7 @@ export const ComparisonTable: React.FC<ComparisonTableProps> = ({ onSelectPlan, 
               
               {/* Sticky Table Header */}
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-[#091525]/95 backdrop-blur-sm sticky top-20 z-20">
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-[#091525]/95 backdrop-blur-sm sticky top-0 z-20">
                   <th className="py-4 px-6 text-sm font-black text-slate-900 dark:text-white min-w-[220px] w-1/4 sticky left-0 bg-slate-50/95 dark:bg-[#091525]/95 z-30 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
                     Capabilities & Limits
                   </th>
@@ -943,8 +943,15 @@ export const ComparisonTable: React.FC<ComparisonTableProps> = ({ onSelectPlan, 
                         }`}
                       >
                         <a
-                          href={`/get-started?screen=signup-personal&plan=${plan.id}`}
-                          onClick={() => onSelectPlan(plan.id)}
+                          href={`#pricing-card-${plan.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            window.dispatchEvent(
+                              new CustomEvent('msmebooks:focus-pricing-card', {
+                                detail: { planId: plan.id },
+                              })
+                            );
+                          }}
                           className={`inline-block text-xs font-bold py-1.5 px-3 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                             isPopular
                               ? 'bg-[#0A4FD5] hover:bg-[#07389B] text-white shadow-xs'

@@ -46,7 +46,7 @@ export const LeftScrollNavigator: React.FC = () => {
       id="left-scroll-navigator"
       data-testid="left-scroll-navigator"
       aria-label="Scroll Up and Down"
-      className="fixed left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-40 select-none print:hidden"
+      className="hidden lg:block fixed left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-40 select-none print:hidden"
     >
       <div
         role="group"

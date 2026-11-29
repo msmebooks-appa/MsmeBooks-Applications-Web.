@@ -7,6 +7,7 @@ import {
   MsmeWorkspace,
   Industry
 } from '../types/marketplace';
+import auramartStorefrontImg from '../assets/auramart_supermarket_storefront.jpg';
 
 export const CURRENCIES: Record<string, CurrencyConfig> = {
   USD: { code: 'USD', symbol: '$', name: 'US Dollar', region: 'global', exchangeRateFromUSD: 1, taxRatePercent: 0 },
@@ -496,10 +497,10 @@ export const TEMPLATES_DATA: TemplateItem[] = [
     version: '3.4.0',
     lastUpdated: 'November 2026',
     vendor: VENDOR_PROFILES['vnd-hyperion'],
-    thumbnail: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&auto=format&fit=crop&q=80',
+    thumbnail: auramartStorefrontImg,
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     previewImages: [
-      'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=1200&auto=format&fit=crop&q=80',
+      auramartStorefrontImg,
       'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1604719312566-8912e9227c64?w=1200&auto=format&fit=crop&q=80',
     ],
@@ -1973,7 +1974,7 @@ export const INITIAL_PURCHASES: PurchasedProduct[] = [
     orderNumber: 'MSME-ORD-2026-9812',
     templateId: 'tpl-auramart',
     templateTitle: 'AuraMart Supermarket & Grocery Hub',
-    thumbnail: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=300&auto=format&fit=crop&q=80',
+    thumbnail: auramartStorefrontImg,
     purchaseDate: 'Nov 02, 2026',
     licenseKey: 'MSME-AURA-9921-XKQ7-LIVE',
     licenseType: 'Standard Commercial License',

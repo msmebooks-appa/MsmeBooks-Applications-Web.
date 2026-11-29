@@ -20,6 +20,8 @@ export interface PricingPlan {
   activeDurationDays: number;
   popularBadge?: string;
   
+  // Original list monthly rate (shown struck-through when discounted)
+  originalPriceMonthlyUSD?: number;
   // Base monthly rate
   priceMonthlyUSD: number;
   // Quarterly (10% discount)

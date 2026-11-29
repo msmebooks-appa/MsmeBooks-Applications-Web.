@@ -142,7 +142,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = () => {
 
       {/* Expanded Live Chat Panel */}
       {isOpen && (
-        <div className="fixed right-4 sm:right-6 bottom-6 z-50 w-[360px] sm:w-[400px] h-[540px] max-h-[85vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div className="fixed right-4 sm:right-6 bottom-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[540px] max-h-[82dvh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
           
           {/* Header */}
           <div className="bg-[#0B4F9C] text-white p-3.5 flex items-center justify-between">
