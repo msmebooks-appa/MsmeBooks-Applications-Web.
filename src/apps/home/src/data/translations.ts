@@ -245,7 +245,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       subtitle:
         'MsmeBooks brings accounting, invoicing, inventory, sales, expenses, POS, customers, employees, reporting and business operations together in one intelligent platform built for African businesses.',
       ctaStart: 'Start Free Trial',
-      ctaDemo: 'Book a Live Demo',
+      ctaDemo: 'Explore Live Demo',
       ctaTour: 'Watch 2-Min Tour',
       trustedBy: 'Trusted by 18,000+ businesses across Africa',
       pillOffline: 'Offline-First POS',
@@ -262,7 +262,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       margin: 'Net margin',
     },
     trust: {
-      headline: 'Trusted by 18,000+ businesses across 14 African nations',
+      headline: 'Trusted by 18,000+ businesses across 20+ African markets',
       activeMsmes: 'Active MSMEs',
       tradeVolume: 'Trade Volume Recorded',
       offlineSync: 'Offline Transactions Synced',

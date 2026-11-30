@@ -881,7 +881,7 @@ const STORAGE_KEY = 'msmebooks_locale_v1';
 export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [locale, setLocaleState] = useState<SupportedLocale>(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = (localStorage.getItem('msmebooks-language') || localStorage.getItem(STORAGE_KEY))?.toLowerCase();
       if (stored && ['en', 'fr', 'pt', 'es', 'ar'].includes(stored)) {
         return stored as SupportedLocale;
       }
@@ -921,8 +921,25 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const setLocale = (l: SupportedLocale) => {
     if (['en', 'fr', 'pt', 'es', 'ar'].includes(l)) {
       setLocaleState(l);
+      try {
+        if (localStorage.getItem('msmebooks-language') !== l) {
+          localStorage.setItem('msmebooks-language', l);
+          window.dispatchEvent(new CustomEvent('msme:language', { detail: l }));
+        }
+      } catch {}
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase();
+      if (['en', 'fr', 'pt', 'es', 'ar'].includes(code)) {
+        setLocaleState(code as SupportedLocale);
+      }
+    };
+    window.addEventListener('msme:language', onGlobal);
+    return () => window.removeEventListener('msme:language', onGlobal);
+  }, []);
 
   const t = (key: string, defaultText?: string): string => {
     const table = UI_TRANSLATIONS[locale];

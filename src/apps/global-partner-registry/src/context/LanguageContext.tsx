@@ -43,9 +43,29 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setCurrentLanguageState(lng);
     };
 
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase();
+      const matched = SUPPORTED_LANGUAGES.find((l) => l.code === code);
+      const nextCode = matched ? matched.code : 'en';
+      setCurrentLanguageState(nextCode);
+      changeAppLanguage(nextCode);
+    };
+    // Initialize from global language if already set
+    try {
+      const globalSaved = localStorage.getItem('msmebooks-language')?.toLowerCase();
+      if (globalSaved) {
+        const matched = SUPPORTED_LANGUAGES.find((l) => l.code === globalSaved);
+        const initCode = matched ? matched.code : 'en';
+        setCurrentLanguageState(initCode);
+        changeAppLanguage(initCode);
+      }
+    } catch {}
+
     i18n.on('languageChanged', handleLanguageChanged);
+    window.addEventListener('msme:language', onGlobal);
     return () => {
       i18n.off('languageChanged', handleLanguageChanged);
+      window.removeEventListener('msme:language', onGlobal);
     };
   }, []);
 

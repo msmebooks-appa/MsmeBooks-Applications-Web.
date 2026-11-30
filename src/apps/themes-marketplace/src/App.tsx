@@ -36,6 +36,7 @@ import {
   TEMPLATES_DATA,
   INITIAL_PURCHASES,
   CONNECTED_WORKSPACES,
+  CURRENCIES,
 } from './data/mockData';
 
 import { Header } from './components/Header';
@@ -90,6 +91,14 @@ export default function App() {
   const initialLanguageResolution = React.useMemo(() => {
     const detected = detectBrowserLanguage();
     try {
+      const globalSaved = localStorage.getItem('msmebooks-language')?.toLowerCase() as LanguageCode | undefined;
+      if (globalSaved && SUPPORTED_LANGUAGES.includes(globalSaved)) {
+        return {
+          language: globalSaved,
+          isAuto: false,
+          detectedLocale: detected.detectedLocale,
+        };
+      }
       const saved = localStorage.getItem('msmebooks_lang') as LanguageCode | null;
       const isManual = localStorage.getItem('msmebooks_lang_manual') === 'true';
       if (isManual && saved && SUPPORTED_LANGUAGES.includes(saved)) {
@@ -194,7 +203,37 @@ export default function App() {
   // Navigation & Filtering State
   const [currentCategory, setCurrentCategory] = useState<MarketplaceCategory>('all');
   const [selectedIndustry, setSelectedIndustry] = useState<Industry>('All Industries');
-  const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>('USD');
+  const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>(() => {
+    try {
+      const saved = localStorage.getItem('msmebooks-currency')?.toUpperCase() as CurrencyCode | undefined;
+      if (saved && saved in CURRENCIES) return saved;
+    } catch {}
+    return 'USD';
+  });
+
+  useEffect(() => {
+    const onGlobalCurrency = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as CurrencyCode;
+      if (code && code in CURRENCIES) {
+        setSelectedCurrency(code);
+      }
+    };
+    const onGlobalLanguage = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase() as LanguageCode;
+      if (SUPPORTED_LANGUAGES.includes(code)) {
+        setLanguage(code);
+        setIsLanguageAutoDetected(false);
+      } else {
+        setLanguage('en');
+      }
+    };
+    window.addEventListener('msme:currency', onGlobalCurrency);
+    window.addEventListener('msme:language', onGlobalLanguage);
+    return () => {
+      window.removeEventListener('msme:currency', onGlobalCurrency);
+      window.removeEventListener('msme:language', onGlobalLanguage);
+    };
+  }, []);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [priceFilter, setPriceFilter] = useState<'all' | 'free' | 'premium' | 'discounted'>('all');
   const [selectedModules, setSelectedModules] = useState<string[]>([]);

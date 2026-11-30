@@ -22,7 +22,7 @@ const STORAGE_KEY = 'msmebooks_language';
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<SupportedLanguage>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY) as SupportedLanguage | null;
+      const saved = (localStorage.getItem('msmebooks-language') || localStorage.getItem(STORAGE_KEY))?.toLowerCase() as SupportedLanguage | null;
       if (saved && (saved === 'en' || saved === 'fr' || saved === 'pt' || saved === 'es')) {
         return saved;
       }
@@ -54,6 +54,17 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       document.documentElement.lang = language;
     }
   }, [language]);
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase();
+      if (code === 'en' || code === 'fr' || code === 'pt' || code === 'es') {
+        setLanguageState(code as SupportedLanguage);
+      }
+    };
+    window.addEventListener('msme:language', onGlobal);
+    return () => window.removeEventListener('msme:language', onGlobal);
+  }, []);
 
   const currentOption = SUPPORTED_LANGUAGES.find((l) => l.code === language) || SUPPORTED_LANGUAGES[0];
   const t = translations[language] || translations.en;

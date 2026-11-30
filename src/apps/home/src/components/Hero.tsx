@@ -112,7 +112,7 @@ export const Hero: React.FC<HeroProps> = ({
 
               <button
                 onClick={onOpenBookDemo}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl font-bold text-base text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl font-bold text-base text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200"
               >
                 <Calendar className="w-5 h-5 text-[#0866FF] dark:text-[#B7F000]" />
                 <span>Explore Live Demo</span>
@@ -371,7 +371,7 @@ export const Hero: React.FC<HeroProps> = ({
                       </div>
 
                       <div className="space-y-2 text-xs">
-                        <div className="flex items-center justify-between p-1.5 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-800">
+                        <div className="flex items-center justify-between p-1.5 rounded-lg bg-slate-50 dark:bg-slate-900/90 border border-slate-100 dark:border-slate-800">
                           <div className="flex items-center gap-2">
                             <div className="w-6 h-6 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-[10px]">
                               POS
@@ -386,7 +386,7 @@ export const Hero: React.FC<HeroProps> = ({
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between p-1.5 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-800">
+                        <div className="flex items-center justify-between p-1.5 rounded-lg bg-slate-50 dark:bg-slate-900/90 border border-slate-100 dark:border-slate-800">
                           <div className="flex items-center gap-2">
                             <div className="w-6 h-6 rounded bg-blue-100 dark:bg-blue-950 text-[#0866FF] dark:text-blue-300 flex items-center justify-center font-bold text-[10px]">
                               INV
@@ -401,7 +401,7 @@ export const Hero: React.FC<HeroProps> = ({
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between p-1.5 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-800">
+                        <div className="flex items-center justify-between p-1.5 rounded-lg bg-slate-50 dark:bg-slate-900/90 border border-slate-100 dark:border-slate-800">
                           <div className="flex items-center gap-2">
                             <div className="w-6 h-6 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold text-[10px]">
                               PO

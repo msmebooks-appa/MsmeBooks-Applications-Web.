@@ -14,6 +14,7 @@ import { AiPaymentAssistant } from './components/AiPaymentAssistant';
 import { OnboardingWizard } from './components/OnboardingWizard';
 import { DeveloperPlatform } from './components/DeveloperPlatform';
 import { GetTerminalModal } from './components/GetTerminalModal';
+import { PayTerminalFooter } from './components/PayTerminalFooter';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { ScrollButtons } from './components/ScrollButtons';
 import { AlertToast, playAlertChime } from './components/NotificationCenter';
@@ -23,7 +24,7 @@ import {
   requestDesktopNotificationPermission,
   DesktopNotificationPermission,
 } from './utils/browserNotification';
-import { Timer, BellRing, X, Monitor } from 'lucide-react';
+import { Timer, BellRing, X, Monitor, ArrowLeft } from 'lucide-react';
 import {
   INITIAL_TRANSACTIONS,
   INITIAL_TERMINALS,
@@ -622,12 +623,17 @@ export default function App() {
     );
   };
 
+  const goToView = (view: AppView) => {
+    setCurrentView(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen bg-white dark:bg-[#070D1E] font-sans antialiased text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-300 selection:bg-[#84CC16] selection:text-[#0F172A]">
       {/* Universal Header */}
       <Header
         currentView={currentView}
-        setCurrentView={setCurrentView}
+        setCurrentView={goToView}
         darkMode={darkMode}
         setDarkMode={setDarkMode}
         onOpenGetTerminalModal={() => setIsOrderModalOpen(true)}
@@ -682,11 +688,11 @@ export default function App() {
       <main className="flex-1">
         {currentView === 'landing' && (
           <LandingPage
-            onNavigate={(v) => setCurrentView(v)}
+            onNavigate={goToView}
             onOpenOrderModal={() => setIsOrderModalOpen(true)}
             onSimulateScenario={(sc) => {
               setSelectedScenario(sc);
-              setCurrentView('terminal');
+              goToView('terminal');
             }}
           />
         )}
@@ -700,7 +706,7 @@ export default function App() {
             onUpdateInvoice={handleUpdateInvoice}
             initialScenario={selectedScenario}
             onSelectScenario={(sc) => setSelectedScenario(sc)}
-            onBackToLanding={() => setCurrentView('landing')}
+            onBackToLanding={() => goToView('landing')}
           />
         )}
 
@@ -731,23 +737,67 @@ export default function App() {
             onBulkRestartNetwork={handleBulkRestartNetwork}
             onReorderInventory={handleReorderInventory}
             onDeductInventory={handleDeductInventory}
-            onBackToLanding={() => setCurrentView('landing')}
+            onBackToLanding={() => goToView('landing')}
           />
         )}
 
         {currentView === 'ai_assistant' && (
-          <AiPaymentAssistant transactions={transactions} />
+          <div>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex justify-end">
+              <button
+                type="button"
+                onClick={() => goToView('landing')}
+                aria-label="Back to Landing Page"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
+                <span>Back</span>
+              </button>
+            </div>
+            <AiPaymentAssistant transactions={transactions} />
+          </div>
         )}
 
         {currentView === 'onboarding' && (
-          <OnboardingWizard
-            onComplete={() => setCurrentView('terminal')}
-            onNavigate={(v) => setCurrentView(v)}
-          />
+          <div>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex justify-end">
+              <button
+                type="button"
+                onClick={() => goToView('landing')}
+                aria-label="Back to Landing Page"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
+                <span>Back</span>
+              </button>
+            </div>
+            <OnboardingWizard
+              onComplete={() => goToView('terminal')}
+              onNavigate={goToView}
+            />
+          </div>
         )}
 
-        {currentView === 'developer' && <DeveloperPlatform />}
+        {currentView === 'developer' && (
+          <div>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex justify-end">
+              <button
+                type="button"
+                onClick={() => goToView('landing')}
+                aria-label="Back to Landing Page"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
+                <span>Back</span>
+              </button>
+            </div>
+            <DeveloperPlatform />
+          </div>
+        )}
       </main>
+
+      {/* Unified Home Page Design Footer across all PayTerminal views */}
+      <PayTerminalFooter onNavigate={goToView} />
 
       {/* Fast Order Terminal Checkout Modal */}
       <GetTerminalModal

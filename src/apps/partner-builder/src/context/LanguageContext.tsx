@@ -19,7 +19,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<SupportedLanguage>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('msmebooks_lang') as SupportedLanguage;
+      const saved = (localStorage.getItem('msmebooks-language') || localStorage.getItem('msmebooks_lang'))?.toLowerCase() as SupportedLanguage;
       if (saved && TRANSLATIONS[saved]) {
         return saved;
       }
@@ -36,8 +36,21 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     if (TRANSLATIONS[newLang]) {
       setLanguageState(newLang);
       localStorage.setItem('msmebooks_lang', newLang);
+      if (localStorage.getItem('msmebooks-language') !== newLang) {
+        localStorage.setItem('msmebooks-language', newLang);
+        window.dispatchEvent(new CustomEvent('msme:language', { detail: newLang }));
+      }
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase() as SupportedLanguage;
+      setLanguageState(TRANSLATIONS[code] ? code : 'en');
+    };
+    window.addEventListener('msme:language', onGlobal);
+    return () => window.removeEventListener('msme:language', onGlobal);
+  }, []);
 
   const currentLanguageInfo = 
     SUPPORTED_LANGUAGES.find(l => l.code === language) || SUPPORTED_LANGUAGES[0];

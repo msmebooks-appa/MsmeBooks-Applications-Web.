@@ -536,7 +536,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<LanguageCode>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('msme-language') as LanguageCode | null;
+      const saved = (localStorage.getItem('msmebooks-language') || localStorage.getItem('msme-language'))?.toLowerCase() as LanguageCode | null;
       if (saved && LANGUAGES[saved]) {
         return saved;
       }
@@ -564,6 +564,15 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
       document.documentElement.lang = language;
     }
   }, [language]);
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase() as LanguageCode;
+      setLanguageState(LANGUAGES[code] ? code : 'en');
+    };
+    window.addEventListener('msme:language', onGlobal);
+    return () => window.removeEventListener('msme:language', onGlobal);
+  }, []);
 
   const languageInfo = useMemo(() => {
     return LANGUAGES[language] || LANGUAGES.en;

@@ -209,7 +209,7 @@ const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined
 export const CurrencyProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('msmebooks_currency');
+      const stored = (localStorage.getItem('msmebooks-currency') || localStorage.getItem('msmebooks_currency'))?.toUpperCase();
       if (stored && stored in CURRENCIES) {
         return stored as CurrencyCode;
       }
@@ -222,9 +222,22 @@ export const CurrencyProvider: React.FC<{ children: ReactNode }> = ({ children }
       setCurrencyState(code);
       if (typeof window !== 'undefined') {
         localStorage.setItem('msmebooks_currency', code);
+        if (localStorage.getItem('msmebooks-currency') !== code) {
+          localStorage.setItem('msmebooks-currency', code);
+          window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
+        }
       }
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      if (code in CURRENCIES) setCurrencyState(code as CurrencyCode);
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
+  }, []);
 
   const currentMeta = CURRENCIES[currency] || CURRENCIES.NGN;
 

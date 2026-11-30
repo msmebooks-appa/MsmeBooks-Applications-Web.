@@ -16,6 +16,10 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   const [language, setLanguageState] = useState<Language>(() => {
     // 1. Check local storage
     if (typeof window !== 'undefined') {
+      const globalSaved = localStorage.getItem('msmebooks-language')?.toLowerCase();
+      if (globalSaved) {
+        return globalSaved === 'fr' ? 'fr' : 'en';
+      }
       const saved = localStorage.getItem(STORAGE_KEY) as Language;
       if (saved && (saved === 'en' || saved === 'fr')) {
         return saved;
@@ -35,6 +39,15 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
       localStorage.setItem(STORAGE_KEY, lang);
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase();
+      setLanguageState(code === 'fr' ? 'fr' : 'en');
+    };
+    window.addEventListener('msme:language', onGlobal);
+    return () => window.removeEventListener('msme:language', onGlobal);
+  }, []);
 
   const t = TRANSLATIONS[language] || TRANSLATIONS['en'];
 

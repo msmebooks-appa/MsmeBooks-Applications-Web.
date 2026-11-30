@@ -659,6 +659,10 @@ export const MsmeBooksProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   });
   const [selectedCurrencyCode, setSelectedCurrencyCodeState] = useState<string>(() => {
     try {
+      const globalSaved = localStorage.getItem('msmebooks-currency')?.toUpperCase();
+      if (globalSaved && INITIAL_CURRENCIES.some(c => c.code === globalSaved)) {
+        return globalSaved;
+      }
       const manual = localStorage.getItem(STORAGE_KEYS.CURRENCY_MANUAL) === 'true';
       const saved = localStorage.getItem(STORAGE_KEYS.CURRENCY);
       if (manual && saved) {
@@ -669,6 +673,24 @@ export const MsmeBooksProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       return 'NGN';
     }
   });
+
+  useEffect(() => {
+    const onGlobalCurrency = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      const matched = currencies.find((c) => c.code === code);
+      if (matched) {
+        setSelectedCurrencyCodeState(code);
+        setIsCurrencyManuallySelected(true);
+        setSelectedTaxJurisdiction(getTaxJurisdictionForCurrency(matched));
+        try {
+          localStorage.setItem(STORAGE_KEYS.CURRENCY, code);
+          localStorage.setItem(STORAGE_KEYS.CURRENCY_MANUAL, 'true');
+        } catch {}
+      }
+    };
+    window.addEventListener('msme:currency', onGlobalCurrency);
+    return () => window.removeEventListener('msme:currency', onGlobalCurrency);
+  }, [currencies]);
 
   const selectedCurrency = currencies.find(c => c.code === selectedCurrencyCode) || currencies[0];
 

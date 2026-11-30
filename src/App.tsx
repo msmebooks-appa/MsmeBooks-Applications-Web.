@@ -6,6 +6,7 @@ import { GlobalHeader } from './shell/GlobalHeader';
 import { PageTopBar } from './shell/PageTopBar';
 import { GlobalDemoModal } from './shell/GlobalDemoModal';
 import { openBookDemoModal } from './shell/demoModalBus';
+import { initGlobalLocalization, triggerGlobalLocalizationRefresh } from './shell/globalLocalization';
 import './shell/shell.css';
 
 const PAGES: Record<string, ComponentType<PageProps>> = Object.fromEntries(
@@ -238,8 +239,14 @@ export default function App() {
     return () => document.removeEventListener('click', onClick);
   }, [navigate]);
 
+  // Initialize global whole-page language translation and fallback currency synchronization.
+  useEffect(() => {
+    return initGlobalLocalization();
+  }, []);
+
   // Start every newly opened page at the top (or scroll to target hash section once loaded).
   useEffect(() => {
+    triggerGlobalLocalizationRefresh();
     if (!window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     } else {

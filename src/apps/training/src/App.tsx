@@ -78,7 +78,7 @@ export default function App() {
   // Translations Language state (en, fr, pt, es)
   const [currentLanguage, setCurrentLanguage] = useState<Language>(() => {
     try {
-      const saved = localStorage.getItem('msmebooks_lang') as Language;
+      const saved = (localStorage.getItem('msmebooks-language') || localStorage.getItem('msmebooks_lang'))?.toLowerCase() as Language;
       if (['en', 'fr', 'pt', 'es'].includes(saved)) return saved;
       return 'en';
     } catch {
@@ -90,13 +90,15 @@ export default function App() {
     setCurrentLanguage(lang);
     try {
       localStorage.setItem('msmebooks_lang', lang);
+      localStorage.setItem('msmebooks-language', lang);
+      window.dispatchEvent(new CustomEvent('msme:language', { detail: lang }));
     } catch {}
   };
 
   // Global Currency state (NGN, USD, GHS, KES, ZAR, XOF, XAF, EUR, GBP)
   const [currentCurrency, setCurrentCurrency] = useState<SupportedCurrency>(() => {
     try {
-      const saved = localStorage.getItem('msmebooks_currency') as SupportedCurrency;
+      const saved = (localStorage.getItem('msmebooks-currency') || localStorage.getItem('msmebooks_currency'))?.toUpperCase() as SupportedCurrency;
       if (['NGN', 'USD', 'GHS', 'KES', 'ZAR', 'XOF', 'XAF', 'EUR', 'GBP'].includes(saved)) {
         return saved;
       }
@@ -110,8 +112,29 @@ export default function App() {
     setCurrentCurrency(curr);
     try {
       localStorage.setItem('msmebooks_currency', curr);
+      localStorage.setItem('msmebooks-currency', curr);
+      window.dispatchEvent(new CustomEvent('msme:currency', { detail: curr }));
     } catch {}
   };
+
+  useEffect(() => {
+    const onGlobalLanguage = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase() as Language;
+      if (['en', 'fr', 'pt', 'es'].includes(code)) setCurrentLanguage(code);
+    };
+    const onGlobalCurrency = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as SupportedCurrency;
+      if (['NGN', 'USD', 'GHS', 'KES', 'ZAR', 'XOF', 'XAF', 'EUR', 'GBP'].includes(code)) {
+        setCurrentCurrency(code);
+      }
+    };
+    window.addEventListener('msme:language', onGlobalLanguage);
+    window.addEventListener('msme:currency', onGlobalCurrency);
+    return () => {
+      window.removeEventListener('msme:language', onGlobalLanguage);
+      window.removeEventListener('msme:currency', onGlobalCurrency);
+    };
+  }, []);
 
   // Visual Connection Status: tracks navigator.onLine & supports simulator toggle
   const [isOffline, setIsOffline] = useState<boolean>(() => {

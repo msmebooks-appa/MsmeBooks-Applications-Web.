@@ -14,7 +14,9 @@ export function formatPrice(
 ): string {
   const localAmount = convertFromUSD(amountUSD, currency);
   const country = COUNTRIES.find(c => c.currency === currency);
-  const symbol = country ? country.currencySymbol : (currency === 'USD' ? '$' : currency);
+  const symbol = country
+    ? country.currencySymbol
+    : (currency === 'USD' ? '$' : currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : currency);
 
   const intlLocale = locale === 'fr' ? 'fr-FR' : 'en-US';
   let formattedNum = localAmount.toLocaleString(intlLocale, {
@@ -44,7 +46,9 @@ export function formatPrice(
 
 export function formatRawLocalCurrency(amount: number, currency: CurrencyCode, locale: 'en' | 'fr' = 'en'): string {
   const country = COUNTRIES.find(c => c.currency === currency);
-  const symbol = country ? country.currencySymbol : (currency === 'USD' ? '$' : currency);
+  const symbol = country
+    ? country.currencySymbol
+    : (currency === 'USD' ? '$' : currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : currency);
   const intlLocale = locale === 'fr' ? 'fr-FR' : 'en-US';
   const formatted = Math.round(amount).toLocaleString(intlLocale).replace(/[\u00A0\u202F]/g, ' ');
   return locale === 'fr' ? `${formatted} ${symbol}` : `${symbol}${formatted}`;

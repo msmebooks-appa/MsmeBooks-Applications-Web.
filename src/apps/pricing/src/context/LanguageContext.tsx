@@ -42,12 +42,27 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({
   const setLanguage = (newLang: Language) => {
     setLanguageState(newLang);
     try {
+      const prev = localStorage.getItem('msmebooks-language');
       localStorage.setItem('msmebooks-language', newLang);
       document.documentElement.lang = newLang;
+      if (prev !== newLang) {
+        window.dispatchEvent(new CustomEvent('msme:language', { detail: newLang }));
+      }
     } catch {
       // Ignore
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase();
+      if (code === 'en' || code === 'fr' || code === 'pt' || code === 'es') {
+        setLanguageState(code);
+      }
+    };
+    window.addEventListener('msme:language', onGlobal);
+    return () => window.removeEventListener('msme:language', onGlobal);
+  }, []);
 
   useEffect(() => {
     try {

@@ -33,7 +33,6 @@ import {
 import { AppView } from './Header';
 import { useCurrency } from '../context/CurrencyContext';
 import { AfricanBusinessScenarios, BusinessScenario } from './AfricanBusinessScenarios';
-import { PayTerminalFooter } from './PayTerminalFooter';
 
 interface LandingPageProps {
   onNavigate: (view: AppView) => void;
@@ -985,8 +984,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* 10. COMPREHENSIVE FOOTER (Home Page Design) */}
-      <PayTerminalFooter onNavigate={onNavigate} />
     </div>
   );
 };

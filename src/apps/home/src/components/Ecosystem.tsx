@@ -54,6 +54,7 @@ const iconMap: Record<string, any> = {
   Globe,
   PieChart,
   Sparkles,
+  Layers,
 };
 
 interface EcosystemProps {
@@ -515,7 +516,7 @@ export const Ecosystem: React.FC<EcosystemProps> = ({
             >
               <Layers className="w-4 h-4 text-[#0866FF] dark:text-[#B7F000]" />
               <span>Interactive Modules Map</span>
-              <span className="text-[10px] font-semibold text-slate-400">18 Hubs</span>
+              <span className="text-[10px] font-semibold text-slate-400">20 Hubs</span>
             </button>
           </div>
         </div>
@@ -579,7 +580,7 @@ export const Ecosystem: React.FC<EcosystemProps> = ({
                       value={amount || ''}
                       onChange={(e) => setAmount(Math.max(0, parseFloat(e.target.value) || 0))}
                       placeholder="Enter amount..."
-                      className="w-full pl-14 pr-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-[#131D31] border border-slate-200 dark:border-slate-750 text-slate-900 dark:text-white text-xl sm:text-2xl font-black font-mono focus:outline-none focus:ring-2 focus:ring-[#0866FF] transition-all"
+                      className="w-full pl-14 pr-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-[#131D31] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xl sm:text-2xl font-black font-mono focus:outline-none focus:ring-2 focus:ring-[#0866FF] transition-all"
                     />
                   </div>
 
@@ -617,7 +618,7 @@ export const Ecosystem: React.FC<EcosystemProps> = ({
                       <select
                         value={fromCurrency}
                         onChange={(e) => setFromCurrency(e.target.value as CurrencyCode)}
-                        className="w-full appearance-none px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-[#131D31] border border-slate-200 dark:border-slate-750 text-slate-900 dark:text-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#0866FF] transition-all pr-8"
+                        className="w-full appearance-none px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-[#131D31] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#0866FF] transition-all pr-8"
                       >
                         {AFRICAN_CURRENCIES_LIST.map((code) => {
                           const c = CURRENCIES[code];
@@ -657,7 +658,7 @@ export const Ecosystem: React.FC<EcosystemProps> = ({
                       <select
                         value={toCurrency}
                         onChange={(e) => setToCurrency(e.target.value as CurrencyCode)}
-                        className="w-full appearance-none px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-[#131D31] border border-slate-200 dark:border-slate-750 text-slate-900 dark:text-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#0866FF] transition-all pr-8"
+                        className="w-full appearance-none px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-[#131D31] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#0866FF] transition-all pr-8"
                       >
                         {AFRICAN_CURRENCIES_LIST.map((code) => {
                           const c = CURRENCIES[code];
@@ -705,7 +706,7 @@ export const Ecosystem: React.FC<EcosystemProps> = ({
                           className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                             isSelected
                               ? 'bg-[#0866FF] text-white shadow-xs'
-                              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-750'
+                              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                           }`}
                         >
                           {item.label}
@@ -958,7 +959,7 @@ export const Ecosystem: React.FC<EcosystemProps> = ({
                         className={`group p-3 rounded-xl text-left transition-all duration-200 relative overflow-hidden flex flex-col justify-between ${
                           isSelected
                             ? 'bg-[#0866FF] text-white shadow-lg shadow-blue-500/25 ring-2 ring-[#B7F000]'
-                            : 'bg-slate-50 dark:bg-slate-850 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md border border-slate-200/80 dark:border-slate-750 text-slate-700 dark:text-slate-300'
+                            : 'bg-slate-50 dark:bg-slate-900/90 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
@@ -986,7 +987,7 @@ export const Ecosystem: React.FC<EcosystemProps> = ({
                             {mod.name}
                           </div>
                           <p
-                            className={`text-[10px] mt-0.5 line-clamp-1 ${
+                            className={`text-[10px] mt-0.5 leading-snug line-clamp-2 ${
                               isSelected ? 'text-blue-100' : 'text-slate-400 dark:text-slate-500'
                             }`}
                           >

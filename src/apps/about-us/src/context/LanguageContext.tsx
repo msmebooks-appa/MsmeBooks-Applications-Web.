@@ -32,6 +32,10 @@ const STORAGE_KEY = 'msmebooks_language';
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [langCode, setLangCode] = useState<LanguageCode>(() => {
     try {
+      const globalSaved = localStorage.getItem('msmebooks-language')?.toLowerCase();
+      if (globalSaved) {
+        return (globalSaved === 'en' || globalSaved === 'fr' || globalSaved === 'sw') ? globalSaved : 'en';
+      }
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'en' || saved === 'fr' || saved === 'sw') {
         return saved;
@@ -45,11 +49,19 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, langCode);
-      document.documentElement.lang = langCode;
     } catch {
       // Ignore storage access restrictions
     }
   }, [langCode]);
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase();
+      setLangCode(code === 'fr' || code === 'sw' ? (code as LanguageCode) : 'en');
+    };
+    window.addEventListener('msme:language', onGlobal);
+    return () => window.removeEventListener('msme:language', onGlobal);
+  }, []);
 
   const currentLanguage = useMemo(() => {
     return SUPPORTED_LANGUAGES.find((l) => l.code === langCode) || SUPPORTED_LANGUAGES[0];

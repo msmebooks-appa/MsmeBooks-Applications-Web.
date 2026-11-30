@@ -40,7 +40,9 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenStartFree, onOpenB
   const [page, setPage] = useState(0);
   const pageSize = 5;
   const totalPages = Math.ceil(INDUSTRIES.length / pageSize);
-  const displayedIndustries = INDUSTRIES.slice(page * pageSize, (page + 1) * pageSize);
+  const slides = Array.from({ length: totalPages }, (_, idx) =>
+    INDUSTRIES.slice(idx * pageSize, (idx + 1) * pageSize)
+  );
 
   return (
     <section id="industries" className="py-20 lg:py-28 bg-[#F8FAFD] dark:bg-[#090E1A] border-b border-slate-200/70 dark:border-slate-800 relative transition-colors duration-200">
@@ -59,51 +61,64 @@ export const Industries: React.FC<IndustriesProps> = ({ onOpenStartFree, onOpenB
           </p>
         </div>
 
-        {/* Industry Cards Grid (5 cards per page) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-6 transition-all duration-300">
-          {displayedIndustries.map((ind) => {
-            const Icon = iconIndustryMap[ind.id] || Store;
-            const isSelected = selectedIndustry.id === ind.id;
-            return (
-              <button
-                key={ind.id}
-                onClick={() => setSelectedIndustry(ind)}
-                className={`p-4 rounded-2xl text-left transition-all duration-200 border flex flex-col justify-between group min-h-[190px] ${
-                  isSelected
-                    ? 'bg-white dark:bg-[#131D31] border-[#0866FF] shadow-lg shadow-blue-500/10 ring-2 ring-[#0866FF]/20'
-                    : 'bg-white/80 dark:bg-[#0E172A] border-slate-200/80 dark:border-slate-800 hover:bg-white dark:hover:bg-[#131D31] hover:shadow-md hover:border-blue-200 dark:hover:border-blue-900'
-                }`}
+        {/* Smooth Horizontal 5-Box Sliding Carousel */}
+        <div className="overflow-hidden mb-6">
+          <div
+            className="flex transition-transform duration-500 ease-out"
+            style={{ transform: `translateX(-${page * 100}%)` }}
+          >
+            {slides.map((slideItems, slideIdx) => (
+              <div
+                key={slideIdx}
+                className="w-full shrink-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 p-1"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                {slideItems.map((ind) => {
+                  const Icon = iconIndustryMap[ind.id] || Store;
+                  const isSelected = selectedIndustry.id === ind.id;
+                  return (
+                    <button
+                      key={ind.id}
+                      type="button"
+                      onClick={() => setSelectedIndustry(ind)}
+                      className={`p-4 rounded-2xl text-left transition-all duration-200 border flex flex-col justify-between group min-h-[190px] cursor-pointer ${
                         isSelected
-                          ? 'bg-[#0866FF] text-white'
-                          : 'bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 group-hover:bg-[#0866FF] group-hover:text-white'
+                          ? 'bg-white dark:bg-[#131D31] border-[#0866FF] shadow-lg shadow-blue-500/10 ring-2 ring-[#0866FF]/20'
+                          : 'bg-white/80 dark:bg-[#0E172A] border-slate-200/80 dark:border-slate-800 hover:bg-white dark:hover:bg-[#131D31] hover:shadow-md hover:border-blue-200 dark:hover:border-blue-900'
                       }`}
                     >
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    {isSelected && (
-                      <span className="w-2 h-2 rounded-full bg-[#B7F000]" />
-                    )}
-                  </div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#0866FF] dark:group-hover:text-[#B7F000] transition-colors leading-snug">
-                    {ind.name}
-                  </h3>
-                  <p className="text-[11px] text-[#0866FF] dark:text-blue-400 font-semibold mt-1">
-                    {ind.tagline}
-                  </p>
-                </div>
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <div
+                            className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                              isSelected
+                                ? 'bg-[#0866FF] text-white'
+                                : 'bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 group-hover:bg-[#0866FF] group-hover:text-white'
+                            }`}
+                          >
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          {isSelected && (
+                            <span className="w-2 h-2 rounded-full bg-[#B7F000]" />
+                          )}
+                        </div>
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#0866FF] dark:group-hover:text-[#B7F000] transition-colors leading-snug">
+                          {ind.name}
+                        </h3>
+                        <p className="text-[11px] text-[#0866FF] dark:text-blue-400 font-semibold mt-1">
+                          {ind.tagline}
+                        </p>
+                      </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                  <span>{ind.stats}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0866FF] dark:group-hover:text-[#B7F000] group-hover:translate-x-0.5 transition-all" />
-                </div>
-              </button>
-            );
-          })}
+                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                        <span>{ind.stats}</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0866FF] dark:group-hover:text-[#B7F000] group-hover:translate-x-0.5 transition-all" />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Bottom Carousel Navigation Bar */}

@@ -53,9 +53,9 @@ const STORAGE_KEY = 'msmebooks_global_currency_v1';
 export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currency, setCurrencyState] = useState<string>(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored && SUPPORTED_CURRENCIES.some((c) => c.code === stored.toUpperCase())) {
-        return stored.toUpperCase();
+      const stored = (localStorage.getItem('msmebooks-currency') || localStorage.getItem(STORAGE_KEY))?.toUpperCase();
+      if (stored && SUPPORTED_CURRENCIES.some((c) => c.code === stored)) {
+        return stored;
       }
     } catch (e) {
       // fallback
@@ -73,11 +73,25 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setCurrencyState(found.code);
       try {
         localStorage.setItem(STORAGE_KEY, found.code);
+        if (localStorage.getItem('msmebooks-currency') !== found.code) {
+          localStorage.setItem('msmebooks-currency', found.code);
+          window.dispatchEvent(new CustomEvent('msme:currency', { detail: found.code }));
+        }
       } catch (e) {
         // ignore
       }
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      const found = SUPPORTED_CURRENCIES.find((c) => c.code.toUpperCase() === code);
+      if (found) setCurrencyState(found.code);
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
+  }, []);
 
   const convertFromUSD = (amountInUSD: number): number => {
     return amountInUSD * currencyInfo.rateAgainstUSD;

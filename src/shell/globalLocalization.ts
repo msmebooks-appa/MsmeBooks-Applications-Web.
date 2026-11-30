@@ -1,0 +1,614 @@
+import {
+  COLLOCATIONS,
+  ENGLISH_MARKERS,
+  EXACT_PHRASES,
+  LANG_INDEX,
+  PROTECTED_WORDS,
+  TARGET_LANG_MARKERS,
+  WORD_MAP,
+} from './globalDictionary';
+import {
+  GLOBAL_CURRENCY_EVENT,
+  GLOBAL_LANGUAGE_EVENT,
+  getSavedGlobalCurrency,
+  getSavedGlobalLanguage,
+  type GlobalCurrencyCode,
+  type GlobalLanguageCode,
+} from './globalSync';
+
+/* ============================================================================
+ * Currency conversion (fallback for hardcoded static monetary strings)
+ * ========================================================================== */
+
+interface CurrencyMeta {
+  code: GlobalCurrencyCode;
+  symbol: string;
+  ratePerUSD: number;
+  zeroDecimals: boolean;
+}
+
+const TARGET_CURRENCIES: Record<GlobalCurrencyCode, CurrencyMeta> = {
+  USD: { code: 'USD', symbol: '$', ratePerUSD: 1, zeroDecimals: false },
+  NGN: { code: 'NGN', symbol: '₦', ratePerUSD: 1500, zeroDecimals: true },
+  KES: { code: 'KES', symbol: 'KSh ', ratePerUSD: 129, zeroDecimals: true },
+  EUR: { code: 'EUR', symbol: '€', ratePerUSD: 0.92, zeroDecimals: false },
+  GBP: { code: 'GBP', symbol: '£', ratePerUSD: 0.79, zeroDecimals: false },
+};
+
+const SOURCE_RATES_PER_USD: Record<string, number> = {
+  USD: 1,
+  NGN: 1500,
+  KES: 129,
+  EUR: 0.92,
+  GBP: 0.79,
+  GHS: 15.5,
+  ZAR: 18.2,
+};
+
+function detectSourceCode(prefix: string): string | null {
+  const p = prefix.trim().toUpperCase();
+  if (p === '$' || p === 'USD' || p === 'US$') return 'USD';
+  if (p === '₦' || p === 'NGN') return 'NGN';
+  if (p === 'KSH' || p === 'KES') return 'KES';
+  if (p === '€' || p === 'EUR') return 'EUR';
+  if (p === '£' || p === 'GBP') return 'GBP';
+  if (p === 'GH₵' || p === 'GHS') return 'GHS';
+  return null;
+}
+
+const MONEY_REGEX =
+  /(^|[\s(\[–—\-:/~+•·])((?:US\$|KSh|KES|GH₵|GHS|NGN|USD|EUR|GBP)\s*|[₦$€£]\s?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?([KMBkmb]\b)?/g;
+
+const FX_EQUATION_RE = /\b1\s*(?:USD|NGN|KES|EUR|GBP|GHS|ZAR)\s*=\s*/i;
+
+export function hasCurrencyAmount(text: string): boolean {
+  if (!text || text.length > 2000) return false;
+  if (!/[₦$€£]|KSh|GH₵|\b(?:USD|NGN|KES|EUR|GBP|GHS)\s*\d/i.test(text)) return false;
+  if (FX_EQUATION_RE.test(text)) return false;
+  MONEY_REGEX.lastIndex = 0;
+  return MONEY_REGEX.test(text);
+}
+
+function formatConvertedAmount(
+  amountInUSD: number,
+  target: CurrencyMeta,
+  hadCompactSuffix: boolean,
+  hadDecimals: boolean
+): string {
+  const converted = amountInUSD * target.ratePerUSD;
+
+  if (hadCompactSuffix) {
+    const abs = Math.abs(converted);
+    if (abs >= 1_000_000_000) {
+      return `${target.symbol}${(converted / 1_000_000_000).toFixed(1).replace(/\.0$/, '')}B`;
+    }
+    if (abs >= 1_000_000) {
+      return `${target.symbol}${(converted / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
+    }
+    if (abs >= 1_000) {
+      return `${target.symbol}${(converted / 1_000).toFixed(1).replace(/\.0$/, '')}K`;
+    }
+    return `${target.symbol}${Math.round(converted).toLocaleString('en-US')}`;
+  }
+
+  if (target.zeroDecimals) {
+    return `${target.symbol}${Math.round(converted).toLocaleString('en-US')}`;
+  }
+
+  const nearInt = Math.abs(converted - Math.round(converted)) < 0.05;
+  const decimals = converted >= 100 || (!hadDecimals && nearInt) ? 0 : 2;
+  const formatted = converted.toLocaleString('en-US', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+  return `${target.symbol}${formatted}`;
+}
+
+export function convertCurrencyInText(text: string, targetCode: GlobalCurrencyCode): string {
+  if (!hasCurrencyAmount(text)) return text;
+  const target = TARGET_CURRENCIES[targetCode];
+  if (!target) return text;
+
+  MONEY_REGEX.lastIndex = 0;
+  return text.replace(
+    MONEY_REGEX,
+    (fullMatch, lead: string, rawPrefix: string, intPart: string, decPart: string | undefined, suffix: string | undefined) => {
+      const sourceCode = detectSourceCode(rawPrefix);
+      if (!sourceCode || sourceCode === targetCode) return fullMatch;
+
+      const sourceRate = SOURCE_RATES_PER_USD[sourceCode];
+      if (!sourceRate) return fullMatch;
+
+      const numericStr = intPart.replace(/,/g, '') + (decPart ? `.${decPart}` : '');
+      const rawValue = parseFloat(numericStr);
+      if (!Number.isFinite(rawValue)) return fullMatch;
+      if (rawValue === 0) {
+        return `${lead}${target.symbol}0`;
+      }
+
+      let multiplier = 1;
+      const upperSuffix = suffix ? suffix.toUpperCase() : '';
+      if (upperSuffix === 'K') multiplier = 1_000;
+      else if (upperSuffix === 'M') multiplier = 1_000_000;
+      else if (upperSuffix === 'B') multiplier = 1_000_000_000;
+
+      const amountInUSD = (rawValue * multiplier) / sourceRate;
+      const formatted = formatConvertedAmount(amountInUSD, target, Boolean(upperSuffix), Boolean(decPart));
+      return `${lead}${formatted}`;
+    }
+  );
+}
+
+/* ============================================================================
+ * Language translation engine (FR / PT / ES)
+ * ========================================================================== */
+
+const SORTED_COLLOCATIONS = [...COLLOCATIONS].sort((a, b) => b[0].length - a[0].length);
+
+const COLLOCATION_REGEXES: ReadonlyArray<{ re: RegExp; tuple: readonly [string, string, string] }> =
+  SORTED_COLLOCATIONS.map(([phrase, tuple]) => ({
+    re: new RegExp(`(?<![A-Za-zÀ-ÿ])${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-zÀ-ÿ])`, 'gi'),
+    tuple,
+  }));
+
+function matchCase(source: string, replacement: string): string {
+  if (!source || !replacement) return replacement;
+  const letters = source.replace(/[^A-Za-zÀ-ÿ]/g, '');
+  if (letters.length > 1 && letters === letters.toUpperCase()) {
+    return replacement.toUpperCase();
+  }
+  if (source[0] === source[0].toUpperCase() && source[0] !== source[0].toLowerCase()) {
+    return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+  }
+  return replacement;
+}
+
+function isProtectedToken(token: string): boolean {
+  const lower = token.toLowerCase();
+  if (PROTECTED_WORDS.has(lower)) return true;
+  // Codes like MSME-PT-8421, v3.4, ISO27001
+  if (/\d/.test(token)) return true;
+  // Short uppercase acronyms (2-5 chars) not in WORD_MAP
+  if (token.length >= 2 && token.length <= 5 && token === token.toUpperCase() && !WORD_MAP[lower]) {
+    return true;
+  }
+  return false;
+}
+
+function looksAlreadyInTargetLang(text: string, lang: Exclude<GlobalLanguageCode, 'en'>): boolean {
+  const trimmed = text.trim();
+  if (!trimmed || !/[A-Za-zÀ-ÿ]{2,}/.test(trimmed)) return true;
+
+  // Check exact dictionary first — if it's an exact English UI key, ALWAYS translate it!
+  const lowerClean = trimmed.toLowerCase().replace(/\s+/g, ' ');
+  if (EXACT_PHRASES[lowerClean]) return false;
+
+  const targetMatches = trimmed.match(new RegExp(TARGET_LANG_MARKERS[lang].source, 'gi')) || [];
+  const englishMatches = trimmed.match(new RegExp(ENGLISH_MARKERS.source, 'gi')) || [];
+
+  // Strong diacritic or clear target-language dominance
+  const hasAccent =
+    lang === 'fr'
+      ? /[àâæçéèêëîïôœùûüÿ]/i.test(trimmed)
+      : lang === 'pt'
+      ? /[ãõáàâéêíóôúç]/i.test(trimmed)
+      : /[áéíóúñü¿¡]/i.test(trimmed);
+
+  if (hasAccent && englishMatches.length === 0) return true;
+  if (targetMatches.length >= 2 && targetMatches.length > englishMatches.length) return true;
+  return false;
+}
+
+const translationCache = new Map<string, string>();
+
+export function translateText(raw: string, lang: GlobalLanguageCode): string {
+  if (lang === 'en') return raw;
+  if (!raw || !/[A-Za-z]{2,}/.test(raw)) return raw;
+
+  const cacheKey = `${lang}\x00${raw}`;
+  const cached = translationCache.get(cacheKey);
+  if (cached !== undefined) return cached;
+
+  const leadMatch = raw.match(/^\s*/);
+  const trailMatch = raw.match(/\s*$/);
+  const lead = leadMatch ? leadMatch[0] : '';
+  const trail = trailMatch ? trailMatch[0] : '';
+  const core = raw.slice(lead.length, raw.length - trail.length);
+
+  if (!core || core.length < 2) return raw;
+
+  // Skip pure URLs, emails, phone numbers, codes
+  if (/^(https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\+?\d[\d\s\-()./]+)$/i.test(core)) {
+    return raw;
+  }
+
+  const idx = LANG_INDEX[lang];
+
+  // 1. Exact phrase match (with optional trailing punctuation preserved)
+  const punctMatch = core.match(/^(.*?)([:?!.…→•]+)$/);
+  const baseForExact = (punctMatch ? punctMatch[1] : core).trim();
+  const suffixPunct = punctMatch ? punctMatch[2] : '';
+
+  const exactFull = EXACT_PHRASES[core.toLowerCase().replace(/\s+/g, ' ')];
+  if (exactFull) {
+    const out = `${lead}${matchCase(core, exactFull[idx])}${trail}`;
+    translationCache.set(cacheKey, out);
+    return out;
+  }
+  const exactBase = EXACT_PHRASES[baseForExact.toLowerCase().replace(/\s+/g, ' ')];
+  if (exactBase) {
+    const out = `${lead}${matchCase(baseForExact, exactBase[idx])}${suffixPunct}${trail}`;
+    translationCache.set(cacheKey, out);
+    return out;
+  }
+
+  if (looksAlreadyInTargetLang(core, lang)) {
+    return raw;
+  }
+
+  // 2. Protect URLs, emails, codes, currency amounts, and brand tokens
+  const stash: string[] = [];
+  const stashToken = (val: string) => {
+    const id = stash.length;
+    stash.push(val);
+    return `\uE000${id}\uE001`;
+  };
+
+  let working = core
+    // Emails & URLs
+    .replace(/(?:https?:\/\/[^\s]+|www\.[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]{2,})/gi, stashToken)
+    // Partner/reference codes like MSME-PT-8421
+    .replace(/\b[A-Z]{2,}-[A-Z0-9]{2,}(?:-[A-Z0-9]+)*\b/g, stashToken)
+    // Currency amounts (keep converted amounts intact)
+    .replace(/(?:KSh\s*|GH₵\s*|[₦$€£])\d[\d,.]*(?:[KMBkmb]\b)?/g, stashToken)
+    // Brand tokens with mixed case (e.g. MsmeBooks, PayTerminal, WhatsApp, QuickBooks, eTIMS, Paystack)
+    .replace(/\b(?:MsmeBooks|PayTerminal|WhatsApp|QuickBooks|Paystack|Flutterwave|Moniepoint|Interswitch|TransactPay|Safaricom|M-Pesa|eTIMS|iOS|macOS|PayPal|LinkedIn|YouTube|GitHub)\b/g, stashToken);
+
+  // 3. Apply multi-word collocations (longest first) and stash their translated output
+  //    so step 4 never re-translates already-translated French/Portuguese/Spanish words!
+  for (const { re, tuple } of COLLOCATION_REGEXES) {
+    if (re.test(working)) {
+      re.lastIndex = 0;
+      working = working.replace(re, (m) => stashToken(matchCase(m, tuple[idx])));
+    }
+  }
+
+  // 4. Word-by-word translation for remaining English words
+  working = working.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, (word) => {
+    if (isProtectedToken(word)) return word;
+    const lower = word.toLowerCase();
+
+    const direct = WORD_MAP[lower];
+    if (direct) return matchCase(word, direct[idx]);
+
+    // Try stripping possessive 's
+    if (lower.endsWith("'s")) {
+      const root = lower.slice(0, -2);
+      if (WORD_MAP[root]) return matchCase(word, WORD_MAP[root][idx]);
+    }
+
+    // Try simple plural fallback (e.g. "terminals" -> "terminal" + s if needed)
+    if (lower.length > 4 && lower.endsWith('s') && !lower.endsWith('ss')) {
+      const singular = lower.slice(0, -1);
+      const entry = WORD_MAP[singular];
+      if (entry) {
+        const trans = entry[idx];
+        const pluralized =
+          /[sx]$/.test(trans) || trans.includes(' ') ? trans : `${trans}s`;
+        return matchCase(word, pluralized);
+      }
+    }
+
+    return word;
+  });
+
+  // 5. Restore protected & collocation tokens
+  const restored = working.replace(/\uE000(\d+)\uE001/g, (_, idStr) => stash[Number(idStr)] ?? '');
+  const finalOut = `${lead}${restored}${trail}`;
+
+  if (translationCache.size > 8000) {
+    translationCache.clear();
+  }
+  translationCache.set(cacheKey, finalOut);
+  return finalOut;
+}
+
+/* ============================================================================
+ * Live DOM Synchronizer (Unified Language + Fallback Currency Pipeline)
+ * ========================================================================== */
+
+interface TextTrack {
+  baseText: string;
+  originalEn: string | null;
+  lastWritten: string | null;
+  nativeLang: GlobalLanguageCode | null;
+  nativeCurrManaged: boolean;
+}
+
+interface AttrTrack {
+  base: string;
+  lastWritten: string | null;
+}
+
+const SKIP_TAGS = new Set([
+  'SCRIPT',
+  'STYLE',
+  'NOSCRIPT',
+  'TEMPLATE',
+  'CODE',
+  'PRE',
+  'SVG',
+  'TEXTAREA',
+  'IFRAME',
+  'CANVAS',
+  'META',
+  'LINK',
+  'TITLE',
+]);
+
+const TRANSLATABLE_ATTRS = ['placeholder', 'title', 'aria-label'] as const;
+
+let initialized = false;
+let isApplying = false;
+let activeLang: GlobalLanguageCode = 'en';
+let activeCurrency: GlobalCurrencyCode | null = null;
+let langEventUntil = 0;
+let currEventUntil = 0;
+let rafId: number | null = null;
+let delayedTimer: number | null = null;
+let observer: MutationObserver | null = null;
+
+const textTracks = new WeakMap<Text, TextTrack>();
+const attrTracks = new WeakMap<Element, Map<string, AttrTrack>>();
+
+function hasAncestorAttr(node: Node, attrName: string): boolean {
+  let el: Element | null =
+    node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+  while (el) {
+    if (el.getAttribute(attrName) === 'true') return true;
+    el = el.parentElement;
+  }
+  return false;
+}
+
+function shouldSkipTextNode(node: Text): boolean {
+  const parent = node.parentElement;
+  if (!parent) return true;
+  if (SKIP_TAGS.has(parent.tagName)) return true;
+  if (parent.isContentEditable) return true;
+  return false;
+}
+
+function isPureCurrencyChange(before: string, after: string): boolean {
+  if (!hasCurrencyAmount(before) || !hasCurrencyAmount(after)) return false;
+  const strip = (s: string) =>
+    s
+      .replace(/(?:US\$|KSh|KES|GH₵|GHS|NGN|USD|EUR|GBP)\s*\d[\d,.]*(?:[KMBkmb]\b)?/gi, '#')
+      .replace(/[₦$€£]\s?\d[\d,.]*(?:[KMBkmb]\b)?/g, '#')
+      .trim();
+  return strip(before) === strip(after);
+}
+
+function processTextNode(node: Text): void {
+  if (shouldSkipTextNode(node)) return;
+  const current = node.nodeValue ?? '';
+  if (!current.trim()) return;
+
+  const now = performance.now();
+  const inLangWindow = now <= langEventUntil;
+  const inCurrWindow = now <= currEventUntil;
+
+  let track = textTracks.get(node);
+  if (!track) {
+    track = {
+      baseText: current,
+      originalEn: activeLang === 'en' || !looksAlreadyInTargetLang(current, activeLang) ? current : null,
+      lastWritten: null,
+      nativeLang: null,
+      nativeCurrManaged: false,
+    };
+    textTracks.set(node, track);
+  } else if (current !== track.lastWritten) {
+    // React or app code modified this text node directly!
+    if (inCurrWindow && hasCurrencyAmount(track.baseText) && hasCurrencyAmount(current) && current !== track.baseText) {
+      track.nativeCurrManaged = true;
+    }
+    if (inLangWindow && activeLang !== 'en') {
+      if (track.originalEn !== null && current.trim() === track.originalEn.trim()) {
+        // React reset back to English (e.g. an app that only supports en/fr reset to en on pt/es)
+        track.nativeLang = null;
+      } else if (current !== track.baseText && !isPureCurrencyChange(track.baseText, current)) {
+        // React natively translated this node into activeLang
+        track.nativeLang = activeLang;
+      }
+    } else if (activeLang === 'en') {
+      track.nativeLang = null;
+      track.originalEn = current;
+    }
+    track.baseText = current;
+    track.lastWritten = null;
+  }
+
+  let out = track.baseText;
+
+  // 1. Currency fallback conversion (only if user selected a currency and React didn't natively handle this node)
+  if (
+    activeCurrency &&
+    !track.nativeCurrManaged &&
+    !hasAncestorAttr(node, 'data-no-currency-convert') &&
+    hasCurrencyAmount(out)
+  ) {
+    out = convertCurrencyInText(out, activeCurrency);
+  }
+
+  // 2. Language translation (only if non-English and React didn't natively translate this node for activeLang)
+  if (
+    activeLang !== 'en' &&
+    track.nativeLang !== activeLang &&
+    !hasAncestorAttr(node, 'data-no-translate')
+  ) {
+    out = translateText(out, activeLang);
+  }
+
+  if (out !== current) {
+    node.nodeValue = out;
+    track.lastWritten = out;
+  } else if (track.lastWritten !== null && out === track.baseText) {
+    track.lastWritten = null;
+  }
+}
+
+function processElementAttrs(el: Element): void {
+  if (SKIP_TAGS.has(el.tagName)) return;
+  const skipLang = hasAncestorAttr(el, 'data-no-translate');
+  const skipCurr = hasAncestorAttr(el, 'data-no-currency-convert');
+  if (skipLang && skipCurr) return;
+
+  for (const attr of TRANSLATABLE_ATTRS) {
+    const current = el.getAttribute(attr);
+    if (!current || !current.trim()) continue;
+
+    let map = attrTracks.get(el);
+    if (!map) {
+      map = new Map();
+      attrTracks.set(el, map);
+    }
+    let track = map.get(attr);
+    if (!track) {
+      track = { base: current, lastWritten: null };
+      map.set(attr, track);
+    } else if (current !== track.lastWritten) {
+      track.base = current;
+      track.lastWritten = null;
+    }
+
+    let out = track.base;
+    if (activeCurrency && !skipCurr && hasCurrencyAmount(out)) {
+      out = convertCurrencyInText(out, activeCurrency);
+    }
+    if (activeLang !== 'en' && !skipLang) {
+      out = translateText(out, activeLang);
+    }
+
+    if (out !== current) {
+      el.setAttribute(attr, out);
+      track.lastWritten = out;
+    } else if (track.lastWritten !== null && out === track.base) {
+      track.lastWritten = null;
+    }
+  }
+}
+
+function walkAndApply(root: Node): void {
+  if (!root || isApplying) return;
+  isApplying = true;
+  try {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let node: Node | null = walker.currentNode;
+    while (node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        processTextNode(node as Text);
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        processElementAttrs(node as Element);
+      }
+      node = walker.nextNode();
+    }
+  } finally {
+    isApplying = false;
+  }
+}
+
+function scheduleApply(immediateFollowUp = false): void {
+  if (typeof window === 'undefined' || !document.body) return;
+  if (rafId !== null) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(() => {
+    rafId = null;
+    walkAndApply(document.body);
+  });
+  if (immediateFollowUp) {
+    if (delayedTimer !== null) window.clearTimeout(delayedTimer);
+    delayedTimer = window.setTimeout(() => {
+      delayedTimer = null;
+      walkAndApply(document.body);
+    }, 180);
+  }
+}
+
+export function triggerGlobalLocalizationRefresh(): void {
+  if (typeof window === 'undefined') return;
+  activeLang = getSavedGlobalLanguage() || 'en';
+  activeCurrency = getSavedGlobalCurrency();
+  scheduleApply(true);
+}
+
+export function initGlobalLocalization(): () => void {
+  if (typeof window === 'undefined' || initialized) {
+    return () => {};
+  }
+  initialized = true;
+
+  activeLang = getSavedGlobalLanguage() || 'en';
+  activeCurrency = getSavedGlobalCurrency();
+  document.documentElement.lang = activeLang;
+
+  const onLanguage = (e: Event) => {
+    const code = String((e as CustomEvent<string>).detail || '').toLowerCase() as GlobalLanguageCode;
+    if (code === 'en' || code === 'fr' || code === 'pt' || code === 'es') {
+      activeLang = code;
+      document.documentElement.lang = code;
+      langEventUntil = performance.now() + 350;
+      scheduleApply(true);
+    }
+  };
+
+  const onCurrency = (e: Event) => {
+    const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as GlobalCurrencyCode;
+    if (code in TARGET_CURRENCIES) {
+      activeCurrency = code;
+      currEventUntil = performance.now() + 350;
+      scheduleApply(true);
+    }
+  };
+
+  window.addEventListener(GLOBAL_LANGUAGE_EVENT, onLanguage);
+  window.addEventListener(GLOBAL_CURRENCY_EVENT, onCurrency);
+
+  observer = new MutationObserver((mutations) => {
+    if (isApplying) return;
+    // Only schedule if something meaningful changed (avoid reacting to pure class/style animations)
+    let relevant = false;
+    for (const m of mutations) {
+      if (m.type === 'childList' && m.addedNodes.length > 0) {
+        relevant = true;
+        break;
+      }
+      if (m.type === 'characterData') {
+        relevant = true;
+        break;
+      }
+    }
+    if (relevant) {
+      scheduleApply(false);
+    }
+  });
+
+  if (document.body) {
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+    // Always prime baselines on initial mount so first switch accurately detects native React updates
+    scheduleApply(true);
+  }
+
+  return () => {
+    window.removeEventListener(GLOBAL_LANGUAGE_EVENT, onLanguage);
+    window.removeEventListener(GLOBAL_CURRENCY_EVENT, onCurrency);
+    observer?.disconnect();
+    observer = null;
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    if (delayedTimer !== null) window.clearTimeout(delayedTimer);
+    initialized = false;
+  };
+}

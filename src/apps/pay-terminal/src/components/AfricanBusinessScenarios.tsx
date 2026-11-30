@@ -585,7 +585,7 @@ export const AfricanBusinessScenarios: React.FC<AfricanBusinessScenariosProps> =
                 >
                   <Sparkles className="w-4 h-4 shrink-0" />
                   <span>
-                    Simulate This Live Scenario in Terminal ({activeScenario.currencySymbol}{activeScenario.sampleAmount.toLocaleString()})
+                    {`Simulate This Live Scenario in Terminal (${activeScenario.currencySymbol}${activeScenario.sampleAmount.toLocaleString()})`}
                   </span>
                 </button>
 

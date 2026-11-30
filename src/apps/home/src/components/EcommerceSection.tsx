@@ -12,6 +12,9 @@ import {
 } from 'lucide-react';
 import { CurrencyCode } from '../types';
 import { CURRENCIES } from '../data/mockData';
+import productAnkaraJacket from '../assets/product_ankara_jacket.jpg';
+import productCoconutOil from '../assets/product_coconut_oil.jpg';
+import productAfricanCoffee from '../assets/product_african_coffee.jpg';
 
 interface EcommerceSectionProps {
   currentCurrency: CurrencyCode;
@@ -25,19 +28,19 @@ export const EcommerceSection: React.FC<EcommerceSectionProps> = ({ currentCurre
     {
       name: 'Heritage Ankara Jacket',
       price: 34000,
-      img: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=400&q=80',
+      img: productAnkaraJacket,
       stock: '14 left in Lagos Depot',
     },
     {
       name: 'Cold Pressed Coconut Oil 1L',
       price: 6800,
-      img: 'https://images.unsplash.com/photo-1608248597359-548483b8b10e?auto=format&fit=crop&w=400&q=80',
+      img: productCoconutOil,
       stock: '48 left in Warehouse',
     },
     {
       name: 'Artisan African Coffee Beans',
       price: 9200,
-      img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80',
+      img: productAfricanCoffee,
       stock: '22 left in Nairobi Depot',
     },
   ];

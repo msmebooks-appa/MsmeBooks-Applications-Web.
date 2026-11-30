@@ -58,11 +58,27 @@ export const CurrencyProvider: React.FC<{
     registerCurrencyIfMissing(newCurrency, getLiveExchangeRate(newCurrency));
     setCurrencyState(newCurrency);
     try {
+      const prev = localStorage.getItem('msmebooks-currency');
       localStorage.setItem('msmebooks-currency', newCurrency);
+      if (prev !== newCurrency) {
+        window.dispatchEvent(new CustomEvent('msme:currency', { detail: newCurrency }));
+      }
     } catch {
       // Safe fallback
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as Currency;
+      if (code) {
+        registerCurrencyIfMissing(code, getLiveExchangeRate(code));
+        setCurrencyState(code);
+      }
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
+  }, []);
 
   const activeCurrency = SUPPORTED_CURRENCIES[currency] || SUPPORTED_CURRENCIES.NGN;
 

@@ -20,6 +20,10 @@ const isValidLanguageCode = (value: string | null): value is LanguageCode =>
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [currentLanguage, setCurrentLanguageState] = useState<LanguageCode>(() => {
+    const globalSaved = typeof window !== 'undefined' ? localStorage.getItem('msmebooks-language')?.toLowerCase() ?? null : null;
+    if (globalSaved) {
+      return isValidLanguageCode(globalSaved) ? globalSaved : 'en';
+    }
     const saved = readStorage(STORAGE_KEY);
     if (isValidLanguageCode(saved)) {
       return saved;
@@ -50,8 +54,16 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
         setCurrentLanguageState(event.newValue);
       }
     };
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase();
+      setCurrentLanguageState(isValidLanguageCode(code) ? code : 'en');
+    };
     window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
+    window.addEventListener('msme:language', onGlobal);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener('msme:language', onGlobal);
+    };
   }, []);
 
   const setLanguage = useCallback((code: LanguageCode) => {

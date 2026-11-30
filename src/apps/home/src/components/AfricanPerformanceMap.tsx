@@ -346,7 +346,7 @@ export const AfricanPerformanceMap: React.FC<AfricanPerformanceMapProps> = ({
               <path
                 d="M 120,65 Q 230,40 370,45 Q 490,65 480,140 Q 425,190 475,225 Q 525,270 480,320 L 450,380 L 435,440 L 420,500 L 360,580 L 300,585 L 280,530 L 290,470 L 265,420 L 260,340 L 165,325 L 115,290 L 75,230 Q 80,150 120,65 Z"
                 fill="currentColor"
-                className="text-slate-200/70 dark:text-slate-850/80 transition-colors"
+                className="text-slate-200/70 dark:text-slate-900/80 transition-colors"
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeLinejoin="round"
@@ -597,7 +597,7 @@ export const AfricanPerformanceMap: React.FC<AfricanPerformanceMapProps> = ({
             {onOpenBookDemo && (
               <button
                 onClick={onOpenBookDemo}
-                className="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
               >
                 <span>Request Enterprise Regional Walkthrough</span>
               </button>

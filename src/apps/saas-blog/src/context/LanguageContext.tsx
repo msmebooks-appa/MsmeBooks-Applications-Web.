@@ -26,7 +26,7 @@ const STORAGE_KEY = 'msmebooks_language_preference';
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY) as Language;
+      const saved = (localStorage.getItem('msmebooks-language') || localStorage.getItem(STORAGE_KEY))?.toLowerCase() as Language;
       if (saved && (saved === 'en' || saved === 'fr' || saved === 'pt' || saved === 'es')) {
         return saved;
       }
@@ -55,6 +55,17 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase();
+      if (code === 'en' || code === 'fr' || code === 'pt' || code === 'es') {
+        setLanguageState(code as Language);
+      }
+    };
+    window.addEventListener('msme:language', onGlobal);
+    return () => window.removeEventListener('msme:language', onGlobal);
+  }, []);
 
   const dict = translations[language] || translations.en;
 

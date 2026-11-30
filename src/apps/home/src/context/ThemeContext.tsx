@@ -18,12 +18,23 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (savedTheme === 'light' || savedTheme === 'dark') {
         return savedTheme;
       }
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      if (document.documentElement.classList.contains('dark')) {
         return 'dark';
       }
     }
     return 'light';
   });
+
+  useEffect(() => {
+    const onGlobalTheme = (e: Event) => {
+      const next = (e as CustomEvent<string>).detail;
+      if (next === 'dark' || next === 'light') {
+        setThemeState(next);
+      }
+    };
+    window.addEventListener('msme:theme', onGlobalTheme);
+    return () => window.removeEventListener('msme:theme', onGlobalTheme);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;

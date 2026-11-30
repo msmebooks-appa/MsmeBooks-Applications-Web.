@@ -524,6 +524,10 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({
   const [language, setLanguageState] = useState<Language>(() => {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
+        const globalSaved = window.localStorage.getItem('msmebooks-language')?.toLowerCase();
+        if (globalSaved) {
+          return (globalSaved === 'en' || globalSaved === 'fr' || globalSaved === 'sw' || globalSaved === 'yo') ? globalSaved : 'en';
+        }
         const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
         if (stored === 'en' || stored === 'fr' || stored === 'sw' || stored === 'yo') {
           return stored;
@@ -563,8 +567,20 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({
       }
     };
 
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase();
+      if (code === 'en' || code === 'fr' || code === 'sw' || code === 'yo') {
+        setLanguageState(code);
+      } else {
+        setLanguageState('en');
+      }
+    };
     window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
+    window.addEventListener('msme:language', onGlobal);
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('msme:language', onGlobal);
+    };
   }, []);
 
   const currentLanguageInfo = useMemo(() => {

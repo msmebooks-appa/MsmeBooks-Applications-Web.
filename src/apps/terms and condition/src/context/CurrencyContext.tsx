@@ -25,7 +25,7 @@ const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined
 export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('msmebooks_currency');
+      const saved = (localStorage.getItem('msmebooks-currency') || localStorage.getItem('msmebooks_currency'))?.toUpperCase();
       if (saved && saved in CURRENCIES) {
         return saved as CurrencyCode;
       }
@@ -37,8 +37,21 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setCurrencyState(code);
     if (typeof window !== 'undefined') {
       localStorage.setItem('msmebooks_currency', code);
+      if (localStorage.getItem('msmebooks-currency') !== code) {
+        localStorage.setItem('msmebooks-currency', code);
+        window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
+      }
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      if (code in CURRENCIES) setCurrencyState(code as CurrencyCode);
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
+  }, []);
 
   const currencyInfo = useMemo(() => CURRENCIES[currency], [currency]);
 

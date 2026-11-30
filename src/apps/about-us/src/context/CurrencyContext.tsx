@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useMemo } from 'react';
+import React, { createContext, useContext, useState, useMemo , useEffect } from 'react';
 
 export interface CurrencyConfig {
   code: string;
@@ -46,7 +46,7 @@ const SPACED_SYMBOLS = ['KSh', 'USh', 'TSh', 'FRw', 'FCFA', 'CFA', 'MAD', 'AED',
 export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currencyCode, setCurrencyCodeState] = useState<string>(() => {
     try {
-      const saved = localStorage.getItem(CURRENCY_STORAGE_KEY);
+      const saved = (localStorage.getItem('msmebooks-currency') || localStorage.getItem(CURRENCY_STORAGE_KEY))?.toUpperCase();
       if (saved && SUPPORTED_CURRENCIES.some((c) => c.code === saved)) {
         return saved;
       }
@@ -62,10 +62,24 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setCurrencyCodeState(valid.code);
     try {
       localStorage.setItem(CURRENCY_STORAGE_KEY, valid.code);
+      if (localStorage.getItem('msmebooks-currency') !== valid.code) {
+        localStorage.setItem('msmebooks-currency', valid.code);
+        window.dispatchEvent(new CustomEvent('msme:currency', { detail: valid.code }));
+      }
     } catch {
       // Ignore storage write errors
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      const valid = SUPPORTED_CURRENCIES.find((c) => c.code === code);
+      if (valid) setCurrencyCodeState(valid.code);
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
+  }, []);
 
   const currentCurrency = useMemo(() => {
     return SUPPORTED_CURRENCIES.find((c) => c.code === currencyCode) || SUPPORTED_CURRENCIES[0];

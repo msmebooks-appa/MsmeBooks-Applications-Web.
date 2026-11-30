@@ -14,6 +14,13 @@ import {
 import confetti from 'canvas-confetti';
 import { HARDWARE_VARIANTS } from '../data/mockData';
 import { BRANCHES } from '../types';
+import { useCurrency } from '../context/CurrencyContext';
+
+const parseNgn = (priceStr: string): number | null => {
+  if (!/\d/.test(String(priceStr || ''))) return null;
+  const num = parseInt(String(priceStr || '').replace(/[^0-9]/g, ''), 10);
+  return Number.isNaN(num) ? null : num;
+};
 
 interface GetTerminalModalProps {
   isOpen: boolean;
@@ -24,6 +31,7 @@ export const GetTerminalModal: React.FC<GetTerminalModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { formatAmount } = useCurrency();
   const [selectedVariant, setSelectedVariant] = useState(1); // Standard Pay
   const [branch, setBranch] = useState(BRANCHES[0]);
   const [companyName, setCompanyName] = useState('');
@@ -69,6 +77,11 @@ export const GetTerminalModal: React.FC<GetTerminalModalProps> = ({
     setPhoneNumbers(['']);
     setRequirements('');
     onClose();
+  };
+
+  const formatVariantPrice = (priceStr: string): string => {
+    const ngn = parseNgn(priceStr);
+    return ngn === null ? priceStr : formatAmount(ngn);
   };
 
   const validPhones = phoneNumbers.map((p) => p.trim()).filter(Boolean);
@@ -152,7 +165,9 @@ export const GetTerminalModal: React.FC<GetTerminalModalProps> = ({
                       }`}
                     >
                       <p className="font-bold text-slate-900 dark:text-white text-xs">{v.name}</p>
-                      <p className="text-[#0F4C81] dark:text-blue-400 font-extrabold mt-0.5">{v.price}</p>
+                      <p className="text-[#0F4C81] dark:text-blue-400 font-extrabold mt-0.5">
+                        {formatVariantPrice(v.price)}
+                      </p>
                     </button>
                   ))}
                 </div>
@@ -258,13 +273,13 @@ export const GetTerminalModal: React.FC<GetTerminalModalProps> = ({
               <div>
                 <label className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1 mb-1">
                   <MessageSquareText className="w-3 h-3 text-[#0F4C81] dark:text-[#84CC16]" />
-                  <span>Describe What You Need (Quantity, Setup &amp; Requirements)</span>
+                  <span>Explain / Describe What You Want (Quantity, Setup &amp; Requirements)</span>
                 </label>
                 <textarea
                   rows={3}
                   value={requirements}
                   onChange={(e) => setRequirements(e.target.value)}
-                  placeholder="Tell us what you want — e.g. number of terminals, branches, preferred payment gateways (Paystack/Flutterwave/M-Pesa), POS/accounting sync, or special delivery notes..."
+                  placeholder="Describe or explain what you want — e.g. number of terminals, business type, branches, preferred payment gateways (Paystack/Flutterwave/M-Pesa), POS/accounting sync, or special delivery notes..."
                   className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] resize-y"
                 />
               </div>
@@ -284,7 +299,7 @@ export const GetTerminalModal: React.FC<GetTerminalModalProps> = ({
                 type="submit"
                 className="w-full py-3 rounded-xl bg-[#84CC16] hover:bg-[#74b810] text-[#0F172A] font-extrabold text-xs shadow-md transition-all flex items-center justify-center space-x-2 cursor-pointer"
               >
-                <span>Complete Order ({HARDWARE_VARIANTS[selectedVariant].price})</span>
+                <span>Complete Order ({formatVariantPrice(HARDWARE_VARIANTS[selectedVariant].price)})</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 

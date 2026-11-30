@@ -247,7 +247,7 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // 6. Currency State: default to recommended currency or saved preference
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = (localStorage.getItem('msmebooks-currency') || localStorage.getItem(STORAGE_KEY))?.toUpperCase();
       if (saved && SUPPORTED_CURRENCIES.some((c) => c.code === saved)) {
         return saved as CurrencyCode;
       }
@@ -256,6 +256,22 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
     return getCurrencyForCountry(getUserLocationContext().country);
   });
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      if (SUPPORTED_CURRENCIES.some((c) => c.code === code)) {
+        setCurrencyState(code as CurrencyCode);
+        setAutoLocationSyncState(false);
+        try {
+          localStorage.setItem(STORAGE_KEY, code);
+          localStorage.setItem(AUTO_SYNC_KEY, 'false');
+        } catch {}
+      }
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
+  }, []);
 
   const setAutoLocationSync = (enabled: boolean) => {
     setAutoLocationSyncState(enabled);

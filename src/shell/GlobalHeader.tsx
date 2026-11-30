@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { broadcastGlobalCurrency, broadcastGlobalLanguage } from './globalSync';
 import {
   CalendarDays,
   Check,
@@ -270,16 +271,14 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
 
   const handleSelectCurrency = (item: (typeof CURRENCY_OPTIONS)[number]) => {
     setCurrency(item);
-    localStorage.setItem('msmebooks-currency', item.code);
-    window.dispatchEvent(new CustomEvent('msme:currency', { detail: item.code }));
+    broadcastGlobalCurrency(item.code);
     setOpenMenu(null);
     setMobilePicker(null);
   };
 
   const handleSelectLanguage = (item: (typeof LANGUAGE_OPTIONS)[number]) => {
     setLanguage(item);
-    localStorage.setItem('msmebooks-language', item.code.toLowerCase());
-    window.dispatchEvent(new CustomEvent('msme:language', { detail: item.code.toLowerCase() }));
+    broadcastGlobalLanguage(item.code.toLowerCase());
     setOpenMenu(null);
     setMobilePicker(null);
   };
@@ -301,6 +300,8 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
       className={`msme-gh-curr-menu ${inline ? 'is-inline' : ''}`}
       role="menu"
       aria-label="Currency options"
+      data-no-translate="true"
+      data-no-currency-convert="true"
     >
       {CURRENCY_OPTIONS.map((c) => {
         const selected = currency.code === c.code;
@@ -333,7 +334,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
         <span className="msme-gh-lang-head-count">{LANGUAGE_OPTIONS.length} AVAILABLE</span>
       </div>
 
-      <div className="msme-gh-lang-list">
+      <div className="msme-gh-lang-list" data-no-translate="true" data-no-currency-convert="true">
         {LANGUAGE_OPTIONS.map((l) => {
           const selected = language.code === l.code;
           return (
@@ -382,6 +383,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
           <a
             href="/"
             className="msme-gh-brand"
+            data-no-translate="true"
             onClick={(e) => {
               e.preventDefault();
               go('/');
@@ -562,6 +564,8 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
                 className={`msme-gh-pill-btn ${openMenu === 'currency' ? 'is-open' : ''}`}
                 aria-label="Select Currency"
                 aria-expanded={openMenu === 'currency'}
+                data-no-translate="true"
+                data-no-currency-convert="true"
                 onClick={() => setOpenMenu(openMenu === 'currency' ? null : 'currency')}
               >
                 <span className="msme-gh-code-sub">{currency.country}</span>
@@ -578,6 +582,8 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
                 className={`msme-gh-pill-btn ${openMenu === 'language' ? 'is-open' : ''}`}
                 aria-label="Select Language"
                 aria-expanded={openMenu === 'language'}
+                data-no-translate="true"
+                data-no-currency-convert="true"
                 onClick={() => setOpenMenu(openMenu === 'language' ? null : 'language')}
               >
                 <span className="msme-gh-code-sub">{language.country}</span>
@@ -744,7 +750,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
 
             {/* Mobile Utility Pickers & Buttons */}
             <div className="msme-gh-drawer-footer">
-              <div className="msme-gh-drawer-row">
+              <div className="msme-gh-drawer-row" data-no-translate="true" data-no-currency-convert="true">
                 <button
                   type="button"
                   aria-label="Select Currency"

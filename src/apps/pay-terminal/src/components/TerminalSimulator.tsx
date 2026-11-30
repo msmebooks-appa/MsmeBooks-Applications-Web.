@@ -413,10 +413,11 @@ export const TerminalSimulator: React.FC<TerminalSimulatorProps> = ({
               type="button"
               id="sim-back-to-landing"
               onClick={onBackToLanding}
+              aria-label="Back to Landing Page"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
-              <span>Back to Landing Page</span>
+              <span>Back</span>
             </button>
           )}
           <span className="text-xs font-bold text-[#0F4C81] dark:text-blue-400 flex items-center">
@@ -466,13 +467,26 @@ export const TerminalSimulator: React.FC<TerminalSimulatorProps> = ({
             </span>
           </div>
 
-          <button
-            onClick={() => setPhotoModalOpen(true)}
-            className="text-[11px] font-bold text-[#0F4C81] dark:text-blue-400 hover:underline flex items-center space-x-1"
-          >
-            <span>View Real Business Photo</span>
-            <ExternalLink className="w-3 h-3 text-[#84CC16]" />
-          </button>
+          <div className="flex items-center gap-2">
+            {onBackToLanding && (
+              <button
+                type="button"
+                onClick={onBackToLanding}
+                aria-label="Back to Landing Page"
+                className="text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-[#0F4C81] dark:hover:text-[#84CC16] inline-flex items-center gap-1 cursor-pointer"
+              >
+                <ArrowLeft className="w-3 h-3" />
+                <span>Back</span>
+              </button>
+            )}
+            <button
+              onClick={() => setPhotoModalOpen(true)}
+              className="text-[11px] font-bold text-[#0F4C81] dark:text-blue-400 hover:underline flex items-center space-x-1 cursor-pointer"
+            >
+              <span>View Real Business Photo</span>
+              <ExternalLink className="w-3 h-3 text-[#84CC16]" />
+            </button>
+          </div>
         </div>
 
         {/* 6 Business Selector Buttons */}

@@ -33,6 +33,10 @@ const isValidCurrencyCode = (value: string | null): value is CurrencyCode =>
 
 export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [selectedCurrency, setSelectedCurrencyState] = useState<CurrencyCode>(() => {
+    const globalSaved = typeof window !== 'undefined' ? localStorage.getItem('msmebooks-currency')?.toUpperCase() ?? null : null;
+    if (isValidCurrencyCode(globalSaved)) {
+      return globalSaved;
+    }
     const saved = readStorage(CURRENCY_STORAGE_KEY);
     if (isValidCurrencyCode(saved)) {
       return saved;
@@ -51,8 +55,16 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setSelectedCurrencyState(event.newValue);
       }
     };
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      if (isValidCurrencyCode(code)) setSelectedCurrencyState(code);
+    };
     window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
+    window.addEventListener('msme:currency', onGlobal);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener('msme:currency', onGlobal);
+    };
   }, []);
 
   const setSelectedCurrency = useCallback((code: CurrencyCode) => {

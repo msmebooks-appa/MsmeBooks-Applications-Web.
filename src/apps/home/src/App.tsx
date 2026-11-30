@@ -103,20 +103,20 @@ function AppContent() {
         <Ecosystem
           currentCurrency={currentCurrency}
           onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenBookDemo}
+          onOpenBookDemo={handleOpenStartFree}
         />
 
         {/* 5. Interactive Demo Video & Walkthrough */}
         <HeroVideo
           onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenBookDemo}
+          onOpenBookDemo={handleOpenStartFree}
         />
 
         {/* 6. Feature Showcase */}
         <FeatureShowcase
           currentCurrency={currentCurrency}
           onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenBookDemo}
+          onOpenBookDemo={handleOpenStartFree}
         />
 
         {/* 7. African Storytelling & Case Studies */}
@@ -125,7 +125,7 @@ function AppContent() {
         {/* 8. Tailored Industry Blueprints */}
         <Industries
           onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenBookDemo}
+          onOpenBookDemo={handleOpenStartFree}
         />
 
         {/* 9. Multi-Branch & Head-Office Architecture */}
@@ -149,7 +149,7 @@ function AppContent() {
         <BusinessIntelligence
           currentCurrency={currentCurrency}
           onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenBookDemo}
+          onOpenBookDemo={handleOpenStartFree}
         />
 
         {/* 13. Mobile Experience & Offline Engine */}
@@ -175,7 +175,7 @@ function AppContent() {
         {/* 18. Final Conversion CTA */}
         <FinalCta
           onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenBookDemo}
+          onOpenBookDemo={handleOpenStartFree}
         />
       </main>
 

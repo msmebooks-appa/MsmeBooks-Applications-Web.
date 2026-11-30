@@ -42,7 +42,7 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // Nigeria (NGN) is the system default global currency
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
     try {
-      const saved = localStorage.getItem('msmebooks_global_currency');
+      const saved = (localStorage.getItem('msmebooks-currency') || localStorage.getItem('msmebooks_global_currency'))?.toUpperCase();
       if (saved && (CURRENCY_CONFIGS[saved] || customCurrencies[saved])) {
         return saved;
       }
@@ -56,9 +56,24 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setCurrencyState(upper);
       try {
         localStorage.setItem('msmebooks_global_currency', upper);
+        if (localStorage.getItem('msmebooks-currency') !== upper) {
+          localStorage.setItem('msmebooks-currency', upper);
+          window.dispatchEvent(new CustomEvent('msme:currency', { detail: upper }));
+        }
       } catch {}
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const upper = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      if (CURRENCY_CONFIGS[upper]) {
+        setCurrencyState(upper);
+      }
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
+  }, []);
 
   // Function to allow users to add any country and currency to the system
   const addCustomCurrency = (newCurrency: CurrencyConfig) => {

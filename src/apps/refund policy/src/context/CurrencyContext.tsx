@@ -234,7 +234,7 @@ export const CurrencyProvider: React.FC<CurrencyProviderProps> = ({
   const [currentCurrency, setCurrentCurrencyState] = useState<CurrencyCode>(() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem(LOCAL_STORAGE_KEY) as CurrencyCode | null;
+        const saved = (localStorage.getItem('msmebooks-currency') || localStorage.getItem(LOCAL_STORAGE_KEY))?.toUpperCase() as CurrencyCode | null;
         if (saved && CURRENCY_MAP.has(saved)) {
           return saved;
         }
@@ -250,11 +250,24 @@ export const CurrencyProvider: React.FC<CurrencyProviderProps> = ({
       setCurrentCurrencyState(code);
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, code);
+        if (localStorage.getItem('msmebooks-currency') !== code) {
+          localStorage.setItem('msmebooks-currency', code);
+          window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
+        }
       } catch {
         // Ignore storage errors
       }
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as CurrencyCode;
+      if (CURRENCY_MAP.has(code)) setCurrentCurrencyState(code);
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
+  }, []);
 
   const currencyDetail = CURRENCY_MAP.get(currentCurrency) || SUPPORTED_CURRENCIES[0];
 

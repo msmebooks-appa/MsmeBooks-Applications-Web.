@@ -490,98 +490,105 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 flex-wrap">
-            {/* Desktop Push Indicator Quick Pill */}
-            <button
-              onClick={() => {
-                if (desktopPermission !== 'granted') {
-                  handleRequestPermission();
-                } else if (onTestDelayedAlert) {
-                  onTestDelayedAlert(5);
-                } else {
-                  setIsNotificationOpen(true);
+          <div className="flex flex-col gap-2 items-stretch sm:items-end">
+            {/* Top Action Row */}
+            <div className="flex items-center justify-end gap-2.5 flex-wrap">
+              {/* Desktop Push Indicator Quick Pill */}
+              <button
+                onClick={() => {
+                  if (desktopPermission !== 'granted') {
+                    handleRequestPermission();
+                  } else if (onTestDelayedAlert) {
+                    onTestDelayedAlert(5);
+                  } else {
+                    setIsNotificationOpen(true);
+                  }
+                }}
+                className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center space-x-1.5 ${
+                  desktopPermission === 'granted'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100'
+                    : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800 hover:bg-amber-100'
+                }`}
+                title={
+                  desktopPermission === 'granted'
+                    ? 'Desktop push notifications are active! Click to test in 5 seconds.'
+                    : 'Click to enable OS-level desktop push alerts for terminal disconnects'
                 }
-              }}
-              className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center space-x-1.5 ${
-                desktopPermission === 'granted'
-                  ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100'
-                  : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800 hover:bg-amber-100'
-              }`}
-              title={
-                desktopPermission === 'granted'
-                  ? 'Desktop push notifications are active! Click to test in 5 seconds.'
-                  : 'Click to enable OS-level desktop push alerts for terminal disconnects'
-              }
-            >
-              <Monitor className="w-3.5 h-3.5" />
-              <span>
-                {desktopPermission === 'granted'
-                  ? 'Desktop Push: Active'
-                  : 'Enable Desktop Push'}
-              </span>
-            </button>
-
-            {/* Notification Bell Button with Animated Badge */}
-            <button
-              id="merchant-notification-bell-btn"
-              onClick={() => setIsNotificationOpen(true)}
-              className="relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center justify-center group"
-              title="Fleet Incident & Notification Center"
-            >
-              {criticalUnresolvedCount > 0 ? (
-                <BellRing className="w-4 h-4 text-rose-600 animate-bounce" />
-              ) : (
-                <Bell className="w-4 h-4 group-hover:scale-110 transition-transform" />
-              )}
-
-              {unresolvedAlertsCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-black text-white shadow-xs animate-pulse">
-                  {unresolvedAlertsCount}
-                </span>
-              )}
-            </button>
-
-            {/* Branch Selector */}
-            <div className="flex items-center space-x-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold">
-              <Building2 className="w-3.5 h-3.5 text-[#0F4C81] dark:text-blue-400" />
-              <select
-                value={selectedBranch}
-                onChange={(e) => setSelectedBranch(e.target.value)}
-                className="bg-transparent border-none text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-hidden cursor-pointer"
               >
-                <option value="All Branches">All Branches (Abuja, Lagos, Kano, PH, Kaduna)</option>
-                {BRANCHES.map((b) => (
-                  <option key={b} value={b}>
-                    {b}
-                  </option>
-                ))}
-              </select>
+                <Monitor className="w-3.5 h-3.5" />
+                <span>
+                  {desktopPermission === 'granted'
+                    ? 'Desktop Push: Active'
+                    : 'Enable Desktop Push'}
+                </span>
+              </button>
+
+              {/* Notification Bell Button with Animated Badge */}
+              <button
+                id="merchant-notification-bell-btn"
+                onClick={() => setIsNotificationOpen(true)}
+                className="relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center justify-center group"
+                title="Fleet Incident & Notification Center"
+              >
+                {criticalUnresolvedCount > 0 ? (
+                  <BellRing className="w-4 h-4 text-rose-600 animate-bounce" />
+                ) : (
+                  <Bell className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                )}
+
+                {unresolvedAlertsCount > 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-black text-white shadow-xs animate-pulse">
+                    {unresolvedAlertsCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Branch Selector */}
+              <div className="flex items-center space-x-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold">
+                <Building2 className="w-3.5 h-3.5 text-[#0F4C81] dark:text-blue-400" />
+                <select
+                  value={selectedBranch}
+                  onChange={(e) => setSelectedBranch(e.target.value)}
+                  className="bg-transparent border-none text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-hidden cursor-pointer"
+                >
+                  <option value="All Branches">All Branches (Abuja, Lagos, Kano, PH, Kaduna)</option>
+                  {BRANCHES.map((b) => (
+                    <option key={b} value={b}>
+                      {b}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Currency Selector */}
+              <CurrencySelector />
             </div>
 
-            {/* Currency Selector */}
-            <CurrencySelector />
-
-            <button
-              type="button"
-              onClick={handleAutoReconcile}
-              disabled={isReconciling}
-              className="px-3.5 py-1.5 rounded-xl bg-[#84CC16] hover:bg-[#74b810] text-[#0F172A] font-bold text-xs shadow-xs flex items-center space-x-1.5 transition-all cursor-pointer"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${isReconciling ? 'animate-spin' : ''}`} />
-              <span>{isReconciling ? 'Reconciling...' : 'Auto Reconcile (4-Way)'}</span>
-            </button>
-
-            {onBackToLanding && (
+            {/* Second Action Row: Auto Reconcile on left, Back to Landing Page directly under Currency Selector on right */}
+            <div className="flex items-center justify-between gap-2.5 flex-wrap w-full">
               <button
                 type="button"
-                id="dashboard-back-to-landing"
-                onClick={onBackToLanding}
-                className="px-3.5 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white font-bold text-xs shadow-xs flex items-center space-x-1.5 transition-all cursor-pointer ml-auto"
+                onClick={handleAutoReconcile}
+                disabled={isReconciling}
+                className="px-3.5 py-1.5 rounded-xl bg-[#84CC16] hover:bg-[#74b810] text-[#0F172A] font-bold text-xs shadow-xs flex items-center space-x-1.5 transition-all cursor-pointer"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
-                <span>Back to Landing Page</span>
+                <RefreshCw className={`w-3.5 h-3.5 ${isReconciling ? 'animate-spin' : ''}`} />
+                <span>{isReconciling ? 'Reconciling...' : 'Auto Reconcile (4-Way)'}</span>
               </button>
-            )}
+
+              {onBackToLanding && (
+                <button
+                  type="button"
+                  id="dashboard-back-to-landing"
+                  onClick={onBackToLanding}
+                  aria-label="Back to Landing Page"
+                  className="px-4 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white font-bold text-xs shadow-xs flex items-center space-x-1.5 transition-all cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
+                  <span>Back</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
 

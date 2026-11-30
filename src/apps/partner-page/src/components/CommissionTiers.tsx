@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   COMMISSION_TIERS 
 } from '../data/partnerData';
@@ -23,14 +23,36 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
   // Interactive Calculator State
   const [clientCount, setClientCount] = useState<number>(35);
   const [subscriptionPlanFee, setSubscriptionPlanFee] = useState<number>(35000); // in NGN equivalent
-  const [selectedCurrency, setSelectedCurrency] = useState<'NGN' | 'KES' | 'GHS' | 'USD'>('NGN');
+  type TierCurrency = 'NGN' | 'KES' | 'GHS' | 'USD' | 'EUR' | 'GBP';
+  const [selectedCurrency, setSelectedCurrency] = useState<TierCurrency>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('msmebooks-currency')?.toUpperCase();
+      if (saved === 'NGN' || saved === 'KES' || saved === 'GHS' || saved === 'USD' || saved === 'EUR' || saved === 'GBP') {
+        return saved;
+      }
+    }
+    return 'NGN';
+  });
+
+  useEffect(() => {
+    const onGlobalCurrency = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      if (code === 'NGN' || code === 'KES' || code === 'GHS' || code === 'USD' || code === 'EUR' || code === 'GBP') {
+        setSelectedCurrency(code);
+      }
+    };
+    window.addEventListener('msme:currency', onGlobalCurrency);
+    return () => window.removeEventListener('msme:currency', onGlobalCurrency);
+  }, []);
 
   // Currency multipliers and labels
-  const currencyConfig = {
+  const currencyConfig: Record<TierCurrency, { symbol: string; rate: number; baseAvgFee: number; feeStep: number }> = {
     NGN: { symbol: '₦', rate: 1, baseAvgFee: 35000, feeStep: 5000 },
-    KES: { symbol: 'KSh ', rate: 0.1, baseAvgFee: 4000, feeStep: 500 },
-    GHS: { symbol: 'GH₵ ', rate: 0.012, baseAvgFee: 550, feeStep: 50 },
-    USD: { symbol: '$', rate: 0.00067, baseAvgFee: 45, feeStep: 5 },
+    KES: { symbol: 'KSh ', rate: 0.086, baseAvgFee: 3000, feeStep: 500 },
+    GHS: { symbol: 'GH₵ ', rate: 0.01, baseAvgFee: 360, feeStep: 50 },
+    USD: { symbol: '$', rate: 0.00067, baseAvgFee: 24, feeStep: 5 },
+    EUR: { symbol: '€', rate: 0.00061, baseAvgFee: 22, feeStep: 5 },
+    GBP: { symbol: '£', rate: 0.00053, baseAvgFee: 19, feeStep: 5 },
   };
 
   const curr = currencyConfig[selectedCurrency];
@@ -221,11 +243,18 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
             </div>
 
             {/* Currency selector tabs */}
-            <div className="flex items-center bg-slate-100 p-1 rounded-xl">
-              {(['NGN', 'KES', 'GHS', 'USD'] as const).map((code) => (
+            <div className="flex items-center bg-slate-100 p-1 rounded-xl" data-no-currency-convert="true">
+              {(['NGN', 'KES', 'USD', 'EUR', 'GBP'] as const).map((code) => (
                 <button
                   key={code}
-                  onClick={() => setSelectedCurrency(code)}
+                  onClick={() => {
+                    setSelectedCurrency(code);
+                    try {
+                      localStorage.setItem('msmebooks-currency', code);
+                      localStorage.setItem('msmebooks-currency-manual', 'true');
+                      window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
+                    } catch {}
+                  }}
                   className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
                     selectedCurrency === code
                       ? 'bg-white text-[#0F4C81] shadow-xs'

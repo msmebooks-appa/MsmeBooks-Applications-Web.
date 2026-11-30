@@ -37,13 +37,24 @@ function AppContent() {
   // Language state (en, fr, pt, es) with localStorage persistence
   const [language, setLanguage] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('msmebooks_lang');
+      const saved = (localStorage.getItem('msmebooks-language') || localStorage.getItem('msmebooks_lang'))?.toLowerCase();
       if (saved === 'en' || saved === 'fr' || saved === 'pt' || saved === 'es') {
         return saved as Language;
       }
     }
     return 'en';
   });
+
+  useEffect(() => {
+    const onGlobalLanguage = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase();
+      if (code === 'en' || code === 'fr' || code === 'pt' || code === 'es') {
+        setLanguage(code as Language);
+      }
+    };
+    window.addEventListener('msme:language', onGlobalLanguage);
+    return () => window.removeEventListener('msme:language', onGlobalLanguage);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('msmebooks_lang', language);

@@ -332,12 +332,29 @@ export const CurrencyProvider: React.FC<{
     setIsAutoDetected(false);
     if (typeof window !== 'undefined') {
       try {
+        const prev = localStorage.getItem(STORAGE_CURRENCY_KEY);
         localStorage.setItem(STORAGE_CURRENCY_KEY, code);
         localStorage.setItem(STORAGE_MANUAL_KEY, 'true');
+        if (prev !== code) {
+          window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
+        }
       } catch {
         // Ignore storage errors
       }
     }
+  }, []);
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as CurrencyCode;
+      if (CURRENCIES[code]) {
+        hasUserSelectedRef.current = true;
+        setCurrentCurrencyState(code);
+        setIsAutoDetected(false);
+      }
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
   }, []);
 
   const formatAmount = (amountInNGN: number, options?: { compact?: boolean }): string => {

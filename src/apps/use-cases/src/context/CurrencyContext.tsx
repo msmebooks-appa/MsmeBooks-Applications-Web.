@@ -241,7 +241,7 @@ const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined
 export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY) as CurrencyCode | null;
+      const saved = (localStorage.getItem('msmebooks-currency') || localStorage.getItem(STORAGE_KEY))?.toUpperCase() as CurrencyCode | null;
       if (saved && saved in CURRENCY_REGISTRY) {
         return saved;
       }
@@ -258,10 +258,23 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setCurrencyState(code);
       try {
         localStorage.setItem(STORAGE_KEY, code);
+        if (localStorage.getItem('msmebooks-currency') !== code) {
+          localStorage.setItem('msmebooks-currency', code);
+          window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
+        }
       } catch {
         // Storage might be restricted
       }
     }
+  }, []);
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      if (code in CURRENCY_REGISTRY) setCurrencyState(code as CurrencyCode);
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
   }, []);
 
   const convertFromUSD = useCallback(

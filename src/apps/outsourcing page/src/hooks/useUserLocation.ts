@@ -81,6 +81,20 @@ export function useUserLocation(
     setIsDetecting(true);
     setError(null);
 
+    // Step 0: Honor explicit global currency selection from GlobalHeader
+    const globalCurrency = localStorage.getItem('msmebooks-currency')?.toUpperCase() as CurrencyCode | undefined;
+    if (globalCurrency) {
+      setSelectedCurrency(globalCurrency);
+      const matchedGlobal = COUNTRIES.find((c) => c.currency === globalCurrency);
+      if (matchedGlobal) {
+        setSelectedCountry(matchedGlobal);
+        setDetectedCountryCode(matchedGlobal.code);
+        setDetectedCountryName(matchedGlobal.name);
+      }
+      setIsDetecting(false);
+      return;
+    }
+
     // Step 1: Check if user already manually selected a preference in current session
     const manualPreference = localStorage.getItem('msmebooks_manual_country_code');
     if (manualPreference) {

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useMemo } from 'react';
+import React, { createContext, useContext, useState, useMemo , useEffect } from 'react';
 
 export type CurrencyCode =
   | 'NGN'
@@ -56,7 +56,33 @@ interface CurrencyContextType {
 const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
 
 export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currencyCode, setCurrencyCode] = useState<CurrencyCode>('NGN');
+  const [currencyCode, setCurrencyCodeState] = useState<CurrencyCode>(() => {
+    try {
+      const saved = localStorage.getItem('msmebooks-currency')?.toUpperCase() as CurrencyCode | undefined;
+      if (saved && CURRENCIES[saved]) return saved;
+    } catch {}
+    return 'NGN';
+  });
+
+  const setCurrencyCode = (code: CurrencyCode) => {
+    if (!CURRENCIES[code]) return;
+    setCurrencyCodeState(code);
+    try {
+      if (localStorage.getItem('msmebooks-currency') !== code) {
+        localStorage.setItem('msmebooks-currency', code);
+        window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
+      }
+    } catch {}
+  };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as CurrencyCode;
+      if (CURRENCIES[code]) setCurrencyCodeState(code);
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
+  }, []);
 
   const currentCurrency = useMemo(() => CURRENCIES[currencyCode] || CURRENCIES.NGN, [currencyCode]);
 

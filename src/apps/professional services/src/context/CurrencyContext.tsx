@@ -309,7 +309,7 @@ async function fetchLiveNgRates(): Promise<{
 export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currencyCode, setCurrencyCodeState] = useState<CurrencyCode>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY) as CurrencyCode;
+      const saved = (localStorage.getItem('msmebooks-currency') || localStorage.getItem(STORAGE_KEY))?.toUpperCase() as CurrencyCode;
       if (saved && SUPPORTED_CURRENCIES.some(c => c.code === saved)) {
         return saved;
       }
@@ -395,10 +395,25 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setCurrencyCodeState(code);
     try {
       localStorage.setItem(STORAGE_KEY, code);
+      if (localStorage.getItem('msmebooks-currency') !== code) {
+        localStorage.setItem('msmebooks-currency', code);
+        window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
+      }
     } catch {
       // ignore
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as CurrencyCode;
+      if (SUPPORTED_CURRENCIES.some(c => c.code === code)) {
+        setCurrencyCodeState(code);
+      }
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
+  }, []);
 
   const formatConvertedNumber = useCallback((converted: number, hideDecimals = false): string => {
     if (converted > 0 && converted < 10 && !hideDecimals) {

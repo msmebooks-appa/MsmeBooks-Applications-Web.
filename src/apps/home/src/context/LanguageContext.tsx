@@ -16,6 +16,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<LanguageCode>(() => {
     if (typeof window !== 'undefined') {
+      const globalLang = localStorage.getItem('msmebooks-language')?.toLowerCase() as LanguageCode | undefined;
+      if (globalLang) {
+        return LANGUAGES[globalLang] ? globalLang : 'en';
+      }
       const savedLang = localStorage.getItem('msmebooks-lang') as LanguageCode;
       if (savedLang && LANGUAGES[savedLang]) {
         return savedLang;
@@ -52,8 +56,23 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const setLanguage = (newLang: LanguageCode) => {
     if (LANGUAGES[newLang]) {
       setLanguageState(newLang);
+      try {
+        if (localStorage.getItem('msmebooks-language') !== newLang) {
+          localStorage.setItem('msmebooks-language', newLang);
+          window.dispatchEvent(new CustomEvent('msme:language', { detail: newLang }));
+        }
+      } catch {}
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toLowerCase() as LanguageCode;
+      setLanguageState(LANGUAGES[code] ? code : 'en');
+    };
+    window.addEventListener('msme:language', onGlobal);
+    return () => window.removeEventListener('msme:language', onGlobal);
+  }, []);
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, isRTL, t, langConfig }}>

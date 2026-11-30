@@ -240,7 +240,7 @@ export const PayTerminalFooter: React.FC<PayTerminalFooterProps> = ({ onNavigate
 
           <div className="flex items-center gap-3 flex-wrap justify-center">
             {/* Language Selector in Footer */}
-            <div className="flex items-center gap-1.5 bg-slate-900 px-2.5 py-1.5 rounded-xl border border-slate-800">
+            <div className="flex items-center gap-1.5 bg-slate-900 px-2.5 py-1.5 rounded-xl border border-slate-800" data-no-translate="true" data-no-currency-convert="true">
               <span className="text-xs">🌐</span>
               <select
                 value={language}
@@ -257,7 +257,7 @@ export const PayTerminalFooter: React.FC<PayTerminalFooterProps> = ({ onNavigate
             </div>
 
             {/* Currency Selector in Footer */}
-            <div className="flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800">
+            <div className="flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800" data-no-translate="true" data-no-currency-convert="true">
               <Globe className="w-3.5 h-3.5 text-[#0866FF]" />
               <select
                 value={currencyCode}

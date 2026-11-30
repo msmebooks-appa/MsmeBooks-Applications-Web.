@@ -29,7 +29,7 @@ const CURRENCY_LIST = Object.values(CURRENCIES);
 export const CurrencyProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('msme-currency') as CurrencyCode | null;
+      const saved = (localStorage.getItem('msmebooks-currency') || localStorage.getItem('msme-currency'))?.toUpperCase() as CurrencyCode | null;
       if (saved && CURRENCIES[saved]) {
         return saved;
       }
@@ -42,9 +42,22 @@ export const CurrencyProvider: React.FC<{ children: ReactNode }> = ({ children }
       setCurrencyState(code);
       if (typeof window !== 'undefined') {
         localStorage.setItem('msme-currency', code);
+        if (localStorage.getItem('msmebooks-currency') !== code) {
+          localStorage.setItem('msmebooks-currency', code);
+          window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
+        }
       }
     }
   };
+
+  useEffect(() => {
+    const onGlobal = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as CurrencyCode;
+      if (CURRENCIES[code]) setCurrencyState(code);
+    };
+    window.addEventListener('msme:currency', onGlobal);
+    return () => window.removeEventListener('msme:currency', onGlobal);
+  }, []);
 
   const currencyConfig = useMemo(() => {
     return CURRENCIES[currency] || CURRENCIES.NGN;

@@ -72,7 +72,12 @@ export const PRICING_PLANS: PricingPlan[] = [
       "1-Click hire synchronization with MsmeBooks Payroll module",
       "Target interview scheduling calendar integration",
     ],
-    highlights: ["3 Job Postings/mo", "30 Days Visibility", "Gemini AI Screening", "Verified Badge"],
+    highlights: [
+      "3 Job Postings/mo",
+      "30 Days Visibility",
+      "Gemini AI Screening",
+      "Verified Badge",
+    ],
     ctaText: "Post Monthly Starter",
     isPopular: false,
   },

@@ -45,7 +45,28 @@ function MainApp() {
 
   // Global country & currency state
   const [selectedCountry, setSelectedCountry] = useState<CountryInfo>(COUNTRIES[0]); // Nigeria by default
-  const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>('NGN');
+  const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('msmebooks-currency')?.toUpperCase() as CurrencyCode | undefined;
+      if (saved && ['USD', 'NGN', 'GHS', 'KES', 'ZAR', 'UGX', 'TZS', 'RWF', 'EUR', 'GBP', 'XOF', 'EGP', 'ZWL'].includes(saved)) {
+        return saved;
+      }
+    }
+    return 'NGN';
+  });
+
+  useEffect(() => {
+    const onGlobalCurrency = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as CurrencyCode;
+      if (['USD', 'NGN', 'GHS', 'KES', 'ZAR', 'UGX', 'TZS', 'RWF', 'EUR', 'GBP', 'XOF', 'EGP', 'ZWL'].includes(code)) {
+        setSelectedCurrency(code);
+        const matched = COUNTRIES.find((c) => c.currency === code);
+        if (matched) setSelectedCountry(matched);
+      }
+    };
+    window.addEventListener('msme:currency', onGlobalCurrency);
+    return () => window.removeEventListener('msme:currency', onGlobalCurrency);
+  }, []);
 
   // Automatic IP-based location detection hook
   const { isDetecting, isAutoDetected, detectedCity, detectedCountryName } = useUserLocation(

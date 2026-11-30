@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { broadcastGlobalCurrency, broadcastGlobalLanguage } from './globalSync';
 import {
   Phone,
   Wifi,
@@ -125,15 +126,13 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
 
   const changeLanguage = (code: string) => {
     setLanguage(code);
-    localStorage.setItem('msmebooks-language', code.toLowerCase());
-    window.dispatchEvent(new CustomEvent('msme:language', { detail: code.toLowerCase() }));
+    broadcastGlobalLanguage(code.toLowerCase());
   };
 
   const changeCurrency = (code: string) => {
     setCurrency(code);
     setFaqCurrency(code);
-    localStorage.setItem('msmebooks-currency', code);
-    window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
+    broadcastGlobalCurrency(code);
   };
 
   const selectedLang = LANGUAGES.find((l) => l.code === language) || LANGUAGES[0];
@@ -164,7 +163,7 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <ChevronDown size={11} />
             </span>
 
-            <label className="msme-tb-pill msme-tb-pill-blue msme-tb-select-wrap">
+            <label className="msme-tb-pill msme-tb-pill-blue msme-tb-select-wrap" data-no-translate="true" data-no-currency-convert="true">
               <Globe size={12} className="msme-tb-icon-lime" />
               <span className="msme-tb-code-muted">{selectedLang.country}</span>
               <select
@@ -179,7 +178,7 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               </select>
             </label>
 
-            <label className="msme-tb-pill msme-tb-pill-blue msme-tb-select-wrap">
+            <label className="msme-tb-pill msme-tb-pill-blue msme-tb-select-wrap" data-no-translate="true" data-no-currency-convert="true">
               <Coins size={12} className="msme-tb-icon-lime" />
               <select
                 aria-label="Currency"
@@ -401,7 +400,7 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <span>SME Toolkit</span>
             </button>
 
-            <label className="msme-tb-select-inline">
+            <label className="msme-tb-select-inline" data-no-translate="true" data-no-currency-convert="true">
               <span className="msme-tb-code-muted">{selectedLang.country}</span>
               <select
                 aria-label="Language"
@@ -415,7 +414,7 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               </select>
             </label>
 
-            <div className="msme-tb-currency-strip">
+            <div className="msme-tb-currency-strip" data-no-currency-convert="true">
               <Coins size={12} className="msme-tb-icon-lime" />
               <span className="msme-tb-muted-light">Currency:</span>
               {(['USD', 'NGN', 'KES', 'EUR', 'GBP'] as const).map((code) => (
@@ -508,7 +507,7 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
             </button>
             <span className="msme-tb-sep-dark">·</span>
 
-            <label className="msme-tb-pill-light msme-tb-select-wrap">
+            <label className="msme-tb-pill-light msme-tb-select-wrap" data-no-translate="true" data-no-currency-convert="true">
               <Globe size={12} className="msme-tb-icon-blue" />
               <span className="msme-tb-code-slate">{selectedLang.country}</span>
               <select
