@@ -204,7 +204,7 @@ export const QRCodeSignIn: React.FC<QRCodeSignInProps> = ({
           id="launch-mobile-scanner-btn"
           onClick={() => setIsOverlayOpen(true)}
           disabled={status !== 'waiting' && status !== 'expired'}
-          className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#0F4C81] via-[#072644] to-[#0F4C81] hover:from-[#0c3e6a] hover:to-[#051c33] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer disabled:opacity-50"
+          className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#0866FF] via-[#072644] to-[#0866FF] hover:from-[#0c3e6a] hover:to-[#051c33] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer disabled:opacity-50"
         >
           <Camera className="w-4 h-4 text-[#84CC16]" />
           <span>Launch Simulated Mobile QR Scanner</span>
@@ -217,7 +217,7 @@ export const QRCodeSignIn: React.FC<QRCodeSignInProps> = ({
       {/* 3-Step Clear Mobile Instructions */}
       <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-left space-y-2">
         <h4 className="text-xs font-bold text-[#072644] dark:text-white flex items-center gap-1.5">
-          <Smartphone className="w-3.5 h-3.5 text-[#0F4C81] dark:text-[#84CC16]" />
+          <Smartphone className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84CC16]" />
           How to sign in with QR code:
         </h4>
         <ol className="text-[11px] text-slate-600 dark:text-slate-300 space-y-1 list-decimal list-inside pl-1 leading-relaxed">
@@ -230,7 +230,7 @@ export const QRCodeSignIn: React.FC<QRCodeSignInProps> = ({
       {/* Quick Demo Simulator Box (For reviewers & fast testing) */}
       <div className="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/50 text-left space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold text-[#0F4C81] dark:text-[#84CC16] flex items-center gap-1 uppercase tracking-wide">
+          <span className="text-[11px] font-bold text-[#0866FF] dark:text-[#84CC16] flex items-center gap-1 uppercase tracking-wide">
             <Zap className="w-3.5 h-3.5 fill-current" />
             Quick 1-Click Scan Simulator
           </span>
@@ -248,7 +248,7 @@ export const QRCodeSignIn: React.FC<QRCodeSignInProps> = ({
                 onClick={() => setSelectedDemoAccount(acc)}
                 className={`text-left p-1.5 rounded-lg border text-[11px] transition-all cursor-pointer ${
                   isSelected
-                    ? 'border-[#0F4C81] dark:border-[#84CC16] bg-white dark:bg-[#0A1F36] shadow-2xs font-semibold'
+                    ? 'border-[#0866FF] dark:border-[#84CC16] bg-white dark:bg-[#0A1F36] shadow-2xs font-semibold'
                     : 'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40 hover:bg-white text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -265,7 +265,7 @@ export const QRCodeSignIn: React.FC<QRCodeSignInProps> = ({
           disabled={status !== 'waiting' && status !== 'expired'}
           className="w-full py-2 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-[#84CC16] text-[#072644] dark:text-white text-xs font-bold flex items-center justify-center gap-2 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 cursor-pointer disabled:opacity-50"
         >
-          <Smartphone className="w-3.5 h-3.5 text-[#0F4C81] dark:text-[#84CC16]" />
+          <Smartphone className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84CC16]" />
           <span>Instant Scan as {selectedDemoAccount.name.split(' ')[0]}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
@@ -277,7 +277,7 @@ export const QRCodeSignIn: React.FC<QRCodeSignInProps> = ({
           type="button"
           id="switch-back-to-password-btn"
           onClick={onSwitchToPassword}
-          className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F4C81] dark:text-[#9AE61C] hover:text-[#0A365C] dark:hover:text-[#84CC16] transition-all duration-200 hover:-translate-x-0.5 cursor-pointer"
+          className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0866FF] dark:text-[#9AE61C] hover:text-[#0A365C] dark:hover:text-[#84CC16] transition-all duration-200 hover:-translate-x-0.5 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
           <span className="underline decoration-transparent group-hover:decoration-current underline-offset-2">

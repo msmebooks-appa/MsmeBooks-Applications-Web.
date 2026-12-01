@@ -1,8 +1,4 @@
-@import "tailwindcss";
-
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
+:root {
   --color-slate-750: #253348;
   --color-slate-850: #10192b;
   --color-slate-925: #0a1120;

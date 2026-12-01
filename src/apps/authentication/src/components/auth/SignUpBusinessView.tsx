@@ -109,7 +109,7 @@ export const SignUpBusinessView: React.FC<SignUpBusinessViewProps> = ({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Step Indicator Sub-header */}
         <div className="text-left pb-1 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <span className="text-xs font-bold text-[#0F4C81] dark:text-[#9AE61C] uppercase tracking-wider">
+          <span className="text-xs font-bold text-[#0866FF] dark:text-[#60A5FA] uppercase tracking-wider">
             Step 2 — Business Profile
           </span>
           <span className="text-[11px] text-slate-400">2 of 5</span>

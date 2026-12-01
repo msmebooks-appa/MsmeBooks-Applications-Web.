@@ -84,7 +84,7 @@ export const EmailVerificationView: React.FC<EmailVerificationViewProps> = ({
         <div className="flex justify-center mb-1">
           <MsmeBooksLogo size="sm" showTagline={false} />
         </div>
-        <div className="w-12 h-12 rounded-full bg-[#0F4C81]/10 text-[#0F4C81] flex items-center justify-center mx-auto mb-2">
+        <div className="w-12 h-12 rounded-full bg-[#0866FF]/10 text-[#0866FF] flex items-center justify-center mx-auto mb-2">
           <Mail className="w-6 h-6" />
         </div>
         <h2 className="text-2xl font-extrabold text-[#072644] tracking-tight">
@@ -134,7 +134,7 @@ export const EmailVerificationView: React.FC<EmailVerificationViewProps> = ({
               <button
                 type="button"
                 onClick={handleResend}
-                className="font-bold text-[#0F4C81] hover:text-[#0A365C] hover:underline flex items-center justify-center gap-1 mx-auto cursor-pointer"
+                className="font-bold text-[#0866FF] hover:text-[#0A365C] hover:underline flex items-center justify-center gap-1 mx-auto cursor-pointer"
               >
                 <RotateCw className="w-3.5 h-3.5" />
                 Resend Code
@@ -142,7 +142,7 @@ export const EmailVerificationView: React.FC<EmailVerificationViewProps> = ({
             ) : (
               <div className="font-semibold text-slate-600 flex items-center justify-center gap-1">
                 <span>Resend available in</span>
-                <span className="font-mono text-[#0F4C81] font-bold">
+                <span className="font-mono text-[#0866FF] font-bold">
                   {formatCountdown(countdown)}
                 </span>
               </div>

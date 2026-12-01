@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   AuthScreen,
   Company,
@@ -25,7 +25,7 @@ import { SignInView } from './components/auth/SignInView';
 import { SignUpPersonalView } from './components/auth/SignUpPersonalView';
 import { SignUpBusinessView } from './components/auth/SignUpBusinessView';
 import { EmailVerificationView } from './components/auth/EmailVerificationView';
-import { BusinessSetupView } from './components/auth/BusinessSetupView';
+import { BusinessSetupView, type BusinessSetupSubmission } from './components/auth/BusinessSetupView';
 import { SignUpCompleteView } from './components/auth/SignUpCompleteView';
 import { TwoFactorView } from './components/auth/TwoFactorView';
 import { ForgotPasswordView } from './components/auth/ForgotPasswordView';
@@ -49,10 +49,48 @@ import { useInactivityTimeout } from './hooks/useInactivityTimeout';
 import { Sparkles, CheckCircle2, AlertCircle, Menu, X } from 'lucide-react';
 import { useToast } from './context/ToastContext';
 
+const VALID_AUTH_SCREENS: ReadonlySet<string> = new Set([
+  'signin',
+  'signup-personal',
+  'signup-business',
+  'signup-verify',
+  'signup-setup',
+  'signup-complete',
+  'forgot-password',
+  'reset-password',
+  'two-factor',
+  'select-company',
+  'select-branch',
+  'welcome-transition',
+  'dashboard',
+  'security-state',
+  'security-settings',
+]);
+
+function resolveScreenFromUrl(): AuthScreen {
+  if (typeof window === 'undefined') return 'signin';
+  const screenParam = new URLSearchParams(window.location.search).get('screen');
+  if (screenParam && VALID_AUTH_SCREENS.has(screenParam)) {
+    return screenParam as AuthScreen;
+  }
+  return 'signin';
+}
+
 export default function App() {
   const toast = useToast();
-  // Current Active Screen
-  const [currentScreen, setCurrentScreen] = useState<AuthScreen>('signin');
+  // Current Active Screen (defaults to Sign In, respects explicit ?screen=... links)
+  const [currentScreen, setCurrentScreen] = useState<AuthScreen>(resolveScreenFromUrl);
+
+  useEffect(() => {
+    const syncScreen = () => {
+      const screenParam = new URLSearchParams(window.location.search).get('screen');
+      if (screenParam && VALID_AUTH_SCREENS.has(screenParam)) {
+        setCurrentScreen(screenParam as AuthScreen);
+      }
+    };
+    window.addEventListener('popstate', syncScreen);
+    return () => window.removeEventListener('popstate', syncScreen);
+  }, []);
 
   // Active Tenant & Session Context
   const [companies, setCompanies] = useState<Company[]>(MOCK_COMPANIES);
@@ -150,13 +188,11 @@ export default function App() {
     setCurrentScreen('signup-setup');
   };
 
-  const handleSetupComplete = (data: {
-    businessAddress: string;
-    taxIdNumber: string;
-    financialYearStart: string;
-    website?: string;
-  }) => {
-    setRegistrationData((prev) => ({ ...prev, ...data }));
+  const handleSetupComplete = (data: Partial<BusinessSetupSubmission>) => {
+    setRegistrationData((prev) => ({
+      ...prev,
+      ...data,
+    }));
     // Add the new company to our mock companies list
     const newComp: Company = {
       id: `comp_${Date.now()}`,
@@ -560,8 +596,10 @@ export default function App() {
               initialData={{
                 businessAddress: registrationData.businessAddress,
                 taxIdNumber: registrationData.taxIdNumber,
+                subdomain: registrationData.subdomain,
                 financialYearStart: registrationData.financialYearStart,
                 website: registrationData.website,
+                selectedPlan: registrationData.selectedPlan,
               }}
               businessName={registrationData.businessName}
               onComplete={handleSetupComplete}
@@ -576,7 +614,10 @@ export default function App() {
             <SignUpCompleteView
               businessName={registrationData.businessName}
               userEmail={registrationData.workEmail}
+              userPassword={registrationData.password}
+              subdomain={registrationData.subdomain}
               onProceed={() => setCurrentScreen('select-branch')}
+              onGoToLogin={() => setCurrentScreen('signin')}
             />
           </AuthLayout>
         )}

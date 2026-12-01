@@ -140,9 +140,27 @@
   font-weight: 700;
 }
 
+/* ---------- Top Navigation Progress Bar ---------- */
+#msme-nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2147483500;
+  background: linear-gradient(90deg, #0866ff 0%, #84cc16 50%, #0866ff 100%);
+  background-size: 200% 100%;
+  animation: msme-nav-shimmer 1s linear infinite;
+  pointer-events: none;
+}
+@keyframes msme-nav-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
 /* ---------- Loader ---------- */
 #msme-shell-loader {
-  min-height: 100vh;
+  min-height: 60vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -150,7 +168,7 @@
   color: #0b4ea2;
   font-size: 15px;
   font-weight: 600;
-  background: #f8fafd;
+  background: transparent;
 }
 #msme-shell-loader .msme-shell-spinner {
   width: 22px;
@@ -232,7 +250,6 @@ body {
 #msme-page-root > *,
 #msme-page-root main,
 #msme-page-root section {
-  max-width: 100%;
   overflow-x: clip;
 }
 
@@ -280,32 +297,44 @@ html.dark #msme-global-header,
 
 #msme-global-header .msme-gh-inner {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 20px;
   height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  #msme-global-header .msme-gh-inner {
+    padding: 0 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #msme-global-header .msme-gh-inner {
+    padding: 0 32px;
+  }
 }
 
 /* Brand */
 #msme-global-header .msme-gh-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   text-decoration: none;
   flex-shrink: 0;
 }
 
 #msme-global-header .msme-gh-logo-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   background: #0866ff;
   color: #ffffff;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 900;
   display: inline-flex;
   align-items: center;
@@ -316,7 +345,7 @@ html.dark #msme-global-header,
 #msme-global-header .msme-gh-logo-text {
   display: inline-flex;
   align-items: center;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.02em;
@@ -346,20 +375,19 @@ html.dark #msme-global-header .msme-gh-logo-text,
   display: none;
   align-items: center;
   gap: 2px;
-  flex-shrink: 1;
-  min-width: 0;
+  flex-shrink: 0;
 }
 
 #msme-global-header .msme-gh-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 7px 9px;
+  gap: 3px;
+  padding: 6px 7px;
   border-radius: 9px;
   border: 0;
   background: transparent;
   color: #334155;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
@@ -555,7 +583,7 @@ html.dark #msme-global-header .msme-gh-item-dot,
 #msme-global-header .msme-gh-actions {
   display: none;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
@@ -563,10 +591,10 @@ html.dark #msme-global-header .msme-gh-item-dot,
 #msme-global-header .msme-gh-status {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
+  gap: 4px;
+  padding: 5px 8px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -613,14 +641,14 @@ html.dark #msme-global-header .msme-gh-status.is-online,
 #msme-global-header .msme-gh-pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 34px;
-  padding: 0 10px;
+  gap: 3px;
+  height: 32px;
+  padding: 0 8px;
   border-radius: 999px;
   border: 1px solid #e2e8f0;
   background: #ffffff;
   color: #0f172a;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -1159,13 +1187,13 @@ html.dark #msme-global-header .msme-gh-icon-btn,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 12px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
   border: 1px solid #e2e8f0;
   background: #ffffff;
   color: #0f172a;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -1198,14 +1226,14 @@ html.dark #msme-global-header .msme-gh-outline-btn:hover,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 12px;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
   border: 0;
   background: #0866ff;
   color: #ffffff;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
@@ -1687,7 +1715,7 @@ html.dark #msme-tax-modal-backdrop .msme-tax-modal-foot {
 }
 
 #msme-page-topbar .msme-tb-inner {
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 7px 20px;
   display: flex;
@@ -1698,13 +1726,29 @@ html.dark #msme-tax-modal-backdrop .msme-tax-modal-foot {
 }
 
 #msme-page-topbar .msme-tb-stack {
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 7px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
+}
+
+@media (min-width: 640px) {
+  #msme-page-topbar .msme-tb-inner,
+  #msme-page-topbar .msme-tb-stack {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #msme-page-topbar .msme-tb-inner,
+  #msme-page-topbar .msme-tb-stack {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
 }
 
 #msme-page-topbar .msme-tb-stack-left {

@@ -1,8 +1,4 @@
-@import "tailwindcss";
-
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
+:root {
   /* Deep Navy & Charcoal Palette for Dark Mode */
   --color-slate-950: #070d1e; /* Deepest Navy canvas */
   --color-slate-900: #0b1528; /* Rich Navy section & card background */

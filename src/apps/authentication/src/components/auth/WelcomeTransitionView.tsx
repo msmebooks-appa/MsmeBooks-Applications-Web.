@@ -73,7 +73,7 @@ export const WelcomeTransitionView: React.FC<WelcomeTransitionViewProps> = ({
 
         {/* Selected Branch & Role Context */}
         <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#071626] border border-slate-200/70 dark:border-slate-800 text-xs text-[#072644] dark:text-slate-200 font-semibold mt-1.5">
-          <span className="flex items-center gap-1 text-[#0F4C81] dark:text-sky-300">
+          <span className="flex items-center gap-1 text-[#0866FF] dark:text-sky-300">
             <MapPin className="w-3.5 h-3.5 shrink-0" />
             <span>{branch.name} · {branch.location}</span>
           </span>
@@ -85,10 +85,10 @@ export const WelcomeTransitionView: React.FC<WelcomeTransitionViewProps> = ({
         </div>
       </div>
 
-      {/* Animated Blue + Lemon Green Progress Bar */}
+      {/* Animated Brand Blue + Lemon Green Progress Bar */}
       <div className="space-y-2.5 sm:space-y-3 py-3 sm:py-4 my-1 sm:my-2">
         <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
-          <span className="flex items-center gap-1.5 text-[#0F4C81] dark:text-[#9AE61C] font-semibold text-left">
+          <span className="flex items-center gap-1.5 text-[#0866FF] dark:text-[#B7F000] font-semibold text-left">
             {progress < 100 ? (
               <span className="w-2 h-2 rounded-full bg-[#84CC16] animate-ping shrink-0" />
             ) : (
@@ -101,7 +101,7 @@ export const WelcomeTransitionView: React.FC<WelcomeTransitionViewProps> = ({
 
         <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-200 dark:border-slate-700">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#0F4C81] via-[#1964A5] to-[#84CC16] transition-all duration-300 ease-out shadow-xs shadow-[#84CC16]/30"
+            className="h-full rounded-full bg-gradient-to-r from-[#0866FF] via-[#3B82F6] to-[#B7F000] transition-all duration-300 ease-out shadow-xs shadow-[#0866FF]/30"
             style={{ width: `${progress}%` }}
           />
         </div>

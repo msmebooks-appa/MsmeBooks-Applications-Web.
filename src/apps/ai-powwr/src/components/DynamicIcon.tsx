@@ -1,5 +1,89 @@
 import React from 'react';
-import * as LucideIcons from 'lucide-react';
+import {
+  Activity,
+  ArrowLeftRight,
+  BookOpen,
+  Boxes,
+  Briefcase,
+  Building2,
+  Calculator,
+  Compass,
+  Cpu,
+  CreditCard,
+  FileText,
+  Gift,
+  Globe,
+  GraduationCap,
+  HardHat,
+  Headphones,
+  HelpCircle,
+  Home,
+  Hotel,
+  Info,
+  Key,
+  Laptop,
+  Layers,
+  Network,
+  Pill,
+  Rocket,
+  Scale,
+  ShieldCheck,
+  Shirt,
+  ShoppingBag,
+  ShoppingCart,
+  Smartphone,
+  Sparkles,
+  Truck,
+  UserCheck,
+  Users,
+  Utensils,
+  UtensilsCrossed,
+  Wallet,
+  Wrench,
+} from 'lucide-react';
+
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  Activity,
+  ArrowLeftRight,
+  BookOpen,
+  Boxes,
+  Briefcase,
+  Building2,
+  Calculator,
+  Compass,
+  Cpu,
+  CreditCard,
+  FileText,
+  Gift,
+  Globe,
+  GraduationCap,
+  HardHat,
+  Headphones,
+  HelpCircle,
+  Home,
+  Hotel,
+  Info,
+  Key,
+  Laptop,
+  Layers,
+  Network,
+  Pill,
+  Rocket,
+  Scale,
+  ShieldCheck,
+  Shirt,
+  ShoppingBag,
+  ShoppingCart,
+  Smartphone,
+  Sparkles,
+  Truck,
+  UserCheck,
+  Users,
+  Utensils,
+  UtensilsCrossed,
+  Wallet,
+  Wrench,
+};
 
 interface DynamicIconProps {
   name: string;
@@ -7,7 +91,6 @@ interface DynamicIconProps {
 }
 
 export const DynamicIcon: React.FC<DynamicIconProps> = ({ name, className = 'w-5 h-5' }) => {
-  // @ts-expect-error Lucide icons indexed dynamically
-  const IconComponent = LucideIcons[name] || LucideIcons.HelpCircle;
+  const IconComponent = ICON_MAP[name] || HelpCircle;
   return <IconComponent className={className} />;
 };

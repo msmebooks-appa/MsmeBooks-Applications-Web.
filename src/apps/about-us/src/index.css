@@ -1,8 +1,4 @@
-@import "tailwindcss";
-
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
+:root {
   --color-msme-blue: #0B4EA2;
   --color-msme-blue-dark: #083770;
   --color-msme-blue-deep: #05234A;

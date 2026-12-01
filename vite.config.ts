@@ -22,12 +22,62 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
+    include: [
+      'react',
+      'react-dom',
+      'react-dom/client',
+      'lucide-react',
+      'recharts',
+      'd3',
+      'jspdf',
+      'canvas-confetti',
+      'i18next',
+      'react-i18next',
+      'qrcode',
+      'jsqr',
+      'jszip',
+      'libphonenumber-js',
+      '@google/genai',
+      'firebase/app',
+      'firebase/auth',
+      'firebase/firestore',
+    ],
     esbuildOptions: {
       sourcemap: false,
     },
   },
   build: {
     chunkSizeWarningLimit: 1500,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return;
+          if (
+            id.includes('react-dom') ||
+            id.includes('/react/') ||
+            id.includes('\\react\\') ||
+            id.includes('scheduler')
+          ) {
+            return 'vendor-react';
+          }
+          if (id.includes('lucide-react')) {
+            return 'vendor-icons';
+          }
+          if (id.includes('recharts') || id.includes('d3-') || id.includes('/d3/') || id.includes('\\d3\\')) {
+            return 'vendor-charts';
+          }
+          if (id.includes('firebase') || id.includes('@firebase')) {
+            return 'vendor-firebase';
+          }
+          if (id.includes('jspdf') || id.includes('html2canvas') || id.includes('canvg')) {
+            return 'vendor-pdf';
+          }
+          if (id.includes('i18next')) {
+            return 'vendor-i18n';
+          }
+        },
+      },
+    },
   },
   server: {
     hmr: process.env.DISABLE_HMR !== 'true',

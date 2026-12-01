@@ -1,13 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { broadcastGlobalCurrency, broadcastGlobalLanguage } from './globalSync';
+import { prefetchRoute } from '../routes';
 import {
   CalendarDays,
   Check,
   ChevronDown,
   Globe,
   Menu,
-  Moon,
-  Sun,
   Wifi,
   WifiOff,
   X,
@@ -211,6 +210,10 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
     const onOffline = () => setIsOnline(false);
+    const onThemeSync = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      setIsDark(detail === 'dark');
+    };
     const onCurrencySync = (e: Event) => {
       const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
       const found = CURRENCY_OPTIONS.find((c) => c.code === code);
@@ -223,11 +226,13 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
     };
     window.addEventListener('online', onOnline);
     window.addEventListener('offline', onOffline);
+    window.addEventListener('msme:theme', onThemeSync);
     window.addEventListener('msme:currency', onCurrencySync);
     window.addEventListener('msme:language', onLanguageSync);
     return () => {
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
+      window.removeEventListener('msme:theme', onThemeSync);
       window.removeEventListener('msme:currency', onCurrencySync);
       window.removeEventListener('msme:language', onLanguageSync);
     };
@@ -254,20 +259,6 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
       window.removeEventListener('keydown', onKeyDown);
     };
   }, []);
-
-  // Sync dark mode class with documentElement
-  const handleToggleTheme = () => {
-    const next = !isDark;
-    setIsDark(next);
-    if (next) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('msmebooks-theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('msmebooks-theme', 'light');
-    }
-    window.dispatchEvent(new CustomEvent('msme:theme', { detail: next ? 'dark' : 'light' }));
-  };
 
   const handleSelectCurrency = (item: (typeof CURRENCY_OPTIONS)[number]) => {
     setCurrency(item);
@@ -383,7 +374,10 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
           <a
             href="/"
             className="msme-gh-brand"
+            aria-label="MsmeBooks Home"
+            title="MsmeBooks Home"
             data-no-translate="true"
+            onMouseEnter={() => prefetchRoute('/')}
             onClick={(e) => {
               e.preventDefault();
               go('/');
@@ -398,17 +392,6 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
 
           {/* Primary Desktop Navigation */}
           <nav className="msme-gh-nav" aria-label="Main Navigation">
-            <a
-              href="/"
-              className={`msme-gh-link ${isActive('/') ? 'is-active' : ''}`}
-              onClick={(e) => {
-                e.preventDefault();
-                go('/');
-              }}
-            >
-              Home
-            </a>
-
             <a
               href="/pay-terminal"
               className={`msme-gh-link ${isActive('/pay-terminal') ? 'is-active' : ''}`}
@@ -593,21 +576,12 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
               {openMenu === 'language' && renderLanguageMenu(false)}
             </div>
 
-            {/* Theme Toggle */}
-            <button
-              type="button"
-              className="msme-gh-icon-btn"
-              onClick={handleToggleTheme}
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={isDark ? 'Light Mode' : 'Dark Mode'}
-            >
-              {isDark ? <Sun className="msme-gh-ico-sm" /> : <Moon className="msme-gh-ico-sm" />}
-            </button>
-
             {/* Explore Demo */}
             <button
               type="button"
               className="msme-gh-outline-btn"
+              onMouseEnter={() => prefetchRoute('/get-started')}
+              onFocus={() => prefetchRoute('/get-started')}
               onClick={() => go('/get-started?screen=select-company')}
             >
               Explore Demo
@@ -629,6 +603,8 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
             <button
               type="button"
               className="msme-gh-primary-btn"
+              onMouseEnter={() => prefetchRoute('/get-started')}
+              onFocus={() => prefetchRoute('/get-started')}
               onClick={() => go('/get-started?screen=signup-personal')}
             >
               <span>Get Started</span>
@@ -643,15 +619,6 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
               {isOnline ? <Wifi className="msme-gh-ico-sm" /> : <WifiOff className="msme-gh-ico-sm" />}
               <span>{isOnline ? 'Online' : 'Offline'}</span>
             </span>
-
-            <button
-              type="button"
-              className="msme-gh-icon-btn"
-              onClick={handleToggleTheme}
-              aria-label="Toggle theme"
-            >
-              {isDark ? <Sun className="msme-gh-ico-sm" /> : <Moon className="msme-gh-ico-sm" />}
-            </button>
 
             <button
               type="button"
@@ -678,7 +645,6 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
         {mobileOpen && (
           <div className="msme-gh-drawer">
             <div className="msme-gh-drawer-links">
-              <a href="/" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/'); }}>Home</a>
               <a href="/pay-terminal" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/pay-terminal'); }}>Payterminal</a>
               <a href="/pricing" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/pricing'); }}>Prices</a>
               <a href="/special-bulk-offers" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/special-bulk-offers'); }}>Special Offers</a>

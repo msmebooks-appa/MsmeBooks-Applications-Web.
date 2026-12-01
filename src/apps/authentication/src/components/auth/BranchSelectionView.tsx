@@ -171,7 +171,7 @@ export const BranchSelectionView: React.FC<BranchSelectionViewProps> = ({
             onClick={onBackToCompanies}
             className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-[#071626] hover:bg-slate-100 dark:hover:bg-slate-800 text-[#072644] dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#0F4C81] dark:text-[#9AE61C]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#9AE61C]" />
             <span>Switch Business</span>
           </button>
           <ThemeToggle variant="icon" />
@@ -182,7 +182,7 @@ export const BranchSelectionView: React.FC<BranchSelectionViewProps> = ({
       <div className="p-3 sm:px-6 sm:py-5 bg-slate-50/70 dark:bg-[#071626]/70 border-b border-slate-200 dark:border-slate-800 space-y-2.5 sm:space-y-3.5 text-left">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1">
           <div className="space-y-0.5 sm:space-y-1">
-            <p className="text-xs font-bold text-[#0F4C81] dark:text-[#9AE61C]">
+            <p className="text-xs font-bold text-[#0866FF] dark:text-[#9AE61C]">
               Step 2 of 2 · Branch &amp; Operational Hub
             </p>
             <h2 className="text-xl sm:text-3xl font-extrabold text-[#072644] dark:text-white tracking-tight">
@@ -225,7 +225,7 @@ export const BranchSelectionView: React.FC<BranchSelectionViewProps> = ({
               }}
               placeholder="Search branches by name or branch code (e.g. Ikeja, LOS-01)..."
               aria-label="Search branches by name or branch code"
-              className="w-full min-h-[46px] pl-10 pr-16 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0A1F36] text-base sm:text-sm text-[#072644] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#84CC16] shadow-xs transition-all"
+              className="w-full min-h-[46px] pl-10 pr-16 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0A1F36] text-base sm:text-sm text-[#072644] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0866FF] dark:focus:ring-[#84CC16] shadow-xs transition-all"
             />
             {searchQuery ? (
               <button
@@ -263,7 +263,7 @@ export const BranchSelectionView: React.FC<BranchSelectionViewProps> = ({
                     onClick={() => setActiveFilter(tab.id)}
                     className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       isActive
-                        ? 'bg-white dark:bg-[#0F4C81] text-[#072644] dark:text-white shadow-xs'
+                        ? 'bg-white dark:bg-[#0866FF] text-[#072644] dark:text-white shadow-xs'
                         : 'text-slate-600 dark:text-slate-400 hover:text-[#072644] dark:hover:text-white'
                     }`}
                   >
@@ -286,7 +286,7 @@ export const BranchSelectionView: React.FC<BranchSelectionViewProps> = ({
                     setSearchQuery('');
                     setActiveFilter('all');
                   }}
-                  className="font-bold text-[#0F4C81] dark:text-[#9AE61C] hover:underline cursor-pointer whitespace-nowrap"
+                  className="font-bold text-[#0866FF] dark:text-[#9AE61C] hover:underline cursor-pointer whitespace-nowrap"
                 >
                   Clear
                 </button>
@@ -314,7 +314,7 @@ export const BranchSelectionView: React.FC<BranchSelectionViewProps> = ({
                 setActiveFilter('all');
                 searchInputRef.current?.focus();
               }}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F4C81] text-white text-xs font-bold cursor-pointer hover:bg-[#072644] transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0866FF] text-white text-xs font-bold cursor-pointer hover:bg-[#0752D4] transition-colors"
             >
               Reset Filters
             </button>
@@ -339,14 +339,14 @@ export const BranchSelectionView: React.FC<BranchSelectionViewProps> = ({
                   flex flex-col justify-between gap-2.5 sm:gap-4 group
                   ${
                     selectedId === 'all_branches'
-                      ? 'border-[#0F4C81] dark:border-[#84CC16] bg-[#0F4C81]/[0.03] dark:bg-[#84CC16]/[0.07] shadow-md ring-1 ring-[#0F4C81]/20 dark:ring-[#84CC16]/30'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0A1F36] hover:border-[#0F4C81]/40 dark:hover:border-[#84CC16]/40 hover:shadow-sm'
+                      ? 'border-[#0866FF] dark:border-[#84CC16] bg-[#0866FF]/[0.03] dark:bg-[#84CC16]/[0.07] shadow-md ring-1 ring-[#0866FF]/20 dark:ring-[#84CC16]/30'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0A1F36] hover:border-[#0866FF]/40 dark:hover:border-[#84CC16]/40 hover:shadow-sm'
                   }
                 `}
               >
                 <div className="space-y-2.5 sm:space-y-3.5">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="w-11 h-11 rounded-xl bg-[#0F4C81] text-[#9AE61C] flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-xl bg-[#0866FF] text-[#9AE61C] flex items-center justify-center shrink-0">
                       <Layers className="w-5 h-5" />
                     </div>
                     <div
@@ -354,7 +354,7 @@ export const BranchSelectionView: React.FC<BranchSelectionViewProps> = ({
                         w-7 h-7 rounded-full flex items-center justify-center border transition-all shrink-0
                         ${
                           selectedId === 'all_branches'
-                            ? 'border-[#0F4C81] dark:border-[#84CC16] bg-[#0F4C81] dark:bg-[#84CC16] text-white dark:text-[#072644]'
+                            ? 'border-[#0866FF] dark:border-[#84CC16] bg-[#0866FF] dark:bg-[#84CC16] text-white dark:text-[#072644]'
                             : 'border-slate-300 dark:border-slate-700 text-transparent'
                         }
                       `}
@@ -406,8 +406,8 @@ export const BranchSelectionView: React.FC<BranchSelectionViewProps> = ({
                     w-full min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer
                     ${
                       selectedId === 'all_branches'
-                        ? 'bg-[#0F4C81] hover:bg-[#072644] text-white shadow-xs'
-                        : 'bg-slate-100 dark:bg-slate-800 hover:bg-[#0F4C81] text-[#072644] dark:text-slate-200 hover:text-white'
+                        ? 'bg-[#0866FF] hover:bg-[#0752D4] text-white shadow-xs'
+                        : 'bg-slate-100 dark:bg-slate-800 hover:bg-[#0866FF] text-[#072644] dark:text-slate-200 hover:text-white'
                     }
                   `}
                 >

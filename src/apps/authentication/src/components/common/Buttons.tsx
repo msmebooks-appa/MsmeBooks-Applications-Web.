@@ -33,13 +33,13 @@ export const PrimaryButton: React.FC<ButtonProps> = ({
       disabled={disabled || isLoading}
       className={`
         group relative inline-flex items-center justify-center gap-2 rounded-xl
-        bg-[#0F4C81] hover:bg-[#0A365C] text-white
-        border border-transparent hover:border-[#84CC16]/40
-        shadow-sm shadow-[#0F4C81]/25 hover:shadow-md hover:shadow-[#0F4C81]/30
+        bg-[#0866FF] hover:bg-[#0752D4] text-white
+        border border-transparent hover:border-[#B7F000]/40
+        shadow-sm shadow-[#0866FF]/25 hover:shadow-md hover:shadow-[#0866FF]/35
         hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99]
         transition-all duration-200 ease-out
-        focus:outline-none focus:ring-2 focus:ring-[#84CC16] focus:ring-offset-2
-        disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-[#0F4C81] disabled:hover:translate-y-0 disabled:hover:shadow-sm
+        focus:outline-none focus:ring-2 focus:ring-[#0866FF] focus:ring-offset-2
+        disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-[#0866FF] disabled:hover:translate-y-0 disabled:hover:shadow-sm
         whitespace-nowrap cursor-pointer select-none
         ${sizeStyles[size]}
         ${fullWidth ? 'w-full' : ''}
@@ -89,11 +89,11 @@ export const SecondaryButton: React.FC<ButtonProps> = ({
       className={`
         group relative inline-flex items-center justify-center gap-2 rounded-xl
         bg-white dark:bg-[#0B1E33] hover:bg-[#F8FAFC] dark:hover:bg-[#0F2844] text-[#072644] dark:text-white
-        border border-slate-200 dark:border-slate-700 hover:border-[#0F4C81]/40 dark:hover:border-[#84CC16]/40
+        border border-slate-200 dark:border-slate-700 hover:border-[#0866FF]/45 dark:hover:border-[#84CC16]/40
         shadow-2xs hover:shadow-sm
         hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99]
         transition-all duration-200 ease-out
-        focus:outline-none focus:ring-2 focus:ring-[#0F4C81] focus:ring-offset-2
+        focus:outline-none focus:ring-2 focus:ring-[#0866FF] focus:ring-offset-2
         disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0
         whitespace-nowrap cursor-pointer select-none
         ${sizeStyles[size]}

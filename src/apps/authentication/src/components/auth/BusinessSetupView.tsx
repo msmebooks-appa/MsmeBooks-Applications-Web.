@@ -1,25 +1,43 @@
-import React, { useState, useMemo } from 'react';
-import { MapPin, Hash, Calendar, Globe, Upload, ArrowRight, Check } from 'lucide-react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
+import {
+  MapPin,
+  Hash,
+  Calendar,
+  Globe,
+  Upload,
+  ArrowRight,
+  Check,
+  CreditCard,
+  ChevronLeft,
+  ChevronRight,
+  ChevronDown,
+} from 'lucide-react';
 import { InputField } from '../common/FormInputs';
 import { PrimaryButton, SecondaryButton } from '../common/Buttons';
 import { ProgressIndicator } from '../common/ProgressIndicator';
 import { MsmeBooksLogo } from '../common/MsmeBooksLogo';
 import { AuthCard } from '../layout/AuthLayout';
 
+export interface BusinessSetupSubmission {
+  businessAddress: string;
+  taxIdNumber: string;
+  subdomain: string;
+  financialYearStart: string;
+  website?: string;
+  selectedPlan: string;
+}
+
 interface BusinessSetupViewProps {
   initialData: {
     businessAddress: string;
     taxIdNumber: string;
+    subdomain?: string;
     financialYearStart: string;
     website?: string;
+    selectedPlan?: string;
   };
   businessName: string;
-  onComplete: (data: {
-    businessAddress: string;
-    taxIdNumber: string;
-    financialYearStart: string;
-    website?: string;
-  }) => void;
+  onComplete: (data: BusinessSetupSubmission) => void;
   onSkip: () => void;
 }
 
@@ -38,57 +56,71 @@ const MONTHS = [
   'December',
 ];
 
-const getDaysInMonth = (monthIndex: number, year: number): number => {
-  return new Date(year, monthIndex + 1, 0).getDate();
-};
+const SHORT_MONTHS = [
+  'Jan', 'Feb', 'Mar', 'Apr',
+  'May', 'Jun', 'Jul', 'Aug',
+  'Sep', 'Oct', 'Nov', 'Dec',
+];
+
+const PLAN_OPTIONS = [
+  { id: 'starter_free', label: 'Default (Starter — Free)' },
+  { id: 'starter', label: 'Starter — ₦4,500/mo' },
+  { id: 'growth', label: 'Growth — ₦9,000/mo' },
+  { id: 'business', label: 'Business — ₦15,000/mo' },
+  { id: 'premium', label: 'Premium (Most Popular) — ₦50,000/mo' },
+  { id: 'enterprise', label: 'Enterprise — ₦150,000/mo' },
+  { id: 'superior', label: 'Superior — ₦300,000/mo' },
+  { id: 'ultimate', label: 'Ultimate — ₦500,000/mo' },
+  { id: 'ultimate_prime', label: 'Ultimate-Prime — ₦800,000/mo' },
+  { id: 'custom', label: 'Custom — Enterprise Pricing' },
+];
+
+const sanitizeSubdomain = (raw: string): string =>
+  raw
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40);
 
 const parseInitialFiscalDate = (
   raw: string
-): { day: number; month: number; year: number } => {
+): { month: number; year: number } => {
   const defaultYear = 2026;
   const trimmed = (raw || '').trim();
 
-  // Handle "01 January 2026" or "1 January 2026"
-  const dmyMatch = /^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/.exec(trimmed);
-  if (dmyMatch) {
+  // "January 2026" or "01 January 2026"
+  const monthYearMatch = /^(?:\d{1,2}\s+)?([A-Za-z]+)\s+(\d{4})$/.exec(trimmed);
+  if (monthYearMatch) {
     const mIdx = MONTHS.findIndex(
-      (m) => m.toLowerCase() === dmyMatch[2].toLowerCase()
+      (m) => m.toLowerCase() === monthYearMatch[1].toLowerCase()
     );
     if (mIdx >= 0) {
-      const y = Number(dmyMatch[3]);
-      const d = Math.min(Number(dmyMatch[1]), getDaysInMonth(mIdx, y));
-      return { day: Math.max(1, d), month: mIdx, year: y };
+      return { month: mIdx, year: Number(monthYearMatch[2]) };
     }
   }
 
-  // Handle legacy "January 1" or "January 1, 2026"
-  const mdyMatch = /^([A-Za-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?$/.exec(trimmed);
-  if (mdyMatch) {
-    const mIdx = MONTHS.findIndex(
-      (m) => m.toLowerCase() === mdyMatch[1].toLowerCase()
-    );
-    if (mIdx >= 0) {
-      const y = mdyMatch[3] ? Number(mdyMatch[3]) : defaultYear;
-      const d = Math.min(Number(mdyMatch[2]), getDaysInMonth(mIdx, y));
-      return { day: Math.max(1, d), month: mIdx, year: y };
-    }
-  }
-
-  // Handle ISO "YYYY-MM-DD"
-  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  // "YYYY-MM" or "YYYY-MM-DD"
+  const isoMatch = /^(\d{4})-(\d{2})(?:-\d{2})?$/.exec(trimmed);
   if (isoMatch) {
-    const y = Number(isoMatch[1]);
-    const mIdx = Math.max(0, Math.min(11, Number(isoMatch[2]) - 1));
-    const d = Math.min(Number(isoMatch[3]), getDaysInMonth(mIdx, y));
-    return { day: Math.max(1, d), month: mIdx, year: y };
+    return {
+      month: Math.max(0, Math.min(11, Number(isoMatch[2]) - 1)),
+      year: Number(isoMatch[1]),
+    };
   }
 
-  return { day: 1, month: 0, year: defaultYear };
-};
+  // "January 1st" or "January 1"
+  const monthOnlyMatch = /^([A-Za-z]+)/.exec(trimmed);
+  if (monthOnlyMatch) {
+    const mIdx = MONTHS.findIndex(
+      (m) => m.toLowerCase() === monthOnlyMatch[1].toLowerCase()
+    );
+    if (mIdx >= 0) {
+      return { month: mIdx, year: defaultYear };
+    }
+  }
 
-const formatFiscalDate = (day: number, month: number, year: number): string => {
-  const dd = String(day).padStart(2, '0');
-  return `${dd} ${MONTHS[month]} ${year}`;
+  return { month: 0, year: defaultYear };
 };
 
 export const BusinessSetupView: React.FC<BusinessSetupViewProps> = ({
@@ -102,71 +134,66 @@ export const BusinessSetupView: React.FC<BusinessSetupViewProps> = ({
     [initialData.financialYearStart]
   );
 
-  const [fiscalDay, setFiscalDay] = useState<number>(initialParsed.day);
   const [fiscalMonth, setFiscalMonth] = useState<number>(initialParsed.month);
   const [fiscalYear, setFiscalYear] = useState<number>(initialParsed.year);
+  const [calendarOpen, setCalendarOpen] = useState<boolean>(false);
+  const [calendarBrowseYear, setCalendarBrowseYear] = useState<number>(initialParsed.year);
+  const calendarRef = useRef<HTMLDivElement>(null);
 
-  const [formData, setFormData] = useState({
-    ...initialData,
-    financialYearStart: formatFiscalDate(
-      initialParsed.day,
-      initialParsed.month,
-      initialParsed.year
-    ),
+  const defaultSubdomain = useMemo(
+    () => sanitizeSubdomain(initialData.subdomain || businessName || ''),
+    [initialData.subdomain, businessName]
+  );
+
+  const [formData, setFormData] = useState<BusinessSetupSubmission>({
+    businessAddress: initialData.businessAddress || '',
+    taxIdNumber: initialData.taxIdNumber || '',
+    subdomain: defaultSubdomain,
+    financialYearStart: `${MONTHS[initialParsed.month]} ${initialParsed.year}`,
+    website: initialData.website || '',
+    selectedPlan: initialData.selectedPlan || 'starter_free',
   });
   const [logoUploaded, setLogoUploaded] = useState(false);
 
-  const years = useMemo(() => {
-    const list: number[] = [];
-    for (let y = 2018; y <= 2032; y += 1) {
-      list.push(y);
-    }
-    return list;
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (calendarRef.current && !calendarRef.current.contains(e.target as Node)) {
+        setCalendarOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
   }, []);
 
-  const maxDays = useMemo(
-    () => getDaysInMonth(fiscalMonth, fiscalYear),
-    [fiscalMonth, fiscalYear]
-  );
-
-  const updateFiscalDate = (nextDay: number, nextMonth: number, nextYear: number) => {
-    const clampedDay = Math.min(
-      Math.max(1, nextDay),
-      getDaysInMonth(nextMonth, nextYear)
-    );
-    setFiscalDay(clampedDay);
+  const updateFiscalMonthYear = (nextMonth: number, nextYear: number) => {
     setFiscalMonth(nextMonth);
     setFiscalYear(nextYear);
+    setCalendarBrowseYear(nextYear);
     setFormData((prev) => ({
       ...prev,
-      financialYearStart: formatFiscalDate(clampedDay, nextMonth, nextYear),
+      financialYearStart: `${MONTHS[nextMonth]} ${nextYear}`,
     }));
   };
 
-  // Compute Fiscal Year End Date (1 year minus 1 day from start)
   const fiscalEndLabel = useMemo(() => {
-    const endDate = new Date(fiscalYear + 1, fiscalMonth, fiscalDay - 1);
-    const dd = String(endDate.getDate()).padStart(2, '0');
-    const mm = MONTHS[endDate.getMonth()].slice(0, 3);
-    return `${dd} ${mm} ${endDate.getFullYear()}`;
-  }, [fiscalDay, fiscalMonth, fiscalYear]);
-
-  const fiscalStartShort = `${String(fiscalDay).padStart(2, '0')} ${MONTHS[fiscalMonth].slice(
-    0,
-    3
-  )} ${fiscalYear}`;
+    const endDate = new Date(fiscalYear + 1, fiscalMonth, 0);
+    return `${SHORT_MONTHS[endDate.getMonth()]} ${endDate.getFullYear()}`;
+  }, [fiscalMonth, fiscalYear]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onComplete(formData);
+    onComplete({
+      ...formData,
+      subdomain: sanitizeSubdomain(formData.subdomain || businessName || 'my-business') || 'my-business',
+    });
   };
 
   return (
     <AuthCard>
-      <ProgressIndicator currentStep={4} className="mb-4" />
+      <ProgressIndicator currentStep={4} className="mb-3" />
 
       {/* Header */}
-      <div className="text-center space-y-1.5 mb-5">
+      <div className="text-center space-y-1 mb-4">
         <div className="flex justify-center mb-1">
           <MsmeBooksLogo size="sm" showTagline={false} />
         </div>
@@ -182,10 +209,10 @@ export const BusinessSetupView: React.FC<BusinessSetupViewProps> = ({
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-3.5">
         {/* Step Indicator */}
         <div className="text-left pb-1 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <span className="text-xs font-bold text-[#0F4C81] dark:text-[#9AE61C] uppercase tracking-wider">
+          <span className="text-xs font-bold text-[#0866FF] dark:text-[#60A5FA] uppercase tracking-wider">
             Step 4 — Business Details &amp; Tax
           </span>
           <span className="text-[11px] text-slate-400">4 of 5</span>
@@ -207,26 +234,26 @@ export const BusinessSetupView: React.FC<BusinessSetupViewProps> = ({
               }
             }}
             className={`
-              border-2 border-dashed rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer transition-all
+              border-2 border-dashed rounded-xl p-3 flex items-center justify-between gap-3 cursor-pointer transition-all
               ${
                 logoUploaded
                   ? 'border-[#84CC16] bg-[#84CC16]/10 text-[#072644] dark:text-white'
-                  : 'border-slate-200 dark:border-slate-700 hover:border-[#0F4C81]/40 bg-slate-50 dark:bg-[#071626] hover:bg-white dark:hover:bg-[#071626]/80 text-slate-500 dark:text-slate-400'
+                  : 'border-slate-200 dark:border-slate-700 hover:border-[#0866FF]/45 bg-slate-50 dark:bg-[#071626] hover:bg-white dark:hover:bg-[#071626]/80 text-slate-500 dark:text-slate-400'
               }
             `}
           >
             <div className="flex items-center gap-3 min-w-0">
               <div
                 className={`
-                  w-10 h-10 rounded-lg flex items-center justify-center font-bold text-xs shrink-0
+                  w-9 h-9 rounded-lg flex items-center justify-center font-bold text-xs shrink-0
                   ${
                     logoUploaded
                       ? 'bg-[#84CC16] text-white shadow-xs'
-                      : 'bg-white dark:bg-[#0A1F36] border border-slate-200 dark:border-slate-700 text-[#0F4C81] dark:text-[#9AE61C]'
+                      : 'bg-white dark:bg-[#0A1F36] border border-slate-200 dark:border-slate-700 text-[#0866FF] dark:text-[#60A5FA]'
                   }
                 `}
               >
-                {logoUploaded ? <Check className="w-5 h-5 stroke-[3]" /> : <Upload className="w-5 h-5" />}
+                {logoUploaded ? <Check className="w-5 h-5 stroke-[3]" /> : <Upload className="w-4 h-4" />}
               </div>
               <div className="text-xs min-w-0">
                 <span className="font-bold text-[#072644] dark:text-white block truncate">
@@ -235,7 +262,7 @@ export const BusinessSetupView: React.FC<BusinessSetupViewProps> = ({
                 <span className="text-slate-400 text-[11px]">PNG, JPG or SVG up to 5MB</span>
               </div>
             </div>
-            <span className="text-xs font-semibold text-[#0F4C81] dark:text-[#9AE61C] underline shrink-0">
+            <span className="text-xs font-semibold text-[#0866FF] dark:text-[#60A5FA] underline shrink-0">
               {logoUploaded ? 'Change' : 'Browse'}
             </span>
           </div>
@@ -262,146 +289,178 @@ export const BusinessSetupView: React.FC<BusinessSetupViewProps> = ({
           helperText="Required for compliant VAT invoicing and tax reporting."
         />
 
-        {/* Financial Year Start (Day, Month & Year for Capturing Transactions) */}
-        <div className="w-full space-y-2 text-left pt-1">
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <label className="text-xs font-bold text-[#072644] dark:text-slate-200 tracking-tight uppercase flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-[#0F4C81] dark:text-[#9AE61C]" />
-              <span>Financial Year Start (Capture Start)</span>
-            </label>
-          </div>
-
-          {/* Day / Month / Year 3-column Period Selector */}
-          <div className="grid grid-cols-3 gap-2">
-            {/* Day */}
-            <div className="space-y-1">
-              <label
-                htmlFor="fiscal-day-select"
-                className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400"
-              >
-                Day
-              </label>
-              <div className="relative">
-                <select
-                  id="fiscal-day-select"
-                  value={fiscalDay}
-                  onChange={(e) => updateFiscalDate(Number(e.target.value), fiscalMonth, fiscalYear)}
-                  className="w-full min-h-[44px] sm:min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-[#071626] px-3 py-2 text-base sm:text-sm font-semibold tabular-nums text-[#0F172A] dark:text-white focus:border-[#0F4C81] dark:focus:border-[#84CC16] focus:ring-2 focus:ring-[#0F4C81]/15 focus:outline-none cursor-pointer appearance-none"
-                >
-                  {Array.from({ length: maxDays }, (_, idx) => idx + 1).map((d) => (
-                    <option key={d} value={d}>
-                      {String(d).padStart(2, '0')}
-                    </option>
-                  ))}
-                </select>
-                <div className="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none text-slate-400 text-[10px]">
-                  ▼
-                </div>
-              </div>
+        {/* Subdomain (.msmebooks.org locked suffix) */}
+        <div className="w-full space-y-1 text-left">
+          <label
+            htmlFor="workspace-subdomain-input"
+            className="block text-xs font-bold text-[#072644] dark:text-slate-200 tracking-tight uppercase"
+          >
+            Subdomain <span className="text-[#84CC16] font-extrabold">*</span>
+          </label>
+          <div className="flex items-stretch rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#071626] focus-within:border-[#0866FF] focus-within:ring-2 focus-within:ring-[#0866FF]/15 overflow-hidden min-h-[42px] transition-all">
+            <div className="flex items-center pl-3 text-slate-400 shrink-0">
+              <Globe className="w-4 h-4" />
             </div>
-
-            {/* Month */}
-            <div className="space-y-1">
-              <label
-                htmlFor="fiscal-month-select"
-                className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400"
-              >
-                Month
-              </label>
-              <div className="relative">
-                <select
-                  id="fiscal-month-select"
-                  value={fiscalMonth}
-                  onChange={(e) => updateFiscalDate(fiscalDay, Number(e.target.value), fiscalYear)}
-                  className="w-full min-h-[44px] sm:min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-[#071626] px-3 py-2 text-base sm:text-sm font-semibold text-[#0F172A] dark:text-white focus:border-[#0F4C81] dark:focus:border-[#84CC16] focus:ring-2 focus:ring-[#0F4C81]/15 focus:outline-none cursor-pointer appearance-none"
-                >
-                  {MONTHS.map((m, idx) => (
-                    <option key={m} value={idx}>
-                      {m}
-                    </option>
-                  ))}
-                </select>
-                <div className="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none text-slate-400 text-[10px]">
-                  ▼
-                </div>
-              </div>
-            </div>
-
-            {/* Year */}
-            <div className="space-y-1">
-              <label
-                htmlFor="fiscal-year-select"
-                className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400"
-              >
-                Year
-              </label>
-              <div className="relative">
-                <select
-                  id="fiscal-year-select"
-                  value={fiscalYear}
-                  onChange={(e) => updateFiscalDate(fiscalDay, fiscalMonth, Number(e.target.value))}
-                  className="w-full min-h-[44px] sm:min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-[#071626] px-3 py-2 text-base sm:text-sm font-semibold tabular-nums text-[#0F172A] dark:text-white focus:border-[#0F4C81] dark:focus:border-[#84CC16] focus:ring-2 focus:ring-[#0F4C81]/15 focus:outline-none cursor-pointer appearance-none"
-                >
-                  {years.map((y) => (
-                    <option key={y} value={y}>
-                      {y}
-                    </option>
-                  ))}
-                </select>
-                <div className="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none text-slate-400 text-[10px]">
-                  ▼
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Standard Fiscal Presets */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 mr-0.5">
-              Quick presets:
+            <input
+              id="workspace-subdomain-input"
+              type="text"
+              aria-label="Workspace subdomain"
+              value={formData.subdomain}
+              onChange={(e) => {
+                const cleaned = e.target.value
+                  .toLowerCase()
+                  .replace(/[^a-z0-9-]/g, '');
+                setFormData((prev) => ({ ...prev, subdomain: cleaned }));
+              }}
+              placeholder="your-company"
+              className="flex-1 min-w-0 px-2.5 py-2 text-sm bg-transparent text-[#0F172A] dark:text-white placeholder:text-slate-400 focus:outline-none"
+            />
+            <span
+              aria-readonly="true"
+              data-no-translate="true"
+              className="inline-flex items-center px-3 text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/90 border-l border-slate-200 dark:border-slate-700 select-none pointer-events-none shrink-0"
+            >
+              .msmebooks.org
             </span>
-            {[
-              { label: 'Jan 1', day: 1, month: 0 },
-              { label: 'Apr 1', day: 1, month: 3 },
-              { label: 'Jul 1', day: 1, month: 6 },
-              { label: 'Oct 1', day: 1, month: 9 },
-            ].map((preset) => {
-              const active = fiscalDay === preset.day && fiscalMonth === preset.month;
-              return (
-                <button
-                  key={preset.label}
-                  type="button"
-                  onClick={() => updateFiscalDate(preset.day, preset.month, fiscalYear)}
-                  className={`min-h-[30px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#0F4C81] text-white'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                  }`}
-                >
-                  {preset.label}
-                </button>
-              );
-            })}
           </div>
-
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums leading-relaxed">
-            Transactions captured from{' '}
-            <strong className="text-[#072644] dark:text-white">{formData.financialYearStart}</strong>{' '}
-            · Fiscal cycle: {fiscalStartShort} – {fiscalEndLabel}
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            Lowercase letters, numbers, and hyphens only.
           </p>
         </div>
 
-        {/* Website */}
-        <InputField
-          label="Website (Optional)"
-          placeholder="www.yourcompany.com"
-          value={formData.website || ''}
-          onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-          leftIcon={<Globe className="w-4 h-4" />}
-        />
+        {/* Financial Year Start (Calendar Month & Year Picker) + Website */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+          <div className="space-y-1 relative" ref={calendarRef}>
+            <label className="block text-xs font-bold text-[#072644] dark:text-slate-200 tracking-tight uppercase">
+              Financial Year Start
+            </label>
+            <button
+              type="button"
+              id="btn-fiscal-calendar-trigger"
+              aria-expanded={calendarOpen}
+              aria-label="Select Financial Year Start Month and Year"
+              onClick={() => {
+                setCalendarBrowseYear(fiscalYear);
+                setCalendarOpen((open) => !open);
+              }}
+              className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#0866FF]/60 bg-white dark:bg-[#071626] text-sm font-semibold text-[#0F172A] dark:text-white flex items-center justify-between gap-2 focus:outline-none focus:border-[#0866FF] focus:ring-2 focus:ring-[#0866FF]/15 transition-all cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2 truncate">
+                <Calendar className="w-4 h-4 text-[#0866FF] dark:text-[#60A5FA] shrink-0" />
+                <span>{MONTHS[fiscalMonth]} {fiscalYear}</span>
+              </span>
+              <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform shrink-0 ${calendarOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {/* Interactive Month & Year Calendar Popover */}
+            {calendarOpen && (
+              <div
+                role="dialog"
+                aria-label="Month and year calendar picker"
+                className="absolute left-0 bottom-full sm:bottom-auto sm:top-[calc(100%+6px)] mb-1.5 sm:mb-0 z-40 w-[264px] rounded-2xl bg-white dark:bg-[#0B223B] border border-slate-200 dark:border-slate-700 shadow-2xl p-3 space-y-2.5"
+              >
+                {/* Year Navigation Bar */}
+                <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                  <button
+                    type="button"
+                    aria-label="Previous year"
+                    onClick={() => setCalendarBrowseYear((y) => Math.max(2015, y - 1))}
+                    className="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <select
+                    aria-label="Select fiscal year"
+                    value={calendarBrowseYear}
+                    onChange={(e) => setCalendarBrowseYear(Number(e.target.value))}
+                    className="bg-transparent text-sm font-extrabold text-[#072644] dark:text-white focus:outline-none cursor-pointer"
+                  >
+                    {Array.from({ length: 18 }, (_, i) => 2015 + i).map((yr) => (
+                      <option key={yr} value={yr} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
+                        {yr}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    aria-label="Next year"
+                    onClick={() => setCalendarBrowseYear((y) => Math.min(2032, y + 1))}
+                    className="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* 12-Month Calendar Grid */}
+                <div className="grid grid-cols-3 gap-1.5">
+                  {SHORT_MONTHS.map((mLabel, idx) => {
+                    const isSelected = idx === fiscalMonth && calendarBrowseYear === fiscalYear;
+                    return (
+                      <button
+                        key={mLabel}
+                        type="button"
+                        onClick={() => {
+                          updateFiscalMonthYear(idx, calendarBrowseYear);
+                          setCalendarOpen(false);
+                        }}
+                        className={`py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#0866FF] text-white shadow-xs'
+                            : 'text-slate-700 dark:text-slate-200 hover:bg-[#0866FF]/10 hover:text-[#0866FF] dark:hover:text-[#60A5FA]'
+                        }`}
+                      >
+                        {mLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="pt-1.5 border-t border-slate-100 dark:border-slate-800 text-[10.5px] text-slate-500 dark:text-slate-400 text-center">
+                  Cycle: {SHORT_MONTHS[fiscalMonth]} {fiscalYear} – {fiscalEndLabel}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Website */}
+          <InputField
+            label="Website (Optional)"
+            placeholder="www.yourcompany.com"
+            value={formData.website || ''}
+            onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+            leftIcon={<Globe className="w-4 h-4" />}
+          />
+        </div>
+
+        {/* Plan Selector Dropdown */}
+        <div className="w-full space-y-1 text-left">
+          <label
+            htmlFor="workspace-plan-select"
+            className="block text-xs font-bold text-[#072644] dark:text-slate-200 tracking-tight uppercase"
+          >
+            Plan
+          </label>
+          <div className="relative">
+            <CreditCard className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <select
+              id="workspace-plan-select"
+              aria-label="Workspace Plan"
+              value={formData.selectedPlan}
+              onChange={(e) => setFormData({ ...formData, selectedPlan: e.target.value })}
+              className="w-full min-h-[42px] pl-10 pr-9 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#0866FF]/50 bg-white dark:bg-[#071626] text-sm font-medium text-[#0F172A] dark:text-white focus:border-[#0866FF] focus:ring-2 focus:ring-[#0866FF]/15 focus:outline-none appearance-none cursor-pointer transition-all"
+            >
+              {PLAN_OPTIONS.map((opt) => (
+                <option key={opt.id} value={opt.id} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          </div>
+        </div>
 
         {/* Actions */}
-        <div className="pt-3 space-y-2">
+        <div className="pt-2 space-y-2">
           <PrimaryButton type="submit" rightIcon={<ArrowRight className="w-4 h-4" />}>
             Complete Setup
           </PrimaryButton>
@@ -413,4 +472,3 @@ export const BusinessSetupView: React.FC<BusinessSetupViewProps> = ({
     </AuthCard>
   );
 };
-

@@ -276,7 +276,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
           }`}
         >
-          <QrCode className="w-3.5 h-3.5 text-[#0F4C81] dark:text-[#84CC16]" />
+          <QrCode className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84CC16]" />
           <span>Sign in with QR Code</span>
           <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-[#84CC16]/20 text-[#65A30D] dark:text-[#84CC16]">
             Fast
@@ -315,9 +315,9 @@ export const SignInView: React.FC<SignInViewProps> = ({
           </div>
 
           {/* Quick QR Code Shortcut Prompt */}
-          <div className="mb-4 p-2.5 rounded-xl bg-gradient-to-r from-[#0F4C81]/5 via-[#84CC16]/10 to-transparent border border-[#0F4C81]/15 dark:border-[#84CC16]/20 flex items-center justify-between gap-2 text-xs">
+          <div className="mb-4 p-2.5 rounded-xl bg-gradient-to-r from-[#0866FF]/5 via-[#84CC16]/10 to-transparent border border-[#0866FF]/15 dark:border-[#84CC16]/20 flex items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#0F4C81]/10 text-[#0F4C81] dark:text-[#84CC16] flex items-center justify-center flex-shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-[#0866FF]/10 text-[#0866FF] dark:text-[#84CC16] flex items-center justify-center flex-shrink-0">
                 <QrCode className="w-4 h-4" />
               </div>
               <div className="text-left">
@@ -332,7 +332,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
             <button
               type="button"
               onClick={() => setAuthMode('qrcode')}
-              className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-[#0F4C81] dark:text-[#84CC16] border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:shadow-2xs transition-all hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+              className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-[#0866FF] dark:text-[#84CC16] border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:shadow-2xs transition-all hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
             >
               Sign in with QR Code
             </button>
@@ -398,7 +398,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
               disabled={isLocked}
-              className="w-4 h-4 rounded text-[#0F4C81] focus:ring-[#84CC16] border-slate-300 dark:border-slate-700 cursor-pointer accent-[#0F4C81]"
+              className="w-4 h-4 rounded text-[#0866FF] focus:ring-[#84CC16] border-slate-300 dark:border-slate-700 cursor-pointer accent-[#0866FF]"
             />
             <span>Remember me</span>
           </label>
@@ -406,7 +406,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
           <button
             type="button"
             onClick={onNavigateToForgotPassword}
-            className="font-semibold text-[#0F4C81] dark:text-[#9AE61C] hover:text-[#0A365C] dark:hover:text-[#84CC16] transition-all duration-200 ease-out hover:translate-x-0.5 cursor-pointer underline decoration-transparent hover:decoration-current underline-offset-2"
+            className="font-semibold text-[#0866FF] dark:text-[#9AE61C] hover:text-[#0A365C] dark:hover:text-[#84CC16] transition-all duration-200 ease-out hover:translate-x-0.5 cursor-pointer underline decoration-transparent hover:decoration-current underline-offset-2"
           >
             Forgot password?
           </button>
@@ -432,7 +432,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
             disabled={isLocked || isLoading}
             className="w-full py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-[#84CC16]/10 hover:border-[#84CC16]/50 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer hover:-translate-y-0.5 shadow-2xs"
           >
-            <Fingerprint className="w-4 h-4 text-[#0F4C81] dark:text-[#84CC16]" />
+            <Fingerprint className="w-4 h-4 text-[#0866FF] dark:text-[#84CC16]" />
             <span>Sign In with Biometrics (Touch ID / Face ID)</span>
             <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-[#84CC16]/20 text-[#65A30D] dark:text-[#84CC16]">
               Instant
@@ -445,11 +445,11 @@ export const SignInView: React.FC<SignInViewProps> = ({
             id="signin-with-qrcode-btn"
             onClick={() => setAuthMode('qrcode')}
             disabled={isLocked || isLoading}
-            className="w-full py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-[#0F4C81]/10 hover:border-[#0F4C81]/50 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer hover:-translate-y-0.5 shadow-2xs"
+            className="w-full py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-[#0866FF]/10 hover:border-[#0866FF]/50 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer hover:-translate-y-0.5 shadow-2xs"
           >
-            <QrCode className="w-4 h-4 text-[#0F4C81] dark:text-[#84CC16]" />
+            <QrCode className="w-4 h-4 text-[#0866FF] dark:text-[#84CC16]" />
             <span>Sign in with QR Code (Mobile App)</span>
-            <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-[#0F4C81]/15 text-[#0F4C81] dark:text-[#84CC16]">
+            <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-[#0866FF]/15 text-[#0866FF] dark:text-[#84CC16]">
               Mobile Sync
             </span>
           </button>
@@ -490,12 +490,12 @@ export const SignInView: React.FC<SignInViewProps> = ({
               isLocked || (!!oauthLoading && oauthLoading !== 'google')
                 ? 'opacity-40 cursor-not-allowed border-slate-200 dark:border-slate-800 text-slate-400 bg-slate-50 dark:bg-slate-900'
                 : oauthLoading === 'google'
-                ? 'border-[#0F4C81] dark:border-[#84CC16] bg-[#0F4C81]/5 dark:bg-[#84CC16]/10 text-[#0F4C81] dark:text-[#84CC16] cursor-wait'
+                ? 'border-[#0866FF] dark:border-[#84CC16] bg-[#0866FF]/5 dark:bg-[#84CC16]/10 text-[#0866FF] dark:text-[#84CC16] cursor-wait'
                 : 'border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]'
             }`}
           >
             {oauthLoading === 'google' ? (
-              <Loader2 className="w-4 h-4 animate-spin text-[#0F4C81] dark:text-[#84CC16]" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#0866FF] dark:text-[#84CC16]" />
             ) : (
               <GoogleIcon className="w-4 h-4 flex-shrink-0 transition-transform duration-200 ease-out group-hover:scale-110" />
             )}
@@ -514,12 +514,12 @@ export const SignInView: React.FC<SignInViewProps> = ({
               isLocked || (!!oauthLoading && oauthLoading !== 'microsoft')
                 ? 'opacity-40 cursor-not-allowed border-slate-200 dark:border-slate-800 text-slate-400 bg-slate-50 dark:bg-slate-900'
                 : oauthLoading === 'microsoft'
-                ? 'border-[#0F4C81] dark:border-[#84CC16] bg-[#0F4C81]/5 dark:bg-[#84CC16]/10 text-[#0F4C81] dark:text-[#84CC16] cursor-wait'
+                ? 'border-[#0866FF] dark:border-[#84CC16] bg-[#0866FF]/5 dark:bg-[#84CC16]/10 text-[#0866FF] dark:text-[#84CC16] cursor-wait'
                 : 'border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]'
             }`}
           >
             {oauthLoading === 'microsoft' ? (
-              <Loader2 className="w-4 h-4 animate-spin text-[#0F4C81] dark:text-[#84CC16]" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#0866FF] dark:text-[#84CC16]" />
             ) : (
               <MicrosoftIcon className="w-4 h-4 flex-shrink-0 transition-transform duration-200 ease-out group-hover:scale-110" />
             )}
@@ -538,12 +538,12 @@ export const SignInView: React.FC<SignInViewProps> = ({
               isLocked || (!!oauthLoading && oauthLoading !== 'linkedin')
                 ? 'opacity-40 cursor-not-allowed border-slate-200 dark:border-slate-800 text-slate-400 bg-slate-50 dark:bg-slate-900'
                 : oauthLoading === 'linkedin'
-                ? 'border-[#0F4C81] dark:border-[#84CC16] bg-[#0F4C81]/5 dark:bg-[#84CC16]/10 text-[#0F4C81] dark:text-[#84CC16] cursor-wait'
+                ? 'border-[#0866FF] dark:border-[#84CC16] bg-[#0866FF]/5 dark:bg-[#84CC16]/10 text-[#0866FF] dark:text-[#84CC16] cursor-wait'
                 : 'border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]'
             }`}
           >
             {oauthLoading === 'linkedin' ? (
-              <Loader2 className="w-4 h-4 animate-spin text-[#0F4C81] dark:text-[#84CC16]" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#0866FF] dark:text-[#84CC16]" />
             ) : (
               <LinkedInIcon className="w-4 h-4 flex-shrink-0 transition-transform duration-200 ease-out group-hover:scale-110" />
             )}
@@ -558,9 +558,9 @@ export const SignInView: React.FC<SignInViewProps> = ({
             type="button"
             id="create-account-link"
             onClick={onNavigateToSignUp}
-            className="group inline-flex items-center gap-1 font-bold text-[#0F4C81] dark:text-[#9AE61C] hover:text-[#0A365C] dark:hover:text-[#84CC16] transition-all duration-200 ease-out hover:translate-x-0.5 cursor-pointer"
+            className="group inline-flex items-center gap-1 font-bold text-[#0866FF] dark:text-[#9AE61C] hover:text-[#0A365C] dark:hover:text-[#84CC16] transition-all duration-200 ease-out hover:translate-x-0.5 cursor-pointer"
           >
-            <span className="underline decoration-[#0F4C81]/40 dark:decoration-[#9AE61C]/40 group-hover:decoration-current transition-colors">
+            <span className="underline decoration-[#0866FF]/40 dark:decoration-[#9AE61C]/40 group-hover:decoration-current transition-colors">
               Create an account
             </span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1" />
@@ -588,7 +588,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
             onClick={() => handleQuickDemo('business_owner', 'kemi.adeyemi@abcsupermarket.ng')}
             className="group text-left px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-[#84CC16]/10 hover:border-[#84CC16]/40 dark:hover:border-[#84CC16]/50 border border-slate-200 dark:border-slate-700 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 ease-out text-[11px] cursor-pointer"
           >
-            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-[#9AE61C] transition-colors">Business Owner</div>
+            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0866FF] dark:group-hover:text-[#9AE61C] transition-colors">Business Owner</div>
             <div className="text-[10px] text-slate-500 dark:text-slate-400">Executive Access</div>
           </button>
 
@@ -597,7 +597,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
             onClick={() => handleQuickDemo('finance_manager', 'ibrahim.danladi@xyzdist.ng')}
             className="group text-left px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-[#84CC16]/10 hover:border-[#84CC16]/40 dark:hover:border-[#84CC16]/50 border border-slate-200 dark:border-slate-700 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 ease-out text-[11px] cursor-pointer"
           >
-            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-[#9AE61C] transition-colors">Finance Manager</div>
+            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0866FF] dark:group-hover:text-[#9AE61C] transition-colors">Finance Manager</div>
             <div className="text-[10px] text-slate-500 dark:text-slate-400">Accounting & Tax</div>
           </button>
 
@@ -606,7 +606,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
             onClick={() => handleQuickDemo('store_manager', 'nneka.eze@primehealth.ng')}
             className="group text-left px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-[#84CC16]/10 hover:border-[#84CC16]/40 dark:hover:border-[#84CC16]/50 border border-slate-200 dark:border-slate-700 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 ease-out text-[11px] cursor-pointer"
           >
-            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-[#9AE61C] transition-colors">Store Manager</div>
+            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0866FF] dark:group-hover:text-[#9AE61C] transition-colors">Store Manager</div>
             <div className="text-[10px] text-slate-500 dark:text-slate-400">Inventory & Branch</div>
           </button>
 
@@ -615,7 +615,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
             onClick={() => handleQuickDemo('pos_operator', 'cashier.chinedu@abcsupermarket.ng')}
             className="group text-left px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-[#84CC16]/10 hover:border-[#84CC16]/40 dark:hover:border-[#84CC16]/50 border border-slate-200 dark:border-slate-700 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 ease-out text-[11px] cursor-pointer"
           >
-            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-[#9AE61C] transition-colors">POS Cashier</div>
+            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0866FF] dark:group-hover:text-[#9AE61C] transition-colors">POS Cashier</div>
             <div className="text-[10px] text-slate-500 dark:text-slate-400">Checkout Only</div>
           </button>
         </div>
@@ -635,7 +635,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
               ✕
             </button>
 
-            <div className="mx-auto w-12 h-12 rounded-2xl bg-[#0F4C81]/10 text-[#0F4C81] dark:text-[#84CC16] flex items-center justify-center">
+            <div className="mx-auto w-12 h-12 rounded-2xl bg-[#0866FF]/10 text-[#0866FF] dark:text-[#84CC16] flex items-center justify-center">
               <Fingerprint className="w-6 h-6" />
             </div>
 
@@ -652,7 +652,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
             </div>
 
             {/* Visual Scanner Arena with animated beam & radar pulse */}
-            <div className="relative mx-auto w-32 h-32 rounded-2xl border-2 border-dashed border-[#0F4C81]/30 dark:border-[#84CC16]/40 flex items-center justify-center overflow-hidden bg-slate-50 dark:bg-[#0A1F36]">
+            <div className="relative mx-auto w-32 h-32 rounded-2xl border-2 border-dashed border-[#0866FF]/30 dark:border-[#84CC16]/40 flex items-center justify-center overflow-hidden bg-slate-50 dark:bg-[#0A1F36]">
               {biometricScanStep === 'scanning' && (
                 <>
                   <div className="absolute inset-2 rounded-xl bg-[#84CC16]/15 animate-bio-radar pointer-events-none" />
@@ -674,7 +674,7 @@ export const SignInView: React.FC<SignInViewProps> = ({
                   className={`w-14 h-14 transition-all duration-300 ${
                     biometricScanStep === 'scanning'
                       ? 'text-[#84CC16] scale-105'
-                      : 'text-[#0F4C81] dark:text-slate-300 opacity-80'
+                      : 'text-[#0866FF] dark:text-slate-300 opacity-80'
                   }`}
                 />
               )}

@@ -402,9 +402,125 @@ export function internalPathForUrl(url: URL): string | null {
   const path = normalise(url.pathname);
   if (path === '/') {
     if (url.hash === '#pricing') return '/pricing';
-    return url.origin === window.location.origin ? null : '/' + url.hash;
+    if (url.origin === window.location.origin && normalise(window.location.pathname) === '/') {
+      return null;
+    }
+    return '/' + url.search + url.hash;
   }
   const match = matchRoute(path);
   if (!match) return null;
   return (match.redirectTo ?? path) + url.search + url.hash;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Route chunk memoization & background prefetching                           */
+/* -------------------------------------------------------------------------- */
+const routeModulePromises = new Map<string, Promise<{ default: ComponentType<PageProps> }>>();
+const loadedRouteIds = new Set<string>();
+
+/**
+ * Memoized loader shared by React.lazy() and hover/idle prefetching so each
+ * route chunk is downloaded at most once and tracked immediately when ready.
+ */
+export function loadRoute(route: RouteDef): Promise<{ default: ComponentType<PageProps> }> {
+  const existing = routeModulePromises.get(route.id);
+  if (existing) return existing;
+
+  const promise = route
+    .load()
+    .then((mod) => {
+      loadedRouteIds.add(route.id);
+      return mod;
+    })
+    .catch((err) => {
+      routeModulePromises.delete(route.id);
+      throw err;
+    });
+
+  routeModulePromises.set(route.id, promise);
+  return promise;
+}
+
+export function isRouteLoaded(routeId: string): boolean {
+  return loadedRouteIds.has(routeId);
+}
+
+/** Prefetch a route chunk by path (e.g. "/pricing") or route id (e.g. "pricing"). */
+export function prefetchRoute(pathOrId: string): void {
+  if (!pathOrId) return;
+  let route: RouteDef | undefined = ROUTES.find((r) => r.id === pathOrId);
+  if (!route) {
+    const cleanPath = pathOrId.split('?')[0].split('#')[0];
+    route = matchRoute(cleanPath)?.route;
+  }
+  if (!route || routeModulePromises.has(route.id)) return;
+  loadRoute(route).catch(() => {
+    /* ignore speculative prefetch failures */
+  });
+}
+
+const PRIMARY_PREFETCH_IDS = [
+  'home',
+  'pay-terminal',
+  'pricing',
+  'special-bulk-offers',
+  'partners',
+  'complete-saas',
+];
+
+/**
+ * Gently warm primary top-navigation routes sequentially during idle time
+ * (respecting Save-Data / slow cellular connections).
+ */
+export function schedulePrimaryRoutePrefetch(activeRouteId?: string): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') {
+    return () => {};
+  }
+
+  let cancelled = false;
+  const queue = PRIMARY_PREFETCH_IDS.filter((id) => id !== activeRouteId && !routeModulePromises.has(id));
+  const timers: number[] = [];
+
+  const runNext = (index: number) => {
+    if (cancelled || index >= queue.length) return;
+    const id = queue[index];
+    const route = ROUTES.find((r) => r.id === id);
+    if (!route || routeModulePromises.has(route.id)) {
+      runNext(index + 1);
+      return;
+    }
+    loadRoute(route)
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) {
+          const t = window.setTimeout(() => runNext(index + 1), 220);
+          timers.push(t);
+        }
+      });
+  };
+
+  const start = () => {
+    if (!cancelled) runNext(0);
+  };
+
+  const win = window as Window & {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    cancelIdleCallback?: (id: number) => void;
+  };
+  let idleId: number | null = null;
+  if (typeof win.requestIdleCallback === 'function') {
+    idleId = win.requestIdleCallback(start, { timeout: 2500 });
+  } else {
+    timers.push(window.setTimeout(start, 1200));
+  }
+
+  return () => {
+    cancelled = true;
+    if (idleId !== null && typeof win.cancelIdleCallback === 'function') {
+      win.cancelIdleCallback(idleId);
+    }
+    timers.forEach((t) => window.clearTimeout(t));
+  };
 }

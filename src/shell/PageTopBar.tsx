@@ -244,6 +244,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
             <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="msme-tb-link">
               www.msmebooks.org
             </a>
+            <span className="msme-tb-sep">|</span>
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -270,6 +275,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               className="msme-tb-link-btn"
             >
               Partner Support
+            </button>
+            <span className="msme-tb-sep">|</span>
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
             </button>
           </div>
         </div>
@@ -302,6 +312,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <span>www.msmebooks.org</span>
               <ExternalLink size={12} />
             </a>
+            <span className="msme-tb-sep-dark">|</span>
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill-light msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -330,6 +345,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <span>www.msmebooks.org</span>
               <ExternalLink size={12} />
             </a>
+            <span className="msme-tb-sep">|</span>
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -362,6 +382,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
             <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="msme-tb-link">
               www.msmebooks.org
             </a>
+            <span className="msme-tb-sep">|</span>
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -460,6 +485,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
                 <span>Admin Portal</span>
               </button>
             </div>
+
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -680,6 +710,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
             >
               <span>Docs &amp; Support</span>
             </button>
+            <span className="msme-tb-sep">|</span>
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -736,6 +771,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
             </a>
             <span className="msme-tb-sep">|</span>
             <span className="msme-tb-badge-new">LIVE v3.4</span>
+            <span className="msme-tb-sep">|</span>
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
           </div>
         </div>
       </div>

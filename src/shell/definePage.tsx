@@ -45,6 +45,7 @@ export function definePage(css: string, render: () => ReactNode): ComponentType<
     // effects (e.g. adding the `dark` class) run after the reset below.
     useInsertionEffect(() => {
       applyDocumentMeta(meta);
+      if (!css || !css.trim()) return;
       const style = document.createElement('style');
       style.setAttribute(STYLE_ATTR, meta.title);
       style.textContent = css;

@@ -115,8 +115,8 @@ export const OTPInput: React.FC<OTPInputProps> = ({
                   : isFilled && isComplete
                   ? 'border-[#84CC16] bg-[#84CC16]/5 text-[#072644] ring-1 ring-[#84CC16]/30'
                   : isFilled
-                  ? 'border-[#0F4C81] bg-white text-[#0F4C81]'
-                  : 'border-slate-200 bg-white text-[#072644] hover:border-slate-300 focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/15'
+                  ? 'border-[#0866FF] bg-white text-[#0866FF]'
+                  : 'border-slate-200 bg-white text-[#072644] hover:border-slate-300 focus:border-[#0866FF] focus:ring-2 focus:ring-[#0866FF]/15'
               }
               disabled:opacity-50 disabled:bg-slate-100
             `}

@@ -1,5 +1,15 @@
-import { Component, Suspense, lazy, startTransition, useCallback, useEffect, useMemo, useState, type ComponentType, type ErrorInfo, type ReactNode } from 'react';
-import { GROUP_ORDER, ROUTES, internalPathForUrl, matchRoute, type RouteDef } from './routes';
+import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from 'react';
+import {
+  GROUP_ORDER,
+  ROUTES,
+  internalPathForUrl,
+  isRouteLoaded,
+  loadRoute,
+  matchRoute,
+  prefetchRoute,
+  schedulePrimaryRoutePrefetch,
+  type RouteDef,
+} from './routes';
 import type { PageProps } from './shell/definePage';
 import { applyDocumentMeta } from './shell/definePage';
 import { GlobalHeader } from './shell/GlobalHeader';
@@ -10,7 +20,7 @@ import { initGlobalLocalization, triggerGlobalLocalizationRefresh } from './shel
 import './shell/shell.css';
 
 const PAGES: Record<string, ComponentType<PageProps>> = Object.fromEntries(
-  ROUTES.map((route) => [route.id, lazy(route.load)]),
+  ROUTES.map((route) => [route.id, lazy(() => loadRoute(route))]),
 );
 
 function currentPath() {
@@ -49,10 +59,13 @@ class PageErrorBoundary extends Component<{ label: string; children: ReactNode }
 
 function PageLoader() {
   return (
-    <div id="msme-shell-loader" role="status" aria-live="polite">
-      <span className="msme-shell-spinner" aria-hidden="true" />
-      <span>Loading MsmeBooks…</span>
-    </div>
+    <>
+      <div id="msme-nav-progress" aria-hidden="true" />
+      <div id="msme-shell-loader" role="status" aria-live="polite">
+        <span className="msme-shell-spinner" aria-hidden="true" />
+        <span>Loading page…</span>
+      </div>
+    </>
   );
 }
 
@@ -122,6 +135,8 @@ function PageSwitcher({ active, onNavigate }: { active: RouteDef | null; onNavig
                       <a
                         href={r.path}
                         aria-current={active?.id === r.id ? 'page' : undefined}
+                        onMouseEnter={() => prefetchRoute(r.id)}
+                        onFocus={() => prefetchRoute(r.id)}
                         onClick={(e) => {
                           e.preventDefault();
                           setOpen(false);
@@ -161,6 +176,7 @@ function PageSwitcher({ active, onNavigate }: { active: RouteDef | null; onNavig
 /* -------------------------------------------------------------------------- */
 export default function App() {
   const [path, setPath] = useState(currentPath);
+  const skipNextPopRef = useRef(false);
   const match = matchRoute(path);
   const route = match?.route ?? null;
 
@@ -186,9 +202,23 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+
+    // Kick off chunk download immediately if not yet in memory
+    const targetRoute = matchRoute(target.pathname)?.route;
+    if (targetRoute && !isRouteLoaded(targetRoute.id)) {
+      prefetchRoute(targetRoute.id);
+    }
+
     window.history.pushState({}, '', target.pathname + target.search + target.hash);
+    // Notify internal sub-app listeners (e.g. query string changes on /get-started) without double-updating App's path
+    skipNextPopRef.current = true;
     window.dispatchEvent(new PopStateEvent('popstate'));
-    startTransition(() => setPath(target.pathname));
+    skipNextPopRef.current = false;
+
+    // Update immediately (no silent startTransition freeze) so either the cached page
+    // renders in 1 frame or the lightweight progress indicator appears instantly.
+    setPath(target.pathname);
+
     if (samePath && target.hash) {
       setTimeout(() => {
         const el = document.getElementById(target.hash.slice(1));
@@ -199,10 +229,42 @@ export default function App() {
 
   // Browser back / forward.
   useEffect(() => {
-    const onPop = () => startTransition(() => setPath(currentPath()));
+    const onPop = () => {
+      if (skipNextPopRef.current) return;
+      setPath(currentPath());
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  // Speculatively prefetch internal pages on hover/focus across the entire website
+  useEffect(() => {
+    const prefetchFromTarget = (target: EventTarget | null) => {
+      const anchor = (target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!anchor || anchor.hasAttribute('download') || anchor.target === '_blank') return;
+      try {
+        const url = new URL(anchor.href, window.location.href);
+        if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.hash) return;
+        const internal = internalPathForUrl(url);
+        if (internal) prefetchRoute(internal);
+      } catch {
+        /* ignore malformed URLs */
+      }
+    };
+    const onPointerOver = (e: PointerEvent) => prefetchFromTarget(e.target);
+    const onFocusIn = (e: FocusEvent) => prefetchFromTarget(e.target);
+    document.addEventListener('pointerover', onPointerOver, { passive: true });
+    document.addEventListener('focusin', onFocusIn, { passive: true });
+    return () => {
+      document.removeEventListener('pointerover', onPointerOver);
+      document.removeEventListener('focusin', onFocusIn);
+    };
+  }, []);
+
+  // Gently warm the main navigation routes during idle time after initial load
+  useEffect(() => {
+    return schedulePrimaryRoutePrefetch(route?.id);
+  }, [route?.id]);
 
   // Open links to other merged pages in-app instead of reloading / leaving the site.
   useEffect(() => {

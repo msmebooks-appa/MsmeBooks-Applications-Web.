@@ -242,7 +242,8 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
       </section>
 
       {/* 1.5 Global Platform Revenue & Transaction Throughput Strip */}
-      <section className="relative -mt-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+      <section className="relative -mt-6 z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white dark:bg-[#0C1E30] rounded-2xl border border-slate-200/90 dark:border-[#1A3852] shadow-xl p-5 sm:p-6 transition-all">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100 dark:border-[#162D42]">
             <div className="flex items-center gap-2.5">
@@ -322,10 +323,12 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       {/* 2. Industry Category Navigation & Dynamic Filter Bar (Section 5) */}
-      <section id="story-grid" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <section id="story-grid" className="pt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-6">
           {/* Section Header & Subtitle */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -621,6 +624,7 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
             />
             <div className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0A3D62] dark:from-[#0A2942] to-transparent pointer-events-none" />
           </div>
+        </div>
         </div>
       </section>
     </div>

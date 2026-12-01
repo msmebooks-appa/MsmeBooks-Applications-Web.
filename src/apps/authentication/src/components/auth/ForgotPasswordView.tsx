@@ -99,7 +99,7 @@ export const ForgotPasswordView: React.FC<ForgotPasswordViewProps> = ({
           <div className="flex justify-center mb-1">
             <MsmeBooksLogo size="sm" showTagline={false} />
           </div>
-          <div className="w-12 h-12 rounded-full bg-[#0F4C81]/10 dark:bg-[#0F4C81]/30 text-[#0F4C81] dark:text-[#9AE61C] flex items-center justify-center mx-auto mb-1">
+          <div className="w-12 h-12 rounded-full bg-[#0866FF]/10 dark:bg-[#0866FF]/25 text-[#0866FF] dark:text-[#60A5FA] flex items-center justify-center mx-auto mb-1">
             <Mail className="w-6 h-6" />
           </div>
           <h2 className="text-2xl font-extrabold text-[#072644] dark:text-white tracking-tight">
@@ -152,7 +152,7 @@ export const ForgotPasswordView: React.FC<ForgotPasswordViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(true)}
-                  className="px-3 py-1.5 rounded-lg bg-[#0F4C81] hover:bg-[#0A365C] dark:bg-[#0F4C81] dark:hover:bg-[#155e9e] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#0866FF] hover:bg-[#0752D4] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer"
                 >
                   <Inbox className="w-3.5 h-3.5" />
                   View Email
@@ -240,7 +240,7 @@ export const ForgotPasswordView: React.FC<ForgotPasswordViewProps> = ({
               <button
                 type="button"
                 onClick={onBackToSignIn}
-                className="group inline-flex items-center justify-center gap-1.5 font-semibold text-[#0F4C81] dark:text-[#9AE61C] hover:text-[#0A365C] dark:hover:text-[#84CC16] transition-all duration-200 ease-out hover:-translate-x-0.5 mx-auto cursor-pointer"
+                className="group inline-flex items-center justify-center gap-1.5 font-semibold text-[#0866FF] dark:text-[#60A5FA] hover:text-[#0752D4] dark:hover:text-[#B7F000] transition-all duration-200 ease-out hover:-translate-x-0.5 mx-auto cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover:-translate-x-1" />
                 <span className="underline decoration-transparent hover:decoration-current underline-offset-2">

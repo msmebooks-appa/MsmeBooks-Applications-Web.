@@ -154,32 +154,32 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
     sms: {
       title: 'SMS OTP',
       desc: `Sent to ${userPhone}`,
-      icon: <Smartphone className="w-5 h-5 text-[#0F4C81]" />,
+      icon: <Smartphone className="w-5 h-5 text-[#0866FF]" />,
     },
     email: {
       title: 'Email OTP',
       desc: `Sent to ${userEmail}`,
-      icon: <Mail className="w-5 h-5 text-[#0F4C81]" />,
+      icon: <Mail className="w-5 h-5 text-[#0866FF]" />,
     },
     authenticator: {
       title: 'Authenticator App',
       desc: 'Scan QR with Google Authenticator / Authy',
-      icon: <ShieldCheck className="w-5 h-5 text-[#0F4C81]" />,
+      icon: <ShieldCheck className="w-5 h-5 text-[#0866FF]" />,
     },
     qr_code: {
       title: 'Mobile QR Scan',
       desc: 'Instant scan with linked MsmeBooks app',
-      icon: <QrCode className="w-5 h-5 text-[#0F4C81]" />,
+      icon: <QrCode className="w-5 h-5 text-[#0866FF]" />,
     },
     pattern: {
       title: 'Pattern Lock (Gesture)',
       desc: 'Connect 3x3 dots on touchscreen',
-      icon: <Grid3x3 className="w-5 h-5 text-[#0F4C81]" />,
+      icon: <Grid3x3 className="w-5 h-5 text-[#0866FF]" />,
     },
     backup: {
       title: 'Backup Recovery Code',
       desc: 'Use one of your 8-digit emergency keys',
-      icon: <Key className="w-5 h-5 text-[#0F4C81]" />,
+      icon: <Key className="w-5 h-5 text-[#0866FF]" />,
     },
   };
 
@@ -190,13 +190,13 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
         <div className="flex justify-center mb-1">
           <MsmeBooksLogo size="sm" showTagline={false} />
         </div>
-        <div className="w-12 h-12 rounded-full bg-[#0F4C81]/10 text-[#0F4C81] flex items-center justify-center mx-auto mb-1">
+        <div className="w-12 h-12 rounded-full bg-[#0866FF]/10 text-[#0866FF] flex items-center justify-center mx-auto mb-1">
           {method === 'pattern' ? (
-            <Grid3x3 className="w-6 h-6 text-[#0F4C81]" />
+            <Grid3x3 className="w-6 h-6 text-[#0866FF]" />
           ) : method === 'qr_code' ? (
-            <QrCode className="w-6 h-6 text-[#0F4C81]" />
+            <QrCode className="w-6 h-6 text-[#0866FF]" />
           ) : (
-            <ShieldCheck className="w-6 h-6 text-[#0F4C81]" />
+            <ShieldCheck className="w-6 h-6 text-[#0866FF]" />
           )}
         </div>
         <h2 className="text-2xl font-extrabold text-[#072644] tracking-tight">
@@ -223,7 +223,7 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
             <button
               type="button"
               onClick={() => setShowMethodSelector(false)}
-              className="text-xs text-[#0F4C81] hover:underline font-semibold cursor-pointer"
+              className="text-xs text-[#0866FF] hover:underline font-semibold cursor-pointer"
             >
               Cancel
             </button>
@@ -248,7 +248,7 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
                     ${
                       isSelected
                         ? 'border-[#84CC16] bg-[#84CC16]/5 ring-1 ring-[#84CC16]/30'
-                        : 'border-slate-200 hover:border-[#0F4C81]/40 bg-white hover:bg-slate-50'
+                        : 'border-slate-200 hover:border-[#0866FF]/40 bg-white hover:bg-slate-50'
                     }
                   `}
                 >
@@ -260,7 +260,7 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
                       <div className="flex items-center gap-1.5">
                         <h4 className="text-xs font-bold text-[#072644]">{item.title}</h4>
                         {m === 'qr_code' && (
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-extrabold bg-[#0F4C81]/10 text-[#0F4C81]">
+                          <span className="px-1.5 py-0.2 rounded text-[9px] font-extrabold bg-[#0866FF]/10 text-[#0866FF]">
                             QR Code
                           </span>
                         )}
@@ -319,7 +319,7 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
                     <button
                       type="button"
                       onClick={handleCopyKey}
-                      className="text-[#0F4C81] hover:text-[#072644] font-semibold flex items-center gap-1 cursor-pointer flex-shrink-0"
+                      className="text-[#0866FF] hover:text-[#072644] font-semibold flex items-center gap-1 cursor-pointer flex-shrink-0"
                     >
                       {isCopiedKey ? (
                         <>
@@ -356,14 +356,14 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowTotpQr((prev) => !prev)}
-                  className="text-xs text-slate-500 hover:text-[#0F4C81] underline cursor-pointer"
+                  className="text-xs text-slate-500 hover:text-[#0866FF] underline cursor-pointer"
                 >
                   {showTotpQr ? 'Hide QR Code' : 'Show Setup QR Code'}
                 </button>
                 <button
                   type="button"
                   onClick={handleAutofillDemoCode}
-                  className="text-xs font-semibold text-[#0F4C81] hover:text-[#072644] flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-[#0866FF] hover:text-[#072644] flex items-center gap-1 cursor-pointer"
                 >
                   <Zap className="w-3 h-3 fill-current text-[#84CC16]" />
                   <span>Autofill Demo Code</span>
@@ -389,7 +389,7 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
                 {/* Status Overlays */}
                 {mobileScanStatus === 'scanned' && (
                   <div className="absolute inset-0 bg-white/90 backdrop-blur-xs flex flex-col items-center justify-center p-3 text-center">
-                    <Smartphone className="w-8 h-8 text-[#0F4C81] animate-bounce mb-1" />
+                    <Smartphone className="w-8 h-8 text-[#0866FF] animate-bounce mb-1" />
                     <span className="text-xs font-bold text-[#072644]">Device Connected</span>
                     <span className="text-[10px] text-slate-500">Awaiting biometrics...</span>
                   </div>
@@ -411,7 +411,7 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
                 type="button"
                 onClick={handleSimulateMobile2FAScan}
                 disabled={mobileScanStatus !== 'waiting'}
-                className="w-full max-w-xs py-2 px-3 rounded-xl bg-[#0F4C81] hover:bg-[#072644] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer hover:-translate-y-0.5"
+                className="w-full max-w-xs py-2 px-3 rounded-xl bg-[#0866FF] hover:bg-[#072644] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer hover:-translate-y-0.5"
               >
                 <Smartphone className="w-3.5 h-3.5 text-[#84CC16]" />
                 <span>Simulate Scan & Authorize via Mobile</span>
@@ -462,7 +462,7 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
                 type="checkbox"
                 checked={trustDevice}
                 onChange={(e) => setTrustDevice(e.target.checked)}
-                className="w-4 h-4 rounded text-[#0F4C81] focus:ring-[#84CC16] border-slate-300 cursor-pointer accent-[#0F4C81]"
+                className="w-4 h-4 rounded text-[#0866FF] focus:ring-[#84CC16] border-slate-300 cursor-pointer accent-[#0866FF]"
               />
               <span>Trust this device for 30 days</span>
             </label>
@@ -475,7 +475,7 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
                 type="button"
                 onClick={handleResend}
                 disabled={resendCooldown > 0}
-                className="text-[#0F4C81] hover:text-[#0A365C] font-semibold flex items-center gap-1 disabled:text-slate-400 transition-all duration-200 ease-out hover:translate-x-0.5 cursor-pointer disabled:hover:translate-x-0"
+                className="text-[#0866FF] hover:text-[#0A365C] font-semibold flex items-center gap-1 disabled:text-slate-400 transition-all duration-200 ease-out hover:translate-x-0.5 cursor-pointer disabled:hover:translate-x-0"
               >
                 <RotateCw className="w-3.5 h-3.5" />
                 {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend Code'}
@@ -490,7 +490,7 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
             <button
               type="button"
               onClick={() => setShowMethodSelector(true)}
-              className="text-[#0F4C81] hover:text-[#0A365C] font-semibold underline underline-offset-2 hover:decoration-current transition-all duration-200 ease-out hover:translate-x-0.5 cursor-pointer"
+              className="text-[#0866FF] hover:text-[#0A365C] font-semibold underline underline-offset-2 hover:decoration-current transition-all duration-200 ease-out hover:translate-x-0.5 cursor-pointer"
             >
               Use another method
             </button>
@@ -528,7 +528,7 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
             <button
               type="button"
               onClick={onBackToSignIn}
-              className="group inline-flex items-center justify-center gap-1 text-slate-500 hover:text-[#0F4C81] dark:hover:text-[#9AE61C] font-medium transition-all duration-200 ease-out hover:-translate-x-0.5 cursor-pointer"
+              className="group inline-flex items-center justify-center gap-1 text-slate-500 hover:text-[#0866FF] dark:hover:text-[#9AE61C] font-medium transition-all duration-200 ease-out hover:-translate-x-0.5 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover:-translate-x-1" />
               <span className="underline decoration-transparent hover:decoration-current underline-offset-2">

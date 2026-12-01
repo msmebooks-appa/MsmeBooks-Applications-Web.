@@ -352,14 +352,38 @@ let initialized = false;
 let isApplying = false;
 let activeLang: GlobalLanguageCode = 'en';
 let activeCurrency: GlobalCurrencyCode | null = null;
+let hasModifiedDom = false;
 let langEventUntil = 0;
 let currEventUntil = 0;
 let rafId: number | null = null;
 let delayedTimer: number | null = null;
 let observer: MutationObserver | null = null;
+let observerAttached = false;
+let fullPassPending = false;
+const pendingRoots = new Set<Node>();
 
 const textTracks = new WeakMap<Text, TextTrack>();
 const attrTracks = new WeakMap<Element, Map<string, AttrTrack>>();
+
+function isLocalizationActive(): boolean {
+  return activeLang !== 'en' || activeCurrency !== null;
+}
+
+function attachObserver(): void {
+  if (!observer || observerAttached || !document.body) return;
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+  observerAttached = true;
+}
+
+function detachObserver(): void {
+  if (!observer || !observerAttached) return;
+  observer.disconnect();
+  observerAttached = false;
+}
 
 function hasAncestorAttr(node: Node, attrName: string): boolean {
   let el: Element | null =
@@ -453,6 +477,7 @@ function processTextNode(node: Text): void {
   if (out !== current) {
     node.nodeValue = out;
     track.lastWritten = out;
+    hasModifiedDom = true;
   } else if (track.lastWritten !== null && out === track.baseText) {
     track.lastWritten = null;
   }
@@ -460,6 +485,14 @@ function processTextNode(node: Text): void {
 
 function processElementAttrs(el: Element): void {
   if (SKIP_TAGS.has(el.tagName)) return;
+  // Fast exit: 95%+ of DOM elements have none of placeholder / title / aria-label
+  if (
+    !el.hasAttribute('placeholder') &&
+    !el.hasAttribute('title') &&
+    !el.hasAttribute('aria-label')
+  ) {
+    return;
+  }
   const skipLang = hasAncestorAttr(el, 'data-no-translate');
   const skipCurr = hasAncestorAttr(el, 'data-no-currency-convert');
   if (skipLang && skipCurr) return;
@@ -493,9 +526,49 @@ function processElementAttrs(el: Element): void {
     if (out !== current) {
       el.setAttribute(attr, out);
       track.lastWritten = out;
+      hasModifiedDom = true;
     } else if (track.lastWritten !== null && out === track.base) {
       track.lastWritten = null;
     }
+  }
+}
+
+function createFastWalker(root: Node): TreeWalker {
+  return document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+    acceptNode(node) {
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        const el = node as Element;
+        if (SKIP_TAGS.has(el.tagName) || (el as HTMLElement).isContentEditable) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+}
+
+function primeBaselines(root: Node): void {
+  if (!root) return;
+  const walker = createFastWalker(root);
+  let node: Node | null = walker.currentNode;
+  while (node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const textNode = node as Text;
+      if (!shouldSkipTextNode(textNode) && !textTracks.has(textNode)) {
+        const current = textNode.nodeValue ?? '';
+        if (current.trim()) {
+          textTracks.set(textNode, {
+            baseText: current,
+            originalEn: current,
+            lastWritten: null,
+            nativeLang: null,
+            nativeCurrManaged: false,
+          });
+        }
+      }
+    }
+    node = walker.nextNode();
   }
 }
 
@@ -503,7 +576,11 @@ function walkAndApply(root: Node): void {
   if (!root || isApplying) return;
   isApplying = true;
   try {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    if (root.nodeType === Node.TEXT_NODE) {
+      processTextNode(root as Text);
+      return;
+    }
+    const walker = createFastWalker(root);
     let node: Node | null = walker.currentNode;
     while (node) {
       if (node.nodeType === Node.TEXT_NODE) {
@@ -518,18 +595,53 @@ function walkAndApply(root: Node): void {
   }
 }
 
-function scheduleApply(immediateFollowUp = false): void {
+function flushPendingWalks(): void {
+  if (!document.body) return;
+  if (!isLocalizationActive() && !hasModifiedDom) {
+    fullPassPending = false;
+    pendingRoots.clear();
+    return;
+  }
+  if (fullPassPending) {
+    fullPassPending = false;
+    pendingRoots.clear();
+    walkAndApply(document.body);
+  } else if (pendingRoots.size > 0) {
+    const roots = [...pendingRoots];
+    pendingRoots.clear();
+    for (const r of roots) {
+      if (document.body.contains(r)) {
+        walkAndApply(r);
+      }
+    }
+  }
+  if (!isLocalizationActive()) {
+    hasModifiedDom = false;
+    detachObserver();
+  }
+}
+
+function scheduleApply(immediateFollowUp = false, targetRoot?: Node): void {
   if (typeof window === 'undefined' || !document.body) return;
+  if (!isLocalizationActive() && !hasModifiedDom) return;
+
+  if (targetRoot) {
+    pendingRoots.add(targetRoot);
+  } else {
+    fullPassPending = true;
+  }
+
   if (rafId !== null) cancelAnimationFrame(rafId);
   rafId = requestAnimationFrame(() => {
     rafId = null;
-    walkAndApply(document.body);
+    flushPendingWalks();
   });
   if (immediateFollowUp) {
     if (delayedTimer !== null) window.clearTimeout(delayedTimer);
     delayedTimer = window.setTimeout(() => {
       delayedTimer = null;
-      walkAndApply(document.body);
+      fullPassPending = true;
+      flushPendingWalks();
     }, 180);
   }
 }
@@ -538,6 +650,8 @@ export function triggerGlobalLocalizationRefresh(): void {
   if (typeof window === 'undefined') return;
   activeLang = getSavedGlobalLanguage() || 'en';
   activeCurrency = getSavedGlobalCurrency();
+  if (!isLocalizationActive() && !hasModifiedDom) return;
+  attachObserver();
   scheduleApply(true);
 }
 
@@ -554,9 +668,15 @@ export function initGlobalLocalization(): () => void {
   const onLanguage = (e: Event) => {
     const code = String((e as CustomEvent<string>).detail || '').toLowerCase() as GlobalLanguageCode;
     if (code === 'en' || code === 'fr' || code === 'pt' || code === 'es') {
+      const wasActive = isLocalizationActive();
+      if (!wasActive && code !== 'en' && document.body) {
+        // Capture clean English baselines synchronously before React updates native nodes
+        primeBaselines(document.body);
+      }
       activeLang = code;
       document.documentElement.lang = code;
       langEventUntil = performance.now() + 350;
+      if (isLocalizationActive()) attachObserver();
       scheduleApply(true);
     }
   };
@@ -564,8 +684,14 @@ export function initGlobalLocalization(): () => void {
   const onCurrency = (e: Event) => {
     const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as GlobalCurrencyCode;
     if (code in TARGET_CURRENCIES) {
+      const wasActive = isLocalizationActive();
+      if (!wasActive && document.body) {
+        // Capture clean pre-switch currency baselines synchronously before React updates native nodes
+        primeBaselines(document.body);
+      }
       activeCurrency = code;
       currEventUntil = performance.now() + 350;
+      attachObserver();
       scheduleApply(true);
     }
   };
@@ -574,41 +700,48 @@ export function initGlobalLocalization(): () => void {
   window.addEventListener(GLOBAL_CURRENCY_EVENT, onCurrency);
 
   observer = new MutationObserver((mutations) => {
-    if (isApplying) return;
-    // Only schedule if something meaningful changed (avoid reacting to pure class/style animations)
-    let relevant = false;
+    if (isApplying || (!isLocalizationActive() && !hasModifiedDom)) return;
+    let addedCount = 0;
     for (const m of mutations) {
       if (m.type === 'childList' && m.addedNodes.length > 0) {
-        relevant = true;
-        break;
-      }
-      if (m.type === 'characterData') {
-        relevant = true;
-        break;
+        for (const n of m.addedNodes) {
+          if (n.nodeType === Node.ELEMENT_NODE && SKIP_TAGS.has((n as Element).tagName)) continue;
+          pendingRoots.add(n);
+          addedCount++;
+        }
+      } else if (m.type === 'characterData' && m.target) {
+        pendingRoots.add(m.target);
+        addedCount++;
       }
     }
-    if (relevant) {
-      scheduleApply(false);
+    if (addedCount > 0) {
+      if (pendingRoots.size > 40) {
+        pendingRoots.clear();
+        scheduleApply(false);
+      } else {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          flushPendingWalks();
+        });
+      }
     }
   });
 
-  if (document.body) {
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-    });
-    // Always prime baselines on initial mount so first switch accurately detects native React updates
+  if (document.body && isLocalizationActive()) {
+    attachObserver();
     scheduleApply(true);
   }
 
   return () => {
     window.removeEventListener(GLOBAL_LANGUAGE_EVENT, onLanguage);
     window.removeEventListener(GLOBAL_CURRENCY_EVENT, onCurrency);
-    observer?.disconnect();
+    detachObserver();
     observer = null;
     if (rafId !== null) cancelAnimationFrame(rafId);
     if (delayedTimer !== null) window.clearTimeout(delayedTimer);
+    pendingRoots.clear();
+    fullPassPending = false;
     initialized = false;
   };
 }

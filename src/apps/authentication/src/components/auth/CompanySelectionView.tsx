@@ -85,7 +85,7 @@ export const CompanySelectionView: React.FC<CompanySelectionViewProps> = ({
       <div className="p-3 sm:p-6 md:p-8 space-y-3 sm:space-y-5 text-left">
         {/* Step Header */}
         <div className="space-y-1">
-          <p className="text-xs font-bold text-[#0F4C81] dark:text-[#9AE61C]">
+          <p className="text-xs font-bold text-[#0866FF] dark:text-[#9AE61C]">
             Step 1 of 2 · Organization Context
           </p>
           <h2 className="text-xl sm:text-3xl font-extrabold text-[#072644] dark:text-white tracking-tight">
@@ -120,7 +120,7 @@ export const CompanySelectionView: React.FC<CompanySelectionViewProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter by business name, industry, country, or code..."
               aria-label="Search company or workspace"
-              className="w-full min-h-[46px] pl-10 pr-11 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#071626] text-base sm:text-sm text-[#072644] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] dark:focus:ring-[#84CC16] transition-all"
+              className="w-full min-h-[46px] pl-10 pr-11 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#071626] text-base sm:text-sm text-[#072644] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0866FF] dark:focus:ring-[#84CC16] transition-all"
             />
             {searchQuery && (
               <button
@@ -154,7 +154,7 @@ export const CompanySelectionView: React.FC<CompanySelectionViewProps> = ({
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F4C81] text-white text-xs font-bold cursor-pointer hover:bg-[#072644] transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0866FF] text-white text-xs font-bold cursor-pointer hover:bg-[#072644] transition-colors"
             >
               Reset Search
             </button>

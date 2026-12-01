@@ -89,8 +89,8 @@ export const SignUpPersonalView: React.FC<SignUpPersonalViewProps> = ({
 
       <form onSubmit={handleSubmit} className="space-y-3.5">
         {/* Step Header */}
-        <div className="text-left pb-1 border-b border-slate-100 flex items-center justify-between">
-          <span className="text-xs font-bold text-[#0F4C81] uppercase tracking-wider">
+        <div className="text-left pb-1 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <span className="text-xs font-bold text-[#0866FF] dark:text-[#60A5FA] uppercase tracking-wider">
             Step 1 — Personal Information
           </span>
           <span className="text-[11px] text-slate-400">1 of 5</span>
@@ -203,15 +203,15 @@ export const SignUpPersonalView: React.FC<SignUpPersonalViewProps> = ({
         <p className="text-[11px] text-slate-500 text-left pt-1 leading-normal">
           By continuing, you agree to MsmeBooks{' '}
           <a
-            href="#terms"
-            className="text-[#0F4C81] dark:text-[#9AE61C] font-semibold underline hover:text-[#0A365C] dark:hover:text-[#84CC16] transition-colors duration-150"
+            href="/terms-and-conditions"
+            className="text-[#0866FF] dark:text-[#60A5FA] font-semibold underline hover:text-[#0752D4] dark:hover:text-[#B7F000] transition-colors duration-150"
           >
-            Terms of Service
+            Terms &amp; Conditions
           </a>{' '}
           and acknowledge our{' '}
           <a
-            href="#privacy"
-            className="text-[#0F4C81] dark:text-[#9AE61C] font-semibold underline hover:text-[#0A365C] dark:hover:text-[#84CC16] transition-colors duration-150"
+            href="/privacy-policy"
+            className="text-[#0866FF] dark:text-[#60A5FA] font-semibold underline hover:text-[#0752D4] dark:hover:text-[#B7F000] transition-colors duration-150"
           >
             Privacy Policy
           </a>
@@ -231,9 +231,9 @@ export const SignUpPersonalView: React.FC<SignUpPersonalViewProps> = ({
           <button
             type="button"
             onClick={onNavigateToSignIn}
-            className="group inline-flex items-center gap-1 font-bold text-[#0F4C81] dark:text-[#9AE61C] hover:text-[#0A365C] dark:hover:text-[#84CC16] transition-all duration-200 ease-out hover:translate-x-0.5 cursor-pointer"
+            className="group inline-flex items-center gap-1 font-bold text-[#0866FF] dark:text-[#60A5FA] hover:text-[#0752D4] dark:hover:text-[#B7F000] transition-all duration-200 ease-out hover:translate-x-0.5 cursor-pointer"
           >
-            <span className="underline decoration-[#0F4C81]/40 dark:decoration-[#9AE61C]/40 group-hover:decoration-current transition-colors">
+            <span className="underline decoration-[#0866FF]/40 dark:decoration-[#60A5FA]/40 group-hover:decoration-current transition-colors">
               Sign in
             </span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1" />

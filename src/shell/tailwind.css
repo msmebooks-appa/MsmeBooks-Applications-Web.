@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Ignore leftover nested build caches / server scripts when scanning classes */
+@source not "../apps/global-partner-registry/dev-dist";
+@source not "../apps/*/server.ts";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
+
+/*
+ * Single global Tailwind v4 stylesheet compiled once for the entire website.
+ * Per-page CSS files in src/apps/<app>/src/index.css now contain only lightweight
+ * page-specific :root token overrides, animations, and print rules (~1-3 KB each)
+ * instead of duplicating ~1.1 MB of Tailwind utilities into every page chunk.
+ */
+@theme {
+  /* Font families used across merged pages */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* About Us brand tokens */
+  --color-msme-blue: #0B4EA2;
+  --color-msme-blue-dark: #083770;
+  --color-msme-blue-deep: #05234A;
+  --color-msme-blue-light: #1E60B5;
+  --color-msme-blue-pale: #F0F6FD;
+  --color-msme-lime: #84CC16;
+  --color-msme-lime-dark: #65A30D;
+  --color-msme-lime-pale: #F7FEE7;
+
+  /* Shared brand tokens (overridden per-page in :root when mounted) */
+  --color-brand-blue: #0866FF;
+  --color-brand-blue-hover: #0752D4;
+  --color-brand-blue-dark: #0A1E4A;
+  --color-brand-blue-accent: #0284C7;
+  --color-brand-blue-light: #F0F7FD;
+  --color-brand-blue-subtle: #EDF4FF;
+  --color-brand-lemon: #B7F000;
+  --color-brand-lemon-hover: #A4D900;
+  --color-brand-lemon-light: #F5FFD2;
+  --color-brand-lemon-dark: #4D7C0F;
+  --color-brand-navy: #09122C;
+  --color-brand-charcoal: #1E293B;
+
+  /* PayTerminal accent tokens */
+  --color-lemon-green: #84cc16;
+  --color-lemon-green-light: #a3e635;
+
+  /* Extended dark shades used by Special Bulk Offers & PayTerminal */
+  --color-slate-750: #253348;
+  --color-slate-850: #10192b;
+  --color-slate-925: #0a1120;
+  --color-navy-800: #122143;
+  --color-navy-900: #0b1328;
+  --color-navy-950: #060b17;
+}

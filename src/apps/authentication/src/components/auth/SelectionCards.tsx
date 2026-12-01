@@ -37,8 +37,8 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
         flex flex-col justify-between gap-2.5 sm:gap-4 group
         ${
           isSelected
-            ? 'border-[#0F4C81] dark:border-[#84CC16] bg-[#0F4C81]/[0.03] dark:bg-[#84CC16]/[0.07] shadow-md ring-1 ring-[#0F4C81]/20 dark:ring-[#84CC16]/30'
-            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0A1F36] hover:border-[#0F4C81]/40 dark:hover:border-[#84CC16]/40 hover:shadow-sm'
+            ? 'border-[#0866FF] dark:border-[#84CC16] bg-[#0866FF]/[0.03] dark:bg-[#84CC16]/[0.07] shadow-md ring-1 ring-[#0866FF]/20 dark:ring-[#84CC16]/30'
+            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0A1F36] hover:border-[#0866FF]/40 dark:hover:border-[#84CC16]/40 hover:shadow-sm'
         }
       `}
     >
@@ -50,8 +50,8 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
               w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors
               ${
                 isSelected
-                  ? 'bg-[#0F4C81]/12 dark:bg-[#84CC16]/20 text-[#0F4C81] dark:text-[#84CC16]'
-                  : 'bg-slate-100 dark:bg-slate-800 text-[#0F4C81] dark:text-[#9AE61C]'
+                  ? 'bg-[#0866FF]/12 dark:bg-[#84CC16]/20 text-[#0866FF] dark:text-[#84CC16]'
+                  : 'bg-slate-100 dark:bg-slate-800 text-[#0866FF] dark:text-[#9AE61C]'
               }
             `}
           >
@@ -63,8 +63,8 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
               w-7 h-7 rounded-full flex items-center justify-center border transition-all shrink-0
               ${
                 isSelected
-                  ? 'border-[#0F4C81] dark:border-[#84CC16] bg-[#0F4C81] dark:bg-[#84CC16] text-white dark:text-[#072644]'
-                  : 'border-slate-300 dark:border-slate-700 text-transparent group-hover:border-[#0F4C81]/50'
+                  ? 'border-[#0866FF] dark:border-[#84CC16] bg-[#0866FF] dark:bg-[#84CC16] text-white dark:text-[#072644]'
+                  : 'border-slate-300 dark:border-slate-700 text-transparent group-hover:border-[#0866FF]/50'
               }
             `}
           >
@@ -101,7 +101,7 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
 
           <div className="flex items-center justify-between gap-3">
             <span className="text-slate-500 dark:text-slate-400">Currency &amp; Access</span>
-            <span className="font-bold text-[#0F4C81] dark:text-[#9AE61C] capitalize text-right">
+            <span className="font-bold text-[#0866FF] dark:text-[#9AE61C] capitalize text-right">
               {company.currency} ({company.currencySymbol}) · {company.userRole.replace('_', ' ')}
             </span>
           </div>
@@ -121,8 +121,8 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
           w-full min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer
           ${
             isSelected
-              ? 'bg-[#0F4C81] hover:bg-[#072644] text-white shadow-xs'
-              : 'bg-slate-100 dark:bg-slate-800 hover:bg-[#0F4C81] text-[#072644] dark:text-slate-200 hover:text-white'
+              ? 'bg-[#0866FF] hover:bg-[#0752D4] text-white shadow-xs'
+              : 'bg-slate-100 dark:bg-slate-800 hover:bg-[#0866FF] text-[#072644] dark:text-slate-200 hover:text-white'
           }
         `}
       >
@@ -165,8 +165,8 @@ export const BranchCard: React.FC<BranchCardProps> = ({
         flex flex-col justify-between gap-2.5 sm:gap-4 group
         ${
           isSelected
-            ? 'border-[#0F4C81] dark:border-[#84CC16] bg-[#0F4C81]/[0.03] dark:bg-[#84CC16]/[0.07] shadow-md ring-1 ring-[#0F4C81]/20 dark:ring-[#84CC16]/30'
-            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0A1F36] hover:border-[#0F4C81]/40 dark:hover:border-[#84CC16]/40 hover:shadow-sm'
+            ? 'border-[#0866FF] dark:border-[#84CC16] bg-[#0866FF]/[0.03] dark:bg-[#84CC16]/[0.07] shadow-md ring-1 ring-[#0866FF]/20 dark:ring-[#84CC16]/30'
+            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0A1F36] hover:border-[#0866FF]/40 dark:hover:border-[#84CC16]/40 hover:shadow-sm'
         }
       `}
     >
@@ -178,7 +178,7 @@ export const BranchCard: React.FC<BranchCardProps> = ({
               w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors
               ${
                 branch.isHeadOffice || isSelected
-                  ? 'bg-[#0F4C81]/12 dark:bg-[#84CC16]/20 text-[#0F4C81] dark:text-[#84CC16]'
+                  ? 'bg-[#0866FF]/12 dark:bg-[#84CC16]/20 text-[#0866FF] dark:text-[#84CC16]'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
               }
             `}
@@ -191,8 +191,8 @@ export const BranchCard: React.FC<BranchCardProps> = ({
               w-7 h-7 rounded-full flex items-center justify-center border transition-all shrink-0
               ${
                 isSelected
-                  ? 'border-[#0F4C81] dark:border-[#84CC16] bg-[#0F4C81] dark:bg-[#84CC16] text-white dark:text-[#072644]'
-                  : 'border-slate-300 dark:border-slate-700 text-transparent group-hover:border-[#0F4C81]/50'
+                  ? 'border-[#0866FF] dark:border-[#84CC16] bg-[#0866FF] dark:bg-[#84CC16] text-white dark:text-[#072644]'
+                  : 'border-slate-300 dark:border-slate-700 text-transparent group-hover:border-[#0866FF]/50'
               }
             `}
           >
@@ -208,7 +208,7 @@ export const BranchCard: React.FC<BranchCardProps> = ({
           <p className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-1.5">
             <span>{branch.location}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono font-semibold tabular-nums text-[#0F4C81] dark:text-[#9AE61C]">
+            <span className="font-mono font-semibold tabular-nums text-[#0866FF] dark:text-[#9AE61C]">
               {branch.code}
             </span>
           </p>
@@ -252,8 +252,8 @@ export const BranchCard: React.FC<BranchCardProps> = ({
           w-full min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer
           ${
             isSelected
-              ? 'bg-[#0F4C81] hover:bg-[#072644] text-white shadow-xs'
-              : 'bg-slate-100 dark:bg-slate-800 hover:bg-[#0F4C81] text-[#072644] dark:text-slate-200 hover:text-white'
+              ? 'bg-[#0866FF] hover:bg-[#0752D4] text-white shadow-xs'
+              : 'bg-slate-100 dark:bg-slate-800 hover:bg-[#0866FF] text-[#072644] dark:text-slate-200 hover:text-white'
           }
         `}
       >

@@ -117,8 +117,10 @@ export interface BusinessRegistrationData {
   // Step 4: Business Setup
   businessAddress: string;
   taxIdNumber: string;
+  subdomain?: string;
   financialYearStart: string;
   website?: string;
+  selectedPlan?: string;
 }
 
 export interface ActiveSession {

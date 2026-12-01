@@ -52,15 +52,15 @@ export const InputField: React.FC<InputFieldProps> = ({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-helper` : undefined}
           className={`
-            w-full min-h-[44px] sm:min-h-[42px] rounded-xl border bg-white dark:bg-[#071626] px-3 sm:px-3.5 py-2.5 text-base sm:text-sm text-[#0F172A] dark:text-white placeholder:text-slate-400
+            w-full min-h-[44px] sm:min-h-[42px] rounded-xl border bg-white dark:bg-[#071626] py-2.5 text-base sm:text-sm text-[#0F172A] dark:text-white placeholder:text-slate-400
             transition-all duration-200
-            ${leftIcon ? 'pl-10' : ''}
+            ${leftIcon ? 'pl-10 pr-3 sm:pr-3.5' : 'px-3 sm:px-3.5'}
             ${
               error
                 ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-200 dark:focus:ring-red-950/40'
                 : isValid
                 ? 'border-[#84CC16] focus:border-[#84CC16] focus:ring-2 focus:ring-[#84CC16]/20'
-                : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/15'
+                : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 focus:border-[#0866FF] focus:ring-2 focus:ring-[#0866FF]/15'
             }
             focus:outline-none
             ${className}
@@ -141,7 +141,7 @@ export const PasswordField: React.FC<PasswordFieldProps> = ({
             type="button"
             onClick={() => setShowPassword(!showPassword)}
             tabIndex={-1}
-            className="min-h-[36px] px-2 -mr-1 text-xs text-[#0F4C81] dark:text-[#9AE61C] hover:text-[#0A365C] font-semibold flex items-center gap-1 cursor-pointer rounded-lg"
+            className="min-h-[36px] px-2 -mr-1 text-xs text-[#0866FF] dark:text-[#9AE61C] hover:text-[#0A365C] font-semibold flex items-center gap-1 cursor-pointer rounded-lg"
           >
             {showPassword ? (
               <>
@@ -163,7 +163,7 @@ export const PasswordField: React.FC<PasswordFieldProps> = ({
             <span className="text-slate-500 font-medium">Password strength:</span>
             <span
               className={`font-bold ${
-                strength.score >= 3 ? 'text-[#65A30D]' : strength.score === 2 ? 'text-[#0F4C81]' : 'text-amber-600'
+                strength.score >= 3 ? 'text-[#65A30D]' : strength.score === 2 ? 'text-[#0866FF]' : 'text-amber-600'
               }`}
             >
               {strength.label}

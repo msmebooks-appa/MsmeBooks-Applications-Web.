@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, Variants } from 'motion/react';
 import {
   Job,
@@ -15,8 +15,6 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { JobCard, getDeadlineCountdown } from './components/JobCard';
 import { JobFilters } from './components/JobFilters';
-import { JobDetailsModal } from './components/JobDetailsModal';
-import { ApplicationModal } from './components/ApplicationModal';
 import { WhyWorkHere } from './components/WhyWorkHere';
 import { LifeAtMsmeBooks } from './components/LifeAtMsmeBooks';
 import { HiringProcess } from './components/HiringProcess';
@@ -25,23 +23,27 @@ import { JobAlertsSection } from './components/JobAlertsSection';
 import { FaqSection } from './components/FaqSection';
 import { FinalCta } from './components/FinalCta';
 import { Footer } from './components/Footer';
-import { AdminDashboard } from './components/AdminDashboard';
-import { PostJobModal } from './components/PostJobModal';
-import { AiCareerAdvisorModal, NegotiationPrefillContext } from './components/AiCareerAdvisorModal';
-import { SalaryTrendDiscussionMetrics } from './components/IndustrySalaryTrendD3Chart';
-import { PartnerSignUpModal } from './components/PartnerSignUpModal';
+import type { NegotiationPrefillContext } from './components/AiCareerAdvisorModal';
+import type { SalaryTrendDiscussionMetrics } from './components/IndustrySalaryTrendD3Chart';
 import { EcosystemPartnerSection } from './components/EcosystemPartnerSection';
-import { AuthModal } from './components/AuthModal';
-import { UserProfileModal } from './components/UserProfileModal';
 import { PricingSection } from './components/PricingSection';
-import { PricingCheckoutModal } from './components/PricingCheckoutModal';
-import { CompanyProfileModal } from './components/CompanyProfileModal';
 import { LeftScrollNavigator } from './components/LeftScrollNavigator';
 import { SupportChatWidget } from './components/SupportChatWidget';
 import { CompaniesDirectory } from './components/CompaniesDirectory';
 import { IndustriesDirectory } from './components/IndustriesDirectory';
 import { LocationsDirectory } from './components/LocationsDirectory';
 import { JobAlertSettingsModal } from './components/JobAlertSettingsModal';
+
+const JobDetailsModal = lazy(() => import('./components/JobDetailsModal').then((m) => ({ default: m.JobDetailsModal })));
+const ApplicationModal = lazy(() => import('./components/ApplicationModal').then((m) => ({ default: m.ApplicationModal })));
+const AdminDashboard = lazy(() => import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
+const PostJobModal = lazy(() => import('./components/PostJobModal').then((m) => ({ default: m.PostJobModal })));
+const AiCareerAdvisorModal = lazy(() => import('./components/AiCareerAdvisorModal').then((m) => ({ default: m.AiCareerAdvisorModal })));
+const PartnerSignUpModal = lazy(() => import('./components/PartnerSignUpModal').then((m) => ({ default: m.PartnerSignUpModal })));
+const AuthModal = lazy(() => import('./components/AuthModal').then((m) => ({ default: m.AuthModal })));
+const UserProfileModal = lazy(() => import('./components/UserProfileModal').then((m) => ({ default: m.UserProfileModal })));
+const PricingCheckoutModal = lazy(() => import('./components/PricingCheckoutModal').then((m) => ({ default: m.PricingCheckoutModal })));
+const CompanyProfileModal = lazy(() => import('./components/CompanyProfileModal').then((m) => ({ default: m.CompanyProfileModal })));
 import { resolveCompanyProfile } from './data/companyProfiles';
 import { useLanguage } from './context/LanguageContext';
 import { useAuth } from './context/AuthContext';
@@ -1597,19 +1599,21 @@ export default function App() {
   // If Admin Mode is active, render the dedicated Recruitment Administration Dashboard
   if (isAdminMode) {
     return (
-      <AdminDashboard
-        jobs={jobs}
-        applications={applications}
-        talentMembers={talentMembers}
-        jobAlerts={jobAlerts}
-        onUpdateJob={handleUpdateJob}
-        onCreateJob={handleCreateJob}
-        onUpdateApplicationStatus={handleUpdateAppStatus}
-        onBulkUpdateApplicationStatus={handleBulkUpdateAppStatus}
-        onAddRecruiterNote={handleAddRecruiterNote}
-        onScheduleInterview={handleScheduleInterview}
-        onExitAdmin={() => setIsAdminMode(false)}
-      />
+      <Suspense fallback={null}>
+        <AdminDashboard
+          jobs={jobs}
+          applications={applications}
+          talentMembers={talentMembers}
+          jobAlerts={jobAlerts}
+          onUpdateJob={handleUpdateJob}
+          onCreateJob={handleCreateJob}
+          onUpdateApplicationStatus={handleUpdateAppStatus}
+          onBulkUpdateApplicationStatus={handleBulkUpdateAppStatus}
+          onAddRecruiterNote={handleAddRecruiterNote}
+          onScheduleInterview={handleScheduleInterview}
+          onExitAdmin={() => setIsAdminMode(false)}
+        />
+      </Suspense>
     );
   }
 
@@ -3408,6 +3412,7 @@ export default function App() {
       <Footer />
 
       {/* MODAL 1: Dedicated Job Details Modal with Entry & Exit Animations */}
+      <Suspense fallback={null}>
       <AnimatePresence>
         {selectedJobForDetails && (
           <JobDetailsModal
@@ -3452,6 +3457,7 @@ export default function App() {
           />
         )}
       </AnimatePresence>
+      </Suspense>
 
       {/* MODAL 3: Mobile Filters Drawer */}
       {mobileFiltersOpen && (
@@ -3506,7 +3512,9 @@ export default function App() {
         </div>
       )}
 
+      <Suspense fallback={null}>
       {/* MODAL 4: Post a Job Opening (For Companies & Individuals) */}
+      {isPostJobModalOpen && (
       <PostJobModal
         isOpen={isPostJobModalOpen}
         onClose={() => setIsPostJobModalOpen(false)}
@@ -3520,8 +3528,10 @@ export default function App() {
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }}
       />
+      )}
 
       {/* MODAL 5: AI-Powered Career Advisor & Job Matcher */}
+      {isAiAdvisorOpen && (
       <AiCareerAdvisorModal
         isOpen={isAiAdvisorOpen}
         onClose={() => {
@@ -3536,8 +3546,10 @@ export default function App() {
         onSelectJobForApply={(j) => setSelectedJobForApply(j)}
         onApplyFiltersToBoard={handleApplyAiFilters}
       />
+      )}
 
       {/* MODAL 6: Partner & Recruiter Sign-Up / Onboarding Modal */}
+      {isPartnerModalOpen && (
       <PartnerSignUpModal
         isOpen={isPartnerModalOpen}
         onClose={() => setIsPartnerModalOpen(false)}
@@ -3545,8 +3557,10 @@ export default function App() {
         onEmployerPartnered={(p) => showToast(`Partner registration submitted for ${p.companyName}!`)}
         onCandidateRegistered={(c) => showToast(`Candidate registration confirmed for ${c.fullName}!`)}
       />
+      )}
 
       {/* MODAL 7: Unified Multi-Role Auth Modal (Candidates, Employers, Agencies, Headhunters, Partners) */}
+      {isAuthModalOpen && (
       <AuthModal
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
@@ -3554,8 +3568,10 @@ export default function App() {
         initialRole={authModalRole}
         onSuccess={(role) => showToast(`Welcome! Signed in as ${role}.`)}
       />
+      )}
 
       {/* MODAL 8: User Profile & Role Switcher Modal */}
+      {isProfileModalOpen && (
       <UserProfileModal
         isOpen={isProfileModalOpen}
         onClose={() => setIsProfileModalOpen(false)}
@@ -3583,8 +3599,10 @@ export default function App() {
         savedJobIds={savedJobIds}
         onApplyFilterPreset={handleApplyPreset}
       />
+      )}
 
       {/* MODAL 8.5: Dedicated Job Alert Settings Modal */}
+      {isJobAlertSettingsOpen && (
       <JobAlertSettingsModal
         isOpen={isJobAlertSettingsOpen}
         onClose={() => setIsJobAlertSettingsOpen(false)}
@@ -3594,8 +3612,10 @@ export default function App() {
         savedSearches={savedPresets}
         onSaveSuccess={() => showToast('Job alert subscription preferences saved!')}
       />
+      )}
 
       {/* MODAL 9: Pricing Plan & Bulk Job Post Checkout Modal */}
+      {isCheckoutModalOpen && (
       <PricingCheckoutModal
         isOpen={isCheckoutModalOpen}
         onClose={() => setIsCheckoutModalOpen(false)}
@@ -3606,6 +3626,7 @@ export default function App() {
           showToast(`Plan activated: ${planName}! ${creditsGranted === 'unlimited' ? 'Unlimited' : creditsGranted} credits granted.`);
         }}
       />
+      )}
 
       {/* MODAL 10: Dedicated Employer Branding & Company Profile Page */}
       {selectedCompanyProfile && (
@@ -3626,6 +3647,7 @@ export default function App() {
           onToggleSaveJob={handleToggleSaveJob}
         />
       )}
+      </Suspense>
 
       {/* Floating AI Career Advisor Quick Button */}
       <button
