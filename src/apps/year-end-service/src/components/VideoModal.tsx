@@ -135,8 +135,8 @@ export const VideoModal: React.FC<VideoModalProps> = ({
             aria-label={isPlaying ? 'Pause walkthrough preview' : 'Play walkthrough preview'}
             className="absolute inset-0 flex items-center justify-center"
           >
-            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#84cc16]/95 text-[#0f2b5c] flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
-              {isPlaying ? <Pause className="w-5 h-5 sm:w-7 sm:h-7 fill-[#0f2b5c]" /> : <Play className="w-5 h-5 sm:w-7 sm:h-7 fill-[#0f2b5c] ml-0.5 sm:ml-1" />}
+            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#84cc16]/95 text-[#0866FF] flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
+              {isPlaying ? <Pause className="w-5 h-5 sm:w-7 sm:h-7 fill-[#0866FF]" /> : <Play className="w-5 h-5 sm:w-7 sm:h-7 fill-[#0866FF] ml-0.5 sm:ml-1" />}
             </div>
           </button>
 
@@ -209,7 +209,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({
                 onClose();
                 onOpenGetStarted();
               }}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#84cc16] hover:bg-[#74b810] text-[#0f2b5c] font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#84cc16] hover:bg-[#74b810] text-[#0866FF] font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-2"
             >
               <span>Get Started with MsmeBooks Free</span>
               <ArrowRight className="w-4 h-4" />

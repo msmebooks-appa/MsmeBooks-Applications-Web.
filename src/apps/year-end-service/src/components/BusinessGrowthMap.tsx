@@ -129,7 +129,7 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
             <span className="font-normal text-emerald-700 dark:text-emerald-400">{t('growthMap.coverageTag')}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f2b5c] dark:text-white font-display tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0866FF] dark:text-white font-display tracking-tight leading-tight">
             {t('growthMap.heading')}
           </h2>
 
@@ -158,7 +158,7 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
                   }}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
                     isSelected
-                      ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white shadow-md shadow-[#0f2b5c]/20'
+                      ? 'bg-[#0866FF] dark:bg-blue-600 text-white shadow-md shadow-[#0866FF]/20'
                       : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
                   }`}
                 >
@@ -186,7 +186,7 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
                 </>
               ) : (
                 <>
-                  <Play className="w-3.5 h-3.5 text-[#0f2b5c] dark:text-blue-400 fill-current" />
+                  <Play className="w-3.5 h-3.5 text-[#0866FF] dark:text-blue-400 fill-current" />
                   <span>Play Tour</span>
                 </>
               )}
@@ -235,8 +235,8 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
                   </radialGradient>
 
                   <linearGradient id="africaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#0f2b5c" stopOpacity="0.08" className="dark:stop-opacity-20" />
-                    <stop offset="100%" stopColor="#1e40af" stopOpacity="0.15" className="dark:stop-opacity-30" />
+                    <stop offset="0%" stopColor="#0866FF" stopOpacity="0.08" className="dark:stop-opacity-20" />
+                    <stop offset="100%" stopColor="#0652CC" stopOpacity="0.15" className="dark:stop-opacity-30" />
                   </linearGradient>
 
                   <linearGradient id="corridorLine" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -346,8 +346,8 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
                         cx={cx}
                         cy={cy}
                         r={isActive ? "13" : isHovered ? "11" : "8"}
-                        fill={isActive ? "#0f2b5c" : isHovered ? "#1e40af" : "#ffffff"}
-                        stroke={isActive ? "#84cc16" : "#0f2b5c"}
+                        fill={isActive ? "#0866FF" : isHovered ? "#0652CC" : "#ffffff"}
+                        stroke={isActive ? "#84cc16" : "#0866FF"}
                         strokeWidth={isActive ? "3" : "2"}
                         className="transition-all duration-300 dark:fill-slate-900"
                       />
@@ -357,7 +357,7 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
                         cx={cx}
                         cy={cy}
                         r={isActive ? "5" : "3.5"}
-                        fill={isActive ? "#84cc16" : "#1e40af"}
+                        fill={isActive ? "#84cc16" : "#0652CC"}
                         className="transition-all duration-300 dark:fill-[#84cc16]"
                       />
 
@@ -368,7 +368,7 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
                         textAnchor={cx > 260 ? 'end' : 'start'}
                         className={`text-[11px] font-bold select-none transition-all duration-200 ${
                           isActive 
-                            ? 'fill-[#0f2b5c] dark:fill-white font-black' 
+                            ? 'fill-[#0866FF] dark:fill-white font-black' 
                             : 'fill-slate-600 dark:fill-slate-400 font-medium'
                         }`}
                       >
@@ -466,7 +466,7 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-[#1e40af] dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-[#0652CC] dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                     {activeStory.industry}
                   </span>
                   <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
@@ -476,7 +476,7 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
               </div>
 
               {/* Verified Big Impact Stat Box */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-900 to-[#0f2b5c] text-white shadow-lg shadow-blue-950/20 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-900 to-[#0866FF] text-white shadow-lg shadow-blue-950/20 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-wider text-blue-200 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-[#84cc16]" />
@@ -553,13 +553,13 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
                         onClick={() => setActiveMilestoneIndex(idx)}
                         className={`text-left p-3 rounded-xl border transition-all duration-200 ${
                           isStepActive
-                            ? 'bg-blue-50/90 dark:bg-blue-950/50 border-[#1e40af] dark:border-blue-500 shadow-sm ring-1 ring-[#1e40af]/30'
+                            ? 'bg-blue-50/90 dark:bg-blue-950/50 border-[#0652CC] dark:border-blue-500 shadow-sm ring-1 ring-[#0652CC]/30'
                             : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1">
                           <span className={`text-[10px] font-bold uppercase ${
-                            isStepActive ? 'text-[#1e40af] dark:text-[#38bdf8]' : 'text-slate-500'
+                            isStepActive ? 'text-[#0652CC] dark:text-[#38bdf8]' : 'text-slate-500'
                           }`}>
                             {step.month}
                           </span>
@@ -580,7 +580,7 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
 
                 {/* Milestone Detail Card */}
                 <div className="mt-3 p-3.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-[#0f2b5c] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-[#0866FF] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                     {activeMilestoneIndex + 1}
                   </div>
                   <div>
@@ -614,7 +614,7 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
                 <button
                   type="button"
                   onClick={onOpenConsultation}
-                  className="px-4 py-2.5 text-xs font-semibold text-[#0f2b5c] dark:text-slate-200 hover:text-[#1e40af] dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors"
+                  className="px-4 py-2.5 text-xs font-semibold text-[#0866FF] dark:text-slate-200 hover:text-[#0652CC] dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors"
                 >
                   Schedule Specialist Call
                 </button>
@@ -622,7 +622,7 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenGetStarted(activeStory.industry)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#0f2b5c] dark:bg-blue-600 hover:bg-[#153e85] dark:hover:bg-blue-500 rounded-xl shadow-md shadow-[#0f2b5c]/20 hover:shadow-lg transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#0866FF] dark:bg-blue-600 hover:bg-[#0652CC] dark:hover:bg-blue-500 rounded-xl shadow-md shadow-[#0866FF]/20 hover:shadow-lg transition-all"
                 >
                   <span>Replicate This Growth</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#84cc16]" />
@@ -650,7 +650,7 @@ export const BusinessGrowthMap: React.FC<BusinessGrowthMapProps> = ({
                 </span>
               </div>
 
-              <div className="text-2xl font-black font-display text-[#0f2b5c] dark:text-[#38bdf8]">
+              <div className="text-2xl font-black font-display text-[#0866FF] dark:text-[#38bdf8]">
                 {stat.activeBusinesses}
               </div>
               <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">

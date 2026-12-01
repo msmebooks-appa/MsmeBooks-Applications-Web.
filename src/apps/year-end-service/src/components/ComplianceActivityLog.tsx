@@ -309,7 +309,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
       <div className="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-xs mb-1.5">
-            <History className="w-4 h-4 text-[#0f2b5c] dark:text-[#84cc16] shrink-0" />
+            <History className="w-4 h-4 text-[#0866FF] dark:text-[#84cc16] shrink-0" />
             <h3 className="text-base sm:text-lg font-extrabold text-[#0b1528] dark:text-white font-display">
               Team Activity Log
             </h3>
@@ -333,7 +333,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
             htmlFor="compliance-active-actor-select"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap"
           >
-            <UserCheck className="w-3.5 h-3.5 text-[#0f2b5c] dark:text-[#84cc16]" />
+            <UserCheck className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84cc16]" />
             <span>Acting As:</span>
           </label>
           <select
@@ -376,7 +376,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
             <button
               type="button"
               onClick={onOpenTeamPermissions}
-              className="text-xs font-semibold text-[#0f2b5c] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
+              className="text-xs font-semibold text-[#0866FF] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
             >
               Manage Permissions
             </button>
@@ -397,7 +397,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
             <button
               type="button"
               onClick={onOpenTeamPermissions}
-              className="font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
+              className="font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
             >
               Update in Team Permissions
             </button>
@@ -489,7 +489,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
         {dateRangeFilter === 'custom' && (
           <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs">
             <span className="inline-flex items-center gap-1.5 font-semibold text-slate-600 dark:text-slate-300">
-              <Filter className="w-3.5 h-3.5 text-[#0f2b5c] dark:text-[#84cc16]" />
+              <Filter className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84cc16]" />
               <span>Custom Window:</span>
             </span>
             <label className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
@@ -532,7 +532,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
                 onClick={() => setScope('all')}
                 className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   scope === 'all'
-                    ? 'bg-white dark:bg-[#0b1424] text-[#0f2b5c] dark:text-[#84cc16] shadow-xs'
+                    ? 'bg-white dark:bg-[#0b1424] text-[#0866FF] dark:text-[#84cc16] shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -545,7 +545,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
                 onClick={() => setScope('region')}
                 className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   scope === 'region'
-                    ? 'bg-white dark:bg-[#0b1424] text-[#0f2b5c] dark:text-[#84cc16] shadow-xs'
+                    ? 'bg-white dark:bg-[#0b1424] text-[#0866FF] dark:text-[#84cc16] shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -576,7 +576,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
               <button
                 type="button"
                 onClick={handleClearAllFilters}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0f2b5c] dark:text-[#84cc16] hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0866FF] dark:text-[#84cc16] hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <X className="w-3 h-3" />
                 <span>Clear Filters</span>
@@ -669,7 +669,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
                       <span aria-hidden="true" className="text-slate-400">
                         ·
                       </span>
-                      <span className="text-[#0f2b5c] dark:text-[#38bdf8] font-semibold">
+                      <span className="text-[#0866FF] dark:text-[#38bdf8] font-semibold">
                         {entry.category}
                       </span>
                       <span aria-hidden="true" className="text-slate-400">
@@ -721,7 +721,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
                               </span>
                             </>
                           ) : (
-                            <span className="inline-flex items-center gap-1 font-bold text-[#0f2b5c] dark:text-[#84cc16]">
+                            <span className="inline-flex items-center gap-1 font-bold text-[#0866FF] dark:text-[#84cc16]">
                               <ShieldCheck className="w-3 h-3 shrink-0" />
                               <span>Default Roles Restored</span>
                             </span>
@@ -774,7 +774,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
                           }
                           onLocateObligation(entry.obligationTitle);
                         }}
-                        className="text-[11px] font-semibold text-[#0f2b5c] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
+                        className="text-[11px] font-semibold text-[#0866FF] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
                       >
                         View in Filings Table
                       </button>
@@ -794,7 +794,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
           <button
             type="button"
             onClick={() => setShowAllEntries((prev) => !prev)}
-            className="font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline cursor-pointer whitespace-nowrap"
+            className="font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline cursor-pointer whitespace-nowrap"
           >
             {showAllEntries
               ? 'Show Latest 6'

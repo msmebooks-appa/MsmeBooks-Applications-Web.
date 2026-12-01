@@ -51,7 +51,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="bg-[#0f2b5c] dark:bg-[#0d1a33] text-white px-6 py-4 flex items-center justify-between border-b border-transparent dark:border-slate-800">
+        <div className="bg-[#0866FF] dark:bg-[#0d1a33] text-white px-6 py-4 flex items-center justify-between border-b border-transparent dark:border-slate-800">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-blue-400/20 text-[#84cc16] flex items-center justify-center font-bold">
               <Calendar className="w-4 h-4" />
@@ -82,7 +82,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 Consultation Request Received!
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto leading-relaxed">
-                Thank you, <strong className="text-[#0f2b5c] dark:text-[#84cc16]">{fullName}</strong>. One of our senior practice consultants 
+                Thank you, <strong className="text-[#0866FF] dark:text-[#84cc16]">{fullName}</strong>. One of our senior practice consultants 
                 will contact you via <strong className="text-slate-900 dark:text-white">{email}</strong> within 4 business hours to confirm your calendar booking.
               </p>
 
@@ -96,7 +96,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="w-full py-3.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] font-bold text-xs sm:text-sm shadow-md transition-all"
+                className="w-full py-3.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] font-bold text-xs sm:text-sm shadow-md transition-all"
               >
                 Close Window
               </button>
@@ -110,7 +110,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 <select
                   value={consultationFocus}
                   onChange={(e) => setConsultationFocus(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-[#070e1b] rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-[#0f2b5c] dark:focus:border-[#84cc16]"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-[#070e1b] rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-[#0866FF] dark:focus:border-[#84cc16]"
                 >
                   <option value="Year-End Accounts & Tax Audit Prep">Year-End Accounts & Tax Audit Prep</option>
                   <option value="Bank Reconciliation Automation (Multi-Bank)">Bank Reconciliation Automation (Multi-Bank)</option>
@@ -131,7 +131,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     placeholder="e.g. Dr. Ngozi Adeleke"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#070e1b] rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-xs focus:outline-none focus:border-[#0f2b5c] dark:focus:border-[#84cc16]"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#070e1b] rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-xs focus:outline-none focus:border-[#0866FF] dark:focus:border-[#84cc16]"
                   />
                 </div>
 
@@ -142,7 +142,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   <select
                     value={businessType}
                     onChange={(e) => setBusinessType(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#070e1b] rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-[#0f2b5c] dark:focus:border-[#84cc16]"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#070e1b] rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-[#0866FF] dark:focus:border-[#84cc16]"
                   >
                     <option value="Sole Trader / Micro (1-4 staff)">Sole Trader / Micro (1-4 staff)</option>
                     <option value="Growing SME (5-50 staff)">Growing SME (5-50 staff)</option>
@@ -163,7 +163,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     placeholder="ngozi@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#070e1b] rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-xs focus:outline-none focus:border-[#0f2b5c] dark:focus:border-[#84cc16]"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#070e1b] rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-xs focus:outline-none focus:border-[#0866FF] dark:focus:border-[#84cc16]"
                   />
                 </div>
 
@@ -177,7 +177,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     placeholder="+234 / +254 / +27 ..."
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#070e1b] rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-xs focus:outline-none focus:border-[#0f2b5c] dark:focus:border-[#84cc16]"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-[#070e1b] rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-xs focus:outline-none focus:border-[#0866FF] dark:focus:border-[#84cc16]"
                   />
                 </div>
               </div>
@@ -185,7 +185,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all"
+                  className="w-full py-3.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all"
                 >
                   <span>Confirm Consultation Request</span>
                   <ArrowRight className="w-4 h-4 text-[#84cc16] dark:text-[#0b1528]" />

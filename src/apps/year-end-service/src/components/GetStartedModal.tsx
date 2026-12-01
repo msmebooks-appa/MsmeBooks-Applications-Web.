@@ -57,9 +57,9 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Bar */}
-        <div className="bg-[#0f2b5c] dark:bg-[#0d1a33] text-white px-6 py-4 flex items-center justify-between border-b border-transparent dark:border-slate-800">
+        <div className="bg-[#0866FF] dark:bg-[#0d1a33] text-white px-6 py-4 flex items-center justify-between border-b border-transparent dark:border-slate-800">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#84cc16] text-[#0f2b5c] flex items-center justify-center font-bold text-sm">
+            <div className="w-8 h-8 rounded-lg bg-[#84cc16] text-[#0866FF] flex items-center justify-center font-bold text-sm">
               MB
             </div>
             <div>
@@ -88,7 +88,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
                 Welcome to MsmeBooks, {fullName || 'Founder'}!
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto leading-relaxed">
-                Your workspace for <strong className="text-[#0f2b5c] dark:text-[#38bdf8]">{businessName || 'Your Business'}</strong> is ready. 
+                Your workspace for <strong className="text-[#0866FF] dark:text-[#38bdf8]">{businessName || 'Your Business'}</strong> is ready. 
                 We have initialized your Chart of Accounts tailored for {country} ({industry}).
               </p>
 
@@ -107,7 +107,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="w-full py-3.5 rounded-xl bg-[#0f2b5c] dark:bg-blue-600 hover:bg-[#153e85] dark:hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-md transition-all"
+                className="w-full py-3.5 rounded-xl bg-[#0866FF] dark:bg-blue-600 hover:bg-[#0652CC] dark:hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-md transition-all"
               >
                 Go to Live Dashboard
               </button>
@@ -115,7 +115,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {prefilledPlan && (
-                <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 text-xs text-[#0f2b5c] dark:text-blue-300 flex items-center justify-between font-semibold">
+                <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 text-xs text-[#0866FF] dark:text-blue-300 flex items-center justify-between font-semibold">
                   <span>Selected Configuration:</span>
                   <span className="font-bold text-emerald-800 dark:text-[#84cc16]">{prefilledPlan}</span>
                 </div>
@@ -132,7 +132,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
                     onClick={() => setRole('business_owner')}
                     className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
                       role === 'business_owner'
-                        ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500 shadow-xs'
+                        ? 'bg-[#0866FF] dark:bg-blue-600 text-white border-[#0866FF] dark:border-blue-500 shadow-xs'
                         : 'bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-750'
                     }`}
                   >
@@ -143,7 +143,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
                     onClick={() => setRole('accountant')}
                     className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
                       role === 'accountant'
-                        ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500 shadow-xs'
+                        ? 'bg-[#0866FF] dark:bg-blue-600 text-white border-[#0866FF] dark:border-blue-500 shadow-xs'
                         : 'bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-750'
                     }`}
                   >
@@ -165,7 +165,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
                     placeholder="e.g. Lagos Retail Group or Apex Advisory"
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800/90 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-xs focus:outline-none focus:border-[#0f2b5c] dark:focus:border-blue-400 focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800/90 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-xs focus:outline-none focus:border-[#0866FF] dark:focus:border-blue-400 focus:bg-white dark:focus:bg-slate-800"
                   />
                 </div>
               </div>
@@ -184,7 +184,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
                       placeholder="e.g. Samuel Adeleke"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800/90 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-xs focus:outline-none focus:border-[#0f2b5c] dark:focus:border-blue-400 focus:bg-white dark:focus:bg-slate-800"
+                      className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800/90 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-xs focus:outline-none focus:border-[#0866FF] dark:focus:border-blue-400 focus:bg-white dark:focus:bg-slate-800"
                     />
                   </div>
                 </div>
@@ -197,7 +197,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
                   <select
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/90 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:border-[#0f2b5c] dark:focus:border-blue-400 focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/90 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:border-[#0866FF] dark:focus:border-blue-400 focus:bg-white dark:focus:bg-slate-800"
                   >
                     <option value="Nigeria">🇳🇬 Nigeria (FIRS & VAT)</option>
                     <option value="Kenya">🇰🇪 Kenya (KRA & eTIMS)</option>
@@ -223,7 +223,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
                     placeholder="samuel@business.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800/90 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-xs focus:outline-none focus:border-[#0f2b5c] dark:focus:border-blue-400 focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800/90 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-xs focus:outline-none focus:border-[#0866FF] dark:focus:border-blue-400 focus:bg-white dark:focus:bg-slate-800"
                   />
                 </div>
               </div>
@@ -232,7 +232,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-[#84cc16] hover:bg-[#74b810] text-[#0f2b5c] font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all"
+                  className="w-full py-3.5 rounded-xl bg-[#84cc16] hover:bg-[#74b810] text-[#0866FF] font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all"
                 >
                   <span>{t('modals.submitBtn')}</span>
                   <ArrowRight className="w-4 h-4" />

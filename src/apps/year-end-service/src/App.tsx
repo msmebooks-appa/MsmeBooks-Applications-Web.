@@ -26,9 +26,10 @@ import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 
 // Modals
-import { GetStartedModal } from './components/GetStartedModal';
-import { ConsultationModal } from './components/ConsultationModal';
 import { VideoModal } from './components/VideoModal';
+import { PartnerOnboardingModal } from '../../partner-reseller-portal/src/components/PartnerOnboardingModal';
+import { INITIAL_CATEGORY_GROUPS } from '../../partner-reseller-portal/src/data/categoriesData';
+import { openBookDemoModal } from '../../../shell/demoModalBus';
 import { SupportAssistant } from './components/SupportAssistant';
 import { BackToTopButton } from './components/BackToTopButton';
 import { LeftSideScrollControls } from './components/LeftSideScrollControls';
@@ -44,9 +45,7 @@ export default function App() {
   const { t } = useLanguage();
   
   // Modal states
-  const [isGetStartedOpen, setIsGetStartedOpen] = useState(false);
-  const [prefilledPlan, setPrefilledPlan] = useState<string | undefined>(undefined);
-  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
+  const [isPartnerOnboardingOpen, setIsPartnerOnboardingOpen] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [activeVideoChapter, setActiveVideoChapter] = useState(0);
 
@@ -65,13 +64,21 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleOpenGetStarted = (planName?: string) => {
-    setPrefilledPlan(planName);
-    setIsGetStartedOpen(true);
+  const handleOpenGetStarted = (_planName?: string) => {
+    window.history.pushState({}, '', '/get-started');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const handleOpenConsultation = () => {
-    setIsConsultationOpen(true);
+    openBookDemoModal({
+      source: 'year-end-service',
+      industry: 'Year-End Accounts & Tax Compliance',
+    });
+  };
+
+  const handleOpenPartnerOnboarding = () => {
+    setIsPartnerOnboardingOpen(true);
   };
 
   const handleOpenVideoModal = (chapterIndex = 0) => {
@@ -80,7 +87,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#060c18] text-slate-900 dark:text-slate-100 font-sans selection:bg-[#84cc16]/30 selection:text-[#0f2b5c] transition-colors duration-200">
+    <div className="min-h-screen bg-white dark:bg-[#060c18] text-slate-900 dark:text-slate-100 font-sans selection:bg-[#84cc16]/30 selection:text-[#0866FF] transition-colors duration-200">
       
       {/* Top Navigation Bar */}
       <Navbar
@@ -124,7 +131,7 @@ export default function App() {
         {/* 5. Accountant & Consultant Collaboration */}
         <ScrollFadeSection>
           <AccountantCollaboration
-            onOpenConsultation={handleOpenConsultation}
+            onOpenPartnerOnboarding={handleOpenPartnerOnboarding}
             onOpenGetStarted={() => handleOpenGetStarted('Accountant Practice Program')}
           />
         </ScrollFadeSection>
@@ -259,12 +266,13 @@ export default function App() {
           onSelectCurrency={setSelectedCurrency}
           onOpenGetStarted={() => handleOpenGetStarted()}
           onOpenConsultation={handleOpenConsultation}
+          onOpenPartnerOnboarding={handleOpenPartnerOnboarding}
         />
       </ScrollFadeSection>
 
       {/* Floating Sticky Mobile Conversion Bar (Visible on mobile screens upon scroll) */}
       <div 
-        className={`lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0f2b5c]/95 backdrop-blur-md border-t border-white/15 p-3 px-4 transition-transform duration-300 shadow-2xl flex items-center justify-between gap-3 ${
+        className={`lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0866FF]/95 backdrop-blur-md border-t border-white/15 p-3 px-4 transition-transform duration-300 shadow-2xl flex items-center justify-between gap-3 ${
           showMobileStickyCta ? 'translate-y-0' : 'translate-y-full'
         }`}
       >
@@ -290,7 +298,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => handleOpenGetStarted()}
-            className="px-4 py-2.5 rounded-xl bg-[#84cc16] text-[#0f2b5c] text-xs font-extrabold shadow-md flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl bg-[#84cc16] text-[#0866FF] text-xs font-extrabold shadow-md flex items-center gap-1.5"
           >
             <span>{t('nav.getStartedFree', 'Get Started')}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -299,17 +307,16 @@ export default function App() {
       </div>
 
       {/* Interactive Modals */}
-      <GetStartedModal
-        isOpen={isGetStartedOpen}
-        onClose={() => setIsGetStartedOpen(false)}
-        prefilledPlan={prefilledPlan}
-        selectedCurrency={selectedCurrency}
-      />
-
-      <ConsultationModal
-        isOpen={isConsultationOpen}
-        onClose={() => setIsConsultationOpen(false)}
-      />
+      {isPartnerOnboardingOpen && (
+        <PartnerOnboardingModal
+          isOpen={true}
+          onClose={() => setIsPartnerOnboardingOpen(false)}
+          categoryGroups={INITIAL_CATEGORY_GROUPS}
+          prefilledCategory="Professional Accountants"
+          prefilledGroupTitle="Accounting & Financial Professionals"
+          onApplicationCompleted={() => {}}
+        />
+      )}
 
       <VideoModal
         isOpen={isVideoModalOpen}

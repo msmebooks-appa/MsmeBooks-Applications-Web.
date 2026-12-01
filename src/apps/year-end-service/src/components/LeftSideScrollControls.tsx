@@ -52,7 +52,7 @@ export const LeftSideScrollControls: React.FC = () => {
         disabled={atTop}
         aria-label="Scroll up"
         title="Scroll up"
-        className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-[#0f2b5c] dark:text-slate-200 hover:bg-[#0f2b5c] hover:text-white dark:hover:bg-[#84cc16] dark:hover:text-[#0b1528] disabled:opacity-30 disabled:pointer-events-none transition-colors focus:outline-none focus:ring-2 focus:ring-[#84cc16]/60 active:scale-95"
+        className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-[#0866FF] dark:text-slate-200 hover:bg-[#0866FF] hover:text-white dark:hover:bg-[#84cc16] dark:hover:text-[#0b1528] disabled:opacity-30 disabled:pointer-events-none transition-colors focus:outline-none focus:ring-2 focus:ring-[#84cc16]/60 active:scale-95"
       >
         <ChevronUp className="w-4 h-4 sm:w-4.5 sm:h-4.5 stroke-[2.5]" />
       </button>
@@ -69,7 +69,7 @@ export const LeftSideScrollControls: React.FC = () => {
         disabled={atBottom}
         aria-label="Scroll down"
         title="Scroll down"
-        className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-[#0f2b5c] dark:text-slate-200 hover:bg-[#0f2b5c] hover:text-white dark:hover:bg-[#84cc16] dark:hover:text-[#0b1528] disabled:opacity-30 disabled:pointer-events-none transition-colors focus:outline-none focus:ring-2 focus:ring-[#84cc16]/60 active:scale-95"
+        className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-[#0866FF] dark:text-slate-200 hover:bg-[#0866FF] hover:text-white dark:hover:bg-[#84cc16] dark:hover:text-[#0b1528] disabled:opacity-30 disabled:pointer-events-none transition-colors focus:outline-none focus:ring-2 focus:ring-[#84cc16]/60 active:scale-95"
       >
         <ChevronDown className="w-4 h-4 sm:w-4.5 sm:h-4.5 stroke-[2.5]" />
       </button>

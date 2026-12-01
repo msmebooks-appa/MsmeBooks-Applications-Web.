@@ -111,7 +111,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
               <div className="font-bold text-xs uppercase tracking-wider text-slate-400 dark:text-slate-400">
                 Active Currency
               </div>
-              <div className="text-sm font-bold text-[#0f2b5c] dark:text-[#38bdf8]">
+              <div className="text-sm font-bold text-[#0866FF] dark:text-[#38bdf8]">
                 {currencyConfig.code} ({currencyConfig.symbol.trim()}) • {currencyConfig.name}
               </div>
             </div>
@@ -198,7 +198,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
                 onClick={() => setSelectedRegion(reg)}
                 className={`px-2 py-1 rounded-lg shrink-0 font-medium transition-colors ${
                   selectedRegion === reg
-                    ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white font-semibold shadow-xs'
+                    ? 'bg-[#0866FF] dark:bg-blue-600 text-white font-semibold shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
@@ -223,7 +223,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
                     onClick={() => handleSelect(c.code)}
                     className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs transition-colors ${
                       isSelected
-                        ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white font-semibold shadow-sm'
+                        ? 'bg-[#0866FF] dark:bg-blue-600 text-white font-semibold shadow-sm'
                         : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80'
                     }`}
                   >

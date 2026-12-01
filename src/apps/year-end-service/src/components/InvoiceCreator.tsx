@@ -37,6 +37,7 @@ import {
   writeStorage,
 } from '../utils/storage';
 import { generateTaxCompliantInvoicePdf } from '../utils/invoicePdfGenerator';
+import invoiceHeaderImg from '../assets/images/solution_msmebooks_closed_audit_1795469242403.jpg';
 
 function loadLedgerEntries(): AuditAccountingEntry[] {
   const raw = readStorage(PREFERENCE_STORAGE_KEYS.taxAuditLedger);
@@ -341,10 +342,10 @@ export const InvoiceCreator: React.FC = () => {
       className="py-16 lg:py-24 bg-white dark:bg-[#060c18] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#0f2b5c] dark:text-[#84cc16] mb-3">
+        {/* Header (Full-width expanded) */}
+        <div className="flex flex-col gap-5 mb-8">
+          <div className="w-full">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#0866FF] dark:text-[#84cc16] mb-3">
               <FileSpreadsheet className="w-4 h-4" />
               <span>Tax-Compliant Invoice Studio</span>
               <span aria-hidden="true" className="text-slate-400">
@@ -356,33 +357,37 @@ export const InvoiceCreator: React.FC = () => {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0b1528] dark:text-white tracking-tight leading-tight mb-4 font-display text-balance">
-              Pull Accounting Entries Into Tax-Compliant PDF Invoices.
-            </h2>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div className="flex-1">
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0b1528] dark:text-white tracking-tight leading-tight mb-3 font-display">
+                  Pull Accounting Entries Into Tax-Compliant PDF Invoices.
+                </h2>
 
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-              Select verified ledger entries, pick an industry template tailored to your African business sector, apply statutory VAT, WHT, and straight levies automatically, and export audit-ready PDFs.
-            </p>
-          </div>
+                <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-5xl">
+                  Select verified ledger entries, pick an industry template tailored to your African business sector, apply statutory VAT, WHT, and straight levies automatically, and export audit-ready PDFs.
+                </p>
+              </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={handleRefreshLedger}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0f2b5c] dark:hover:border-[#84cc16] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>Sync Ledger</span>
-            </button>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleRefreshLedger}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0866FF] dark:hover:border-[#84cc16] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>Sync Ledger</span>
+                </button>
 
-            <button
-              type="button"
-              onClick={handleDownloadPdf}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download Tax-Compliant PDF</span>
-            </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Tax-Compliant PDF</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -403,7 +408,7 @@ export const InvoiceCreator: React.FC = () => {
                 onClick={() => setSelectedTaxRegion(profile.code as TaxRegionCode)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0f2b5c] dark:border-[#84cc16] shadow-xs'
+                    ? 'bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0866FF] dark:border-[#84cc16] shadow-xs'
                     : 'bg-slate-50 dark:bg-[#0b1424] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
@@ -430,8 +435,8 @@ export const InvoiceCreator: React.FC = () => {
           </div>
         )}
 
-        {/* Main Studio Grid */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+        {/* Main Studio Grid (Balanced full-height columns with zero empty space) */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-stretch">
           {/* LEFT COLUMN: Accounting Pull + Configurable Sector Template Controls */}
           <div className="xl:col-span-6 space-y-6">
             {/* Step 1: Pull from Accounting Entries */}
@@ -452,7 +457,7 @@ export const InvoiceCreator: React.FC = () => {
                     onClick={() => setEntryFilterMode('all')}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       entryFilterMode === 'all'
-                        ? 'bg-white dark:bg-[#0b1424] text-[#0f2b5c] dark:text-[#84cc16] shadow-xs'
+                        ? 'bg-white dark:bg-[#0b1424] text-[#0866FF] dark:text-[#84cc16] shadow-xs'
                         : 'text-slate-600 dark:text-slate-300'
                     }`}
                   >
@@ -463,7 +468,7 @@ export const InvoiceCreator: React.FC = () => {
                     onClick={() => setEntryFilterMode('income')}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       entryFilterMode === 'income'
-                        ? 'bg-white dark:bg-[#0b1424] text-[#0f2b5c] dark:text-[#84cc16] shadow-xs'
+                        ? 'bg-white dark:bg-[#0b1424] text-[#0866FF] dark:text-[#84cc16] shadow-xs'
                         : 'text-slate-600 dark:text-slate-300'
                     }`}
                   >
@@ -496,7 +501,7 @@ export const InvoiceCreator: React.FC = () => {
                           <span
                             className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
                               isChecked
-                                ? 'bg-[#0f2b5c] dark:bg-[#84cc16] border-[#0f2b5c] dark:border-[#84cc16] text-white dark:text-[#0b1528]'
+                                ? 'bg-[#0866FF] dark:bg-[#84cc16] border-[#0866FF] dark:border-[#84cc16] text-white dark:text-[#0b1528]'
                                 : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
                             }`}
                           >
@@ -509,7 +514,7 @@ export const InvoiceCreator: React.FC = () => {
                                 className={`font-bold ${
                                   entry.entryType === 'income'
                                     ? 'text-emerald-700 dark:text-[#84cc16]'
-                                    : 'text-[#0f2b5c] dark:text-[#38bdf8]'
+                                    : 'text-[#0866FF] dark:text-[#38bdf8]'
                                 }`}
                               >
                                 {entry.entryType === 'income'
@@ -571,7 +576,7 @@ export const InvoiceCreator: React.FC = () => {
                         onClick={() => handleSectorChange(template.id)}
                         className={`px-3 py-2 rounded-xl text-left border transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0f2b5c] dark:border-[#84cc16]'
+                            ? 'bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0866FF] dark:border-[#84cc16]'
                             : 'bg-slate-50 dark:bg-[#091222] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300'
                         }`}
                       >
@@ -611,7 +616,7 @@ export const InvoiceCreator: React.FC = () => {
                       }
                       className={`inline-flex items-center gap-1.5 pb-2.5 text-xs font-bold border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                         active
-                          ? 'border-[#0f2b5c] dark:border-[#84cc16] text-[#0f2b5c] dark:text-[#84cc16]'
+                          ? 'border-[#0866FF] dark:border-[#84cc16] text-[#0866FF] dark:text-[#84cc16]'
                           : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -874,7 +879,7 @@ export const InvoiceCreator: React.FC = () => {
                   <div className="space-y-4">
                     <div>
                       <div className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                        <Palette className="w-3.5 h-3.5 text-[#0f2b5c] dark:text-[#84cc16]" />
+                        <Palette className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84cc16]" />
                         <span>Template Accent Theme</span>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -887,7 +892,7 @@ export const InvoiceCreator: React.FC = () => {
                               onClick={() => handleThemeChange(themeItem.id)}
                               className={`flex items-center gap-2 px-2.5 py-2 rounded-lg border text-xs font-semibold cursor-pointer ${
                                 isSelected
-                                  ? 'border-[#0f2b5c] dark:border-[#84cc16] bg-slate-50 dark:bg-[#091222] text-slate-900 dark:text-white'
+                                  ? 'border-[#0866FF] dark:border-[#84cc16] bg-slate-50 dark:bg-[#091222] text-slate-900 dark:text-white'
                                   : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                               }`}
                             >
@@ -937,7 +942,7 @@ export const InvoiceCreator: React.FC = () => {
                                 },
                               }))
                             }
-                            className="rounded border-slate-300 text-[#0f2b5c] focus:ring-[#84cc16]"
+                            className="rounded border-slate-300 text-[#0866FF] focus:ring-[#84cc16]"
                           />
                           <span className="font-medium text-slate-700 dark:text-slate-200">
                             {toggle.label}
@@ -960,7 +965,7 @@ export const InvoiceCreator: React.FC = () => {
                               },
                             }))
                           }
-                          className="rounded border-slate-300 text-[#0f2b5c]"
+                          className="rounded border-slate-300 text-[#0866FF]"
                         />
                         <span className="font-semibold text-slate-800 dark:text-slate-100">
                           Apply Ghana 6% Straight Levies (2.5% NHIL + 2.5% GETFund + 1% COVID) before 15% VAT
@@ -1055,9 +1060,39 @@ export const InvoiceCreator: React.FC = () => {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Live Tax-Compliant A4 Invoice Preview & Recent PDF Exports */}
-          <div className="xl:col-span-6 space-y-5">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white text-slate-900 shadow-sm overflow-hidden">
+          {/* RIGHT COLUMN: Blended Editorial Header Banner + Live Tax-Compliant A4 Invoice Preview */}
+          <div className="xl:col-span-6 flex flex-col gap-5 h-full">
+            {/* Blended Visual Header Banner matching the Invoice Preview Card */}
+            <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm h-48 shrink-0 group">
+              <img
+                src={invoiceHeaderImg}
+                alt="MsmeBooks Tax-Compliant Invoice & Audit Verification Studio"
+                className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-500"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0652CC]/92 via-[#0866FF]/78 to-[#0652CC]/45" />
+              <div className="absolute inset-0 p-5 flex flex-col justify-between text-white">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-[11px] font-bold">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#B7F000]" />
+                    <span>{regionProfile.authorityShort} Statutory E-Invoice Preview</span>
+                  </span>
+                  <span className="text-[11px] font-bold text-[#B7F000] tabular-nums">
+                    {sectorTemplate.shortName}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-lg font-extrabold font-display leading-snug">
+                    Audit-Ready {regionProfile.country} Tax Document
+                  </h3>
+                  <p className="text-xs text-blue-100 mt-1 max-w-md">
+                    Live VAT, WHT, and TIN validation synchronized directly from your verified MsmeBooks general ledger.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white text-slate-900 shadow-sm overflow-hidden flex-1 flex flex-col justify-between">
               {/* Simulated A4 Top Header */}
               <div
                 className="p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b-4"
@@ -1405,14 +1440,14 @@ export const InvoiceCreator: React.FC = () => {
                               `Loaded ${rec.invoiceNumber} into editor.`
                             );
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0f2b5c] cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0866FF] cursor-pointer"
                         >
                           Load
                         </button>
                         <button
                           type="button"
                           onClick={() => generateTaxCompliantInvoicePdf(rec.draft)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] font-bold cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] font-bold cursor-pointer"
                         >
                           <Download className="w-3 h-3" />
                           <span>PDF</span>

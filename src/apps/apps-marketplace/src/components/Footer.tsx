@@ -6,9 +6,14 @@ import { useLanguage } from '../context/LanguageContext';
 interface FooterProps {
   onNavigateSection: (sectionId: string) => void;
   onOpenPartnerModal: () => void;
+  onOpenPartnerOnboardingModal?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigateSection, onOpenPartnerModal }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onNavigateSection,
+  onOpenPartnerModal,
+  onOpenPartnerOnboardingModal,
+}) => {
   const { t } = useLanguage();
   return (
     <footer className="bg-slate-900 dark:bg-[#050A17] text-slate-400 pt-16 pb-12 border-t border-slate-800 text-xs transition-colors duration-200">
@@ -93,7 +98,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection, onOpenPartner
             </h4>
             <ul className="space-y-2">
               <li>
-                <button onClick={onOpenPartnerModal} className="hover:text-white transition-colors">
+                <button
+                  onClick={onOpenPartnerOnboardingModal || onOpenPartnerModal}
+                  className="hover:text-white transition-colors"
+                >
                   {t('partner.applyBtn')}
                 </button>
               </li>

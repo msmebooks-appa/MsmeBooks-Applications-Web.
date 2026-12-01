@@ -172,6 +172,40 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   });
   const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false);
 
+  // Open cart or checkout automatically when navigated from another page (e.g. Year-End Service Subscribe)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const openCartParam = params.get('openCart') === '1';
+      const openCheckoutParam = params.get('checkout') === '1';
+      const sessionAction = sessionStorage.getItem('msmebooks_open_pricing_cart');
+
+      if (openCartParam || openCheckoutParam || sessionAction) {
+        const saved = localStorage.getItem('msmebooks-cart');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setItems(parsed);
+          }
+        }
+        if (openCheckoutParam || sessionAction === 'checkout') {
+          setIsCheckoutOpen(true);
+        } else {
+          setIsCartOpen(true);
+        }
+        sessionStorage.removeItem('msmebooks_open_pricing_cart');
+        if (openCartParam || openCheckoutParam) {
+          params.delete('openCart');
+          params.delete('checkout');
+          const nextSearch = params.toString();
+          window.history.replaceState({}, '', `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}`);
+        }
+      }
+    } catch {
+      // Ignore
+    }
+  }, []);
+
   // Save cart to local storage
   useEffect(() => {
     try {
@@ -198,13 +232,24 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   // Helper to calculate monthly rate in NGN
+  const EXTERNAL_PLAN_MONTHLY_NGN: Record<string, number> = {
+    'year-end-starter': 150000,
+    'year-end-growth': 350000,
+    'year-end-pro': 700000,
+  };
+
   const calculatePlanPriceNgn = (planId: string, billingPeriod: BillingPeriod): number => {
-    const plan = PRICING_PLANS.find((p) => p.id === planId);
-    if (!plan) return 25600;
     let discount = 0;
     if (billingPeriod === 'quarterly') discount = 5;
     else if (billingPeriod === 'bi-yearly') discount = 10;
     else if (billingPeriod === 'yearly') discount = 20;
+
+    if (planId in EXTERNAL_PLAN_MONTHLY_NGN) {
+      return Math.round(EXTERNAL_PLAN_MONTHLY_NGN[planId] * (1 - discount / 100));
+    }
+
+    const plan = PRICING_PLANS.find((p) => p.id === planId);
+    if (!plan) return 25600;
 
     if (plan.customPricing) {
       const baseEnterprise = 160000;
@@ -321,45 +366,42 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const closeCheckout = () => setIsCheckoutOpen(false);
 
   // Financial Computations in NGN
-  let grossSubtotalNgn = 0;
+  let subtotalNgn = 0;
   let planSavingsNgn = 0;
 
   items.forEach((item) => {
     const plan = PRICING_PLANS.find((p) => p.id === item.planId);
-    // Standard baseline monthly price before cycle discount
-    const standardMonthlyRate =
-      plan && !plan.customPricing ? plan.monthlyPrice : item.basePriceNgn;
-    const itemGrossTotal = standardMonthlyRate * item.quantity;
+    let itemBaseTotal = item.basePriceNgn * item.quantity;
 
     // Add-on costs per month * quantity (months)
     const branchesCost = (item.addOns?.extraBranches || 0) * 5000 * item.quantity;
     const warehousesCost = (item.addOns?.extraWarehouses || 0) * 8000 * item.quantity;
     const prioritySlaCost = (item.addOns?.priorityPhoneSla ? 12000 : 0) * item.quantity;
 
-    grossSubtotalNgn += itemGrossTotal + branchesCost + warehousesCost + prioritySlaCost;
+    subtotalNgn += itemBaseTotal + branchesCost + warehousesCost + prioritySlaCost;
 
-    // Calculate billing cycle discount savings (quarterly 5%, bi-yearly 10%, yearly 20%, 1-month 0%)
-    const actualItemCost = item.basePriceNgn * item.quantity;
-    if (itemGrossTotal > actualItemCost) {
-      planSavingsNgn += itemGrossTotal - actualItemCost;
+    // Calculate annual 20% plan discount savings
+    if (item.billingPeriod === 'yearly' && plan && !plan.customPricing) {
+      const standardMonthlyCost = plan.monthlyPrice * item.quantity;
+      const actualCost = item.basePriceNgn * item.quantity;
+      if (standardMonthlyCost > actualCost) {
+        planSavingsNgn += standardMonthlyCost - actualCost;
+      }
     }
   });
 
-  const subtotalNgn = grossSubtotalNgn;
-  const postPlanDiscountNgn = Math.max(0, subtotalNgn - planSavingsNgn);
-
-  // Calculate Promo Code Discount applied to post-plan subtotal
+  // Calculate Promo Code Discount
   let promoDiscountNgn = 0;
   if (appliedPromo) {
     if (appliedPromo.discountType === 'percentage') {
-      promoDiscountNgn = Math.round((postPlanDiscountNgn * appliedPromo.discountValue) / 100);
+      promoDiscountNgn = Math.round((subtotalNgn * appliedPromo.discountValue) / 100);
     } else {
-      promoDiscountNgn = Math.min(postPlanDiscountNgn, appliedPromo.discountValue);
+      promoDiscountNgn = Math.min(subtotalNgn, appliedPromo.discountValue);
     }
   }
 
   const applyPromoCode = (code: string): boolean => {
-    const res = validatePromoCode(code, postPlanDiscountNgn);
+    const res = validatePromoCode(code, subtotalNgn);
     if (res.valid && res.promo) {
       setAppliedPromo(res.promo);
       setPromoMessage(res.message);
@@ -376,7 +418,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   // 7.5% Exclusive VAT
-  const totalDiscountNgn = planSavingsNgn + promoDiscountNgn;
+  const totalDiscountNgn = promoDiscountNgn;
   const netTaxableAmountNgn = Math.max(0, subtotalNgn - totalDiscountNgn);
   const vatRatePercent = 7.5;
   const vatAmountNgn = Math.round(netTaxableAmountNgn * 0.075);

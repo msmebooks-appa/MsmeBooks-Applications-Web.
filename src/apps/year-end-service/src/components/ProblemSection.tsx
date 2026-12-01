@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
   AlertCircle, 
   XCircle, 
@@ -7,6 +7,8 @@ import {
   ShieldAlert, 
   Sparkles,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Landmark,
   FileWarning,
   ShieldCheck
@@ -36,9 +38,40 @@ const REALITY_IMAGES: Record<string, { src: string; alt: string }> = {
   },
 };
 
+function getVisibleBottlenecks(): number {
+  if (typeof window === 'undefined') return 3;
+  if (window.innerWidth >= 1024) return 3;
+  if (window.innerWidth >= 768) return 2;
+  return 1;
+}
+
 export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted }) => {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'challenges' | 'comparison'>('challenges');
+  const [visibleCount, setVisibleCount] = useState<number>(getVisibleBottlenecks);
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+
+  useEffect(() => {
+    const onResize = () => setVisibleCount(getVisibleBottlenecks());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const maxSlideIndex = Math.max(0, AFRICAN_BUSINESS_CHALLENGES.length - visibleCount);
+
+  useEffect(() => {
+    setSlideIndex((prev) => Math.min(prev, maxSlideIndex));
+  }, [maxSlideIndex]);
+
+  const handlePrevSlide = useCallback(() => {
+    setSlideIndex((prev) => (prev <= 0 ? maxSlideIndex : prev - 1));
+  }, [maxSlideIndex]);
+
+  const handleNextSlide = useCallback(() => {
+    setSlideIndex((prev) => (prev >= maxSlideIndex ? 0 : prev + 1));
+  }, [maxSlideIndex]);
+
+  const sliderGapPx = 24;
 
   return (
     <section 
@@ -75,7 +108,7 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
                 key={item.id}
                 className={`rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 border ${
                   isSolution
-                    ? 'bg-[#0f2b5c] text-white border-[#1e40af] dark:bg-[#0d1930] dark:border-[#84cc16]/40 shadow-xl'
+                    ? 'bg-[#0866FF] text-white border-[#0652CC] dark:bg-[#0d1930] dark:border-[#84cc16]/40 shadow-xl'
                     : 'bg-white dark:bg-[#0b1424] text-slate-900 dark:text-slate-100 border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg'
                 }`}
               >
@@ -167,7 +200,7 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
                       isSolution ? 'text-slate-100' : 'text-slate-700 dark:text-slate-300'
                     }`}>
                       <div className={`font-bold ${
-                        isSolution ? 'text-[#84cc16]' : 'text-[#0f2b5c] dark:text-[#84cc16]'
+                        isSolution ? 'text-[#84cc16]' : 'text-[#0866FF] dark:text-[#84cc16]'
                       }`}>
                         {item.msmeBooksHelpTitle}
                       </div>
@@ -194,7 +227,7 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
                     type="button"
                     onClick={onOpenGetStarted}
                     className={`shrink-0 inline-flex items-center gap-1 font-bold hover:underline whitespace-nowrap ${
-                      isSolution ? 'text-white' : 'text-[#0f2b5c] dark:text-[#84cc16]'
+                      isSolution ? 'text-white' : 'text-[#0866FF] dark:text-[#84cc16]'
                     }`}
                   >
                     <span>Fix Now</span>
@@ -214,7 +247,7 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
               onClick={() => setActiveTab('challenges')}
               className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap ${
                 activeTab === 'challenges'
-                  ? 'bg-white dark:bg-[#0f2b5c] text-[#0f2b5c] dark:text-white shadow-sm'
+                  ? 'bg-white dark:bg-[#0866FF] text-[#0866FF] dark:text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -225,7 +258,7 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
               onClick={() => setActiveTab('comparison')}
               className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap ${
                 activeTab === 'comparison'
-                  ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white shadow-sm'
+                  ? 'bg-[#0866FF] dark:bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -234,57 +267,109 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
           </div>
         </div>
 
-        {/* Mode 1: The 6 Common African Business Challenges */}
+        {/* Mode 1: The 6 Common African Business Challenges (Horizontal Left/Right Slider) */}
         {activeTab === 'challenges' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 animate-in fade-in duration-300">
-            {AFRICAN_BUSINESS_CHALLENGES.map((item, index) => (
+          <div className="relative mb-12 animate-in fade-in duration-300">
+            {maxSlideIndex > 0 && (
+              <>
+                <button
+                  type="button"
+                  onClick={handlePrevSlide}
+                  aria-label="Slide bottlenecks left"
+                  className="absolute -left-2 sm:-left-4 lg:-left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-[#0866FF] dark:text-[#84cc16] hover:bg-[#0866FF] hover:text-white dark:hover:bg-[#84cc16] dark:hover:text-[#0b1528] shadow-lg flex items-center justify-center transition-all cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNextSlide}
+                  aria-label="Slide bottlenecks right"
+                  className="absolute -right-2 sm:-right-4 lg:-right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-[#0866FF] dark:text-[#84cc16] hover:bg-[#0866FF] hover:text-white dark:hover:bg-[#84cc16] dark:hover:text-[#0b1528] shadow-lg flex items-center justify-center transition-all cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </>
+            )}
+
+            <div className="overflow-hidden py-2">
               <div
-                key={index}
-                className="group relative rounded-2xl bg-white dark:bg-[#0b1424] p-6 border border-slate-200/80 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="flex transition-transform duration-500 ease-out"
+                style={{
+                  gap: `${sliderGapPx}px`,
+                  transform: `translateX(calc(-${slideIndex} * (100% + ${sliderGapPx}px) / ${visibleCount}))`,
+                }}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 group-hover:bg-[#0f2b5c] group-hover:text-white flex items-center justify-center transition-colors">
-                      <XCircle className="w-5 h-5" />
+                {AFRICAN_BUSINESS_CHALLENGES.map((item, index) => (
+                  <div
+                    key={index}
+                    style={{
+                      flex: `0 0 calc((100% - ${(visibleCount - 1) * sliderGapPx}px) / ${visibleCount})`,
+                    }}
+                    className="group relative rounded-2xl bg-white dark:bg-[#0b1424] p-6 border border-slate-200/80 dark:border-slate-800 hover:border-[#0866FF]/60 dark:hover:border-blue-600 hover:shadow-xl transition-all duration-300 flex flex-col justify-between min-w-0"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-4">
+                        <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 group-hover:bg-[#0866FF] group-hover:text-white flex items-center justify-center transition-colors">
+                          <XCircle className="w-5 h-5" />
+                        </div>
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 text-right">
+                          {item.authorityTrigger}
+                        </span>
+                      </div>
+
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-display">
+                        {item.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                        {item.problem}
+                      </p>
+
+                      <div className="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/35 border border-rose-200/70 dark:border-rose-900/60 mb-3 text-xs">
+                        <div className="font-bold text-rose-900 dark:text-rose-300 flex items-center gap-1.5 mb-1">
+                          <TrendingDown className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400 shrink-0" />
+                          <span>Regulatory & Business Penalty:</span>
+                        </div>
+                        <p className="text-rose-900/85 dark:text-rose-200/90 leading-normal">
+                          {item.consequence}
+                        </p>
+                        <div className="mt-1.5 pt-1.5 border-t border-rose-200/60 dark:border-rose-800/50 text-[11px] font-bold text-rose-800 dark:text-rose-300">
+                          {item.penaltyImpact}
+                        </div>
+                      </div>
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 text-right">
-                      {item.authorityTrigger}
-                    </span>
-                  </div>
 
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-display">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
-                    {item.problem}
-                  </p>
-
-                  <div className="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/35 border border-rose-200/70 dark:border-rose-900/60 mb-3 text-xs">
-                    <div className="font-bold text-rose-900 dark:text-rose-300 flex items-center gap-1.5 mb-1">
-                      <TrendingDown className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400 shrink-0" />
-                      <span>Regulatory & Business Penalty:</span>
-                    </div>
-                    <p className="text-rose-900/85 dark:text-rose-200/90 leading-normal">
-                      {item.consequence}
-                    </p>
-                    <div className="mt-1.5 pt-1.5 border-t border-rose-200/60 dark:border-rose-800/50 text-[11px] font-bold text-rose-800 dark:text-rose-300">
-                      {item.penaltyImpact}
+                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 text-xs space-y-1">
+                      <div className="font-bold text-[#0866FF] dark:text-[#84cc16] flex items-center gap-1.5">
+                        <CheckCircle className="w-3.5 h-3.5 text-[#84cc16] shrink-0" />
+                        <span>How MsmeBooks Helps</span>
+                      </div>
+                      <p className="text-slate-600 dark:text-slate-300 leading-snug">
+                        {item.solution}
+                      </p>
                     </div>
                   </div>
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 text-xs space-y-1">
-                  <div className="font-bold text-[#0f2b5c] dark:text-[#84cc16] flex items-center gap-1.5">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#84cc16] shrink-0" />
-                    <span>How MsmeBooks Helps</span>
-                  </div>
-                  <p className="text-slate-600 dark:text-slate-300 leading-snug">
-                    {item.solution}
-                  </p>
-                </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {maxSlideIndex > 0 && (
+              <div className="mt-5 flex items-center justify-center gap-2">
+                {Array.from({ length: maxSlideIndex + 1 }, (_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Go to bottleneck slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      slideIndex === idx
+                        ? 'w-7 bg-[#0866FF] dark:bg-[#84cc16]'
+                        : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -345,12 +430,12 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
             </div>
 
             {/* The MsmeBooks Way */}
-            <div className="rounded-3xl bg-gradient-to-br from-[#0f2b5c] to-[#1e40af] text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+            <div className="rounded-3xl bg-gradient-to-br from-[#0866FF] to-[#0652CC] text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#84cc16]/10 rounded-full blur-3xl pointer-events-none" />
 
               <div className="flex items-center justify-between pb-4 border-b border-white/15 mb-6 relative z-10">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#84cc16] text-[#0f2b5c] flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-xl bg-[#84cc16] text-[#0866FF] flex items-center justify-center font-bold">
                     <CheckCircle className="w-5 h-5" />
                   </div>
                   <div>
@@ -404,7 +489,7 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
         {/* Transition Visual Callout */}
         <div className="rounded-2xl bg-white dark:bg-[#0c1628] p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#0f2b5c] dark:bg-blue-900/60 text-[#84cc16] flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#0866FF] dark:bg-blue-900/60 text-[#84cc16] flex items-center justify-center shrink-0">
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
@@ -420,7 +505,7 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
           <button
             type="button"
             onClick={onOpenGetStarted}
-            className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all whitespace-nowrap"
+            className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all whitespace-nowrap"
           >
             <span>Close Your Books Today</span>
             <ArrowRight className="w-4 h-4 text-[#84cc16] dark:text-[#0b1528]" />

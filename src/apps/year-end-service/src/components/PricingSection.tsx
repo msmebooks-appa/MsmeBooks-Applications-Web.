@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { CurrencyCode } from '../types';
 import { CURRENCIES } from '../data/currencies';
 import { useLanguage } from '../context/LanguageContext';
-import { Check, ShieldCheck, Zap, Sparkles, Building2, ArrowRight } from 'lucide-react';
+import { Check, Sparkles, Building2, ArrowRight, ShoppingCart, CreditCard } from 'lucide-react';
 
 interface PricingSectionProps {
   selectedCurrency?: CurrencyCode;
@@ -11,26 +11,35 @@ interface PricingSectionProps {
   onOpenConsultation: () => void;
 }
 
+interface YearEndPlan {
+  id: 'year-end-starter' | 'year-end-growth' | 'year-end-pro';
+  tierLabel: string;
+  name: string;
+  tagline: string;
+  ngnMonthly: number;
+  popular: boolean;
+  trialLabel: string;
+  features: string[];
+}
+
 export const PricingSection: React.FC<PricingSectionProps> = ({
   selectedCurrency = 'NGN',
-  onSelectCurrency,
-  onOpenGetStarted,
   onOpenConsultation,
 }) => {
   const { t } = useLanguage();
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('annual');
+  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
 
   const curr = CURRENCIES[selectedCurrency] || CURRENCIES.NGN;
 
-  // Base pricing in USD
-  const plans = [
+  const plans: YearEndPlan[] = [
     {
-      id: 'starter',
-      name: t('pricing.starterTitle', 'Starter'),
-      tagline: t('pricing.starterTagline', 'Ideal for sole proprietors, micro-businesses, and early-stage traders.'),
-      usdMonthly: 15,
-      usdAnnual: 12,
+      id: 'year-end-starter',
+      tierLabel: '1 USER • 1 ENTITY',
+      name: 'Starter (Micro)',
+      tagline: 'Ideal for sole entrepreneurs, shops & freelancers starting digital bookkeeping.',
+      ngnMonthly: 150000,
       popular: false,
+      trialLabel: 'Start 14-Day Free Trial',
       features: [
         'Single legal entity & 1 user account',
         'Mobile & web receipt scanner',
@@ -41,83 +50,113 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
       ],
     },
     {
-      id: 'growth',
-      name: t('pricing.growthTitle', 'Growth'),
-      tagline: t('pricing.growthTagline', 'For growing businesses needing multi-user access, bank feeds, and tax readiness.'),
-      usdMonthly: 35,
-      usdAnnual: 28,
+      id: 'year-end-growth',
+      tierLabel: 'UP TO 5 USERS • UP TO 3 BRANCHES',
+      name: 'Growth (SME)',
+      tagline: 'Complete financial command for growing businesses, retail stores & restaurants.',
+      ngnMonthly: 350000,
       popular: true,
+      trialLabel: 'Start Free Trial (Most Popular)',
       features: [
-        'Up to 5 team users with role permissions',
-        'Up to 5 automated bank feeds & M-Pesa/POS',
+        'Up to 5 team users & up to 3 branches',
+        'Automated bank feeds & M-Pesa/POS sync',
         'Guided 5-step Year-End account close',
+        'Full IFRS for SMEs Balance Sheet & Cash Flow',
         'Full VAT, WHT & PAYE compliance reports',
-        'Multi-currency ledger support',
         'Direct CPA / Accountant portal access',
         'Priority live chat support',
       ],
     },
     {
-      id: 'professional',
-      name: t('pricing.proTitle', 'Professional'),
-      tagline: t('pricing.proTagline', 'For multi-branch enterprises, high transaction volume, and full CPA collaboration.'),
-      usdMonthly: 70,
-      usdAnnual: 56,
+      id: 'year-end-pro',
+      tierLabel: 'UNLIMITED USERS • MULTI-ENTITY HOLDING',
+      name: 'Pro & Practices',
+      tagline: 'For multi-branch enterprises, high-volume companies & accounting consulting firms.',
+      ngnMonthly: 700000,
       popular: false,
+      trialLabel: 'Get Started with Pro',
       features: [
-        'Unlimited users & multi-branch locations',
-        'Unlimited bank, POS & gateway feeds',
-        'Full audit-ready trial balance export',
-        'Custom approval workflows & audit trail',
-        'Automated fixed asset depreciation',
-        'Dedicated account manager & SLA support',
-      ],
-    },
-    {
-      id: 'practice',
-      name: t('pricing.enterpriseTitle', 'Accounting Practice'),
-      tagline: t('pricing.enterpriseTagline', 'For audit firms, CPAs, and advisory agencies managing multiple client businesses.'),
-      usdMonthly: 120,
-      usdAnnual: 96,
-      popular: false,
-      features: [
-        'Multi-client dashboard (unlimited SME files)',
-        'Bulk client year-end close orchestration',
-        'White-label financial statement exports',
+        'Unlimited users & multi-entity consolidation',
+        'Unlimited bank, POS & payment gateway feeds',
+        'Full audit-ready trial balance & statutory pack',
+        'Custom approval workflows & immutable audit trail',
         'SYSCOHADA & IFRS compliant ledger templates',
-        'Partner revenue share & API access',
-        'Dedicated onboarding specialist',
+        'Priority phone & on-site implementation support',
       ],
     },
   ];
 
-  const formatPrice = (usdAmount: number) => {
+  const getActiveNgnPrice = (monthlyNgn: number) =>
+    billingCycle === 'annual' ? Math.round(monthlyNgn * 0.8) : monthlyNgn;
+
+  const formatFromNgn = (ngnAmount: number) => {
     if (selectedCurrency === 'NGN') {
-      const ngn = usdAmount * 1450;
-      return curr.format(ngn, { compact: false });
+      return `₦${Math.round(ngnAmount).toLocaleString('en-NG')}`;
     }
-    if (selectedCurrency === 'USD') {
-      return `$${usdAmount}`;
+    const ngnPerUsd = CURRENCIES.NGN.rateAgainstUSD || 1550;
+    const usdEquiv = ngnAmount / ngnPerUsd;
+    const converted = usdEquiv * (curr.rateAgainstUSD || 1);
+    return curr.format(Math.round(converted), { compact: false });
+  };
+
+  const handleSubscribeToMainCheckout = (plan: YearEndPlan, mode: 'cart' | 'checkout' = 'cart') => {
+    const period = billingCycle === 'annual' ? 'yearly' : 'monthly';
+    const quantity = billingCycle === 'annual' ? 12 : 1;
+    const activeNgn = getActiveNgnPrice(plan.ngnMonthly);
+
+    try {
+      const existingRaw = localStorage.getItem('msmebooks-cart');
+      const existing = existingRaw ? JSON.parse(existingRaw) : [];
+      const list = Array.isArray(existing) ? existing : [];
+
+      const newItem = {
+        id: `item-${Date.now()}-${plan.id}`,
+        planId: plan.id,
+        planName: `Year-End ${plan.name}`,
+        billingPeriod: period,
+        basePriceNgn: activeNgn,
+        quantity,
+        addOns: {
+          extraBranches: 0,
+          extraWarehouses: 0,
+          priorityPhoneSla: false,
+        },
+      };
+
+      const filtered = list.filter((entry: { planId?: string }) => entry?.planId !== plan.id);
+      filtered.unshift(newItem);
+      localStorage.setItem('msmebooks-cart', JSON.stringify(filtered));
+      sessionStorage.setItem('msmebooks_open_pricing_cart', mode);
+    } catch {
+      // Proceed to pricing page even if storage is unavailable
     }
-    const ngnEquiv = usdAmount * 1450;
-    const localAmount = ngnEquiv / (curr.rateToNGN || 1);
-    return curr.format(localAmount, { compact: false });
+
+    const targetUrl = mode === 'checkout' ? '/pricing?checkout=1' : '/pricing?openCart=1';
+    window.history.pushState({}, '', targetUrl);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   return (
-    <section id="pricing" className="py-24 bg-white dark:bg-[#070e1a] border-t border-slate-200/80 dark:border-slate-800">
+    <section
+      id="pricing"
+      className="py-24 bg-white dark:bg-[#070e1a] border-t border-slate-200/80 dark:border-slate-800 transition-colors duration-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/60 text-[#0f2b5c] dark:text-blue-300 border border-blue-300 dark:border-blue-700/60 uppercase tracking-wider mb-3">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 border border-blue-200 dark:border-blue-700/60 uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             {t('pricing.badge', 'Transparent Pan-African Pricing')}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight font-display">
             {t('pricing.heading', 'Simple, predictable plans tailored to your growth stage.')}
           </h2>
           <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
-            {t('pricing.subtitle', 'Pay in your local African currency or USD. All plans include automated bank reconciliation, mobile money feeds, and year-end closing support.')}
+            {t(
+              'pricing.subtitle',
+              'Pay in your local African currency or USD. All plans include automated bank reconciliation, mobile money feeds, and year-end closing support.'
+            )}
           </p>
 
           {/* Billing Switcher */}
@@ -125,10 +164,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             <button
               type="button"
               onClick={() => setBillingCycle('monthly')}
-              className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`px-5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 billingCycle === 'monthly'
-                  ? 'bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                  ? 'bg-[#0866FF] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {t('pricing.billingMonthly', 'Monthly Billing')}
@@ -136,111 +175,149 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             <button
               type="button"
               onClick={() => setBillingCycle('annual')}
-              className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 billingCycle === 'annual'
-                  ? 'bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                  ? 'bg-[#0866FF] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <span>{t('pricing.billingAnnual', 'Annual Billing')}</span>
-              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-lime-400 text-slate-950">
+              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-[#B7F000] text-slate-950">
                 {t('pricing.saveBadge', 'Save 20%')}
               </span>
             </button>
           </div>
         </div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 3 Pricing Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {plans.map((p) => {
-            const price = billingCycle === 'annual' ? p.usdAnnual : p.usdMonthly;
+            const activeNgn = getActiveNgnPrice(p.ngnMonthly);
             return (
               <div
                 key={p.id}
-                className={`rounded-2xl p-6 transition-all flex flex-col justify-between relative ${
+                className={`rounded-3xl p-6 sm:p-7 transition-all flex flex-col justify-between relative ${
                   p.popular
-                    ? 'bg-gradient-to-b from-blue-50/70 to-white dark:from-[#0d223f] dark:to-[#071324] border-2 border-[#1e40af] dark:border-blue-500 shadow-xl shadow-blue-500/10'
-                    : 'bg-white dark:bg-[#0A1B30] border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300'
+                    ? 'bg-gradient-to-b from-blue-50/70 to-white dark:from-[#0d223f] dark:to-[#071324] border-2 border-[#0866FF] shadow-xl shadow-[#0866FF]/10'
+                    : 'bg-white dark:bg-[#0A1B30] border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-[#0866FF]/50'
                 }`}
               >
                 {p.popular && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                    <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-lime-400 text-slate-950 shadow-md">
+                    <span className="px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#84cc16] text-slate-950 shadow-md">
                       {t('pricing.popular', 'MOST POPULAR')}
                     </span>
                   </div>
                 )}
 
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                    {p.tierLabel}
+                  </div>
+                  <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white font-display">
                     {p.name}
                   </h3>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 min-h-[36px]">
+                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 min-h-[42px] leading-relaxed">
                     {p.tagline}
                   </p>
 
-                  <div className="mt-5 pb-5 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-                        {formatPrice(price)}
+                  <div className="mt-5 pb-5 border-b border-slate-200/80 dark:border-slate-800">
+                    <div className="flex items-baseline gap-1.5 flex-wrap">
+                      <span className="text-3xl sm:text-4xl font-extrabold text-[#0866FF] dark:text-white tabular-nums">
+                        {formatFromNgn(activeNgn)}
                       </span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         {t('pricing.perMonth', '/ month')}
                       </span>
                     </div>
-                    <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block">
-                      {billingCycle === 'annual' ? t('pricing.billedAnnually', 'billed annually') : 'Flexible monthly cancel'}
+                    <span className="text-[11px] font-semibold text-emerald-700 dark:text-[#84cc16] mt-1 block">
+                      {billingCycle === 'annual'
+                        ? `billed annually (Save 20% · Reg. ${formatFromNgn(p.ngnMonthly)}/mo)`
+                        : 'Billed monthly · Cancel anytime'}
                     </span>
                   </div>
 
                   <ul className="mt-5 space-y-2.5">
                     {p.features.map((f, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
-                        <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
+                      >
+                        <Check className="w-4 h-4 text-[#84cc16] shrink-0 mt-0.5 stroke-[2.5]" />
                         <span>{f}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-8 pt-4">
-                  <button
-                    type="button"
-                    onClick={() => onOpenGetStarted(p.name)}
-                    className={`w-full py-3 px-4 rounded-xl font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                {/* Subscription Box (Linked to Main Payment Checkout & Cart) + Free Trial Link (/get-started) */}
+                <div className="mt-8 pt-4 space-y-3">
+                  {/* Subscription Box */}
+                  <div className="p-3 rounded-2xl bg-blue-50/80 dark:bg-[#0d1f3d] border border-[#0866FF]/25 dark:border-blue-700/60 space-y-2">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-bold text-[#0866FF] dark:text-blue-300 flex items-center gap-1.5">
+                        <CreditCard className="w-3.5 h-3.5" />
+                        <span>Instant Subscription</span>
+                      </span>
+                      <span className="font-extrabold text-slate-800 dark:text-white tabular-nums">
+                        {formatFromNgn(activeNgn)}/mo
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleSubscribeToMainCheckout(p, 'cart')}
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#0866FF] hover:bg-[#0652CC] text-white font-bold text-xs shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+                    >
+                      <ShoppingCart className="w-3.5 h-3.5 text-[#B7F000]" />
+                      <span>Subscribe &amp; Add to Cart</span>
+                    </button>
+                  </div>
+
+                  {/* Updated Sign Up / Sign In CTA */}
+                  <a
+                    href="/get-started"
+                    className={`w-full py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 ${
                       p.popular
-                        ? 'bg-[#0f2b5c] dark:bg-blue-600 hover:bg-[#1e40af] dark:hover:bg-blue-500 text-white shadow-md'
-                        : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200'
+                        ? 'bg-[#0866FF] hover:bg-[#0652CC] text-white shadow-md'
+                        : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white'
                     }`}
                   >
-                    <span>{t('pricing.getStarted', 'Get Started with')} {p.name}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                    <span>{p.trialLabel}</span>
+                    <ArrowRight
+                      className={`w-4 h-4 ${p.popular ? 'text-[#B7F000]' : 'text-[#84cc16]'}`}
+                    />
+                  </a>
+
+                  <p className="text-center text-[11px] text-slate-400 dark:text-slate-500">
+                    14-day free trial • No credit card required
+                  </p>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Custom enterprise inquiry footer */}
-        <div className="mt-12 p-6 rounded-2xl bg-slate-50 dark:bg-[#0c1e34] border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Building2 className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+        {/* Accounting Practice Specialist Bar */}
+        <div className="mt-12 p-6 sm:p-7 rounded-2xl bg-slate-50 dark:bg-[#0c1e34] border border-slate-200/90 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 flex items-center justify-center shrink-0">
+              <Building2 className="w-5 h-5 text-[#0866FF] dark:text-blue-400" />
+            </div>
             <div>
-              <p className="text-sm font-bold text-slate-900 dark:text-white">
-                {t('pricing.needCustom', 'Need a customized plan for a multi-entity group or enterprise conglomerate?')}
+              <p className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                Are you an Accounting Practice managing 10+ SME clients?
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {t('pricing.moneyBackGuarantee', '14-day risk-free money-back guarantee. No questions asked.')}
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                Contact our practice team for bespoke multi-client firm licenses, dedicated account managers, and white-label reporting.
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onOpenConsultation}
-            className="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-100 cursor-pointer transition-colors shrink-0"
+            className="px-6 py-3 rounded-xl bg-[#0866FF] hover:bg-[#0652CC] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg cursor-pointer transition-all shrink-0 whitespace-nowrap"
           >
-            Talk to an Accounting Specialist
+            Speak to Practice Specialist
           </button>
         </div>
       </div>

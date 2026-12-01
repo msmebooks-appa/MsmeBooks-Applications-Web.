@@ -65,7 +65,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         >
           <div className="w-5 h-5 rounded-full bg-white shadow-sm flex items-center justify-center">
             {isDark ? (
-              <Moon className="w-3 h-3 text-[#0f2b5c]" />
+              <Moon className="w-3 h-3 text-[#0866FF]" />
             ) : (
               <Sun className="w-3 h-3 text-amber-500" />
             )}
@@ -84,7 +84,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       aria-checked={isDark}
       aria-label={`Toggle theme (currently ${isDark ? 'dark' : 'light'} mode)`}
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-      className={`inline-flex items-center gap-0.5 p-1 rounded-full border backdrop-blur-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#84cc16]/60 bg-slate-100/90 dark:bg-[#11192b]/95 border-slate-200 dark:border-slate-700 shadow-xs hover:border-[#0f2b5c]/40 dark:hover:border-[#84cc16]/60 active:scale-95 ${className}`}
+      className={`inline-flex items-center gap-0.5 p-1 rounded-full border backdrop-blur-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#84cc16]/60 bg-slate-100/90 dark:bg-[#11192b]/95 border-slate-200 dark:border-slate-700 shadow-xs hover:border-[#0866FF]/40 dark:hover:border-[#84cc16]/60 active:scale-95 ${className}`}
     >
       <span
         className={`flex items-center gap-1 px-1.5 py-1 rounded-full text-[10px] font-bold transition-all duration-200 ${
@@ -102,7 +102,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       <span
         className={`flex items-center gap-1 px-1.5 py-1 rounded-full text-[10px] font-bold transition-all duration-200 ${
           isDark
-            ? 'bg-[#0f2b5c] text-[#84cc16] shadow-xs ring-1 ring-[#84cc16]/40'
+            ? 'bg-[#0866FF] text-[#84cc16] shadow-xs ring-1 ring-[#84cc16]/40'
             : 'text-slate-400 hover:text-slate-600'
         }`}
       >

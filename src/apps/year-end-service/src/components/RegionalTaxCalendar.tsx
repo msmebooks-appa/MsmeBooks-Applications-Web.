@@ -206,7 +206,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
         {/* Region Switcher + Google Calendar Auth Strip */}
         <div className="p-3 bg-white dark:bg-[#0c1527] border-b border-slate-200 dark:border-slate-800 space-y-2.5 shrink-0">
           <div className="flex items-center justify-between gap-2">
-            <div className="text-[11px] font-bold text-[#0f2b5c] dark:text-[#84cc16] flex items-center gap-1.5">
+            <div className="text-[11px] font-bold text-[#0866FF] dark:text-[#84cc16] flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-[#84cc16]" />
               <span>Regional Tax Calendar</span>
             </div>
@@ -248,7 +248,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                   }}
                   className={`shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500'
+                      ? 'bg-[#0866FF] dark:bg-blue-600 text-white border-[#0866FF] dark:border-blue-500'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                   }`}
                 >
@@ -283,7 +283,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
             </div>
           )}
 
-          <div className="p-2.5 rounded-xl bg-[#0f2b5c] text-white flex items-center justify-between gap-2">
+          <div className="p-2.5 rounded-xl bg-[#0866FF] text-white flex items-center justify-between gap-2">
             <div>
               <div className="text-[11px] font-bold">
                 {activeProfile.flag} {activeProfile.authorityFull}
@@ -307,7 +307,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap mb-1">
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[#0f2b5c] dark:text-blue-300">
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[#0866FF] dark:text-blue-300">
                         {deadline.category}
                       </span>
                       <span
@@ -343,7 +343,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                   <button
                     type="button"
                     onClick={() => handleAskAssistant(deadline)}
-                    className="text-[10px] font-bold text-[#0f2b5c] dark:text-blue-300 hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-[10px] font-bold text-[#0866FF] dark:text-blue-300 hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <Bot className="w-3 h-3 text-[#84cc16]" />
                     <span>Ask AI Rules</span>
@@ -364,7 +364,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenConfirm(deadline)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] text-[10px] font-bold hover:opacity-95 transition-opacity cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] text-[10px] font-bold hover:opacity-95 transition-opacity cursor-pointer"
                     >
                       <CalendarPlus className="w-3 h-3" />
                       <span>Add to Google Calendar</span>
@@ -438,7 +438,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                     type="button"
                     onClick={handleConfirmCreateReminder}
                     disabled={isCreatingEvent}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] font-bold cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] font-bold cursor-pointer disabled:opacity-50"
                   >
                     {isCreatingEvent && (
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -461,33 +461,35 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
       className="py-16 lg:py-24 bg-white dark:bg-[#060c18] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header + Google Calendar Connection Status */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f2b5c]/5 dark:bg-blue-950/60 border border-[#0f2b5c]/15 dark:border-blue-800 text-[#0f2b5c] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
+        {/* Section Header + Google Calendar Connection Status (Full-width expanded) */}
+        <div className="flex flex-col gap-5 mb-10">
+          <div className="w-full">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0866FF]/10 dark:bg-blue-950/60 border border-[#0866FF]/20 dark:border-blue-800 text-[#0866FF] dark:text-blue-300 text-xs font-bold mb-3 uppercase tracking-wider">
               <Calendar className="w-3.5 h-3.5 text-[#84cc16]" />
               <span>
                 {t('taxCalendar.badge', 'Regional Tax Calendar')}
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0b1528] dark:text-white tracking-tight leading-tight mb-4 font-display text-balance">
-              {t(
-                'taxCalendar.heading',
-                'Upcoming Statutory Deadlines Synced With Your Google Calendar.'
-              )}
-            </h2>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+              <div className="flex-1">
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0b1528] dark:text-white tracking-tight leading-tight mb-3 font-display">
+                  {t(
+                    'taxCalendar.heading',
+                    'Upcoming Statutory Deadlines Synced With Your Google Calendar.'
+                  )}
+                </h2>
 
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-              {t(
-                'taxCalendar.subtitle',
-                'Select your African jurisdiction to inspect upcoming VAT, PAYE, WHT, e-Invoicing, and Corporate Tax due dates—synced live with SupportAssistant and exportable straight to Google Calendar.'
-              )}
-            </p>
-          </div>
+                <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-5xl">
+                  {t(
+                    'taxCalendar.subtitle',
+                    'Select your African jurisdiction to inspect upcoming VAT, PAYE, WHT, e-Invoicing, and Corporate Tax due dates—synced live with SupportAssistant and exportable straight to Google Calendar.'
+                  )}
+                </p>
+              </div>
 
-          {/* Google Calendar Sign-In / Connected Bar */}
-          <div className="rounded-2xl bg-[#f8fafc] dark:bg-[#0b1424] border border-slate-200 dark:border-slate-800 p-4 shadow-xs self-start lg:self-end shrink-0 max-w-full">
+              {/* Google Calendar Sign-In / Connected Bar */}
+              <div className="rounded-2xl bg-[#f8fafc] dark:bg-[#0b1424] border border-slate-200 dark:border-slate-800 p-4 shadow-xs self-start lg:self-end shrink-0 max-w-full">
             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
               Google Calendar Integration
             </div>
@@ -526,6 +528,8 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                 </button>
               </div>
             )}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -578,7 +582,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                   }}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0f2b5c] dark:border-[#84cc16] shadow-sm'
+                      ? 'bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0866FF] dark:border-[#84cc16] shadow-sm'
                       : 'bg-[#f8fafc] dark:bg-[#0b1424] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
@@ -607,7 +611,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
         </div>
 
         {/* Active Jurisdiction Context Banner (Linked with SupportAssistant) */}
-        <div className="rounded-2xl bg-[#0f2b5c] dark:bg-[#0b1a36] text-white p-5 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-blue-900/60">
+        <div className="rounded-2xl bg-[#0866FF] dark:bg-[#0b1a36] text-white p-5 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-blue-900/60">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-bold text-[#a3e635]">
               <Scale className="w-4 h-4" />
@@ -650,7 +654,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white dark:bg-[#0f1c33] text-[#0f2b5c] dark:text-blue-300 border border-slate-200 dark:border-slate-700">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white dark:bg-[#0f1c33] text-[#0866FF] dark:text-blue-300 border border-slate-200 dark:border-slate-700">
                       {deadline.category} · {deadline.frequency}
                     </span>
 
@@ -669,7 +673,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                     {deadline.title}
                   </h3>
 
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#0f2b5c] dark:text-[#84cc16] mb-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#0866FF] dark:text-[#84cc16] mb-3">
                     <Clock className="w-3.5 h-3.5 shrink-0" />
                     <span>{deadline.formattedDate}</span>
                   </div>
@@ -692,7 +696,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                     <button
                       type="button"
                       onClick={() => handleAskAssistant(deadline)}
-                      className="shrink-0 font-bold text-[#0f2b5c] dark:text-blue-300 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                      className="shrink-0 font-bold text-[#0866FF] dark:text-blue-300 hover:underline inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Bot className="w-3 h-3 text-[#84cc16]" />
                       <span>Ask AI</span>
@@ -709,7 +713,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                         href={saved.htmlLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline"
                       >
                         <span>Open</span>
                         <ExternalLink className="w-3 h-3" />
@@ -719,7 +723,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenConfirm(deadline)}
-                      className="w-full py-2.5 px-3.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
+                      className="w-full py-2.5 px-3.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
                     >
                       <CalendarPlus className="w-4 h-4" />
                       <span>Add to Google Calendar</span>
@@ -743,7 +747,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
           <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#0c1628] border border-slate-200 dark:border-slate-700 p-6 shadow-2xl space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#0f2b5c] text-[#84cc16] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#0866FF] text-[#84cc16] flex items-center justify-center shrink-0">
                   <CalendarPlus className="w-5 h-5" />
                 </div>
                 <div>
@@ -818,7 +822,7 @@ export const RegionalTaxCalendar: React.FC<RegionalTaxCalendarProps> = ({
                   type="button"
                   onClick={handleConfirmCreateReminder}
                   disabled={isCreatingEvent}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold shadow-md cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold shadow-md cursor-pointer disabled:opacity-50"
                 >
                   {isCreatingEvent && (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />

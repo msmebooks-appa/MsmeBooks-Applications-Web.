@@ -2,11 +2,13 @@ import React from 'react';
 import { Code, Users, Rocket, ShieldCheck, ArrowRight, BookOpen, Terminal } from 'lucide-react';
 
 interface PartnerDeveloperSectionProps {
-  onOpenPartnerModal: () => void;
+  onOpenPartnerOnboardingModal: () => void;
+  onOpenAppSubmitModal: () => void;
 }
 
 export const PartnerDeveloperSection: React.FC<PartnerDeveloperSectionProps> = ({
-  onOpenPartnerModal,
+  onOpenPartnerOnboardingModal,
+  onOpenAppSubmitModal,
 }) => {
   return (
     <section className="py-20 bg-slate-900 dark:bg-[#060C1A] text-white relative overflow-hidden transition-colors duration-200">
@@ -45,7 +47,7 @@ export const PartnerDeveloperSection: React.FC<PartnerDeveloperSectionProps> = (
                 <span className="text-xs text-slate-300 font-medium">Active Micro, Small & Medium Businesses</span>
               </div>
               <div className="p-4 bg-white/5 border border-white/10 rounded-xl">
-                <span className="text-xl font-extrabold text-[#84CC16] block font-mono">80 / 20</span>
+                <span className="text-xl font-extrabold text-[#84CC16] block font-mono">75 / 25</span>
                 <span className="text-xs text-slate-300 font-medium">Developer Revenue Share for Paid Add-ons</span>
               </div>
             </div>
@@ -53,16 +55,16 @@ export const PartnerDeveloperSection: React.FC<PartnerDeveloperSectionProps> = (
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-3">
               <button
-                onClick={onOpenPartnerModal}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-950 bg-[#84CC16] hover:bg-[#74be0f] active:bg-[#68a80d] rounded-xl shadow-sm transition-all"
+                onClick={onOpenPartnerOnboardingModal}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-950 bg-[#84CC16] hover:bg-[#74be0f] active:bg-[#68a80d] rounded-xl shadow-sm transition-all cursor-pointer"
               >
                 <span>Become a Marketplace Partner</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <button
-                onClick={onOpenPartnerModal}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all"
+                onClick={onOpenAppSubmitModal}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all cursor-pointer"
               >
                 <span>Submit an App or Integration</span>
               </button>

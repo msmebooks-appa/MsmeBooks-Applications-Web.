@@ -367,7 +367,7 @@ export const TaxAuditAssistant: React.FC<TaxAuditAssistantProps> = ({
       {/* Header */}
       <div className="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#0f2b5c] dark:text-[#84cc16] mb-2">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#0866FF] dark:text-[#84cc16] mb-2">
             <Sparkles className="w-4 h-4 shrink-0" />
             <span>AI-Powered Tax Audit Assistant</span>
             <span aria-hidden="true" className="text-slate-400">
@@ -427,7 +427,7 @@ export const TaxAuditAssistant: React.FC<TaxAuditAssistantProps> = ({
             type="button"
             onClick={handleRunAuditScan}
             disabled={isScanning || regionEntries.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors whitespace-nowrap cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors whitespace-nowrap cursor-pointer disabled:opacity-60"
           >
             {isScanning ? (
               <>
@@ -583,14 +583,14 @@ export const TaxAuditAssistant: React.FC<TaxAuditAssistantProps> = ({
                 type="checkbox"
                 checked={newHasReceipt}
                 onChange={(e) => setNewHasReceipt(e.target.checked)}
-                className="rounded border-slate-300 text-[#0f2b5c] focus:ring-[#84cc16]"
+                className="rounded border-slate-300 text-[#0866FF] focus:ring-[#84cc16]"
               />
               <span>Tax receipt / supplier invoice attached</span>
             </label>
 
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] text-xs font-bold hover:bg-[#153e85] dark:hover:bg-[#9ae620] transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] text-xs font-bold hover:bg-[#0652CC] dark:hover:bg-[#9ae620] transition-colors cursor-pointer"
             >
               Add Entry to Ledger
             </button>
@@ -732,7 +732,7 @@ export const TaxAuditAssistant: React.FC<TaxAuditAssistantProps> = ({
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums mb-1">
                     <span>{entry.date}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-semibold text-[#0f2b5c] dark:text-[#38bdf8]">
+                    <span className="font-semibold text-[#0866FF] dark:text-[#38bdf8]">
                       {entry.category}
                     </span>
                   </div>
@@ -865,7 +865,7 @@ export const TaxAuditAssistant: React.FC<TaxAuditAssistantProps> = ({
                             ? 'Apply suggested tax correction'
                             : 'View Only role: Edit permission required to apply corrections'
                         }
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                       >
                         <Wrench className="w-3.5 h-3.5" />
                         <span>
@@ -884,7 +884,7 @@ export const TaxAuditAssistant: React.FC<TaxAuditAssistantProps> = ({
                             'ai'
                           )
                         }
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0f2b5c] dark:text-[#38bdf8] hover:underline whitespace-nowrap cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0866FF] dark:text-[#38bdf8] hover:underline whitespace-nowrap cursor-pointer"
                       >
                         <FileWarning className="w-3 h-3" />
                         <span>Review rule in Assistant</span>

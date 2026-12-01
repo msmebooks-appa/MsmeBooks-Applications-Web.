@@ -37,7 +37,7 @@ export const VideoSection: React.FC<VideoSectionProps> = ({ onOpenVideoModal }) 
       className="py-16 lg:py-24 bg-[#0b1528] text-white relative overflow-hidden"
     >
       {/* Ambient background glows */}
-      <div className="absolute -top-32 left-1/4 w-96 h-96 bg-[#1e40af]/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-32 left-1/4 w-96 h-96 bg-[#0652CC]/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-32 right-1/4 w-96 h-96 bg-[#84cc16]/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -80,7 +80,7 @@ export const VideoSection: React.FC<VideoSectionProps> = ({ onOpenVideoModal }) 
                   <span className="w-2.5 h-2.5 rounded-full bg-[#84cc16] animate-pulse" />
                   <span>4K Walkthrough • Live Product UI</span>
                 </div>
-                <div className="hidden sm:flex px-3 py-1.5 rounded-full bg-[#0f2b5c]/80 backdrop-blur-md text-xs font-semibold text-white">
+                <div className="hidden sm:flex px-3 py-1.5 rounded-full bg-[#0866FF]/80 backdrop-blur-md text-xs font-semibold text-white">
                   Duration: 2 mins 40 secs
                 </div>
               </div>
@@ -91,11 +91,11 @@ export const VideoSection: React.FC<VideoSectionProps> = ({ onOpenVideoModal }) 
                   type="button"
                   id="main-video-play-btn"
                   onClick={() => onOpenVideoModal(activeChapter)}
-                  className="relative group/play flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#84cc16] text-[#0f2b5c] shadow-2xl shadow-[#84cc16]/50 hover:scale-110 active:scale-95 transition-all duration-300"
+                  className="relative group/play flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#84cc16] text-[#0866FF] shadow-2xl shadow-[#84cc16]/50 hover:scale-110 active:scale-95 transition-all duration-300"
                   aria-label="Play MsmeBooks Product Tour Video"
                 >
                   <div className="absolute -inset-3 rounded-full bg-[#84cc16]/30 animate-ping opacity-75" />
-                  <Play className="w-8 h-8 sm:w-10 sm:h-10 fill-[#0f2b5c] ml-1.5" />
+                  <Play className="w-8 h-8 sm:w-10 sm:h-10 fill-[#0866FF] ml-1.5" />
                 </button>
               </div>
 
@@ -137,7 +137,7 @@ export const VideoSection: React.FC<VideoSectionProps> = ({ onOpenVideoModal }) 
               {/* Progress track */}
               <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden relative">
                 <div 
-                  className="h-full bg-gradient-to-r from-[#0f2b5c] via-[#1e40af] to-[#84cc16] rounded-full"
+                  className="h-full bg-gradient-to-r from-[#0866FF] via-[#0652CC] to-[#84cc16] rounded-full"
                   style={{ width: `${((activeChapter + 1) / 6) * 100}%` }}
                 />
               </div>

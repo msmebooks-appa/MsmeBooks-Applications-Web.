@@ -110,18 +110,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             id="brand-logo-link"
             className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none min-w-0 shrink"
           >
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#0f2b5c] to-[#1e40af] dark:from-[#1e40af] dark:to-[#0f2b5c] flex items-center justify-center shadow-md shadow-[#0f2b5c]/20 group-hover:scale-105 transition-transform duration-200 border border-white/10 shrink-0">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#0866FF] to-[#0652CC] dark:from-[#0652CC] dark:to-[#0866FF] flex items-center justify-center shadow-md shadow-[#0866FF]/20 group-hover:scale-105 transition-transform duration-200 border border-white/10 shrink-0">
               <div className="relative">
                 <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-white rounded-md flex items-center justify-center">
                   <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#84cc16]"></div>
                 </div>
-                <div className="absolute -bottom-1 -right-1 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#84cc16] ring-2 ring-[#0f2b5c]" />
+                <div className="absolute -bottom-1 -right-1 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#84cc16] ring-2 ring-[#0866FF]" />
               </div>
             </div>
             <div className="flex flex-col min-w-0">
               <div className="flex items-center">
-                <span className="text-base sm:text-2xl font-bold tracking-tight text-[#0f2b5c] dark:text-white font-display truncate">
-                  Msme<span className="text-[#1e40af] dark:text-[#38bdf8]">Books</span>
+                <span className="text-base sm:text-2xl font-bold tracking-tight text-[#0866FF] dark:text-white font-display truncate">
+                  Msme<span className="text-[#0652CC] dark:text-[#38bdf8]">Books</span>
                 </span>
                 <span className="ml-1 w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#84cc16] inline-block animate-pulse shrink-0" />
               </div>
@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 id="solutions-dropdown-btn"
                 onClick={() => setSolutionsDropdownOpen(!solutionsDropdownOpen)}
                 onMouseEnter={() => setSolutionsDropdownOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f2b5c] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
+                className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0866FF] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
               >
                 <span>{t('nav.solutions')}</span>
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${solutionsDropdownOpen ? 'rotate-180 text-[#84cc16]' : 'text-slate-400'}`} />
@@ -160,11 +160,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => setSolutionsDropdownOpen(false)}
                     className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors group"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-[#1e40af] dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:bg-[#0f2b5c] group-hover:text-white transition-colors">
+                    <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-[#0652CC] dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:bg-[#0866FF] group-hover:text-white transition-colors">
                       <BookOpen className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#0f2b5c] dark:group-hover:text-[#84cc16]">
+                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#0866FF] dark:group-hover:text-[#84cc16]">
                         {t('nav.bookkeeping')}
                       </div>
                       <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -182,7 +182,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <Landmark className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#0f2b5c] dark:group-hover:text-[#84cc16]">
+                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#0866FF] dark:group-hover:text-[#84cc16]">
                         {t('nav.bankRecon')}
                       </div>
                       <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -200,7 +200,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <FileCheck2 className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#0f2b5c] dark:group-hover:text-[#84cc16]">
+                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#0866FF] dark:group-hover:text-[#84cc16]">
                         {t('nav.taxCompliance')}
                       </div>
                       <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -214,11 +214,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => setSolutionsDropdownOpen(false)}
                     className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors group"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400 flex items-center justify-center shrink-0 group-hover:bg-[#0f2b5c] group-hover:text-white transition-colors">
+                    <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400 flex items-center justify-center shrink-0 group-hover:bg-[#0866FF] group-hover:text-white transition-colors">
                       <CalendarCheck className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#0f2b5c] dark:group-hover:text-[#84cc16]">
+                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#0866FF] dark:group-hover:text-[#84cc16]">
                         {t('nav.yearEnd')}
                       </div>
                       <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -232,35 +232,35 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <a
               href="#for-accountants"
-              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f2b5c] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
+              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0866FF] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
             >
               {t('nav.forAccountants')}
             </a>
 
             <a
               href="#dashboard-showcase"
-              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f2b5c] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
+              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0866FF] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
             >
               {t('nav.platformTour')}
             </a>
 
             <a
               href="#how-it-works"
-              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f2b5c] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
+              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0866FF] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
             >
               {t('nav.howItWorks')}
             </a>
 
             <a
               href="#african-focus"
-              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f2b5c] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
+              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0866FF] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
             >
               {t('nav.africanMsmes')}
             </a>
 
             <a
               href="#growth-map"
-              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f2b5c] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors flex items-center gap-1.5"
+              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0866FF] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors flex items-center gap-1.5"
             >
               <span>{t('nav.growthMap')}</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#84cc16] animate-pulse" />
@@ -268,14 +268,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <a
               href="#pricing"
-              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f2b5c] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
+              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0866FF] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
             >
               {t('nav.pricing')}
             </a>
 
             <a
               href="#faqs"
-              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f2b5c] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
+              className="px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-[#0866FF] dark:hover:text-[#84cc16] rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
             >
               {t('nav.faq')}
             </a>
@@ -316,7 +316,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               id="nav-consultation-btn"
               onClick={onOpenConsultation}
-              className="text-xs font-semibold text-[#0f2b5c] dark:text-slate-200 hover:text-[#1e40af] dark:hover:text-white px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#0f2b5c]/30 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all duration-150"
+              className="text-xs font-semibold text-[#0866FF] dark:text-slate-200 hover:text-[#0652CC] dark:hover:text-white px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#0866FF]/30 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all duration-150"
             >
               {t('nav.bookConsultation')}
             </button>
@@ -326,10 +326,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               id="nav-get-started-btn"
               onClick={onOpenGetStarted}
-              className="relative group overflow-hidden flex items-center gap-2 text-xs font-bold text-white bg-[#0f2b5c] dark:bg-[#1e40af] hover:bg-[#153e85] dark:hover:bg-[#2563eb] px-3.5 py-2 rounded-xl shadow-md shadow-[#0f2b5c]/20 hover:shadow-lg dark:shadow-blue-900/30 transition-all duration-200 active:scale-95"
+              className="relative group overflow-hidden flex items-center gap-2 text-xs font-bold text-white bg-[#0866FF] dark:bg-[#0652CC] hover:bg-[#0652CC] dark:hover:bg-[#2563eb] px-3.5 py-2 rounded-xl shadow-md shadow-[#0866FF]/20 hover:shadow-lg dark:shadow-blue-900/30 transition-all duration-200 active:scale-95"
             >
               <span>{t('nav.getStartedFree')}</span>
-              <div className="w-5 h-5 rounded-full bg-[#84cc16] text-[#0f2b5c] flex items-center justify-center text-xs group-hover:translate-x-0.5 transition-transform">
+              <div className="w-5 h-5 rounded-full bg-[#84cc16] text-[#0866FF] flex items-center justify-center text-xs group-hover:translate-x-0.5 transition-transform">
                 <ArrowRight className="w-3 h-3 stroke-[3]" />
               </div>
             </button>
@@ -377,7 +377,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               id="mobile-menu-toggle-btn"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 sm:p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-[#0f2b5c] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
+              className="p-1.5 sm:p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-[#0866FF] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
@@ -418,7 +418,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-sm font-medium text-slate-800 dark:text-slate-200"
             >
               <span>{t('nav.bookkeeping')}</span>
-              <BookOpen className="w-4 h-4 text-[#1e40af] dark:text-[#38bdf8]" />
+              <BookOpen className="w-4 h-4 text-[#0652CC] dark:text-[#38bdf8]" />
             </a>
             <a
               href="#solution-reconciliation"
@@ -468,7 +468,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               href="#growth-map"
               onClick={() => setMobileMenuOpen(false)}
-              className="p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 text-sm font-medium text-[#0f2b5c] dark:text-[#84cc16] flex items-center justify-between"
+              className="p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 text-sm font-medium text-[#0866FF] dark:text-[#84cc16] flex items-center justify-between"
             >
               <span>{t('nav.growthMap')}</span>
               <span className="text-xs bg-[#84cc16]/20 text-[#65a30d] dark:text-[#84cc16] font-bold px-2 py-0.5 rounded-full">
@@ -496,7 +496,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileMenuOpen(false);
                 document.getElementById('floating-support-button')?.click();
               }}
-              className="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 text-sm font-semibold text-[#0f2b5c] dark:text-blue-300 flex items-center justify-between"
+              className="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 text-sm font-semibold text-[#0866FF] dark:text-blue-300 flex items-center justify-between"
             >
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -514,7 +514,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setMobileMenuOpen(false);
                   onOpenConsultation();
                 }}
-                className="w-full py-3 text-center text-sm font-semibold text-[#0f2b5c] dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl"
+                className="w-full py-3 text-center text-sm font-semibold text-[#0866FF] dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl"
               >
                 {t('nav.bookConsultation')}
               </button>
@@ -525,7 +525,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setMobileMenuOpen(false);
                   onOpenGetStarted();
                 }}
-                className="w-full py-3.5 text-center text-sm font-bold text-white bg-[#0f2b5c] dark:bg-blue-600 hover:bg-[#153e85] dark:hover:bg-blue-500 rounded-xl shadow-lg shadow-[#0f2b5c]/25 flex items-center justify-center gap-2"
+                className="w-full py-3.5 text-center text-sm font-bold text-white bg-[#0866FF] dark:bg-blue-600 hover:bg-[#0652CC] dark:hover:bg-blue-500 rounded-xl shadow-lg shadow-[#0866FF]/25 flex items-center justify-center gap-2"
               >
                 <span>{t('nav.getStartedFree')}</span>
                 <ArrowRight className="w-4 h-4 text-[#84cc16]" />

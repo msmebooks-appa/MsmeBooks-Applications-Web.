@@ -454,7 +454,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                 <Sparkles className="w-4 h-4" />
               </div>
               <div className="text-xs">
-                <div className="font-bold text-[#0f2b5c] dark:text-blue-300">
+                <div className="font-bold text-[#0866FF] dark:text-blue-300">
                   {t('support.tooltipTitle', 'African Accounting Question?')}
                 </div>
                 <div className="text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">
@@ -475,21 +475,21 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
           }}
           className={`group flex items-center gap-3 px-4 py-3.5 rounded-full shadow-2xl transition-all duration-300 ${
             isOpen 
-              ? 'bg-[#0f2b5c] text-white hover:bg-[#153e85] scale-95 ring-4 ring-[#84cc16]/30' 
-              : 'bg-[#0f2b5c] hover:bg-[#153e85] text-white hover:scale-105 active:scale-95 shadow-[#0f2b5c]/40'
+              ? 'bg-[#0866FF] text-white hover:bg-[#0652CC] scale-95 ring-4 ring-[#84cc16]/30' 
+              : 'bg-[#0866FF] hover:bg-[#0652CC] text-white hover:scale-105 active:scale-95 shadow-[#0866FF]/40'
           }`}
           aria-label="Open MsmeBooks Support & AI Assistant"
         >
           <div className="relative">
-            <div className="w-8 h-8 rounded-full bg-[#84cc16] text-[#0f2b5c] flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-full bg-[#84cc16] text-[#0866FF] flex items-center justify-center font-bold">
               {isOpen ? (
-                <X className="w-4 h-4 text-[#0f2b5c] stroke-[2.5]" />
+                <X className="w-4 h-4 text-[#0866FF] stroke-[2.5]" />
               ) : (
-                <MessageSquareText className="w-4 h-4 text-[#0f2b5c] fill-current" />
+                <MessageSquareText className="w-4 h-4 text-[#0866FF] fill-current" />
               )}
             </div>
             {/* Live Green Status Pulse */}
-            <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-[#0f2b5c] animate-pulse" />
+            <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-[#0866FF] animate-pulse" />
           </div>
 
           <div className="hidden sm:flex flex-col items-start pr-1">
@@ -515,7 +515,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
           style={{ boxShadow: '0 25px 60px -15px rgba(15, 43, 92, 0.35)' }}
         >
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#0f2b5c] via-[#123673] to-[#0f2b5c] text-white p-4 shrink-0 flex items-center justify-between border-b border-white/10">
+          <div className="bg-gradient-to-r from-[#0866FF] via-[#123673] to-[#0866FF] text-white p-4 shrink-0 flex items-center justify-between border-b border-white/10">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-[#84cc16] shadow-sm">
                 <Bot className="w-5 h-5" />
@@ -560,7 +560,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                   onClick={() => setActiveTab('ai')}
                   className={`shrink-0 flex items-center justify-center gap-1 py-2.5 px-2.5 text-[11px] font-bold rounded-t-xl transition-all whitespace-nowrap ${
                     activeTab === 'ai'
-                      ? 'bg-white dark:bg-[#0c1527] text-[#0f2b5c] dark:text-[#84cc16] border-t-2 border-[#84cc16] shadow-xs'
+                      ? 'bg-white dark:bg-[#0c1527] text-[#0866FF] dark:text-[#84cc16] border-t-2 border-[#84cc16] shadow-xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -573,7 +573,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                   onClick={() => setActiveTab('tax')}
                   className={`shrink-0 flex items-center justify-center gap-1 py-2.5 px-2.5 text-[11px] font-bold rounded-t-xl transition-all whitespace-nowrap ${
                     activeTab === 'tax'
-                      ? 'bg-white dark:bg-[#0c1527] text-[#0f2b5c] dark:text-[#84cc16] border-t-2 border-[#84cc16] shadow-xs'
+                      ? 'bg-white dark:bg-[#0c1527] text-[#0866FF] dark:text-[#84cc16] border-t-2 border-[#84cc16] shadow-xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -586,7 +586,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                   onClick={() => setActiveTab('calendar')}
                   className={`shrink-0 flex items-center justify-center gap-1 py-2.5 px-2.5 text-[11px] font-bold rounded-t-xl transition-all whitespace-nowrap ${
                     activeTab === 'calendar'
-                      ? 'bg-white dark:bg-[#0c1527] text-[#0f2b5c] dark:text-[#84cc16] border-t-2 border-[#84cc16] shadow-xs'
+                      ? 'bg-white dark:bg-[#0c1527] text-[#0866FF] dark:text-[#84cc16] border-t-2 border-[#84cc16] shadow-xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -599,7 +599,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                   onClick={() => setActiveTab('live')}
                   className={`shrink-0 flex items-center justify-center gap-1 py-2.5 px-2.5 text-[11px] font-bold rounded-t-xl transition-all relative whitespace-nowrap ${
                     activeTab === 'live'
-                      ? 'bg-white dark:bg-[#0c1527] text-[#0f2b5c] dark:text-[#84cc16] border-t-2 border-[#84cc16] shadow-xs'
+                      ? 'bg-white dark:bg-[#0c1527] text-[#0866FF] dark:text-[#84cc16] border-t-2 border-[#84cc16] shadow-xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -615,7 +615,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                   onClick={() => setActiveTab('faq')}
                   className={`shrink-0 flex items-center justify-center gap-1 py-2.5 px-2.5 text-[11px] font-bold rounded-t-xl transition-all whitespace-nowrap ${
                     activeTab === 'faq'
-                      ? 'bg-white dark:bg-[#0c1527] text-[#0f2b5c] dark:text-[#84cc16] border-t-2 border-[#84cc16] shadow-xs'
+                      ? 'bg-white dark:bg-[#0c1527] text-[#0866FF] dark:text-[#84cc16] border-t-2 border-[#84cc16] shadow-xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -645,7 +645,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                         <button
                           type="button"
                           onClick={() => setActiveTab('tax')}
-                          className="text-[10px] font-bold text-[#0f2b5c] dark:text-blue-300 hover:underline"
+                          className="text-[10px] font-bold text-[#0866FF] dark:text-blue-300 hover:underline"
                         >
                           Statutes →
                         </button>
@@ -657,7 +657,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                         onClick={() => setSelectedTaxRegion('AUTO')}
                         className={`shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold transition-colors border ${
                           selectedTaxRegion === 'AUTO'
-                            ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500'
+                            ? 'bg-[#0866FF] dark:bg-blue-600 text-white border-[#0866FF] dark:border-blue-500'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
@@ -673,7 +673,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                           }}
                           className={`shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold transition-colors border ${
                             selectedTaxRegion === region.code
-                              ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500'
+                              ? 'bg-[#0866FF] dark:bg-blue-600 text-white border-[#0866FF] dark:border-blue-500'
                               : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white'
                           }`}
                         >
@@ -694,14 +694,14 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                           className={`flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
                         >
                           {!isUser && (
-                            <div className="w-7 h-7 rounded-full bg-[#0f2b5c] text-[#84cc16] flex items-center justify-center shrink-0 mt-0.5">
+                            <div className="w-7 h-7 rounded-full bg-[#0866FF] text-[#84cc16] flex items-center justify-center shrink-0 mt-0.5">
                               <Bot className="w-4 h-4" />
                             </div>
                           )}
 
                           <div className={`max-w-[85%] rounded-2xl p-3.5 ${
                             isUser 
-                              ? 'bg-[#0f2b5c] text-white rounded-tr-xs' 
+                              ? 'bg-[#0866FF] text-white rounded-tr-xs' 
                               : 'bg-white dark:bg-[#0e192e] text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 rounded-tl-xs shadow-xs'
                           }`}>
                             <div className="whitespace-pre-line leading-relaxed">
@@ -711,7 +711,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                             {/* Ground-Truth Statutory Citations */}
                             {msg.citations && msg.citations.length > 0 && (
                               <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
-                                <div className="text-[10px] font-bold text-[#0f2b5c] dark:text-[#84cc16] flex items-center gap-1">
+                                <div className="text-[10px] font-bold text-[#0866FF] dark:text-[#84cc16] flex items-center gap-1">
                                   <BookMarked className="w-3 h-3 shrink-0" />
                                   <span>Verified Statutory Ground Truth</span>
                                 </div>
@@ -736,7 +736,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                                     key={fIdx}
                                     type="button"
                                     onClick={() => handleSendAiMessage(fq)}
-                                    className="text-left text-[10px] font-semibold px-2 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-[#0f2b5c] dark:text-blue-300 border border-blue-200/70 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors"
+                                    className="text-left text-[10px] font-semibold px-2 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-[#0866FF] dark:text-blue-300 border border-blue-200/70 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors"
                                   >
                                     {fq}
                                   </button>
@@ -750,7 +750,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleActionClick(msg.actionType)}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0f2b5c] dark:bg-blue-600 text-white font-bold hover:bg-[#153e85] text-[11px] transition-all"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0866FF] dark:bg-blue-600 text-white font-bold hover:bg-[#0652CC] text-[11px] transition-all"
                                 >
                                   <span>{msg.actionLabel || 'Learn More'}</span>
                                   <ArrowRight className="w-3 h-3 text-[#84cc16]" />
@@ -769,7 +769,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                     {/* Typing indicator */}
                     {isTyping && (
                       <div className="flex items-center gap-2 text-slate-400 italic">
-                        <div className="w-7 h-7 rounded-full bg-[#0f2b5c]/10 dark:bg-slate-800 flex items-center justify-center text-[#84cc16]">
+                        <div className="w-7 h-7 rounded-full bg-[#0866FF]/10 dark:bg-slate-800 flex items-center justify-center text-[#84cc16]">
                           <Bot className="w-4 h-4" />
                         </div>
                         <div className="flex items-center gap-1 bg-white dark:bg-slate-800 px-3 py-2 rounded-2xl border border-slate-200 dark:border-slate-700">
@@ -806,7 +806,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                                 key={qIdx}
                                 type="button"
                                 onClick={() => handleSendAiMessage(sampleQ, selectedTaxRegion)}
-                                className="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-300 hover:text-[#0f2b5c] dark:hover:text-blue-300 border border-slate-200/70 dark:border-slate-700 text-[11px] font-medium transition-colors"
+                                className="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-300 hover:text-[#0866FF] dark:hover:text-blue-300 border border-slate-200/70 dark:border-slate-700 text-[11px] font-medium transition-colors"
                               >
                                 {sampleQ}
                               </button>
@@ -817,7 +817,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                               key={prompt.id}
                               type="button"
                               onClick={() => handleSelectQuickPrompt(prompt)}
-                              className="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-300 hover:text-[#0f2b5c] dark:hover:text-blue-300 border border-slate-200/70 dark:border-slate-700 text-[11px] font-medium transition-colors"
+                              className="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-300 hover:text-[#0866FF] dark:hover:text-blue-300 border border-slate-200/70 dark:border-slate-700 text-[11px] font-medium transition-colors"
                             >
                               {prompt.label}
                             </button>
@@ -845,12 +845,12 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                                 REGIONAL_TAX_PROFILES.find((p) => p.code === selectedTaxRegion)?.country ?? ''
                               } tax rates, deadlines, penalties...`
                         }
-                        className="flex-1 bg-slate-100 dark:bg-slate-800/70 text-slate-900 dark:text-white placeholder:text-slate-400 text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:ring-2 focus:ring-[#0f2b5c] dark:focus:ring-blue-500"
+                        className="flex-1 bg-slate-100 dark:bg-slate-800/70 text-slate-900 dark:text-white placeholder:text-slate-400 text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-hidden focus:ring-2 focus:ring-[#0866FF] dark:focus:ring-blue-500"
                       />
                       <button
                         type="submit"
                         disabled={!inputValue.trim() || isTyping}
-                        className="p-2.5 rounded-xl bg-[#0f2b5c] dark:bg-blue-600 hover:bg-[#153e85] text-white disabled:opacity-40 disabled:pointer-events-none transition-all"
+                        className="p-2.5 rounded-xl bg-[#0866FF] dark:bg-blue-600 hover:bg-[#0652CC] text-white disabled:opacity-40 disabled:pointer-events-none transition-all"
                         aria-label="Send query"
                       >
                         <Send className="w-4 h-4 text-[#84cc16]" />
@@ -876,7 +876,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                             onClick={() => setSharedTaxRegion(profile.code)}
                             className={`shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition-colors ${
                               isSelected
-                                ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500'
+                                ? 'bg-[#0866FF] dark:bg-blue-600 text-white border-[#0866FF] dark:border-blue-500'
                                 : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'
                             }`}
                           >
@@ -920,7 +920,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                       return (
                         <>
                           {activeProfile && (
-                            <div className="p-3 rounded-2xl bg-[#0f2b5c] text-white space-y-1.5">
+                            <div className="p-3 rounded-2xl bg-[#0866FF] text-white space-y-1.5">
                               <div className="flex items-center justify-between gap-2">
                                 <span className="font-bold text-xs">
                                   {activeProfile.flag} {activeProfile.authorityFull}
@@ -965,7 +965,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                                       sharedTaxRegion
                                     );
                                   }}
-                                  className="px-3 py-1.5 rounded-lg bg-[#0f2b5c] dark:bg-blue-600 text-white font-bold text-[11px]"
+                                  className="px-3 py-1.5 rounded-lg bg-[#0866FF] dark:bg-blue-600 text-white font-bold text-[11px]"
                                 >
                                   Ask AI Advisor
                                 </button>
@@ -986,7 +986,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                               >
                                 <div className="flex items-start justify-between gap-2">
                                   <div>
-                                    <div className="text-[10px] font-bold text-[#0f2b5c] dark:text-[#84cc16]">
+                                    <div className="text-[10px] font-bold text-[#0866FF] dark:text-[#84cc16]">
                                       {rule.topicLabel}
                                     </div>
                                     <h4 className="text-xs font-bold text-slate-900 dark:text-white leading-snug">
@@ -1026,7 +1026,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                                         rule.region
                                       );
                                     }}
-                                    className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0f2b5c] dark:bg-blue-600 text-white font-bold text-[10px]"
+                                    className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0866FF] dark:bg-blue-600 text-white font-bold text-[10px]"
                                   >
                                     <span>Ask Assistant</span>
                                     <ArrowRight className="w-3 h-3" />
@@ -1064,7 +1064,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                       {/* Jurisdiction Filter Header */}
                       <div className="p-3 bg-white dark:bg-[#0e192e] rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0f2b5c] dark:text-[#84cc16]">
+                          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0866FF] dark:text-[#84cc16]">
                             <Scale className="w-3.5 h-3.5 shrink-0" />
                             <span>
                               {liveJurisdictionFilter === 'ALL'
@@ -1097,7 +1097,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                             onClick={() => setLiveJurisdictionFilter('ALL')}
                             className={`shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                               liveJurisdictionFilter === 'ALL'
-                                ? 'bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0f2b5c] dark:border-[#84cc16]'
+                                ? 'bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0866FF] dark:border-[#84cc16]'
                                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                             }`}
                           >
@@ -1115,7 +1115,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                                 }}
                                 className={`shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                                   isSelected
-                                    ? 'bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0f2b5c] dark:border-[#84cc16]'
+                                    ? 'bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0866FF] dark:border-[#84cc16]'
                                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300'
                                 }`}
                               >
@@ -1177,7 +1177,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                       {/* Pre-filled Dashboard Context Summary when launched from Compliance Dashboard */}
                       {liveInquiryPrefillMeta && (
                         <div className="px-3 py-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/70 text-[11px] space-y-1">
-                          <div className="flex items-center justify-between gap-2 font-bold text-[#0f2b5c] dark:text-blue-200">
+                          <div className="flex items-center justify-between gap-2 font-bold text-[#0866FF] dark:text-blue-200">
                             <span>Pre-Filled Compliance Context</span>
                             {typeof liveInquiryPrefillMeta.readinessPercent ===
                               'number' && (
@@ -1211,7 +1211,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                               onChange={(e) =>
                                 setLiveFormData({ ...liveFormData, name: e.target.value })
                               }
-                              className="w-full text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-hidden focus:ring-1 focus:ring-[#0f2b5c]"
+                              className="w-full text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-hidden focus:ring-1 focus:ring-[#0866FF]"
                             />
                           </div>
 
@@ -1229,7 +1229,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                                   businessName: e.target.value,
                                 })
                               }
-                              className="w-full text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-hidden focus:ring-1 focus:ring-[#0f2b5c]"
+                              className="w-full text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-hidden focus:ring-1 focus:ring-[#0866FF]"
                             />
                           </div>
                         </div>
@@ -1303,14 +1303,14 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                               })
                             }
                             placeholder="Describe your VAT, CIT, WHT, or e-invoicing inquiry..."
-                            className="w-full text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-hidden focus:ring-1 focus:ring-[#0f2b5c] resize-none leading-relaxed"
+                            className="w-full text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-hidden focus:ring-1 focus:ring-[#0866FF] resize-none leading-relaxed"
                           />
                         </div>
 
                         <button
                           type="submit"
                           disabled={connectingProgress}
-                          className="w-full py-2.5 rounded-xl bg-[#0f2b5c] dark:bg-blue-600 hover:bg-[#153e85] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-[#0f2b5c]/25 transition-all cursor-pointer"
+                          className="w-full py-2.5 rounded-xl bg-[#0866FF] dark:bg-blue-600 hover:bg-[#0652CC] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-[#0866FF]/25 transition-all cursor-pointer"
                         >
                           {connectingProgress ? (
                             <>
@@ -1398,7 +1398,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
 
                               <div className={`max-w-[85%] rounded-2xl p-3 ${
                                 isUser 
-                                  ? 'bg-[#0f2b5c] text-white rounded-tr-xs' 
+                                  ? 'bg-[#0866FF] text-white rounded-tr-xs' 
                                   : 'bg-white dark:bg-[#0e192e] text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-800 rounded-tl-xs shadow-xs'
                               }`}>
                                 <div className="whitespace-pre-line leading-relaxed">
@@ -1410,7 +1410,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                                     <button
                                       type="button"
                                       onClick={onOpenConsultation}
-                                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#84cc16] text-[#0f2b5c] font-extrabold text-[10px] shadow-xs"
+                                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#84cc16] text-[#0866FF] font-extrabold text-[10px] shadow-xs"
                                     >
                                       <Calendar className="w-3 h-3" />
                                       <span>Book Priority Zoom Video</span>
@@ -1454,7 +1454,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                           <button
                             type="submit"
                             disabled={!liveInput.trim() || isAgentTyping}
-                            className="p-2.5 rounded-xl bg-[#0f2b5c] dark:bg-blue-600 hover:bg-[#153e85] text-white disabled:opacity-40 transition-all"
+                            className="p-2.5 rounded-xl bg-[#0866FF] dark:bg-blue-600 hover:bg-[#0652CC] text-white disabled:opacity-40 transition-all"
                           >
                             <Send className="w-4 h-4 text-[#84cc16]" />
                           </button>
@@ -1516,7 +1516,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
 
                   {/* Footer callout */}
                   <div className="mt-6 p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-center">
-                    <div className="text-xs font-bold text-[#0f2b5c] dark:text-blue-300 mb-1">
+                    <div className="text-xs font-bold text-[#0866FF] dark:text-blue-300 mb-1">
                       Need specialized advice?
                     </div>
                     <p className="text-[11px] text-slate-600 dark:text-slate-400 mb-3">
@@ -1525,7 +1525,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                     <button
                       type="button"
                       onClick={onOpenConsultation}
-                      className="px-4 py-2 rounded-xl bg-[#0f2b5c] dark:bg-blue-600 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-sm"
+                      className="px-4 py-2 rounded-xl bg-[#0866FF] dark:bg-blue-600 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-sm"
                     >
                       <Calendar className="w-3.5 h-3.5 text-[#84cc16]" />
                       <span>Book Free Specialist Call</span>

@@ -48,7 +48,7 @@ export const COMPLIANCE_TEAM_MEMBERS: ComplianceTeamMember[] = [
     role: 'Business Owner & Finance Lead',
     initials: 'AN',
     avatarToneClass:
-      'bg-[#0f2b5c] text-white dark:bg-[#84cc16] dark:text-[#0b1528]',
+      'bg-[#0866FF] text-white dark:bg-[#84cc16] dark:text-[#0b1528]',
     defaultPermission: 'edit',
     isOwner: true,
   },

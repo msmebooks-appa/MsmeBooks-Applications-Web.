@@ -228,7 +228,7 @@ export const ComplianceNotificationBell: React.FC<
               <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                 <span>Regulatory & Compliance Feed</span>
                 {unreadCount > 0 && (
-                  <span className="text-[10px] font-bold text-[#0f2b5c] dark:text-[#84cc16]">
+                  <span className="text-[10px] font-bold text-[#0866FF] dark:text-[#84cc16]">
                     ({unreadCount} new)
                   </span>
                 )}
@@ -243,7 +243,7 @@ export const ComplianceNotificationBell: React.FC<
                 <button
                   type="button"
                   onClick={onMarkAllRead}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold text-[#0866FF] dark:text-[#84cc16] hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors"
                   title="Mark all notifications as read"
                 >
                   <CheckCheck className="w-3 h-3" />
@@ -302,7 +302,7 @@ export const ComplianceNotificationBell: React.FC<
 
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold text-[#0f2b5c] dark:text-[#84cc16] truncate">
+                        <span className="text-[10px] font-bold text-[#0866FF] dark:text-[#84cc16] truncate">
                           {alert.regionFlag} {alert.authority}
                         </span>
                         <span className="text-[9px] font-semibold text-slate-400 shrink-0 tabular-nums">
@@ -338,7 +338,7 @@ export const ComplianceNotificationBell: React.FC<
                 setIsOpen(false);
                 onOpenTaxAssistant?.();
               }}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline"
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline"
             >
               <span>Ask Tax Assistant</span>
               <ArrowUpRight className="w-3 h-3" />
@@ -386,7 +386,7 @@ export const ComplianceToast: React.FC<ComplianceToastProps> = ({
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#0f2b5c] dark:text-[#84cc16]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#0866FF] dark:text-[#84cc16]">
               {toast.regionFlag} {toast.authority} · {toast.dueLabel}
             </span>
             <button
@@ -414,7 +414,7 @@ export const ComplianceToast: React.FC<ComplianceToastProps> = ({
                 onAction?.(toast);
                 onDismiss();
               }}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline"
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline"
             >
               <span>Review compliance workflow</span>
               <ArrowUpRight className="w-3 h-3" />

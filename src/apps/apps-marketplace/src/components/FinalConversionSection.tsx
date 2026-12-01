@@ -42,9 +42,7 @@ export const FinalConversionSection: React.FC<FinalConversionSectionProps> = ({
           </button>
 
           <a
-            href="https://www.msmebooks.org"
-            target="_blank"
-            rel="noreferrer"
+            href="/get-started"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-bold text-slate-950 bg-[#84CC16] hover:bg-[#74be0f] rounded-xl shadow-md transition-all"
           >
             <span>Get Started Free</span>

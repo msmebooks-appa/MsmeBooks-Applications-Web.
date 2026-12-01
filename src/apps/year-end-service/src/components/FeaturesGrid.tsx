@@ -223,7 +223,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
             : 'opacity-0 translate-y-1.5 scale-[0.98]'
         }`}
       >
-        <div className="relative rounded-2xl bg-[#0f2b5c] dark:bg-[#0f1f3d] text-white border border-blue-800/80 dark:border-[#84cc16]/45 p-3.5 shadow-2xl">
+        <div className="relative rounded-2xl bg-[#0866FF] dark:bg-[#0f1f3d] text-white border border-blue-800/80 dark:border-[#84cc16]/45 p-3.5 shadow-2xl">
           <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#a3e635] mb-1">
             <Lightbulb className="w-3.5 h-3.5 text-[#84cc16] shrink-0" />
             <span>Quick Fact · Tax Compliance</span>
@@ -234,7 +234,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
           {tooltipPlacement === 'above' && (
             <div
               aria-hidden="true"
-              className="w-3 h-3 bg-[#0f2b5c] dark:bg-[#0f1f3d] border-r border-b border-blue-800/80 dark:border-[#84cc16]/45 rotate-45 absolute -bottom-1.5 left-8"
+              className="w-3 h-3 bg-[#0866FF] dark:bg-[#0f1f3d] border-r border-b border-blue-800/80 dark:border-[#84cc16]/45 rotate-45 absolute -bottom-1.5 left-8"
             />
           )}
         </div>
@@ -242,7 +242,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
 
       <div>
         <div className="flex items-center justify-between gap-2 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-[#0f2b5c] dark:bg-blue-950/80 border border-transparent dark:border-blue-800 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform text-[#84cc16] shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#0866FF] dark:bg-blue-950/80 border border-transparent dark:border-blue-800 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform text-[#84cc16] shrink-0">
             {icon}
           </div>
 
@@ -263,7 +263,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
               aria-describedby={isTooltipOpen ? tooltipId : undefined}
               aria-label={`Tax compliance quick fact for ${feature.title}`}
               title="Hover or tap for tax compliance quick fact"
-              className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800/90 hover:bg-[#0f2b5c] dark:hover:bg-[#84cc16] text-slate-500 dark:text-slate-300 hover:text-white dark:hover:text-[#0b1528] border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84cc16] cursor-pointer"
+              className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800/90 hover:bg-[#0866FF] dark:hover:bg-[#84cc16] text-slate-500 dark:text-slate-300 hover:text-white dark:hover:text-[#0b1528] border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84cc16] cursor-pointer"
             >
               <Lightbulb className="w-3.5 h-3.5" />
             </button>
@@ -303,7 +303,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
           <button
             type="button"
             onClick={() => onOpenGetStarted(feature.title)}
-            className="text-xs font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:text-[#1e40af] dark:hover:text-[#a3e635] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
+            className="text-xs font-bold text-[#0866FF] dark:text-[#84cc16] hover:text-[#0652CC] dark:hover:text-[#a3e635] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
           >
             <span>Learn more</span>
             <ArrowRight className="w-3 h-3 text-[#84cc16]" />
@@ -358,7 +358,7 @@ export const FeaturesGrid: React.FC<FeaturesGridProps> = ({ onOpenGetStarted }) 
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f2b5c]/5 dark:bg-blue-950/60 border border-[#0f2b5c]/15 dark:border-blue-800 text-[#0f2b5c] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0866FF]/5 dark:bg-blue-950/60 border border-[#0866FF]/15 dark:border-blue-800 text-[#0866FF] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5 text-[#84cc16]" />
             <span>{t('features.badge')}</span>
           </div>
@@ -383,7 +383,7 @@ export const FeaturesGrid: React.FC<FeaturesGridProps> = ({ onOpenGetStarted }) 
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   selectedCategory === cat
-                    ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white shadow-xs'
+                    ? 'bg-[#0866FF] dark:bg-blue-600 text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -400,7 +400,7 @@ export const FeaturesGrid: React.FC<FeaturesGridProps> = ({ onOpenGetStarted }) 
               placeholder="Search features..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 bg-white dark:bg-[#0c1628] rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#0f2b5c] dark:focus:border-[#84cc16] focus:ring-1 focus:ring-[#0f2b5c] dark:focus:ring-[#84cc16]"
+              className="w-full pl-9 pr-3 py-2 bg-white dark:bg-[#0c1628] rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#0866FF] dark:focus:border-[#84cc16] focus:ring-1 focus:ring-[#0866FF] dark:focus:ring-[#84cc16]"
             />
           </div>
         </div>
@@ -420,22 +420,22 @@ export const FeaturesGrid: React.FC<FeaturesGridProps> = ({ onOpenGetStarted }) 
         {/* Bottom stats ribbon */}
         <div className="rounded-2xl bg-white dark:bg-[#0c1628] p-6 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-around gap-6 text-center text-xs">
           <div>
-            <div className="text-lg font-bold text-[#0f2b5c] dark:text-[#84cc16]">16 Core Modules</div>
+            <div className="text-lg font-bold text-[#0866FF] dark:text-[#84cc16]">16 Core Modules</div>
             <span className="text-slate-500 dark:text-slate-400">Fully integrated ledger</span>
           </div>
           <div className="w-px h-8 bg-slate-200 dark:bg-slate-800 hidden sm:block" />
           <div>
-            <div className="text-lg font-bold text-[#0f2b5c] dark:text-[#84cc16]">45+ African Banks</div>
+            <div className="text-lg font-bold text-[#0866FF] dark:text-[#84cc16]">45+ African Banks</div>
             <span className="text-slate-500 dark:text-slate-400">Direct feeds & statement OCR</span>
           </div>
           <div className="w-px h-8 bg-slate-200 dark:bg-slate-800 hidden sm:block" />
           <div>
-            <div className="text-lg font-bold text-[#0f2b5c] dark:text-[#84cc16]">Zero Software Installs</div>
+            <div className="text-lg font-bold text-[#0866FF] dark:text-[#84cc16]">Zero Software Installs</div>
             <span className="text-slate-500 dark:text-slate-400">Accessible from any browser</span>
           </div>
           <div className="w-px h-8 bg-slate-200 dark:bg-slate-800 hidden sm:block" />
           <div>
-            <div className="text-lg font-bold text-[#0f2b5c] dark:text-[#84cc16]">IFRS for SMEs Aligned</div>
+            <div className="text-lg font-bold text-[#0866FF] dark:text-[#84cc16]">IFRS for SMEs Aligned</div>
             <span className="text-slate-500 dark:text-slate-400">Recognized by statutory auditors</span>
           </div>
         </div>

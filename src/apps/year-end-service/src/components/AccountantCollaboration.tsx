@@ -16,13 +16,12 @@ import { useLanguage } from '../context/LanguageContext';
 import collabChinyereImg from '../assets/images/collab_chinyere_advisory_1795470485441.jpg';
 
 interface AccountantCollaborationProps {
-  onOpenConsultation: () => void;
+  onOpenPartnerOnboarding: () => void;
   onOpenGetStarted: () => void;
 }
 
 export const AccountantCollaboration: React.FC<AccountantCollaborationProps> = ({
-  onOpenConsultation,
-  onOpenGetStarted,
+  onOpenPartnerOnboarding,
 }) => {
   const { t } = useLanguage();
   const ADVISOR_CARDS = [
@@ -69,7 +68,7 @@ export const AccountantCollaboration: React.FC<AccountantCollaborationProps> = (
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#0f2b5c] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#0866FF] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
             <Users className="w-3.5 h-3.5 text-[#84cc16]" />
             <span>{t('collaborate.badge')}</span>
           </div>
@@ -84,29 +83,29 @@ export const AccountantCollaboration: React.FC<AccountantCollaborationProps> = (
         </div>
 
         {/* Visual Collaboration Feature Grid with Authentic Photography */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-16">
           
-          {/* Left Column: Authentic Photography Collage */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-800 shadow-2xl bg-slate-900 group">
+          {/* Left Column: Authentic Photography Collage (Aligned flush top-to-bottom with right cards) */}
+          <div className="lg:col-span-6 relative flex flex-col">
+            <div className="relative rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-800 shadow-2xl bg-slate-900 group flex-1 min-h-[420px] h-full">
               <img
                 src={collabChinyereImg}
                 alt="Black African chartered accountant Chinyere Okonkwo and business owner collaborating on laptop financial reports"
-                className="w-full h-80 sm:h-96 object-cover object-top group-hover:scale-102 transition-transform duration-500"
+                className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-500"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0f2b5c] via-[#0f2b5c]/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0652CC] via-[#0866FF]/35 to-transparent" />
 
               {/* Floating Real-time Comment Card */}
               <div className="absolute bottom-5 left-5 right-5 bg-white/95 dark:bg-[#0c1628]/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-white/60 dark:border-slate-700">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#0f2b5c] dark:bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-[#0866FF] text-white flex items-center justify-center font-bold text-xs shrink-0">
                     CO
                   </div>
                   <div className="space-y-1 text-xs">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-slate-900 dark:text-white">Chinyere Okonkwo, FCA (Apex Advisory)</span>
-                      <span className="text-[10px] text-slate-400 dark:text-slate-400">10 mins ago</span>
+                      <span className="text-[10px] text-slate-400 dark:text-slate-400 shrink-0">10 mins ago</span>
                     </div>
                     <p className="text-slate-600 dark:text-slate-300">
                       “I’ve reviewed the fuel logistics expenses and reclassified voucher #4029 under Operating Cost. 
@@ -121,7 +120,7 @@ export const AccountantCollaboration: React.FC<AccountantCollaborationProps> = (
               </div>
 
               {/* Top pill */}
-              <div className="absolute top-4 left-4 flex items-center gap-2 bg-[#0f2b5c]/90 dark:bg-[#070e1b]/90 backdrop-blur-md text-white px-3 py-1.5 rounded-full text-xs font-semibold">
+              <div className="absolute top-4 left-4 flex items-center gap-2 bg-[#0866FF]/95 backdrop-blur-md text-white px-3 py-1.5 rounded-full text-xs font-semibold shadow-md">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#84cc16]" />
                 <span>Auditor-Certified Communication Channel</span>
               </div>
@@ -138,8 +137,8 @@ export const AccountantCollaboration: React.FC<AccountantCollaborationProps> = (
                   className="rounded-2xl bg-white dark:bg-[#0b1424] p-5 border border-slate-200/80 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition-all duration-200"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#0f2b5c] dark:text-blue-300 flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5 text-[#0f2b5c] dark:text-blue-300" />
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5 text-[#0866FF] dark:text-blue-300" />
                     </div>
                     <div className="space-y-1 flex-1">
                       <div className="flex items-center justify-between">
@@ -153,7 +152,7 @@ export const AccountantCollaboration: React.FC<AccountantCollaborationProps> = (
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                         {card.description}
                       </p>
-                      <div className="text-[11px] font-semibold text-[#0f2b5c] dark:text-[#84cc16] pt-1">
+                      <div className="text-[11px] font-semibold text-[#0866FF] dark:text-[#84cc16] pt-1">
                         • {card.stat}
                       </div>
                     </div>
@@ -166,15 +165,15 @@ export const AccountantCollaboration: React.FC<AccountantCollaborationProps> = (
         </div>
 
         {/* Bottom Callout: Are you an accounting professional? */}
-        <div className="rounded-3xl bg-[#0f2b5c] text-white p-8 sm:p-10 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="rounded-3xl bg-gradient-to-r from-[#0866FF] to-[#0652CC] text-white p-8 sm:p-10 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl text-left">
-            <span className="text-xs uppercase font-bold tracking-wider text-[#84cc16]">
+            <span className="text-xs uppercase font-bold tracking-wider text-[#B7F000]">
               Partner Program for Accounting Practices
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold font-display">
               Are you an Accountant, Bookkeeper or Tax Consultant?
             </h3>
-            <p className="text-slate-300 text-xs sm:text-sm">
+            <p className="text-blue-100 text-xs sm:text-sm">
               Manage all your SME clients from a single centralized practice dashboard. 
               Get partner pricing, priority support, and listing in our African Verified Advisor directory.
             </p>
@@ -183,18 +182,17 @@ export const AccountantCollaboration: React.FC<AccountantCollaborationProps> = (
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <button
               type="button"
-              onClick={onOpenConsultation}
-              className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-[#0f2b5c] font-bold text-xs sm:text-sm transition-all"
+              onClick={onOpenPartnerOnboarding}
+              className="px-6 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-[#0866FF] font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-sm"
             >
               Join Accountant Partner Network
             </button>
-            <button
-              type="button"
-              onClick={onOpenGetStarted}
-              className="px-6 py-3.5 rounded-xl bg-[#84cc16] hover:bg-[#72b113] text-[#0f2b5c] font-bold text-xs sm:text-sm shadow-md transition-all"
+            <a
+              href="/get-started"
+              className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#84cc16] hover:bg-[#72b113] text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all"
             >
               Start Free Trial
-            </button>
+            </a>
           </div>
         </div>
 

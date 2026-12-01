@@ -101,7 +101,7 @@ export const ComplianceAlertBanners: React.FC = () => {
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                     <span aria-hidden="true">{item.regionProfile.flag}</span>
-                    <span className="text-[#0f2b5c] dark:text-[#84cc16] font-bold">
+                    <span className="text-[#0866FF] dark:text-[#84cc16] font-bold">
                       {item.regionProfile.country} · {item.deadline.authority}
                     </span>
                     <span aria-hidden="true" className="text-slate-400">
@@ -194,7 +194,7 @@ export const ComplianceAlertBanners: React.FC = () => {
                           'ai'
                         )
                       }
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0f2b5c] dark:hover:text-white whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0866FF] dark:hover:text-white whitespace-nowrap cursor-pointer"
                     >
                       <Bot className="w-3.5 h-3.5" />
                       <span>Tax AI</span>
@@ -206,7 +206,7 @@ export const ComplianceAlertBanners: React.FC = () => {
                     onClick={() =>
                       handleJumpToDashboard(item.regionProfile.code)
                     }
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0f2b5c] dark:text-[#38bdf8] hover:underline whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0866FF] dark:text-[#38bdf8] hover:underline whitespace-nowrap cursor-pointer"
                   >
                     <span>Open Dashboard</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -234,7 +234,7 @@ export const ComplianceAlertBanners: React.FC = () => {
                 combinedAlerts[0].regionProfile.code
               )
             }
-            className="font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
+            className="font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
           >
             Review all
           </button>

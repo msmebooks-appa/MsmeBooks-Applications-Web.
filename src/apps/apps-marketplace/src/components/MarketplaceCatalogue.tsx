@@ -1,7 +1,8 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { MarketplaceApp, PricingModel, ProductType, WorkspaceProfile } from '../types/marketplace';
 import { AppCard } from './AppCard';
 import { DynamicIcon } from './DynamicIcon';
+import { PaginationControls } from './PaginationControls';
 import {
   Filter,
   SlidersHorizontal,
@@ -82,6 +83,16 @@ export const MarketplaceCatalogue: React.FC<MarketplaceCatalogueProps> = ({
   const [isBulkInstalling, setIsBulkInstalling] = useState(false);
   const [compareAppIds, setCompareAppIds] = useState<string[]>([]);
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
+
+  // Pagination & Load More state (6 products per page = 2 clean rows of 3)
+  const CATALOGUE_PAGE_SIZE = 6;
+  const [startPage, setStartPage] = useState(1);
+  const [endPage, setEndPage] = useState(1);
+
+  useEffect(() => {
+    setStartPage(1);
+    setEndPage(1);
+  }, [searchQuery, selectedCategory, selectedProductType, selectedPricing, selectedAvailability, showOnlyRecommended, sortBy]);
 
   // Real-time App Compatibility Analysis across installed apps & workspace plan
   const compatibilityByAppId = useMemo(() => {
@@ -898,34 +909,54 @@ export const MarketplaceCatalogue: React.FC<MarketplaceCatalogueProps> = ({
                 </button>
               </div>
             ) : (
-              <div
-                className={
-                  viewMode === 'grid'
-                    ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5'
-                    : 'space-y-4'
-                }
-              >
-                {sortedApps.map((app) => (
-                  <AppCard
-                    key={app.id}
-                    app={app}
-                    isInstalled={installedAppIds.includes(app.id)}
-                    onViewDetails={onViewDetails}
-                    onToggleInstall={onToggleInstall}
-                    isNotified={notifiedAppIds.includes(app.id)}
-                    onNotifyMe={onNotifyMe}
-                    selectionMode={isBulkMode}
-                    isSelected={selectedAppIds.includes(app.id)}
-                    onToggleSelect={handleToggleSelectApp}
-                    isCompared={compareAppIds.includes(app.id)}
-                    onToggleCompare={handleToggleCompare}
-                    compareDisabled={compareAppIds.length >= 3}
-                    isInCart={cartAppIds.includes(app.id)}
-                    onToggleCart={onToggleCart}
-                    compatibilityReport={compatibilityByAppId.get(app.id)}
-                  />
-                ))}
-              </div>
+              <>
+                <div
+                  className={
+                    viewMode === 'grid'
+                      ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5'
+                      : 'space-y-4'
+                  }
+                >
+                  {sortedApps
+                    .slice((startPage - 1) * CATALOGUE_PAGE_SIZE, endPage * CATALOGUE_PAGE_SIZE)
+                    .map((app) => (
+                      <AppCard
+                        key={app.id}
+                        app={app}
+                        isInstalled={installedAppIds.includes(app.id)}
+                        onViewDetails={onViewDetails}
+                        onToggleInstall={onToggleInstall}
+                        isNotified={notifiedAppIds.includes(app.id)}
+                        onNotifyMe={onNotifyMe}
+                        selectionMode={isBulkMode}
+                        isSelected={selectedAppIds.includes(app.id)}
+                        onToggleSelect={handleToggleSelectApp}
+                        isCompared={compareAppIds.includes(app.id)}
+                        onToggleCompare={handleToggleCompare}
+                        compareDisabled={compareAppIds.length >= 3}
+                        isInCart={cartAppIds.includes(app.id)}
+                        onToggleCart={onToggleCart}
+                        compatibilityReport={compatibilityByAppId.get(app.id)}
+                      />
+                    ))}
+                </div>
+
+                <PaginationControls
+                  startPage={startPage}
+                  endPage={endPage}
+                  totalPages={Math.max(1, Math.ceil(sortedApps.length / CATALOGUE_PAGE_SIZE))}
+                  loadMoreLabel="Load More Products"
+                  onLoadMore={() =>
+                    setEndPage((prev) =>
+                      Math.min(Math.max(1, Math.ceil(sortedApps.length / CATALOGUE_PAGE_SIZE)), prev + 1)
+                    )
+                  }
+                  onGoToPage={(page) => {
+                    setStartPage(page);
+                    setEndPage(page);
+                  }}
+                />
+              </>
             )}
           </div>
         </div>

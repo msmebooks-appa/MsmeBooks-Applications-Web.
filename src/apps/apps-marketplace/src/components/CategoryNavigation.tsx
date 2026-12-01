@@ -1,21 +1,42 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { CATEGORIES } from '../data/marketplaceData';
 import { DynamicIcon } from './DynamicIcon';
-import { ChevronRight, Grid } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { PaginationControls } from './PaginationControls';
 
 interface CategoryNavigationProps {
   selectedCategory: string | null;
   onSelectCategory: (categoryName: string | null) => void;
 }
 
+const CATEGORIES_PER_PAGE = 12;
+
 export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
   selectedCategory,
   onSelectCategory,
 }) => {
-  const { tCategory, t } = useLanguage();
+  const { tCategory } = useLanguage();
+  const [startPage, setStartPage] = useState(1);
+  const [endPage, setEndPage] = useState(1);
+
+  const totalPages = Math.max(1, Math.ceil(CATEGORIES.length / CATEGORIES_PER_PAGE));
+  const visibleCategories = CATEGORIES.slice(
+    (startPage - 1) * CATEGORIES_PER_PAGE,
+    endPage * CATEGORIES_PER_PAGE
+  );
+
+  const handleLoadMore = () => {
+    setEndPage((prev) => Math.min(totalPages, prev + 1));
+  };
+
+  const handleGoToPage = (page: number) => {
+    setStartPage(page);
+    setEndPage(page);
+  };
+
   return (
-    <section className="py-12 bg-white dark:bg-[#070D1D] border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
+    <section id="marketplace-categories" className="py-12 bg-white dark:bg-[#070D1D] border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
@@ -39,14 +60,14 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
                   : 'bg-white dark:bg-[#0F1B33] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-[#152342]'
               }`}
             >
-              All Categories (22)
+              All Categories ({CATEGORIES.length})
             </button>
           </div>
         </div>
 
         {/* Category Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-          {CATEGORIES.map((cat) => {
+          {visibleCategories.map((cat) => {
             const isSelected = selectedCategory === cat.name;
 
             return (
@@ -92,6 +113,16 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
             );
           })}
         </div>
+
+        {/* Load More & Page Number Pagination */}
+        <PaginationControls
+          startPage={startPage}
+          endPage={endPage}
+          totalPages={totalPages}
+          loadMoreLabel="Load More Categories"
+          onLoadMore={handleLoadMore}
+          onGoToPage={handleGoToPage}
+        />
       </div>
     </section>
   );

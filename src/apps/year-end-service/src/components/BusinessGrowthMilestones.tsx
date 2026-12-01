@@ -45,7 +45,7 @@ const ICON_COMPONENTS: Record<
 
 const TIER_BADGE_STYLES: Record<GrowthMilestoneTask['tier'], string> = {
   Foundation:
-    'bg-blue-50 dark:bg-blue-950/60 text-[#0f2b5c] dark:text-blue-300 border-blue-200/80 dark:border-blue-800/80',
+    'bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 border-blue-200/80 dark:border-blue-800/80',
   'Compliance & Feeds':
     'bg-[#84cc16]/15 dark:bg-[#84cc16]/15 text-[#3f6212] dark:text-[#a3e635] border-[#84cc16]/35',
   'Audit & Scale':
@@ -190,63 +190,66 @@ export const BusinessGrowthMilestones: React.FC<
       className="py-16 lg:py-24 bg-[#f8fafc] dark:bg-[#070e1b] border-t border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f2b5c]/5 dark:bg-blue-950/60 border border-[#0f2b5c]/15 dark:border-blue-800 text-[#0f2b5c] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
+        {/* Section Header (Full-width expanded) */}
+        <div className="flex flex-col gap-5 mb-10">
+          <div className="w-full">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0866FF]/10 dark:bg-blue-950/60 border border-[#0866FF]/20 dark:border-blue-800 text-[#0866FF] dark:text-blue-300 text-xs font-bold mb-3 uppercase tracking-wider">
               <Trophy className="w-3.5 h-3.5 text-[#84cc16]" />
               <span>
                 {t('milestones.badge', 'Business Growth Milestones')}
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0b1528] dark:text-white tracking-tight leading-tight mb-4 font-display text-balance">
-              {t(
-                'milestones.heading',
-                'Track Accounting Setup Milestones & Unlock Readiness Badges.'
-              )}
-            </h2>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div className="flex-1">
+                <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0b1528] dark:text-white tracking-tight leading-tight mb-3 font-display">
+                  {t(
+                    'milestones.heading',
+                    'Track Accounting Setup Milestones & Unlock Readiness Badges.'
+                  )}
+                </h2>
 
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-              {t(
-                'milestones.subtitle',
-                'Check off core accounting setup steps below to preview your progress markers, earn compliance badges, and build an audit-ready African MSME ledger.'
-              )}
-            </p>
-          </div>
+                <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-4xl">
+                  {t(
+                    'milestones.subtitle',
+                    'Check off core accounting setup steps below to preview your progress markers, earn compliance badges, and build an audit-ready African MSME ledger.'
+                  )}
+                </p>
+              </div>
 
-          {/* Interactive Quick Actions */}
-          <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-end shrink-0">
-            {nextPendingTask ? (
-              <button
-                type="button"
-                onClick={handleCompleteNext}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold shadow-md transition-all cursor-pointer"
-              >
-                <Zap className="w-3.5 h-3.5 text-[#84cc16] dark:text-[#0b1528]" />
-                <span>Complete Step {nextPendingTask.stepNumber}</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onOpenGetStarted('100% Milestone Setup')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#84cc16] hover:bg-[#9ae620] text-[#0b1528] text-xs font-extrabold shadow-md transition-all cursor-pointer"
-              >
-                <span>Launch Configured Workspace</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            )}
+              {/* Interactive Quick Actions */}
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                {nextPendingTask ? (
+                  <button
+                    type="button"
+                    onClick={handleCompleteNext}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold shadow-md transition-all cursor-pointer"
+                  >
+                    <Zap className="w-3.5 h-3.5 text-[#84cc16] dark:text-[#0b1528]" />
+                    <span>Complete Step {nextPendingTask.stepNumber}</span>
+                  </button>
+                ) : (
+                  <a
+                    href="/get-started"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#84cc16] hover:bg-[#9ae620] text-[#0b1528] text-xs font-extrabold shadow-md transition-all"
+                  >
+                    <span>Launch Configured Workspace</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
 
-            <button
-              type="button"
-              onClick={handleResetProgress}
-              disabled={completedCount === 0}
-              aria-label="Reset milestone progress"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600 text-xs font-semibold transition-colors disabled:opacity-40 cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset</span>
-            </button>
+                <button
+                  type="button"
+                  onClick={handleResetProgress}
+                  disabled={completedCount === 0}
+                  aria-label="Reset milestone progress"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600 text-xs font-semibold transition-colors disabled:opacity-40 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -255,7 +258,7 @@ export const BusinessGrowthMilestones: React.FC<
           <div
             role="status"
             aria-live="polite"
-            className="mb-6 rounded-2xl bg-[#0f2b5c] dark:bg-[#0f1f3d] border border-[#84cc16]/50 px-5 py-3.5 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-300"
+            className="mb-6 rounded-2xl bg-[#0866FF] dark:bg-[#0f1f3d] border border-[#84cc16]/50 px-5 py-3.5 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-300"
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-xl bg-[#84cc16] text-[#0b1528] flex items-center justify-center shrink-0 shadow-xs">
@@ -279,10 +282,10 @@ export const BusinessGrowthMilestones: React.FC<
           </div>
         )}
 
-        {/* Main 2-Column Milestone Workbench */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Main 2-Column Milestone Workbench (Aligned flush with zero trailing whitespace) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Column: Interactive Setup Task Checklist */}
-          <div className="lg:col-span-7 space-y-3">
+          <div className="lg:col-span-7 flex flex-col justify-between gap-2.5">
             {GROWTH_MILESTONE_TASKS.map((task) => {
               const isCompleted = completedSet.has(task.id);
               const isJustUnlocked = recentlyUnlockedId === task.id;
@@ -308,7 +311,7 @@ export const BusinessGrowthMilestones: React.FC<
                     className={`mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-all duration-200 ${
                       isCompleted
                         ? 'bg-[#84cc16] border-[#65a30d] dark:border-[#84cc16] text-[#0b1528] scale-105'
-                        : 'bg-slate-50 dark:bg-[#081020] border-slate-300 dark:border-slate-600 group-hover:border-[#0f2b5c] dark:group-hover:border-[#84cc16]'
+                        : 'bg-slate-50 dark:bg-[#081020] border-slate-300 dark:border-slate-600 group-hover:border-[#0866FF] dark:group-hover:border-[#84cc16]'
                     }`}
                   >
                     {isCompleted ? (
@@ -370,8 +373,8 @@ export const BusinessGrowthMilestones: React.FC<
             })}
           </div>
 
-          {/* Right Column: Readiness Gauge & Virtual Badges Showcase */}
-          <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#0b1424] border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm lg:sticky lg:top-24">
+          {/* Right Column: Readiness Gauge & Virtual Badges Showcase (Full Height) */}
+          <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#0b1424] border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full">
             {/* Top Readiness Summary + Circular Gauge */}
             <div className="flex items-center gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
               <div
@@ -438,7 +441,7 @@ export const BusinessGrowthMilestones: React.FC<
                 <span className="text-slate-700 dark:text-slate-300">
                   Progress Markers
                 </span>
-                <span className="text-[#0f2b5c] dark:text-[#84cc16] font-bold tabular-nums">
+                <span className="text-[#0866FF] dark:text-[#84cc16] font-bold tabular-nums">
                   {completedCount} of {totalCount} Milestones
                 </span>
               </div>
@@ -488,7 +491,7 @@ export const BusinessGrowthMilestones: React.FC<
                       onClick={() => setSelectedBadgeId(task.id)}
                       className={`rounded-2xl p-3 text-center border transition-all duration-200 flex flex-col items-center cursor-pointer ${
                         unlocked
-                          ? 'bg-gradient-to-b from-[#0f2b5c] to-[#0b1c3d] dark:from-[#122a52] dark:to-[#0a162d] border-[#84cc16]/60 text-white shadow-sm'
+                          ? 'bg-gradient-to-b from-[#0866FF] to-[#0046B8] dark:from-[#122a52] dark:to-[#0a162d] border-[#84cc16]/60 text-white shadow-sm'
                           : 'bg-slate-50 dark:bg-[#081020] border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 hover:border-slate-300 dark:hover:border-slate-700'
                       } ${
                         isSelected
@@ -552,7 +555,7 @@ export const BusinessGrowthMilestones: React.FC<
                     <button
                       type="button"
                       onClick={() => toggleMilestone(inspectedBadgeTask.id)}
-                      className="text-[11px] font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline cursor-pointer"
                     >
                       Unlock now
                     </button>
@@ -563,6 +566,33 @@ export const BusinessGrowthMilestones: React.FC<
                 </p>
               </div>
 
+              {/* Audit Readiness Checklist Summary (balances panel cleanly to align flush with Step 06) */}
+              <div className="mt-4 p-4 rounded-2xl bg-blue-50/70 dark:bg-[#0c1a33] border border-blue-200/70 dark:border-blue-900/60 space-y-2.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-bold text-[#0866FF] dark:text-[#84cc16] flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>Year-End Deployment Impact</span>
+                  </span>
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 tabular-nums">
+                    {completionPercent}% Ready
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-[11px]">
+                  <div className="p-2.5 rounded-xl bg-white dark:bg-[#081020] border border-slate-200/70 dark:border-slate-800">
+                    <div className="text-slate-400 font-semibold">Est. Time to Close</div>
+                    <div className="text-sm font-extrabold text-[#0b1528] dark:text-white mt-0.5">
+                      {completionPercent >= 80 ? '< 4 Days' : 'Under 7 Days'}
+                    </div>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white dark:bg-[#081020] border border-slate-200/70 dark:border-slate-800">
+                    <div className="text-slate-400 font-semibold">Audit Binder Status</div>
+                    <div className="text-sm font-extrabold text-emerald-700 dark:text-[#84cc16] mt-0.5">
+                      {completedCount === totalCount ? 'IFRS Locked' : `${totalCount - completedCount} Steps Left`}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               {/* Bottom CTA Footer */}
               <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
                 <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -570,18 +600,13 @@ export const BusinessGrowthMilestones: React.FC<
                     ? 'All 6 milestones ready to deploy!'
                     : 'Save & activate this setup in MsmeBooks'}
                 </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenGetStarted(
-                      `Milestones (${completedCount}/${totalCount} Complete)`
-                    )
-                  }
-                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors cursor-pointer"
+                <a
+                  href="/get-started"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors shadow-xs"
                 >
                   <span>Apply Setup</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </a>
               </div>
             </div>
           </div>

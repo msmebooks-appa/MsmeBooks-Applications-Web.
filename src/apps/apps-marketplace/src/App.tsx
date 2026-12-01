@@ -24,6 +24,9 @@ import { FinalConversionSection } from './components/FinalConversionSection';
 import { Footer } from './components/Footer';
 import { AppDetailModal } from './components/AppDetailModal';
 import { PartnerApplicationModal } from './components/PartnerApplicationModal';
+import { PartnerOnboardingModal } from '../../partner-reseller-portal/src/components/PartnerOnboardingModal';
+import { INITIAL_CATEGORY_GROUPS } from '../../partner-reseller-portal/src/data/categoriesData';
+import type { SignedAgreementRecord } from '../../partner-reseller-portal/src/types/partner';
 import { WorkspaceDrawer } from './components/WorkspaceDrawer';
 import { NotificationToast, ToastMessage } from './components/NotificationToast';
 import { LiveChatWidget } from './components/LiveChatWidget';
@@ -67,6 +70,7 @@ export default function App() {
   // Modal & Drawer States
   const [selectedAppModal, setSelectedAppModal] = useState<MarketplaceApp | null>(null);
   const [isPartnerModalOpen, setIsPartnerModalOpen] = useState(false);
+  const [isPartnerOnboardingOpen, setIsPartnerOnboardingOpen] = useState(false);
   const [isWorkspaceDrawerOpen, setIsWorkspaceDrawerOpen] = useState(false);
   const [isAiAssistantOpen, setIsAiAssistantOpen] = useState(false);
   const [notifyModalApp, setNotifyModalApp] = useState<MarketplaceApp | null>(null);
@@ -419,6 +423,14 @@ export default function App() {
     );
   };
 
+  const handlePartnerOnboardingCompleted = (record: SignedAgreementRecord) => {
+    addToast(
+      'success',
+      `Partner Agreement Executed (${record.applicationId})`,
+      `${record.businessName} is now registered under ${record.primaryCategory} (${record.assignedTier} Tier).`
+    );
+  };
+
   const handleNavigateSection = (sectionId: string) => {
     if (sectionId === 'top') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -461,7 +473,7 @@ export default function App() {
         {/* Hero Section with Official Copy & Interactive Mockup */}
         <HeroSection
           onExploreClick={() => handleNavigateSection('browse-catalogue')}
-          onPartnerClick={() => setIsPartnerModalOpen(true)}
+          onPartnerClick={() => setIsPartnerOnboardingOpen(true)}
           onSignInClick={() => setIsWorkspaceDrawerOpen(true)}
         />
 
@@ -512,7 +524,7 @@ export default function App() {
           onBulkAddToCart={handleBulkAddToCart}
         />
 
-        {/* Modular Add-ons & Modules (WorkDo & Odoo Approach) */}
+        {/* Modular Add-ons & Modules (MsmeBooks Apps. Architecture) */}
         <AddonsSection
           addons={addonsList}
           installedAppIds={workspace.installedAppIds}
@@ -547,7 +559,10 @@ export default function App() {
         <BenefitsSection />
 
         {/* Partner & Developer Recruitment with API Webhook Preview */}
-        <PartnerDeveloperSection onOpenPartnerModal={() => setIsPartnerModalOpen(true)} />
+        <PartnerDeveloperSection
+          onOpenPartnerOnboardingModal={() => setIsPartnerOnboardingOpen(true)}
+          onOpenAppSubmitModal={() => setIsPartnerModalOpen(true)}
+        />
 
         {/* Comprehensive 15-Question FAQ Accordion */}
         <FaqSection />
@@ -555,7 +570,7 @@ export default function App() {
         {/* Final Conversion Section */}
         <FinalConversionSection
           onExploreClick={() => handleNavigateSection('browse-catalogue')}
-          onPartnerClick={() => setIsPartnerModalOpen(true)}
+          onPartnerClick={() => setIsPartnerOnboardingOpen(true)}
         />
       </main>
 
@@ -563,6 +578,7 @@ export default function App() {
       <Footer
         onNavigateSection={handleNavigateSection}
         onOpenPartnerModal={() => setIsPartnerModalOpen(true)}
+        onOpenPartnerOnboardingModal={() => setIsPartnerOnboardingOpen(true)}
       />
 
       {/* App Detail Modal */}
@@ -604,11 +620,23 @@ export default function App() {
         isAlreadyNotified={Boolean(notifyModalApp && notifiedAppIds.includes(notifyModalApp.id))}
       />
 
-      {/* Partner Application Form Modal */}
+      {/* Partner Application Form Modal (Submit an App or Integration) */}
       {isPartnerModalOpen && (
         <PartnerApplicationModal
           onClose={() => setIsPartnerModalOpen(false)}
           onSubmitSuccess={handlePartnerSubmitSuccess}
+        />
+      )}
+
+      {/* 7-Step Partner Programme Onboarding & Electronic Execution Modal */}
+      {isPartnerOnboardingOpen && (
+        <PartnerOnboardingModal
+          isOpen={true}
+          onClose={() => setIsPartnerOnboardingOpen(false)}
+          categoryGroups={INITIAL_CATEGORY_GROUPS}
+          prefilledCategory="Professional Accountants"
+          prefilledGroupTitle="Accounting & Financial Professionals"
+          onApplicationCompleted={handlePartnerOnboardingCompleted}
         />
       )}
 

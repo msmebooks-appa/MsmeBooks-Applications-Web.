@@ -55,7 +55,7 @@ export const AfricanMsmeFocus: React.FC<AfricanMsmeFocusProps> = ({ onOpenGetSta
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#0f2b5c] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#0866FF] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
             <Globe className="w-3.5 h-3.5 text-[#84cc16]" />
             <span>{t('africanFocus.badge')}</span>
           </div>
@@ -80,7 +80,7 @@ export const AfricanMsmeFocus: React.FC<AfricanMsmeFocusProps> = ({ onOpenGetSta
                 onClick={() => setSelectedIndustryId(ind.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 border ${
                   isSelected
-                    ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500 shadow-md shadow-[#0f2b5c]/20 scale-102'
+                    ? 'bg-[#0866FF] dark:bg-blue-600 text-white border-[#0866FF] dark:border-blue-500 shadow-md shadow-[#0866FF]/20 scale-102'
                     : 'bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700'
                 }`}
               >
@@ -97,33 +97,37 @@ export const AfricanMsmeFocus: React.FC<AfricanMsmeFocusProps> = ({ onOpenGetSta
         <div className="rounded-3xl bg-slate-50/80 dark:bg-[#0c1527] border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden mb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-10">
             
-            {/* Left Column: Authentic African Business Photography */}
+            {/* Left Column: Authentic African Business Photography (Linked to Sign Up / Sign In) */}
             <div className="lg:col-span-6 relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700 aspect-[4/3] group">
+              <a
+                href="/get-started"
+                className="block relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700 aspect-[4/3] group"
+                aria-label={`Get started with MsmeBooks for ${selectedProfile.name}`}
+              >
                 <img
                   src={selectedProfile.image}
                   alt={`${selectedProfile.name} in modern African enterprise`}
                   className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0f2b5c] via-[#0f2b5c]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0652CC] via-[#0866FF]/25 to-transparent" />
                 
                 {/* Floating Metric Badge */}
                 <div className="absolute bottom-4 left-4 right-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-xl p-3 shadow-lg border border-white/60 dark:border-slate-700 flex items-center justify-between text-xs">
                   <div>
                     <span className="text-[10px] font-bold uppercase text-slate-400 dark:text-slate-400 block">Demonstrated Impact:</span>
-                    <span className="font-extrabold text-[#0f2b5c] dark:text-[#38bdf8] text-sm">{selectedProfile.metrics}</span>
+                    <span className="font-extrabold text-[#0866FF] dark:text-[#38bdf8] text-sm">{selectedProfile.metrics}</span>
                   </div>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#84cc16]/20 text-[#3f6212] dark:text-[#84cc16] border border-[#84cc16]/40">
                     Industry Proven
                   </span>
                 </div>
-              </div>
+              </a>
             </div>
 
             {/* Right Column: Tailored Solution & Workflow Details */}
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#0f2b5c] dark:text-blue-300">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-[#0866FF] dark:text-blue-300">
                 <span>{selectedProfile.tagline}</span>
               </div>
 
@@ -169,14 +173,13 @@ export const AfricanMsmeFocus: React.FC<AfricanMsmeFocusProps> = ({ onOpenGetSta
               </div>
 
               <div className="pt-3">
-                <button
-                  type="button"
-                  onClick={() => onOpenGetStarted(selectedProfile.name)}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0f2b5c] dark:bg-blue-600 hover:bg-[#153e85] dark:hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-all"
+                <a
+                  href="/get-started"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0866FF] hover:bg-[#0652CC] text-white text-xs sm:text-sm font-bold shadow-sm transition-all"
                 >
                   <span>Explore for {selectedProfile.name}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#84cc16]" />
-                </button>
+                </a>
               </div>
 
             </div>
@@ -185,32 +188,32 @@ export const AfricanMsmeFocus: React.FC<AfricanMsmeFocusProps> = ({ onOpenGetSta
         </div>
 
         {/* Multi-Device Accessibility Ribbon (Smartphones, Tablets, Laptops, POS) */}
-        <div className="rounded-2xl bg-gradient-to-r from-slate-900 via-[#0f2b5c] to-slate-900 text-white p-6 sm:p-8 shadow-xl">
+        <div className="rounded-2xl bg-gradient-to-r from-[#0652CC] via-[#0866FF] to-[#0046B8] text-white p-6 sm:p-8 shadow-xl">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="space-y-1 text-center lg:text-left">
               <h4 className="text-base sm:text-lg font-bold font-display">
                 Runs on Every Device in Your Business
               </h4>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+              <p className="text-xs sm:text-sm text-blue-100 max-w-xl">
                 Whether on the shop counter, out on client visits, or at the executive desk.
               </p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full lg:w-auto">
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/10 border border-white/10 text-xs font-semibold">
-                <Smartphone className="w-4 h-4 text-[#84cc16] shrink-0" />
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/15 border border-white/20 text-xs font-semibold">
+                <Smartphone className="w-4 h-4 text-[#B7F000] shrink-0" />
                 <span>Smartphones</span>
               </div>
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/10 border border-white/10 text-xs font-semibold">
-                <Tablet className="w-4 h-4 text-[#84cc16] shrink-0" />
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/15 border border-white/20 text-xs font-semibold">
+                <Tablet className="w-4 h-4 text-[#B7F000] shrink-0" />
                 <span>Tablets & iPads</span>
               </div>
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/10 border border-white/10 text-xs font-semibold">
-                <Laptop className="w-4 h-4 text-[#84cc16] shrink-0" />
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/15 border border-white/20 text-xs font-semibold">
+                <Laptop className="w-4 h-4 text-[#B7F000] shrink-0" />
                 <span>Laptops & Desktops</span>
               </div>
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/10 border border-white/10 text-xs font-semibold">
-                <CreditCard className="w-4 h-4 text-[#84cc16] shrink-0" />
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/15 border border-white/20 text-xs font-semibold">
+                <CreditCard className="w-4 h-4 text-[#B7F000] shrink-0" />
                 <span>Smart POS Terminals</span>
               </div>
             </div>

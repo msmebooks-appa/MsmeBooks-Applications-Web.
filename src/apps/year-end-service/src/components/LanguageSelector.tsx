@@ -96,7 +96,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                 <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
                   {currentLanguageOption.nativeName}
                 </span>
-                <span className="text-[10px] uppercase font-bold text-[#1e40af] dark:text-[#38bdf8] bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded">
+                <span className="text-[10px] uppercase font-bold text-[#0652CC] dark:text-[#38bdf8] bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded">
                   {currentLanguageOption.code.toUpperCase()}
                 </span>
               </div>
@@ -139,7 +139,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                     onClick={() => handleSelect(l.code)}
                     className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-colors ${
                       isSelected
-                        ? 'bg-blue-50/80 dark:bg-blue-950/50 text-[#0f2b5c] dark:text-blue-300 font-semibold'
+                        ? 'bg-blue-50/80 dark:bg-blue-950/50 text-[#0866FF] dark:text-blue-300 font-semibold'
                         : 'hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
                     }`}
                   >
@@ -190,7 +190,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         }`}
       >
         {!isCompact && (
-          <Globe className="w-3.5 h-3.5 text-[#1e40af] dark:text-[#38bdf8] shrink-0" />
+          <Globe className="w-3.5 h-3.5 text-[#0652CC] dark:text-[#38bdf8] shrink-0" />
         )}
         <span className={isCompact ? 'text-sm leading-none' : 'text-base leading-none'} role="img" aria-hidden="true">
           {currentLanguageOption.flag}
@@ -232,7 +232,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                   onClick={() => handleSelect(l.code)}
                   className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs transition-colors group ${
                     isSelected
-                      ? 'bg-blue-50/80 dark:bg-blue-950/50 text-[#0f2b5c] dark:text-blue-300 font-semibold'
+                      ? 'bg-blue-50/80 dark:bg-blue-950/50 text-[#0866FF] dark:text-blue-300 font-semibold'
                       : 'hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
                   }`}
                 >
@@ -242,7 +242,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#0f2b5c] dark:group-hover:text-[#84cc16] truncate">
+                        <span className="font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#0866FF] dark:group-hover:text-[#84cc16] truncate">
                           {l.nativeName}
                         </span>
                         <span className="text-[10px] text-slate-400 shrink-0">

@@ -228,7 +228,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#0f2b5c] dark:text-[#84cc16] mb-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#0866FF] dark:text-[#84cc16] mb-3">
               <Activity className="w-4 h-4" />
               <span>{t('healthScore.badge', 'Financial Health Diagnostic')}</span>
               <span aria-hidden="true" className="text-slate-400">·</span>
@@ -271,7 +271,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
                     onClick={() => handleApplyPreset(preset.selections)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] shadow-xs'
+                        ? 'bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] shadow-xs'
                         : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-800/70'
                     }`}
                   >
@@ -428,7 +428,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
               <div className="py-5 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2 min-w-0">
-                    <ListChecks className="w-4 h-4 text-[#0f2b5c] dark:text-[#84cc16] shrink-0" />
+                    <ListChecks className="w-4 h-4 text-[#0866FF] dark:text-[#84cc16] shrink-0" />
                     <h4 className="text-xs sm:text-sm font-bold text-[#0b1528] dark:text-white font-display truncate">
                       Step-by-Step Action Plan
                     </h4>
@@ -436,7 +436,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
                   <button
                     type="button"
                     onClick={toggleExpandAllSteps}
-                    className="text-[11px] font-semibold text-[#0f2b5c] dark:text-[#84cc16] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                    className="text-[11px] font-semibold text-[#0866FF] dark:text-[#84cc16] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {allStepsExpanded ? 'Collapse all' : 'Expand all'}
                   </button>
@@ -479,7 +479,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
                           </div>
                           <ChevronDown
                             className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                              isExpanded ? 'rotate-180 text-[#0f2b5c] dark:text-[#84cc16]' : ''
+                              isExpanded ? 'rotate-180 text-[#0866FF] dark:text-[#84cc16]' : ''
                             }`}
                           />
                         </button>
@@ -509,7 +509,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
                                 onClick={(e) =>
                                   handleJumpToTool(e, step.primaryTool.href)
                                 }
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-[11px] font-bold transition-colors whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-[11px] font-bold transition-colors whitespace-nowrap"
                               >
                                 <span>{step.primaryTool.label}</span>
                                 <ArrowUpRight className="w-3 h-3" />
@@ -583,7 +583,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
                   `Financial Health Plan (${analysis.overallScore}/100)`
                 )
               }
-              className="w-full mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+              className="w-full mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>Automate These Habits in MsmeBooks</span>
               <ArrowRight className="w-4 h-4" />
@@ -651,7 +651,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
                               }
                               className={`px-2.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap truncate transition-colors cursor-pointer ${
                                 isSelected
-                                  ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white shadow-xs'
+                                  ? 'bg-[#0866FF] dark:bg-blue-600 text-white shadow-xs'
                                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
                               }`}
                               title={level.label}
@@ -671,7 +671,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
             <div className="pt-6 border-t border-slate-200 dark:border-slate-800">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-2">
-                  <Wrench className="w-4 h-4 text-[#0f2b5c] dark:text-[#84cc16]" />
+                  <Wrench className="w-4 h-4 text-[#0866FF] dark:text-[#84cc16]" />
                   <h3 className="text-base font-bold text-[#0b1528] dark:text-white font-display">
                     Priority Actions to Improve Business Health
                   </h3>
@@ -680,7 +680,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
                   <button
                     type="button"
                     onClick={handleApplyAllOptimizations}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline cursor-pointer whitespace-nowrap"
                   >
                     <TrendingUp className="w-3.5 h-3.5" />
                     <span>Simulate Optimal Workflow</span>
@@ -718,7 +718,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-1">
-                          <span className="font-bold text-[#0f2b5c] dark:text-[#84cc16] tabular-nums">
+                          <span className="font-bold text-[#0866FF] dark:text-[#84cc16] tabular-nums">
                             0{idx + 1}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -745,7 +745,7 @@ export const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({
                       <button
                         type="button"
                         onClick={() => handleApplyRecommendation(rec.habit.id)}
-                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#0f2b5c] dark:hover:bg-[#84cc16] text-slate-800 dark:text-slate-100 hover:text-white dark:hover:text-[#0b1528] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#0866FF] dark:hover:bg-[#84cc16] text-slate-800 dark:text-slate-100 hover:text-white dark:hover:text-[#0b1528] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <span>Apply Improvement</span>
                         <ArrowRight className="w-3.5 h-3.5" />

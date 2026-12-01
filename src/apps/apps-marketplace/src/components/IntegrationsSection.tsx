@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MarketplaceApp } from '../types/marketplace';
 import { DynamicIcon } from './DynamicIcon';
-import { Check, CheckCircle2, Globe, ExternalLink, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Check, ExternalLink, ShieldCheck } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
+import { PaginationControls } from './PaginationControls';
 
 interface IntegrationsSectionProps {
   integrations: MarketplaceApp[];
@@ -11,6 +12,8 @@ interface IntegrationsSectionProps {
   onViewDetails: (app: MarketplaceApp) => void;
   onToggleInstall: (app: MarketplaceApp) => void;
 }
+
+const INTEGRATIONS_PER_PAGE = 3;
 
 export const IntegrationsSection: React.FC<IntegrationsSectionProps> = ({
   integrations,
@@ -21,6 +24,13 @@ export const IntegrationsSection: React.FC<IntegrationsSectionProps> = ({
   const { formatAppPrice } = useCurrency();
   const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [startPage, setStartPage] = useState(1);
+  const [endPage, setEndPage] = useState(1);
+
+  useEffect(() => {
+    setStartPage(1);
+    setEndPage(1);
+  }, [activeCategory]);
 
   const categories = [
     { id: 'all', label: 'All Integrations' },
@@ -34,6 +44,12 @@ export const IntegrationsSection: React.FC<IntegrationsSectionProps> = ({
   const filtered = activeCategory === 'all'
     ? integrations
     : integrations.filter((item) => item.category === activeCategory);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / INTEGRATIONS_PER_PAGE));
+  const visibleIntegrations = filtered.slice(
+    (startPage - 1) * INTEGRATIONS_PER_PAGE,
+    endPage * INTEGRATIONS_PER_PAGE
+  );
 
   return (
     <section id="integrations-section" className="py-16 bg-white dark:bg-[#070D1D] border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
@@ -71,7 +87,7 @@ export const IntegrationsSection: React.FC<IntegrationsSectionProps> = ({
 
         {/* Integrations Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((item) => {
+          {visibleIntegrations.map((item) => {
             const isInstalled = installedAppIds.includes(item.id);
 
             return (
@@ -165,6 +181,19 @@ export const IntegrationsSection: React.FC<IntegrationsSectionProps> = ({
           );
         })}
         </div>
+
+        {/* Load More & Page Number Pagination */}
+        <PaginationControls
+          startPage={startPage}
+          endPage={endPage}
+          totalPages={totalPages}
+          loadMoreLabel="Load More Integrations"
+          onLoadMore={() => setEndPage((prev) => Math.min(totalPages, prev + 1))}
+          onGoToPage={(page) => {
+            setStartPage(page);
+            setEndPage(page);
+          }}
+        />
       </div>
     </section>
   );

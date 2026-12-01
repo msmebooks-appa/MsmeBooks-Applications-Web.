@@ -33,7 +33,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenGetStarted }) => {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#0f2b5c] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#0866FF] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5 text-[#84cc16]" />
             <span>{t('howItWorks.badge')}</span>
           </div>
@@ -51,7 +51,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenGetStarted }) => {
         <div className="relative mb-14">
           
           {/* Connecting line on desktop */}
-          <div className="hidden lg:block absolute top-12 left-16 right-16 h-1 bg-gradient-to-r from-[#0f2b5c] via-[#1e40af] to-[#84cc16] -z-0 opacity-40 dark:opacity-20" />
+          <div className="hidden lg:block absolute top-12 left-16 right-16 h-1 bg-gradient-to-r from-[#0866FF] via-[#0652CC] to-[#84cc16] -z-0 opacity-40 dark:opacity-20" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
             {HOW_IT_WORKS_STEPS.map((step, idx) => (
@@ -62,15 +62,15 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenGetStarted }) => {
                 <div>
                   {/* Step indicator circle */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-14 h-14 rounded-2xl bg-[#0f2b5c] dark:bg-blue-950/80 border border-transparent dark:border-blue-800 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                    <div className="w-14 h-14 rounded-2xl bg-[#0866FF] dark:bg-blue-950/80 border border-transparent dark:border-blue-800 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
                       {iconMap[step.icon]}
                     </div>
-                    <span className="text-3xl font-extrabold text-slate-300 dark:text-slate-700 group-hover:text-[#0f2b5c] dark:group-hover:text-[#84cc16] font-display transition-colors">
+                    <span className="text-3xl font-extrabold text-slate-300 dark:text-slate-700 group-hover:text-[#0866FF] dark:group-hover:text-[#84cc16] font-display transition-colors">
                       {step.step}
                     </span>
                   </div>
 
-                  <div className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#0f2b5c] dark:text-[#84cc16] bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 mb-2 shadow-2xs">
+                  <div className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#0866FF] dark:text-[#84cc16] bg-white dark:bg-slate-800 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 mb-2 shadow-2xs">
                     {step.badge}
                   </div>
 
@@ -78,7 +78,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenGetStarted }) => {
                     {step.name}
                   </h3>
 
-                  <div className="text-xs sm:text-sm font-semibold text-[#0f2b5c] dark:text-[#84cc16] mb-3 leading-snug">
+                  <div className="text-xs sm:text-sm font-semibold text-[#0866FF] dark:text-[#84cc16] mb-3 leading-snug">
                     {step.tagline}
                   </div>
 
@@ -102,7 +102,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenGetStarted }) => {
           <button
             type="button"
             onClick={onOpenGetStarted}
-            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-sm font-bold shadow-lg shadow-[#0f2b5c]/25 dark:shadow-[#84cc16]/20 hover:shadow-xl transition-all"
+            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-sm font-bold shadow-lg shadow-[#0866FF]/25 dark:shadow-[#84cc16]/20 hover:shadow-xl transition-all"
           >
             <span>Start Your 4-Step Setup Today</span>
             <ArrowRight className="w-4 h-4 text-[#84cc16] dark:text-[#0b1528]" />

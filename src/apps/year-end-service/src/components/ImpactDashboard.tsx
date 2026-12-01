@@ -76,7 +76,7 @@ const TimeChartTooltip: React.FC<CustomTooltipProps> = ({
           <span className="text-[#4d7c0f] dark:text-[#a3e635] font-medium">
             With MsmeBooks
           </span>
-          <span className="font-extrabold text-[#0f2b5c] dark:text-[#84cc16] tabular-nums">
+          <span className="font-extrabold text-[#0866FF] dark:text-[#84cc16] tabular-nums">
             {automated} hrs/mo
           </span>
         </div>
@@ -118,7 +118,7 @@ const SavingsChartTooltip: React.FC<SavingsTooltipProps> = ({
           <span className="text-slate-500 dark:text-slate-400">
             Total Saved
           </span>
-          <span className="font-extrabold text-[#0f2b5c] dark:text-[#84cc16] tabular-nums">
+          <span className="font-extrabold text-[#0866FF] dark:text-[#84cc16] tabular-nums">
             {formatLocalAmount(cumulative)}
           </span>
         </div>
@@ -180,7 +180,7 @@ export const ImpactDashboard: React.FC<ImpactDashboardProps> = ({
   const axisTickColor = isDark ? '#94a3b8' : '#64748b';
   const gridStrokeColor = isDark ? '#1e293b' : '#e2e8f0';
   const manualBarColor = isDark ? '#475569' : '#cbd5e1';
-  const msmeBarColor = isDark ? '#84cc16' : '#0f2b5c';
+  const msmeBarColor = isDark ? '#84cc16' : '#0866FF';
   const areaStrokeColor = isDark ? '#84cc16' : '#65a30d';
 
   const closeSpeedup = (
@@ -196,7 +196,7 @@ export const ImpactDashboard: React.FC<ImpactDashboardProps> = ({
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f2b5c]/5 dark:bg-blue-950/60 border border-[#0f2b5c]/15 dark:border-blue-800 text-[#0f2b5c] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0866FF]/5 dark:bg-blue-950/60 border border-[#0866FF]/15 dark:border-blue-800 text-[#0866FF] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
               <BarChart3 className="w-3.5 h-3.5 text-[#84cc16]" />
               <span>{t('impact.badge', 'Impact Dashboard')}</span>
             </div>
@@ -244,8 +244,8 @@ export const ImpactDashboard: React.FC<ImpactDashboardProps> = ({
                 onClick={() => setSelectedSectorId(sector.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 border cursor-pointer ${
                   isActive
-                    ? 'bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0f2b5c] dark:border-[#84cc16] shadow-sm'
-                    : 'bg-white dark:bg-[#0b1424] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:text-[#0f2b5c] dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0866FF] dark:border-[#84cc16] shadow-sm'
+                    : 'bg-white dark:bg-[#0b1424] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:text-[#0866FF] dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <span className="hidden sm:inline">{sector.label}</span>
@@ -279,7 +279,7 @@ export const ImpactDashboard: React.FC<ImpactDashboardProps> = ({
               </span>
               <Coins className="w-4 h-4 text-[#84cc16]" />
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-[#0f2b5c] dark:text-[#84cc16] font-display tabular-nums">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[#0866FF] dark:text-[#84cc16] font-display tabular-nums">
               {formatFromUSD(selectedSector.annualCostSavingsUSD, {
                 compact: true,
               })}
@@ -304,7 +304,7 @@ export const ImpactDashboard: React.FC<ImpactDashboardProps> = ({
             </div>
             <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
               {selectedSector.closeDaysBefore} days →{' '}
-              <span className="font-bold text-[#0f2b5c] dark:text-[#84cc16]">
+              <span className="font-bold text-[#0866FF] dark:text-[#84cc16]">
                 {selectedSector.closeDaysAfter} days
               </span>
             </div>
@@ -409,7 +409,7 @@ export const ImpactDashboard: React.FC<ImpactDashboardProps> = ({
                   Cumulative Money Saved Over First Year
                 </h3>
               </div>
-              <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#0f2b5c] dark:bg-blue-950 text-white dark:text-[#84cc16] shrink-0 tabular-nums">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#0866FF] dark:bg-blue-950 text-white dark:text-[#84cc16] shrink-0 tabular-nums">
                 {formatFromUSD(selectedSector.annualCostSavingsUSD, {
                   compact: true,
                 })}
@@ -486,7 +486,7 @@ export const ImpactDashboard: React.FC<ImpactDashboardProps> = ({
         {/* Bottom Sector Insight & Cost-Driver Strip */}
         <div className="rounded-3xl bg-white dark:bg-[#0b1424] border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f2b5c] dark:text-[#84cc16]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0866FF] dark:text-[#84cc16]">
               <Sparkles className="w-3.5 h-3.5 text-[#84cc16]" />
               <span>{selectedSector.label} Benchmark Insight</span>
             </div>
@@ -535,7 +535,7 @@ export const ImpactDashboard: React.FC<ImpactDashboardProps> = ({
             onClick={() =>
               onOpenGetStarted(`${selectedSector.label} Impact Assessment`)
             }
-            className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs sm:text-sm font-bold shadow-md transition-colors cursor-pointer"
+            className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs sm:text-sm font-bold shadow-md transition-colors cursor-pointer"
           >
             <span>Calculate Savings for My Business</span>
             <ArrowRight className="w-4 h-4 text-[#84cc16] dark:text-[#0b1528]" />

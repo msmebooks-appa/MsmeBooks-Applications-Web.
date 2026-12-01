@@ -23,7 +23,7 @@ export const PartnerApplicationModal: React.FC<PartnerApplicationModalProps> = (
     targetMarkets: 'Nigeria, Ghana, Kenya',
     documentationUrl: '',
     securityInfo: '',
-    commercialModel: 'Revenue Share (80/20)',
+    commercialModel: 'Revenue Share (75% Partner / 25% MsmeBooks)',
     notes: '',
   });
 
@@ -223,7 +223,7 @@ export const PartnerApplicationModal: React.FC<PartnerApplicationModalProps> = (
                       <option value="Free / Open Integration" className="dark:bg-[#0B152B]">Free / Open Integration</option>
                       <option value="Monthly SaaS Subscription" className="dark:bg-[#0B152B]">Monthly SaaS Subscription</option>
                       <option value="Usage / Transaction Fee" className="dark:bg-[#0B152B]">Usage / Transaction Fee</option>
-                      <option value="Revenue Share (80% Partner / 20% MsmeBooks)" className="dark:bg-[#0B152B]">Revenue Share (80% Partner / 20% MsmeBooks)</option>
+                      <option value="Revenue Share (75% Partner / 25% MsmeBooks)" className="dark:bg-[#0B152B]">Revenue Share (75% Partner / 25% MsmeBooks)</option>
                     </select>
                   </div>
                 </div>

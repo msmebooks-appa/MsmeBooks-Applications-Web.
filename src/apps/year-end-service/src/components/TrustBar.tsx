@@ -30,14 +30,14 @@ export const TrustBar: React.FC = () => {
       stat: '18.5K+',
       label: t('trust.activeEnterprises'),
       sublabel: 'Empowered across 14 African nations',
-      accentColor: 'from-[#0f2b5c] to-[#1e40af]',
+      accentColor: 'from-[#0866FF] to-[#0652CC]',
       icon: Building2,
     },
     {
       stat: '$42M+',
       label: t('trust.monthlyVolume'),
       sublabel: 'Processed monthly with zero manual errors',
-      accentColor: 'from-[#1e40af] to-[#0f2b5c]',
+      accentColor: 'from-[#0652CC] to-[#0866FF]',
       icon: Zap,
     },
     {
@@ -51,7 +51,7 @@ export const TrustBar: React.FC = () => {
       stat: '99.4%',
       label: t('trust.taxComplianceRate'),
       sublabel: 'Bank-grade 99.99% uptime SLA',
-      accentColor: 'from-[#0f2b5c] to-[#65a30d]',
+      accentColor: 'from-[#0866FF] to-[#65a30d]',
       icon: Server,
     },
   ];
@@ -76,7 +76,7 @@ export const TrustBar: React.FC = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="text-xs uppercase tracking-widest font-extrabold text-[#0f2b5c] dark:text-[#84cc16] mb-2 font-display">
+          <h2 className="text-xs uppercase tracking-widest font-extrabold text-[#0866FF] dark:text-[#84cc16] mb-2 font-display">
             {t('trust.trustedBy')}
           </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -96,10 +96,10 @@ export const TrustBar: React.FC = () => {
                 key={idx}
                 className="group flex flex-col items-center text-center p-3 rounded-xl bg-slate-50 dark:bg-[#0c1628] hover:bg-blue-50/50 dark:hover:bg-[#101d36] border border-slate-200/70 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-all duration-200"
               >
-                <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 shadow-2xs text-[#0f2b5c] dark:text-[#84cc16] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                  <Icon className="w-4 h-4 text-[#0f2b5c] dark:text-[#84cc16]" />
+                <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 shadow-2xs text-[#0866FF] dark:text-[#84cc16] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                  <Icon className="w-4 h-4 text-[#0866FF] dark:text-[#84cc16]" />
                 </div>
-                <span className="text-xs font-bold text-slate-800 dark:text-white group-hover:text-[#0f2b5c] dark:group-hover:text-[#84cc16]">
+                <span className="text-xs font-bold text-slate-800 dark:text-white group-hover:text-[#0866FF] dark:group-hover:text-[#84cc16]">
                   {audience.label}
                 </span>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
@@ -126,11 +126,11 @@ export const TrustBar: React.FC = () => {
                 <div className={`absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${metric.accentColor}`} />
                 
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0f2b5c] dark:text-white font-display">
+                  <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0866FF] dark:text-white font-display">
                     {metric.stat}
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#0f2b5c] dark:text-blue-300 flex items-center justify-center">
-                    <Icon className="w-5 h-5 text-[#0f2b5c] dark:text-blue-300" />
+                  <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 flex items-center justify-center">
+                    <Icon className="w-5 h-5 text-[#0866FF] dark:text-blue-300" />
                   </div>
                 </div>
 

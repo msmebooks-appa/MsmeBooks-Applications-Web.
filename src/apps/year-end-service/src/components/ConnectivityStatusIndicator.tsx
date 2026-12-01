@@ -87,12 +87,12 @@ export const ConnectivityStatusBadge: React.FC<ConnectivityBadgeProps> = ({
       case 'syncing':
         return {
           icon: (
-            <RefreshCw className="w-3.5 h-3.5 text-[#1e40af] dark:text-[#38bdf8] animate-spin" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#0652CC] dark:text-[#38bdf8] animate-spin" />
           ),
           label: 'Syncing',
           title: 'Connection restored — syncing offline entries',
           wrapper:
-            'border-blue-300/80 dark:border-blue-700/80 bg-blue-50/90 dark:bg-blue-950/40 text-[#0f2b5c] dark:text-blue-200',
+            'border-blue-300/80 dark:border-blue-700/80 bg-blue-50/90 dark:bg-blue-950/40 text-[#0866FF] dark:text-blue-200',
         };
       case 'synced':
         return {
@@ -162,7 +162,7 @@ export const ConnectivityStatusBanner: React.FC<ConnectivityBannerProps> = ({
           status === 'offline'
             ? 'bg-amber-200/70 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300'
             : status === 'syncing'
-            ? 'bg-blue-100 dark:bg-blue-950/70 text-[#1e40af] dark:text-[#38bdf8]'
+            ? 'bg-blue-100 dark:bg-blue-950/70 text-[#0652CC] dark:text-[#38bdf8]'
             : 'bg-[#84cc16]/20 text-[#4d7c0f] dark:text-[#84cc16]'
         }`}
       >

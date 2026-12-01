@@ -105,7 +105,7 @@ const PeerBenchmarkTooltip: React.FC<BenchmarkTooltipProps> = ({
       </div>
       <div className="text-[11px] text-slate-600 dark:text-slate-300 tabular-nums mt-0.5">
         Readiness Score:{' '}
-        <span className="font-extrabold text-[#0f2b5c] dark:text-[#84cc16]">
+        <span className="font-extrabold text-[#0866FF] dark:text-[#84cc16]">
           {item.score}%
         </span>
       </div>
@@ -135,7 +135,7 @@ const ReadinessTrendTooltip: React.FC<TrendTooltipProps> = ({
         <span className="font-bold text-slate-900 dark:text-white">
           {point.fullMonth}
         </span>
-        <span className="font-extrabold text-[#0f2b5c] dark:text-[#84cc16] tabular-nums">
+        <span className="font-extrabold text-[#0866FF] dark:text-[#84cc16] tabular-nums">
           {point.score}%
         </span>
       </div>
@@ -480,10 +480,10 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
       className="py-16 lg:py-24 bg-[#f8fafc] dark:bg-[#070e1b] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#0f2b5c] dark:text-[#84cc16] mb-3">
+        {/* Header (Full-width expanded) */}
+        <div className="flex flex-col gap-5 mb-8">
+          <div className="w-full">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#0866FF] dark:text-[#84cc16] mb-3">
               <Scale className="w-4 h-4" />
               <span>
                 {t(
@@ -499,14 +499,14 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0b1528] dark:text-white tracking-tight leading-tight mb-4 font-display text-balance">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0b1528] dark:text-white tracking-tight leading-tight mb-3 font-display">
               {t(
                 'complianceDashboard.heading',
                 'Track VAT Filings, Annual Returns & Statutory Readiness.'
               )}
             </h2>
 
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-5xl">
               {t(
                 'complianceDashboard.subtitle',
                 'Monitor your business compliance against local African revenue authorities, update filing statuses as returns are completed, and measure real-time Compliance Readiness.'
@@ -514,7 +514,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-end shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5">
             <a
               href="#ai-tax-audit-assistant"
               onClick={(event) => {
@@ -527,9 +527,9 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                   target.getBoundingClientRect().top + window.scrollY - 88;
                 window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0f2b5c] dark:hover:border-[#84cc16] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0866FF] dark:hover:border-[#84cc16] transition-colors whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#0f2b5c] dark:text-[#84cc16]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84cc16]" />
               <span>AI Tax Audit</span>
             </a>
 
@@ -543,18 +543,18 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                   target.getBoundingClientRect().top + window.scrollY - 88;
                 window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0f2b5c] dark:hover:border-[#84cc16] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0866FF] dark:hover:border-[#84cc16] transition-colors whitespace-nowrap"
             >
-              <FileText className="w-3.5 h-3.5 text-[#0f2b5c] dark:text-[#84cc16]" />
+              <FileText className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84cc16]" />
               <span>Create Invoice</span>
             </a>
 
             <a
               href="#regional-tax-calendar"
               onClick={handleJumpToCalendar}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0f2b5c] dark:hover:border-[#84cc16] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0866FF] dark:hover:border-[#84cc16] transition-colors whitespace-nowrap"
             >
-              <Calendar className="w-3.5 h-3.5 text-[#0f2b5c] dark:text-[#84cc16]" />
+              <Calendar className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84cc16]" />
               <span>Filing Calendar</span>
             </a>
 
@@ -567,16 +567,16 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                   'tax'
                 )
               }
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0f2b5c] dark:hover:border-[#84cc16] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0866FF] dark:hover:border-[#84cc16] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Bot className="w-3.5 h-3.5 text-[#0f2b5c] dark:text-[#84cc16]" />
+              <Bot className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84cc16]" />
               <span>{regionProfile.authorityShort} Statutes</span>
             </button>
 
             <button
               type="button"
               onClick={handleConsultTaxExpert}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
             >
               <Headphones className="w-3.5 h-3.5" />
               <span>
@@ -603,7 +603,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                 onClick={() => setSelectedTaxRegion(profile.code)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0f2b5c] dark:border-[#84cc16] shadow-xs'
+                    ? 'bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0866FF] dark:border-[#84cc16] shadow-xs'
                     : 'bg-white dark:bg-[#0b1424] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
@@ -720,7 +720,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                         ? 'Mark all applicable obligations as Filed'
                         : 'Edit permission required to update compliance filings'
                     }
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline cursor-pointer whitespace-nowrap disabled:opacity-45 disabled:no-underline disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline cursor-pointer whitespace-nowrap disabled:opacity-45 disabled:no-underline disabled:cursor-not-allowed"
                   >
                     <FileCheck2 className="w-3.5 h-3.5" />
                     <span>Mark All Applicable Filed</span>
@@ -748,7 +748,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-3">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
-                    <TrendingUp className="w-3.5 h-3.5 text-[#0f2b5c] dark:text-[#84cc16]" />
+                    <TrendingUp className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84cc16]" />
                     <span>
                       {trendRangeMonths}-Month Compliance Readiness Trend
                     </span>
@@ -778,7 +778,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4">
                   <div className="flex items-center gap-4 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="w-3 h-0.5 bg-[#0f2b5c] dark:bg-[#84cc16] inline-block" />
+                      <span className="w-3 h-0.5 bg-[#0866FF] dark:bg-[#84cc16] inline-block" />
                       <span>Readiness Score</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
@@ -804,7 +804,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                           onClick={() => setTrendRangeMonths(option.months)}
                           className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                             isActive
-                              ? 'bg-white dark:bg-[#0b1424] text-[#0f2b5c] dark:text-[#84cc16] shadow-xs'
+                              ? 'bg-white dark:bg-[#0b1424] text-[#0866FF] dark:text-[#84cc16] shadow-xs'
                               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                           }`}
                         >
@@ -861,12 +861,12 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                     <Line
                       type="monotone"
                       dataKey="score"
-                      stroke={isDark ? '#84cc16' : '#0f2b5c'}
+                      stroke={isDark ? '#84cc16' : '#0866FF'}
                       strokeWidth={2.5}
                       dot={{
                         r: 3.5,
                         fill: isDark ? '#0b1424' : '#ffffff',
-                        stroke: isDark ? '#84cc16' : '#0f2b5c',
+                        stroke: isDark ? '#84cc16' : '#0866FF',
                         strokeWidth: 2,
                       }}
                       activeDot={{
@@ -888,7 +888,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs mb-1">
-                  <BarChart3 className="w-4 h-4 text-[#0f2b5c] dark:text-[#84cc16] shrink-0" />
+                  <BarChart3 className="w-4 h-4 text-[#0866FF] dark:text-[#84cc16] shrink-0" />
                   <h4 className="text-sm sm:text-base font-extrabold text-[#0b1528] dark:text-white font-display">
                     Industry & Regional Peer Benchmark
                   </h4>
@@ -940,7 +940,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                     <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                       Your Readiness
                     </div>
-                    <div className="text-2xl font-extrabold text-[#0f2b5c] dark:text-[#84cc16] tabular-nums font-display mt-0.5">
+                    <div className="text-2xl font-extrabold text-[#0866FF] dark:text-[#84cc16] tabular-nums font-display mt-0.5">
                       {readiness.readinessPercent}%
                     </div>
                     <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
@@ -1030,7 +1030,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                         {peerBenchmark.chartData.map((entry) => {
                           let fillColor = isDark ? '#334155' : '#cbd5e1';
                           if (entry.kind === 'user') {
-                            fillColor = isDark ? '#84cc16' : '#0f2b5c';
+                            fillColor = isDark ? '#84cc16' : '#0866FF';
                           } else if (entry.kind === 'industryRegion') {
                             fillColor = isDark ? '#38bdf8' : '#3b82f6';
                           } else if (entry.kind === 'topQuartile') {
@@ -1094,7 +1094,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                             {cat.category}
                           </span>
                           <div className="flex items-center gap-2 shrink-0 tabular-nums text-[11px]">
-                            <span className="font-bold text-[#0f2b5c] dark:text-white">
+                            <span className="font-bold text-[#0866FF] dark:text-white">
                               You: {cat.userScore}%
                             </span>
                             <span aria-hidden="true" className="text-slate-400">
@@ -1126,7 +1126,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                           <div
                             className={`h-full rounded-full transition-all duration-400 ${
                               isAhead
-                                ? 'bg-[#0f2b5c] dark:bg-[#84cc16]'
+                                ? 'bg-[#0866FF] dark:bg-[#84cc16]'
                                 : 'bg-amber-500 dark:bg-amber-400'
                             }`}
                             style={{ width: `${cat.userScore}%` }}
@@ -1169,7 +1169,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                     <span aria-hidden="true" className="text-slate-400">
                       ·
                     </span>
-                    <span className="font-extrabold text-[#0f2b5c] dark:text-[#84cc16] tabular-nums">
+                    <span className="font-extrabold text-[#0866FF] dark:text-[#84cc16] tabular-nums">
                       {complianceStreak.streakMonths} consecutive months
                     </span>
                     <span aria-hidden="true" className="text-slate-400">
@@ -1227,7 +1227,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                       setSelectedCategory('All');
                       setStatusFilter('pending');
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] text-xs font-bold hover:bg-[#153e85] dark:hover:bg-[#9ae620] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] text-xs font-bold hover:bg-[#0652CC] dark:hover:bg-[#9ae620] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     File {readiness.pendingCount} Due to Extend
                   </button>
@@ -1300,7 +1300,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                   </span>{' '}
                   {selectedStreakBadge.description}
                 </div>
-                <div className="text-[11px] font-semibold text-[#0f2b5c] dark:text-[#84cc16] shrink-0">
+                <div className="text-[11px] font-semibold text-[#0866FF] dark:text-[#84cc16] shrink-0">
                   {selectedStreakBadge.benefit}
                 </div>
               </div>
@@ -1379,7 +1379,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                   aria-checked={complianceAlertingEnabled}
                   aria-label="Toggle real-time Compliance Alerting for tax deadlines within 7 days"
                   onClick={toggleComplianceAlerting}
-                  className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 hover:border-[#0f2b5c] dark:hover:border-[#84cc16] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 hover:border-[#0866FF] dark:hover:border-[#84cc16] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span
                     className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 ${
@@ -1407,7 +1407,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                   onClick={() => setTeamPermissionsExpanded((prev) => !prev)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     teamPermissionsExpanded
-                      ? 'bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0f2b5c] dark:border-[#84cc16]'
+                      ? 'bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] border-[#0866FF] dark:border-[#84cc16]'
                       : 'bg-white dark:bg-[#0b1424] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'
                   }`}
                 >
@@ -1448,7 +1448,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-                      <Users className="w-3.5 h-3.5 text-[#0f2b5c] dark:text-[#84cc16]" />
+                      <Users className="w-3.5 h-3.5 text-[#0866FF] dark:text-[#84cc16]" />
                       <span>Team Permissions · Compliance Data Access</span>
                       <span aria-hidden="true" className="text-slate-400">
                         ·
@@ -1481,7 +1481,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                           behavior: 'smooth',
                         });
                       }}
-                      className="font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline whitespace-nowrap"
+                      className="font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline whitespace-nowrap"
                     >
                       View in Activity Log
                     </a>
@@ -1537,7 +1537,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                                   >
                                     ·
                                   </span>
-                                  <span className="text-[11px] font-bold text-[#0f2b5c] dark:text-[#84cc16]">
+                                  <span className="text-[11px] font-bold text-[#0866FF] dark:text-[#84cc16]">
                                     Owner
                                   </span>
                                 </>
@@ -1569,7 +1569,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setActiveTeamMemberId(member.id)}
-                              className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0f2b5c] dark:hover:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
+                              className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0866FF] dark:hover:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
                             >
                               Act as {member.name.split(' ')[0]}
                             </button>
@@ -1606,7 +1606,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                               }
                               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
                                 currentRole === 'edit'
-                                  ? 'bg-white dark:bg-[#0b1424] text-[#0f2b5c] dark:text-[#84cc16] shadow-xs'
+                                  ? 'bg-white dark:bg-[#0b1424] text-[#0866FF] dark:text-[#84cc16] shadow-xs'
                                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                               }`}
                             >
@@ -1638,7 +1638,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                       onClick={() => setAlertScope('all')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                         alertScope === 'all'
-                          ? 'bg-white dark:bg-[#0b1424] text-[#0f2b5c] dark:text-[#84cc16] shadow-xs'
+                          ? 'bg-white dark:bg-[#0b1424] text-[#0866FF] dark:text-[#84cc16] shadow-xs'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -1649,7 +1649,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                       onClick={() => setAlertScope('selected')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                         alertScope === 'selected'
-                          ? 'bg-white dark:bg-[#0b1424] text-[#0f2b5c] dark:text-[#84cc16] shadow-xs'
+                          ? 'bg-white dark:bg-[#0b1424] text-[#0866FF] dark:text-[#84cc16] shadow-xs'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -1679,7 +1679,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                   <button
                     type="button"
                     onClick={triggerPreviewAlert}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <BellRing className="w-3.5 h-3.5" />
                     <span>Preview 7-Day Banner</span>
@@ -1718,7 +1718,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                       setSelectedCategory('All');
                       setStatusFilter('pending');
                     }}
-                    className="font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
+                    className="font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
                   >
                     Filter Action Required
                   </button>
@@ -1749,7 +1749,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                     onClick={() => setSelectedCategory(category)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white shadow-xs'
+                        ? 'bg-[#0866FF] dark:bg-blue-600 text-white shadow-xs'
                         : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
                     }`}
                   >
@@ -1834,7 +1834,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleOpenTeamPermissions}
-                    className="font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
+                    className="font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline whitespace-nowrap cursor-pointer"
                   >
                     Manage Team Permissions
                   </button>
@@ -1861,7 +1861,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                     {/* Col 1: Title & Authority Metadata */}
                     <div className="lg:col-span-5 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
-                        <span className="font-semibold text-[#0f2b5c] dark:text-[#38bdf8]">
+                        <span className="font-semibold text-[#0866FF] dark:text-[#38bdf8]">
                           {item.category}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -1936,7 +1936,7 @@ export const RegulatoryComplianceDashboard: React.FC = () => {
                             'ai'
                           )
                         }
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0f2b5c] dark:text-[#84cc16] hover:underline cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0866FF] dark:text-[#84cc16] hover:underline cursor-pointer whitespace-nowrap"
                       >
                         <Bot className="w-3 h-3" />
                         <span>Verify rules with Tax AI</span>

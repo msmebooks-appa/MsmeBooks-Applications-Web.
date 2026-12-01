@@ -1,20 +1,32 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { MarketplaceApp } from '../types/marketplace';
-import { Sparkles, Brain, CheckCircle2, ArrowRight, Clock, FileSearch, TrendingUp } from 'lucide-react';
+import { Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
 import { DynamicIcon } from './DynamicIcon';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
+import { PaginationControls } from './PaginationControls';
 
 interface AiToolsSectionProps {
   aiApps: MarketplaceApp[];
   onViewDetails: (app: MarketplaceApp) => void;
 }
 
+const AI_TOOLS_PER_PAGE = 3;
+
 export const AiToolsSection: React.FC<AiToolsSectionProps> = ({ aiApps, onViewDetails }) => {
   const { formatAppPrice } = useCurrency();
   const { t } = useLanguage();
+  const [startPage, setStartPage] = useState(1);
+  const [endPage, setEndPage] = useState(1);
+
+  const totalPages = Math.max(1, Math.ceil(aiApps.length / AI_TOOLS_PER_PAGE));
+  const visibleAiApps = aiApps.slice(
+    (startPage - 1) * AI_TOOLS_PER_PAGE,
+    endPage * AI_TOOLS_PER_PAGE
+  );
+
   return (
-    <section className="py-16 bg-gradient-to-b from-slate-50 dark:from-[#080E20] to-white dark:to-[#070D1D] border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
+    <section id="ai-tools-section" className="py-16 bg-gradient-to-b from-slate-50 dark:from-[#080E20] to-white dark:to-[#070D1D] border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
@@ -33,7 +45,7 @@ export const AiToolsSection: React.FC<AiToolsSectionProps> = ({ aiApps, onViewDe
 
         {/* AI Capabilities Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {aiApps.map((tool) => {
+          {visibleAiApps.map((tool) => {
             const isAvailable = tool.availabilityStatus === 'available';
 
             return (
@@ -84,7 +96,7 @@ export const AiToolsSection: React.FC<AiToolsSectionProps> = ({ aiApps, onViewDe
 
                   <button
                     onClick={() => onViewDetails(tool)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0A58CA] dark:text-[#84CC16] hover:text-[#07419A] dark:hover:text-[#9AE61C]"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0A58CA] dark:text-[#84CC16] hover:text-[#07419A] dark:hover:text-[#9AE61C] cursor-pointer"
                   >
                     <span>{t('ai.viewSpecs')}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -94,6 +106,19 @@ export const AiToolsSection: React.FC<AiToolsSectionProps> = ({ aiApps, onViewDe
             );
           })}
         </div>
+
+        {/* Load More & Page Number Pagination */}
+        <PaginationControls
+          startPage={startPage}
+          endPage={endPage}
+          totalPages={totalPages}
+          loadMoreLabel="Load More AI Tools"
+          onLoadMore={() => setEndPage((prev) => Math.min(totalPages, prev + 1))}
+          onGoToPage={(page) => {
+            setStartPage(page);
+            setEndPage(page);
+          }}
+        />
       </div>
     </section>
   );

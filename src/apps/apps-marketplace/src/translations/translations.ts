@@ -494,7 +494,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     "hero.headlineStart": "Découvrez les outils qui rendent votre entreprise",
     "hero.headlineHighlight": "Vraiment Inarrêtable",
     "hero.subtitle":
-      "Boostez votre gestion comptable avec plus de 150 extensions auditées, rails de paiement africains régionaux, moteurs fiscaux locaux et intégrations automatisées.",
+      "Boostez votre gestion comptable avec plus de 400 extensions auditées, rails de paiement africains régionaux, moteurs fiscaux locaux et intégrations automatisées.",
     "hero.exploreBtn": "Explorer les Outils",
     "hero.partnerBtn": "Devenir Partenaire",
     "hero.signInPrompt": "Vous utilisez déjà MsmeBooks ?",
@@ -528,7 +528,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     // Search and Discovery
     "search.headline": "Équipez Votre Entreprise",
     "search.subheadline":
-      "Explorez plus de 150 modules sur mesure, passerelles de paiement régionales et connecteurs automatisés conçus pour les PME africaines en forte croissance.",
+      "Explorez plus de 400 modules sur mesure, passerelles de paiement régionales et connecteurs automatisés conçus pour les PME africaines en forte croissance.",
     "search.inputPlaceholder":
       "Rechercher par nom d'application, éditeur, catégorie (ex. Paystack, Stock, WhatsApp)...",
     "search.popularTags": "Populaire :",
@@ -644,7 +644,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     "modal.close": "Fermer",
 
     // Addons Section
-    "addons.badge": "Architecture Modulaire Inspirée de WorkDo & Odoo",
+    "addons.badge": "MsmeBooks Apps. Architecture",
     "addons.title": "Extensions Métier Modulaires",
     "addons.subtitle":
       "Activez des fonctionnalités ciblées au rythme de la croissance de votre entreprise. Aucun superflu, synchronisation instantanée du grand livre.",
@@ -864,7 +864,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     "hero.headlineStart": "Descubra as ferramentas que tornam o seu negócio",
     "hero.headlineHighlight": "Verdadeiramente Imparável",
     "hero.subtitle":
-      "Potencialize a sua gestão contabilística com mais de 150 módulos auditados, canais de pagamento africanos regionais, motores fiscais locais e integrações automatizadas.",
+      "Potencialize a sua gestão contabilística com mais de 400 módulos auditados, canais de pagamento africanos regionais, motores fiscais locais e integrações automatizadas.",
     "hero.exploreBtn": "Explorar Todas as Ferramentas",
     "hero.partnerBtn": "Seja Nosso Parceiro",
     "hero.signInPrompt": "Já utiliza o MsmeBooks?",
@@ -899,7 +899,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     // Search and Discovery
     "search.headline": "Potencialize o Seu Negócio",
     "search.subheadline":
-      "Explore mais de 150 módulos concebidos à medida, gateways de pagamento regionais e conectores automáticos pensados para as PMEs africanas.",
+      "Explore mais de 400 módulos concebidos à medida, gateways de pagamento regionais e conectores automáticos pensados para as PMEs africanas.",
     "search.inputPlaceholder":
       "Buscar por nome da aplicação, programador, categoria (ex.: Paystack, Estoque, WhatsApp)...",
     "search.popularTags": "Popular:",
@@ -1015,7 +1015,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     "modal.close": "Fechar",
 
     // Addons Section
-    "addons.badge": "Arquitetura Modular Inspirada em WorkDo & Odoo",
+    "addons.badge": "MsmeBooks Apps. Architecture",
     "addons.title": "Módulos Empresariais Modulares",
     "addons.subtitle":
       "Ative funcionalidades específicas à medida que o seu negócio cresce. Sem excessos, sincronização instantânea com o razão.",
@@ -1239,7 +1239,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       "Descubra las herramientas que hacen que su empresa sea",
     "hero.headlineHighlight": "Verdaderamente Imparable",
     "hero.subtitle":
-      "Potencie su gestión contable con más de 150 módulos auditados, redes de pago africanas regionales, motores fiscales locales e integraciones empresariales automatizadas.",
+      "Potencie su gestión contable con más de 400 módulos auditados, redes de pago africanas regionales, motores fiscales locales e integraciones empresariales automatizadas.",
     "hero.exploreBtn": "Explorar Todas las Herramientas",
     "hero.partnerBtn": "Asóciese con Nosotros",
     "hero.signInPrompt": "¿Ya utiliza MsmeBooks?",
@@ -1273,7 +1273,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     // Search and Discovery
     "search.headline": "Equipe su Empresa",
     "search.subheadline":
-      "Explore más de 150 módulos diseñados a medida, pasarelas de pago regionales y conectores automatizados para pymes africanas e internacionales en crecimiento.",
+      "Explore más de 400 módulos diseñados a medida, pasarelas de pago regionales y conectores automatizados para pymes africanas e internacionales en crecimiento.",
     "search.inputPlaceholder":
       "Buscar por nombre, desarrollador, categoría (ej. Paystack, Inventario, WhatsApp)...",
     "search.popularTags": "Popular:",
@@ -1390,7 +1390,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     "modal.close": "Cerrar",
 
     // Addons Section
-    "addons.badge": "Arquitectura Modular Inspirada en WorkDo & Odoo",
+    "addons.badge": "MsmeBooks Apps. Architecture",
     "addons.title": "Módulos Empresariales Modulares",
     "addons.subtitle":
       "Active funciones específicas a medida que su empresa escala. Cero sobrecarga, sincronización instantánea con el libro mayor.",

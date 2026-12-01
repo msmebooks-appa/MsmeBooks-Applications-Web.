@@ -45,7 +45,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f2b5c]/5 dark:bg-blue-950/60 border border-[#0f2b5c]/15 dark:border-blue-800 text-[#0f2b5c] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0866FF]/5 dark:bg-blue-950/60 border border-[#0866FF]/15 dark:border-blue-800 text-[#0866FF] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5 text-[#84cc16]" />
             <span>{t('solutions.badge')}</span>
           </div>
@@ -66,7 +66,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
             onClick={() => setActiveTab('bookkeeping')}
             className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 border ${
               activeTab === 'bookkeeping'
-                ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500 shadow-lg shadow-[#0f2b5c]/20'
+                ? 'bg-[#0866FF] dark:bg-blue-600 text-white border-[#0866FF] dark:border-blue-500 shadow-lg shadow-[#0866FF]/20'
                 : 'bg-slate-50 dark:bg-[#0b1424] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#101d36] border-slate-200 dark:border-slate-800'
             }`}
           >
@@ -79,7 +79,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
             onClick={() => setActiveTab('year-end')}
             className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 border ${
               activeTab === 'year-end'
-                ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500 shadow-lg shadow-[#0f2b5c]/20'
+                ? 'bg-[#0866FF] dark:bg-blue-600 text-white border-[#0866FF] dark:border-blue-500 shadow-lg shadow-[#0866FF]/20'
                 : 'bg-slate-50 dark:bg-[#0b1424] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#101d36] border-slate-200 dark:border-slate-800'
             }`}
           >
@@ -92,7 +92,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
             onClick={() => setActiveTab('tax')}
             className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 border ${
               activeTab === 'tax'
-                ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500 shadow-lg shadow-[#0f2b5c]/20'
+                ? 'bg-[#0866FF] dark:bg-blue-600 text-white border-[#0866FF] dark:border-blue-500 shadow-lg shadow-[#0866FF]/20'
                 : 'bg-slate-50 dark:bg-[#0b1424] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#101d36] border-slate-200 dark:border-slate-800'
             }`}
           >
@@ -105,7 +105,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
             onClick={() => setActiveTab('reconciliation')}
             className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 border ${
               activeTab === 'reconciliation'
-                ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500 shadow-lg shadow-[#0f2b5c]/20'
+                ? 'bg-[#0866FF] dark:bg-blue-600 text-white border-[#0866FF] dark:border-blue-500 shadow-lg shadow-[#0866FF]/20'
                 : 'bg-slate-50 dark:bg-[#0b1424] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#101d36] border-slate-200 dark:border-slate-800'
             }`}
           >
@@ -127,7 +127,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                 
                 {/* Left side: Copy & Feature List */}
                 <div className="lg:col-span-6 space-y-6">
-                  <div className="w-12 h-12 rounded-2xl bg-[#0f2b5c] dark:bg-blue-950/80 text-white flex items-center justify-center shadow-md">
+                  <div className="w-12 h-12 rounded-2xl bg-[#0866FF] dark:bg-blue-950/80 text-white flex items-center justify-center shadow-md">
                     <BookOpen className="w-6 h-6 text-[#84cc16]" />
                   </div>
 
@@ -164,7 +164,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                       type="button"
                       id="pillar-bookkeeping-cta"
                       onClick={() => onOpenGetStarted('Bookkeeping')}
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-sm font-bold shadow-md shadow-[#0f2b5c]/20 hover:shadow-lg transition-all"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-sm font-bold shadow-md shadow-[#0866FF]/20 hover:shadow-lg transition-all"
                     >
                       <span>Manage Your Books</span>
                       <ArrowRight className="w-4 h-4 text-[#84cc16] dark:text-[#0b1528]" />
@@ -176,7 +176,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                 <div className="lg:col-span-6">
                   <div className="rounded-2xl bg-white dark:bg-[#0b1424] border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden">
                     {/* Header bar */}
-                    <div className="bg-[#0f2b5c] dark:bg-[#0d1a33] text-white p-4 flex items-center justify-between border-b border-transparent dark:border-slate-800">
+                    <div className="bg-[#0866FF] dark:bg-[#0d1a33] text-white p-4 flex items-center justify-between border-b border-transparent dark:border-slate-800">
                       <div className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full bg-[#84cc16]" />
                         <span className="text-xs font-bold uppercase tracking-wider">General Ledger • FY2025</span>
@@ -213,7 +213,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                           <span className="text-[10px] text-slate-400">Account 1010 • Ref #BNK-9901</span>
                         </div>
                         <div className="flex gap-8 font-mono">
-                          <span className="font-bold text-[#0f2b5c] dark:text-[#84cc16]">{formatFromNGN(4250000)}</span>
+                          <span className="font-bold text-[#0866FF] dark:text-[#84cc16]">{formatFromNGN(4250000)}</span>
                           <span className="text-slate-300 dark:text-slate-600">—</span>
                         </div>
                       </div>
@@ -224,7 +224,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                           <span className="text-[10px] text-slate-400">Account 5002 • Ref #PUR-3410</span>
                         </div>
                         <div className="flex gap-8 font-mono">
-                          <span className="font-bold text-[#0f2b5c] dark:text-[#84cc16]">{formatFromNGN(680000)}</span>
+                          <span className="font-bold text-[#0866FF] dark:text-[#84cc16]">{formatFromNGN(680000)}</span>
                           <span className="text-slate-300 dark:text-slate-600">—</span>
                         </div>
                       </div>
@@ -246,7 +246,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                           <CheckCircle2 className="w-4 h-4 text-[#84cc16]" />
                           <span className="font-semibold text-slate-800 dark:text-slate-200">Trial Balance is 100% in equilibrium</span>
                         </div>
-                        <span className="font-bold text-[#0f2b5c] dark:text-[#84cc16]">Ready to Report</span>
+                        <span className="font-bold text-[#0866FF] dark:text-[#84cc16]">Ready to Report</span>
                       </div>
                     </div>
                   </div>
@@ -266,7 +266,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                 
                 {/* Left side: Copy & 5-Step Visual Workflow */}
                 <div className="lg:col-span-6 space-y-6">
-                  <div className="w-12 h-12 rounded-2xl bg-[#0f2b5c] dark:bg-blue-950/80 text-white flex items-center justify-center shadow-md">
+                  <div className="w-12 h-12 rounded-2xl bg-[#0866FF] dark:bg-blue-950/80 text-white flex items-center justify-center shadow-md">
                     <CalendarCheck className="w-6 h-6 text-[#84cc16]" />
                   </div>
 
@@ -281,7 +281,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
 
                   {/* Explicit Visual Workflow from prompt */}
                   <div className="p-4 rounded-2xl bg-white dark:bg-[#0b1424] border border-slate-200/80 dark:border-slate-800 shadow-2xs">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#0f2b5c] dark:text-[#84cc16] mb-3 flex items-center gap-1.5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#0866FF] dark:text-[#84cc16] mb-3 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-[#84cc16]" />
                       <span>5-Step Year-End Closing Workflow</span>
                     </div>
@@ -299,7 +299,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                         3. Adjust Entries
                       </div>
                       <span className="text-slate-300 dark:text-slate-600 hidden sm:inline">→</span>
-                      <div className="p-2 rounded-lg bg-blue-100/70 dark:bg-blue-950/80 text-[#0f2b5c] dark:text-blue-300 text-center flex-1">
+                      <div className="p-2 rounded-lg bg-blue-100/70 dark:bg-blue-950/80 text-[#0866FF] dark:text-blue-300 text-center flex-1">
                         4. Generate Reports
                       </div>
                       <span className="text-slate-300 dark:text-slate-600 hidden sm:inline">→</span>
@@ -331,7 +331,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                       type="button"
                       id="pillar-year-end-cta"
                       onClick={() => onOpenGetStarted('Year-End Accounts')}
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-sm font-bold shadow-md shadow-[#0f2b5c]/20 hover:shadow-lg transition-all"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-sm font-bold shadow-md shadow-[#0866FF]/20 hover:shadow-lg transition-all"
                     >
                       <span>Close Your Accounts</span>
                       <ArrowRight className="w-4 h-4 text-[#84cc16] dark:text-[#0b1528]" />
@@ -378,13 +378,13 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
 
                       <div className="p-3 rounded-xl bg-blue-50/50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <Clock className="w-4 h-4 text-[#1e40af] dark:text-blue-400" />
+                          <Clock className="w-4 h-4 text-[#0652CC] dark:text-blue-400" />
                           <div>
-                            <span className="font-bold text-[#0f2b5c] dark:text-blue-300">3. Fixed Asset Depreciation & Accruals</span>
+                            <span className="font-bold text-[#0866FF] dark:text-blue-300">3. Fixed Asset Depreciation & Accruals</span>
                             <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Generator & vehicle depreciation schedules calculated</span>
                           </div>
                         </div>
-                        <span className="text-[10px] font-bold text-[#0f2b5c] dark:text-white bg-white dark:bg-slate-800 px-2 py-0.5 rounded border border-blue-200 dark:border-slate-700">
+                        <span className="text-[10px] font-bold text-[#0866FF] dark:text-white bg-white dark:bg-slate-800 px-2 py-0.5 rounded border border-blue-200 dark:border-slate-700">
                           In Review
                         </span>
                       </div>
@@ -401,12 +401,12 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-3 bg-gradient-to-r from-[#0f2b5c] to-[#1e40af] text-white rounded-xl flex items-center justify-between text-xs">
+                    <div className="p-3 bg-gradient-to-r from-[#0866FF] to-[#0652CC] text-white rounded-xl flex items-center justify-between text-xs">
                       <div>
                         <div className="font-bold">External Auditor Package</div>
                         <div className="text-[10px] text-slate-200">Trial Balance, Schedules, and Vouchers in one zip</div>
                       </div>
-                      <span className="px-2.5 py-1 bg-[#84cc16] text-[#0f2b5c] font-bold rounded-lg text-[11px]">
+                      <span className="px-2.5 py-1 bg-[#84cc16] text-[#0866FF] font-bold rounded-lg text-[11px]">
                         Export Binder
                       </span>
                     </div>
@@ -427,7 +427,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                 
                 {/* Left side: Copy & Feature List */}
                 <div className="lg:col-span-6 space-y-6">
-                  <div className="w-12 h-12 rounded-2xl bg-[#0f2b5c] dark:bg-blue-950/80 text-white flex items-center justify-center shadow-md">
+                  <div className="w-12 h-12 rounded-2xl bg-[#0866FF] dark:bg-blue-950/80 text-white flex items-center justify-center shadow-md">
                     <FileCheck2 className="w-6 h-6 text-[#84cc16]" />
                   </div>
 
@@ -463,7 +463,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                       type="button"
                       id="pillar-tax-cta"
                       onClick={() => onOpenGetStarted('Tax & Compliance')}
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-sm font-bold shadow-md shadow-[#0f2b5c]/20 hover:shadow-lg transition-all"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-sm font-bold shadow-md shadow-[#0866FF]/20 hover:shadow-lg transition-all"
                     >
                       <span>Stay Compliant</span>
                       <ArrowRight className="w-4 h-4 text-[#84cc16] dark:text-[#0b1528]" />
@@ -480,14 +480,14 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                     {/* Compliance Status Gauge Banner */}
                     <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-lime-50 dark:from-emerald-950/40 dark:to-lime-950/30 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-[#84cc16] text-[#0f2b5c] flex items-center justify-center font-extrabold text-xl shadow-xs">
+                        <div className="w-12 h-12 rounded-xl bg-[#84cc16] text-[#0866FF] flex items-center justify-center font-extrabold text-xl shadow-xs">
                           94%
                         </div>
                         <div>
                           <div className="text-xs font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
                             Overall Compliance Readiness
                           </div>
-                          <div className="text-base font-extrabold text-[#0f2b5c] dark:text-white">
+                          <div className="text-base font-extrabold text-[#0866FF] dark:text-white">
                             Compliance Status: 94%
                           </div>
                         </div>
@@ -511,7 +511,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                           </span>
                         </div>
                         <div className="text-right">
-                          <div className="font-bold text-[#0f2b5c] dark:text-[#84cc16] font-mono">Net: {formatFromNGN(860000)}</div>
+                          <div className="font-bold text-[#0866FF] dark:text-[#84cc16] font-mono">Net: {formatFromNGN(860000)}</div>
                           <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">100% Reconciled</span>
                         </div>
                       </div>
@@ -573,11 +573,11 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                 
                 {/* Left side: Headline & Features */}
                 <div className="lg:col-span-6 space-y-6">
-                  <div className="w-12 h-12 rounded-2xl bg-[#0f2b5c] dark:bg-blue-950/80 text-white flex items-center justify-center shadow-md">
+                  <div className="w-12 h-12 rounded-2xl bg-[#0866FF] dark:bg-blue-950/80 text-white flex items-center justify-center shadow-md">
                     <Landmark className="w-6 h-6 text-[#84cc16]" />
                   </div>
 
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#0f2b5c] dark:text-[#84cc16]">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0866FF] dark:text-[#84cc16]">
                     Automated Bank Feed Matching
                   </div>
 
@@ -613,7 +613,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                       type="button"
                       id="pillar-reconciliation-cta"
                       onClick={() => onOpenGetStarted('Bank Reconciliation')}
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-sm font-bold shadow-md shadow-[#0f2b5c]/20 hover:shadow-lg transition-all"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-sm font-bold shadow-md shadow-[#0866FF]/20 hover:shadow-lg transition-all"
                     >
                       <span>Reconcile Your Bank</span>
                       <ArrowRight className="w-4 h-4 text-[#84cc16] dark:text-[#0b1528]" />
@@ -628,7 +628,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                     className="rounded-2xl bg-white dark:bg-[#0b1424] border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden"
                   >
                     {/* Top Stat Ribbon with exact numbers from prompt */}
-                    <div className="bg-[#0f2b5c] dark:bg-[#0d1a33] text-white p-4 border-b border-transparent dark:border-slate-800">
+                    <div className="bg-[#0866FF] dark:bg-[#0d1a33] text-white p-4 border-b border-transparent dark:border-slate-800">
                       <div className="flex items-center justify-between mb-3">
                         <div className="text-xs uppercase font-bold tracking-wider text-[#84cc16]">
                           Live Bank Reconciliation Dashboard
@@ -722,7 +722,7 @@ export const SolutionPillars: React.FC<SolutionPillarsProps> = ({
                           <span className="w-2 h-2 rounded-full bg-[#84cc16]" />
                           <span>Reconciliation Speed: 1.2 seconds / batch</span>
                         </div>
-                        <span className="font-bold text-[#0f2b5c] dark:text-[#84cc16]">18 items left to review</span>
+                        <span className="font-bold text-[#0866FF] dark:text-[#84cc16]">18 items left to review</span>
                       </div>
                     </div>
 

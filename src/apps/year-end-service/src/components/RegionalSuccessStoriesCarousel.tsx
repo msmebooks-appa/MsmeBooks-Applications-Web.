@@ -123,49 +123,74 @@ export const RegionalSuccessStoriesCarousel: React.FC<
       className="py-16 lg:py-24 bg-[#f8fafc] dark:bg-[#070e1b] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Header & Region Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#0f2b5c] dark:text-[#84cc16] mb-3 tracking-wide">
-              <Globe2 className="w-4 h-4 text-[#84cc16]" />
-              <span>
-                {t('regionalStories.badge', 'Regional Success Stories')}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="text-slate-500 dark:text-slate-400">
-                {t(
-                  'regionalStories.kickerSub',
-                  'Founder Interviews Across Africa'
-                )}
-              </span>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0b1528] dark:text-white tracking-tight leading-tight mb-4 font-display text-balance">
+        {/* Centered Header & Region Controls */}
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <div className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-[#0866FF] dark:text-[#84cc16] mb-3 tracking-wide">
+            <Globe2 className="w-4 h-4 text-[#84cc16]" />
+            <span>
+              {t('regionalStories.badge', 'Regional Success Stories')}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="text-slate-500 dark:text-slate-400">
               {t(
-                'regionalStories.heading',
-                'From Manual Bookkeeping Chaos to Automated Regional Scale.'
+                'regionalStories.kickerSub',
+                'Founder Interviews Across Africa'
               )}
-            </h2>
-
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-              {t(
-                'regionalStories.subtitle',
-                'Short interviews with African business owners who eliminated compliance penalties, unlocked commercial financing, and closed fiscal books on time using MsmeBooks.'
-              )}
-            </p>
+            </span>
           </div>
 
-          {/* Interactive Carousel Arrows */}
-          <div className="flex items-center gap-3 self-start lg:self-end shrink-0">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums mr-1">
-              {safeIndex + 1} / {maxIndex + 1}
-            </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0b1528] dark:text-white tracking-tight leading-tight mb-4 font-display">
+            {t(
+              'regionalStories.heading',
+              'From Manual Bookkeeping Chaos to Automated Regional Scale.'
+            )}
+          </h2>
+
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            {t(
+              'regionalStories.subtitle',
+              'Short interviews with African business owners who eliminated compliance penalties, unlocked commercial financing, and closed fiscal books on time using MsmeBooks.'
+            )}
+          </p>
+        </div>
+
+        {/* Centered Region Filter Tabs & Carousel Arrows */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+          <div
+            className="flex flex-wrap items-center justify-center gap-2"
+            role="tablist"
+            aria-label="Filter regional success stories"
+          >
+            {REGION_FILTERS.map((region) => {
+              const isActive = selectedRegion === region;
+              return (
+                <button
+                  key={region}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleSelectRegion(region)}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-150 border cursor-pointer ${
+                    isActive
+                      ? 'bg-[#0866FF] text-white border-[#0866FF] shadow-sm'
+                      : 'bg-white dark:bg-[#0b1424] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:text-[#0866FF] dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700'
+                  }`}
+                >
+                  {region === 'All'
+                    ? t('regionalStories.allRegions', 'All Regions')
+                    : region}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={handlePrev}
               disabled={filteredStories.length <= cardsPerView && maxIndex === 0}
               aria-label="Previous regional story"
-              className="w-11 h-11 rounded-full bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-[#0f2b5c] dark:text-slate-100 hover:border-[#0f2b5c] dark:hover:border-[#84cc16] hover:bg-slate-50 dark:hover:bg-[#111e35] flex items-center justify-center transition-colors shadow-xs disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84cc16]"
+              className="w-10 h-10 rounded-full bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-[#0866FF] dark:text-slate-100 hover:border-[#0866FF] dark:hover:border-[#84cc16] hover:bg-blue-50 dark:hover:bg-[#111e35] flex items-center justify-center transition-colors shadow-xs disabled:opacity-40 cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -174,40 +199,11 @@ export const RegionalSuccessStoriesCarousel: React.FC<
               onClick={handleNext}
               disabled={filteredStories.length <= cardsPerView && maxIndex === 0}
               aria-label="Next regional story"
-              className="w-11 h-11 rounded-full bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] hover:bg-[#153e85] dark:hover:bg-[#9ae620] flex items-center justify-center transition-colors shadow-md disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84cc16]"
+              className="w-10 h-10 rounded-full bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] flex items-center justify-center transition-colors shadow-md disabled:opacity-40 cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
-        </div>
-
-        {/* Interactive Region Filter Tabs */}
-        <div
-          className="flex flex-wrap items-center gap-2 mb-8"
-          role="tablist"
-          aria-label="Filter regional success stories"
-        >
-          {REGION_FILTERS.map((region) => {
-            const isActive = selectedRegion === region;
-            return (
-              <button
-                key={region}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => handleSelectRegion(region)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-150 border ${
-                  isActive
-                    ? 'bg-[#0f2b5c] dark:bg-blue-600 text-white border-[#0f2b5c] dark:border-blue-500 shadow-sm'
-                    : 'bg-white dark:bg-[#0b1424] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:text-[#0f2b5c] dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700'
-                }`}
-              >
-                {region === 'All'
-                  ? t('regionalStories.allRegions', 'All Regions')
-                  : region}
-              </button>
-            );
-          })}
         </div>
 
         {/* Carousel Viewport */}
@@ -242,7 +238,7 @@ export const RegionalSuccessStoriesCarousel: React.FC<
                   <article className="h-full rounded-3xl bg-white dark:bg-[#0b1424] border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-[transform,box-shadow] duration-200 flex flex-col justify-between">
                   <div>
                     {/* Top Portrait + Interviewee Header */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#0f2b5c] to-[#0b1528]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#0866FF] to-[#0b1528]">
                       <img
                         src={story.portrait}
                         alt={story.portraitAlt}
@@ -306,7 +302,7 @@ export const RegionalSuccessStoriesCarousel: React.FC<
 
                       {/* Q2: Automated Compliance Journey */}
                       <div className="space-y-1.5">
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#0f2b5c] dark:text-[#84cc16]">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#0866FF] dark:text-[#84cc16]">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#84cc16] shrink-0" />
                           <span>{story.interview.afterQuestion}</span>
                         </div>
@@ -328,7 +324,7 @@ export const RegionalSuccessStoriesCarousel: React.FC<
                             <div className="text-[11px] text-slate-400 dark:text-slate-500 line-through tabular-nums mt-0.5">
                               {stat.before}
                             </div>
-                            <div className="text-xs sm:text-sm font-extrabold text-[#0f2b5c] dark:text-[#84cc16] tabular-nums">
+                            <div className="text-xs sm:text-sm font-extrabold text-[#0866FF] dark:text-[#84cc16] tabular-nums">
                               {stat.after}
                             </div>
                           </div>
@@ -350,7 +346,7 @@ export const RegionalSuccessStoriesCarousel: React.FC<
                       onClick={() =>
                         onOpenGetStarted(`${story.company} Playbook`)
                       }
-                      className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#0f2b5c] dark:text-[#84cc16] hover:underline whitespace-nowrap"
+                      className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#0866FF] dark:text-[#84cc16] hover:underline whitespace-nowrap"
                     >
                       <span>
                         {t('regionalStories.ctaBtn', 'Automate Your Books')}
@@ -380,7 +376,7 @@ export const RegionalSuccessStoriesCarousel: React.FC<
                   aria-current={isCurrent ? 'true' : undefined}
                   className={`h-2.5 rounded-full transition-all duration-200 ${
                     isCurrent
-                      ? 'w-8 bg-[#0f2b5c] dark:bg-[#84cc16]'
+                      ? 'w-8 bg-[#0866FF] dark:bg-[#84cc16]'
                       : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
                   }`}
                 />

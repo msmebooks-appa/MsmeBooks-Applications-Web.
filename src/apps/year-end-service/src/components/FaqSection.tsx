@@ -31,7 +31,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
         
         {/* Header */}
         <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#0f2b5c] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#0866FF] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
             <HelpCircle className="w-3.5 h-3.5 text-[#84cc16]" />
             <span>{t('faq.badge')}</span>
           </div>
@@ -54,7 +54,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
                 key={faq.id}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? 'border-[#0f2b5c] dark:border-[#84cc16] bg-slate-50/70 dark:bg-[#0b1424] shadow-sm'
+                    ? 'border-[#0866FF] dark:border-[#84cc16] bg-slate-50/70 dark:bg-[#0b1424] shadow-sm'
                     : 'border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#091120] hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
@@ -68,7 +68,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
                       isOpen 
-                        ? 'bg-[#0f2b5c] dark:bg-[#84cc16] text-[#84cc16] dark:text-[#0b1528] rotate-180' 
+                        ? 'bg-[#0866FF] dark:bg-[#84cc16] text-[#84cc16] dark:text-[#0b1528] rotate-180' 
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                     }`}
                   >
@@ -100,7 +100,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenConsultation }) =>
           <button
             type="button"
             onClick={onOpenConsultation}
-            className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs sm:text-sm font-bold shadow-sm transition-all"
+            className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs sm:text-sm font-bold shadow-sm transition-all"
           >
             <MessageSquare className="w-4 h-4 text-[#84cc16] dark:text-[#0b1528]" />
             <span>Speak With an Advisor</span>

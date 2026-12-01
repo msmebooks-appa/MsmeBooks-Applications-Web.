@@ -22,13 +22,14 @@ interface FooterProps {
   onSelectCurrency: (code: CurrencyCode) => void;
   onOpenGetStarted: () => void;
   onOpenConsultation: () => void;
+  onOpenPartnerOnboarding?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   selectedCurrency,
   onSelectCurrency,
-  onOpenGetStarted,
   onOpenConsultation,
+  onOpenPartnerOnboarding,
 }) => {
   const { t } = useLanguage();
   return (
@@ -40,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Col 1: Brand & Identity (4 cols) */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0f2b5c] border border-[#84cc16]/50 flex items-center justify-center text-white shadow-md">
+              <div className="w-10 h-10 rounded-xl bg-[#0866FF] border border-[#84cc16]/50 flex items-center justify-center text-white shadow-md">
                 <span className="font-extrabold text-lg text-white font-display">M</span>
                 <span className="w-2 h-2 rounded-full bg-[#84cc16] self-end mb-2 -ml-0.5" />
               </div>
@@ -145,10 +146,10 @@ export const Footer: React.FC<FooterProps> = ({
                   <span>Support & AI Assistant</span>
                 </button>
               </li>
-              <li><button type="button" onClick={onOpenConsultation} className="hover:text-white text-left transition-colors">Partner Program</button></li>
-              <li><button type="button" onClick={onOpenConsultation} className="hover:text-white text-left transition-colors">Book Advisory Call</button></li>
-              <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
+              <li><button type="button" onClick={onOpenPartnerOnboarding || onOpenConsultation} className="hover:text-white text-left transition-colors cursor-pointer">Partner Program</button></li>
+              <li><button type="button" onClick={onOpenConsultation} className="hover:text-white text-left transition-colors cursor-pointer">Book Advisory Call</button></li>
+              <li><a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms-and-conditions" className="hover:text-white transition-colors">Terms of Service</a></li>
             </ul>
           </div>
 
@@ -200,11 +201,11 @@ export const Footer: React.FC<FooterProps> = ({
             © {new Date().getFullYear()} {t('footer.copyright')}
           </div>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-slate-300">{t('footer.security')}</a>
+            <a href="#security-trust-section" className="hover:text-slate-300">{t('footer.security')}</a>
             <span>•</span>
-            <a href="#" className="hover:text-slate-300">{t('footer.compliance')}</a>
+            <a href="/privacy-policy" className="hover:text-slate-300">{t('footer.compliance')}</a>
             <span>•</span>
-            <a href="#" className="hover:text-slate-300">{t('footer.terms')}</a>
+            <a href="/terms-and-conditions" className="hover:text-slate-300">{t('footer.terms')}</a>
           </div>
         </div>
 

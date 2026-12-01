@@ -55,7 +55,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
         
         {/* Section Headline */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f2b5c]/5 dark:bg-blue-950/60 border border-[#0f2b5c]/15 dark:border-blue-800 text-[#0f2b5c] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0866FF]/5 dark:bg-blue-950/60 border border-[#0866FF]/15 dark:border-blue-800 text-[#0866FF] dark:text-blue-300 text-xs font-bold mb-4 uppercase tracking-wider">
             <BarChart3 className="w-3.5 h-3.5 text-[#84cc16]" />
             <span>{t('dashboard.badge')}</span>
           </div>
@@ -73,9 +73,9 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
         <div className="relative rounded-3xl bg-white dark:bg-[#0a1322] border border-slate-200/90 dark:border-slate-800 shadow-2xl overflow-hidden">
           
           {/* Top App Header Bar */}
-          <div className="bg-[#0f2b5c] dark:bg-[#0b1830] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 dark:border-slate-800">
+          <div className="bg-[#0866FF] dark:bg-[#0b1830] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 dark:border-slate-800">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1e40af] to-[#0f2b5c] border border-white/20 flex items-center justify-center font-bold text-sm">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0652CC] to-[#0866FF] border border-white/20 flex items-center justify-center font-bold text-sm">
                 MB
               </div>
               <div>
@@ -100,21 +100,21 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
               <button
                 type="button"
                 onClick={() => setTimeframe('this-month')}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${timeframe === 'this-month' ? 'bg-white text-[#0f2b5c]' : 'text-slate-200 hover:text-white'}`}
+                className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${timeframe === 'this-month' ? 'bg-white text-[#0866FF]' : 'text-slate-200 hover:text-white'}`}
               >
                 This Month
               </button>
               <button
                 type="button"
                 onClick={() => setTimeframe('this-quarter')}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${timeframe === 'this-quarter' ? 'bg-white text-[#0f2b5c]' : 'text-slate-200 hover:text-white'}`}
+                className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${timeframe === 'this-quarter' ? 'bg-white text-[#0866FF]' : 'text-slate-200 hover:text-white'}`}
               >
                 Q3 2025
               </button>
               <button
                 type="button"
                 onClick={() => setTimeframe('fy2025')}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${timeframe === 'fy2025' ? 'bg-white text-[#0f2b5c]' : 'text-slate-200 hover:text-white'}`}
+                className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${timeframe === 'fy2025' ? 'bg-white text-[#0866FF]' : 'text-slate-200 hover:text-white'}`}
               >
                 FY2025 Full Year
               </button>
@@ -129,7 +129,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
                 onClick={() => setActiveTab('overview')}
                 className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
                   activeTab === 'overview'
-                    ? 'bg-white dark:bg-[#0f2b5c] text-[#0f2b5c] dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-[#0866FF] text-[#0866FF] dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -140,7 +140,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
                 onClick={() => setActiveTab('reconciliation')}
                 className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
                   activeTab === 'reconciliation'
-                    ? 'bg-white dark:bg-[#0f2b5c] text-[#0f2b5c] dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-[#0866FF] text-[#0866FF] dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -151,7 +151,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
                 onClick={() => setActiveTab('invoices')}
                 className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
                   activeTab === 'invoices'
-                    ? 'bg-white dark:bg-[#0f2b5c] text-[#0f2b5c] dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-[#0866FF] text-[#0866FF] dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -162,7 +162,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
                 onClick={() => setActiveTab('tax')}
                 className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
                   activeTab === 'tax'
-                    ? 'bg-white dark:bg-[#0f2b5c] text-[#0f2b5c] dark:text-white shadow-xs'
+                    ? 'bg-white dark:bg-[#0866FF] text-[#0866FF] dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -215,7 +215,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
               </div>
 
               {/* 3. Net Profit & Loss */}
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0f2b5c] to-[#1e40af] text-white shadow-md">
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0866FF] to-[#0652CC] text-white shadow-md">
                 <div className="flex items-center justify-between text-xs text-slate-200 mb-1 font-semibold">
                   <span>Net Profit (P&L)</span>
                   <div className="w-6 h-6 rounded-md bg-white/20 text-[#84cc16] flex items-center justify-center font-bold text-xs">
@@ -234,7 +234,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
               <div className="p-4 rounded-2xl bg-white dark:bg-[#0b1424] border border-slate-200/80 dark:border-slate-800 shadow-2xs hover:border-blue-200 dark:hover:border-slate-700 transition-colors">
                 <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1 font-semibold">
                   <span>Liquid Bank Balances</span>
-                  <div className="w-6 h-6 rounded-md bg-blue-50 dark:bg-blue-950/60 text-[#0f2b5c] dark:text-blue-300 flex items-center justify-center">
+                  <div className="w-6 h-6 rounded-md bg-blue-50 dark:bg-blue-950/60 text-[#0866FF] dark:text-blue-300 flex items-center justify-center">
                     <Landmark className="w-3.5 h-3.5" />
                   </div>
                 </div>
@@ -254,7 +254,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
                     FY
                   </div>
                 </div>
-                <div className="text-xl sm:text-2xl font-extrabold text-[#0f2b5c] dark:text-[#84cc16] font-display">
+                <div className="text-xl sm:text-2xl font-extrabold text-[#0866FF] dark:text-[#84cc16] font-display">
                   86% Complete
                 </div>
                 <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
@@ -276,7 +276,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
                   </div>
                   <div className="flex items-center gap-4 text-xs font-semibold">
                     <div className="flex items-center gap-1.5">
-                      <span className="w-3 h-3 rounded-sm bg-[#0f2b5c] dark:bg-blue-500" />
+                      <span className="w-3 h-3 rounded-sm bg-[#0866FF] dark:bg-blue-500" />
                       <span className="dark:text-slate-300">Revenue</span>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -299,7 +299,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
                     <div key={i} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
                       <div className="w-full max-w-[40px] flex items-end gap-1 h-full justify-center">
                         <div 
-                          className="w-1/2 bg-[#0f2b5c] dark:bg-blue-600 rounded-t-sm transition-all duration-500 hover:opacity-85" 
+                          className="w-1/2 bg-[#0866FF] dark:bg-blue-600 rounded-t-sm transition-all duration-500 hover:opacity-85" 
                           style={{ height: `${bar.rev}%` }}
                           title={`Gross: ${bar.rev}%`}
                         />
@@ -328,7 +328,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
                   <div className="space-y-3 text-xs">
                     <div className="flex items-center justify-between pb-2 border-b border-slate-200/80 dark:border-slate-800">
                       <span className="text-slate-600 dark:text-slate-400">VAT Reconciliation</span>
-                      <span className="font-bold text-[#0f2b5c] dark:text-[#84cc16]">Ready for Filing</span>
+                      <span className="font-bold text-[#0866FF] dark:text-[#84cc16]">Ready for Filing</span>
                     </div>
                     <div className="flex items-center justify-between pb-2 border-b border-slate-200/80 dark:border-slate-800">
                       <span className="text-slate-600 dark:text-slate-400">WHT Credit Certificates</span>
@@ -340,19 +340,18 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-slate-600 dark:text-slate-400">Bank Reconciliation</span>
-                      <span className="font-bold text-[#0f2b5c] dark:text-[#84cc16]">98.6% (18 Pending)</span>
+                      <span className="font-bold text-[#0866FF] dark:text-[#84cc16]">98.6% (18 Pending)</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800">
-                  <button
-                    type="button"
-                    onClick={onOpenGetStarted}
-                    className="w-full py-2.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] text-white dark:text-[#0b1528] text-xs font-bold hover:bg-[#153e85] dark:hover:bg-[#9ae620] transition-colors"
+                  <a
+                    href="/get-started"
+                    className="w-full py-2.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] text-xs font-bold hover:bg-[#0652CC] dark:hover:bg-[#9ae620] transition-colors inline-flex items-center justify-center"
                   >
                     View Statutory Tax Binder
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -382,11 +381,11 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
 
                 {/* Notification 2 */}
                 <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/60 flex items-center gap-3 shadow-2xs">
-                  <div className="w-8 h-8 rounded-lg bg-[#0f2b5c] dark:bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#0866FF] dark:bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
                     ✓
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#0f2b5c] dark:text-blue-200">
+                    <div className="text-xs font-bold text-[#0866FF] dark:text-blue-200">
                       42 transactions matched
                     </div>
                     <div className="text-[10px] text-slate-600 dark:text-slate-400 font-medium">
@@ -412,7 +411,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
 
                 {/* Notification 4 */}
                 <div className="p-3 rounded-xl bg-lime-50 dark:bg-lime-950/40 border border-lime-200/80 dark:border-lime-800/60 flex items-center gap-3 shadow-2xs">
-                  <div className="w-8 h-8 rounded-lg bg-[#84cc16] text-[#0f2b5c] flex items-center justify-center font-bold text-xs shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#84cc16] text-[#0866FF] flex items-center justify-center font-bold text-xs shrink-0">
                     ✓
                   </div>
                   <div>
@@ -434,14 +433,13 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
             <div className="text-xs text-slate-600 dark:text-slate-400">
               <strong className="text-slate-900 dark:text-white">Live Interactive Preview:</strong> Real accounting data synchronized across web and mobile.
             </div>
-            <button
-              type="button"
-              onClick={onOpenGetStarted}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0f2b5c] dark:bg-[#84cc16] hover:bg-[#153e85] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold shadow-sm transition-all"
+            <a
+              href="/get-started"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0866FF] dark:bg-[#84cc16] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] text-white dark:text-[#0b1528] text-xs font-bold shadow-sm transition-all"
             >
               <span>Explore Complete Dashboard</span>
               <ArrowUpRight className="w-4 h-4 text-[#84cc16] dark:text-[#0b1528]" />
-            </button>
+            </a>
           </div>
 
         </div>

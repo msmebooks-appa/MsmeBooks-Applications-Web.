@@ -24,12 +24,12 @@ export interface InvoiceAccentTheme {
 export const INVOICE_ACCENT_THEMES: InvoiceAccentTheme[] = [
   {
     id: 'navy',
-    label: 'Corporate Navy',
-    hexPrimary: '#0f2b5c',
+    label: 'MsmeBooks Blue',
+    hexPrimary: '#0866FF',
     hexAccent: '#84cc16',
     hexTint: '#f1f5f9',
-    badgeClass: 'bg-[#0f2b5c] text-white',
-    headerBgClass: 'bg-[#0f2b5c] text-white',
+    badgeClass: 'bg-[#0866FF] text-white',
+    headerBgClass: 'bg-[#0866FF] text-white',
   },
   {
     id: 'emerald',
