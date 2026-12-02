@@ -54,18 +54,18 @@ export const SliderBottomControls: React.FC<SliderBottomControlsProps> = ({
   if (totalPages <= 1) return null;
 
   return (
-    <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-      <div className="flex items-center gap-3">
+    <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-full">
+      <div className="flex items-center justify-center gap-2 sm:gap-3 max-w-full">
         <button
           type="button"
           onClick={onPrev}
           aria-label={`Previous ${label}`}
-          className="w-11 h-11 rounded-xl bg-white dark:bg-[#072457] border border-slate-200 dark:border-blue-800 text-slate-700 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/50 hover:border-[#0A3981] dark:hover:border-[#8CE600] flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer"
+          className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-white dark:bg-[#072457] border border-slate-200 dark:border-blue-800 text-slate-700 dark:text-white hover:bg-blue-50 dark:hover:bg-blue-900/50 hover:border-[#0A3981] dark:hover:border-[#8CE600] flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center gap-2 px-2">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-1 sm:px-2 min-w-0">
           {Array.from({ length: totalPages }).map((_, idx) => {
             const isActive = idx === currentPage;
             return (
@@ -77,7 +77,7 @@ export const SliderBottomControls: React.FC<SliderBottomControlsProps> = ({
                 aria-current={isActive ? 'true' : undefined}
                 className={`h-2.5 rounded-full transition-all cursor-pointer ${
                   isActive
-                    ? 'w-8 bg-[#0A3981] dark:bg-[#8CE600]'
+                    ? 'w-7 sm:w-8 bg-[#0A3981] dark:bg-[#8CE600]'
                     : 'w-2.5 bg-slate-300 dark:bg-blue-800 hover:bg-slate-400 dark:hover:bg-blue-600'
                 }`}
               />
@@ -89,7 +89,7 @@ export const SliderBottomControls: React.FC<SliderBottomControlsProps> = ({
           type="button"
           onClick={onNext}
           aria-label={`Next ${label}`}
-          className="w-11 h-11 rounded-xl bg-[#0A3981] dark:bg-[#8CE600] text-white dark:text-[#061F4A] hover:bg-[#082a61] dark:hover:bg-[#9be81c] flex items-center justify-center transition-all shadow-md active:scale-95 cursor-pointer"
+          className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-[#0A3981] dark:bg-[#8CE600] text-white dark:text-[#061F4A] hover:bg-[#082a61] dark:hover:bg-[#9be81c] flex items-center justify-center transition-all shadow-md active:scale-95 cursor-pointer"
         >
           <ChevronRight className="w-5 h-5" />
         </button>

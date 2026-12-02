@@ -328,7 +328,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
         </div>
 
         {/* Active Team Member Switcher */}
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto min-w-0">
           <label
             htmlFor="compliance-active-actor-select"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap"
@@ -341,7 +341,7 @@ export const ComplianceActivityLog: React.FC<ComplianceActivityLogProps> = ({
             value={activeTeamMemberId}
             onChange={(e) => setActiveTeamMemberId(e.target.value)}
             aria-label="Select active team member recording compliance updates"
-            className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-50 dark:bg-[#091222] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#84cc16]/50 cursor-pointer"
+            className="w-full sm:w-auto max-w-full min-w-0 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-50 dark:bg-[#091222] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#84cc16]/50 cursor-pointer"
           >
             {COMPLIANCE_TEAM_MEMBERS.map((member) => {
               const rolePerm =

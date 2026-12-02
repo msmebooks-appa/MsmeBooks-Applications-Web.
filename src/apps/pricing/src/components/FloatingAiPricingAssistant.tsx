@@ -182,7 +182,7 @@ export const FloatingAiPricingAssistant: React.FC<FloatingAiPricingAssistantProp
   return (
     <>
       {/* Floating Launcher Button */}
-      <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
+      <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40 flex items-center gap-3">
         {!isOpen && (
           <div className="relative group">
             {/* Ambient Animated Glow */}
@@ -191,7 +191,7 @@ export const FloatingAiPricingAssistant: React.FC<FloatingAiPricingAssistantProp
             <button
               type="button"
               onClick={() => setIsOpen(true)}
-              className="relative flex items-center gap-2.5 px-4 sm:px-5 py-3.5 bg-gradient-to-r from-[#0B192C] to-[#0A4FD5] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-105 cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-500/30 border border-lime-400/30 group"
+              className="relative flex items-center gap-2.5 p-3 sm:px-5 sm:py-3.5 bg-gradient-to-r from-[#0B192C] to-[#0A4FD5] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-105 cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-500/30 border border-lime-400/30 group"
               aria-label="Open AI Pricing Assistant"
             >
               <div className="relative flex items-center justify-center">
@@ -201,7 +201,7 @@ export const FloatingAiPricingAssistant: React.FC<FloatingAiPricingAssistantProp
                 <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#84CC16] rounded-full border-2 border-[#0B192C] animate-ping"></span>
                 <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#84CC16] rounded-full border-2 border-[#0B192C]"></span>
               </div>
-              <div className="flex flex-col text-left">
+              <div className="hidden sm:flex flex-col text-left">
                 <span className="text-xs font-black tracking-wide text-white flex items-center gap-1.5">
                   AI Pricing Assistant
                   <span className="text-[9px] bg-lime-400 text-slate-950 font-extrabold px-1.5 py-0.2 rounded-full uppercase tracking-wider">

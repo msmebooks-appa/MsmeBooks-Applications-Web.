@@ -146,7 +146,7 @@ export const AccessibilityDevTreeSidebar: React.FC<AccessibilityDevTreeSidebarPr
   return (
     <>
       {/* Floating Dev Inspector Trigger Badge */}
-      <div className="fixed bottom-4 left-4 z-40">
+      <div className="hidden lg:block fixed bottom-4 left-4 z-40">
         <button
           type="button"
           id="btn-toggle-dev-tree-sidebar"

@@ -129,23 +129,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {/* Product Frame Header */}
               <div className="rounded-xl bg-white dark:bg-[#0B152B] border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
                 {/* Simulated App Header Bar */}
-                <div className="px-4 py-3 bg-slate-50 dark:bg-[#0E1B36] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="flex gap-1.5">
+                <div className="px-3 sm:px-4 py-3 bg-slate-50 dark:bg-[#0E1B36] border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="flex gap-1.5 shrink-0">
                       <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
                       <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                       <span className="w-2.5 h-2.5 rounded-full bg-[#84CC16]" />
                     </div>
-                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 ml-2">
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 ml-1 sm:ml-2 truncate">
                       {t('hero.connectedWorkspace')}
                     </span>
-                    <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 bg-slate-200/60 dark:bg-slate-800 px-1.5 py-0.5 rounded ml-1">
+                    <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 bg-slate-200/60 dark:bg-slate-800 px-1.5 py-0.5 rounded shrink-0">
                       {currencyInfo.code} ({currencyInfo.symbol})
                     </span>
                   </div>
 
                   {/* Mock Switcher */}
-                  <div className="flex items-center gap-1 bg-slate-200/60 dark:bg-slate-800/80 p-0.5 rounded-lg text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  <div className="flex items-center gap-1 bg-slate-200/60 dark:bg-slate-800/80 p-0.5 rounded-lg text-[11px] font-medium text-slate-600 dark:text-slate-300 max-w-full overflow-x-auto">
                     <button
                       onClick={() => setActiveTab('overview')}
                       className={`px-2 py-0.5 rounded-md transition-all ${

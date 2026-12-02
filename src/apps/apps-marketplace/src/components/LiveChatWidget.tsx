@@ -116,7 +116,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ workspace }) => 
     <>
       {/* Floating Action Launcher Button */}
       {/* Floating Action Launcher Button (Human Support Desk) */}
-      <div className="fixed bottom-6 left-6 z-40">
+      <div className="fixed bottom-20 right-4 sm:bottom-6 sm:left-6 sm:right-auto z-40">
         {!isOpen ? (
           <button
             onClick={() => setIsOpen(true)}

@@ -113,7 +113,7 @@ export const LiveChat: React.FC = () => {
   return (
     <>
       {/* Floating Live Chat Launcher Button at bottom-right (stacked above AI assistant launcher) */}
-      <div className="fixed bottom-22 sm:bottom-24 right-4 sm:right-6 z-40">
+      <div className="fixed bottom-18 sm:bottom-24 right-3 sm:right-6 z-40">
         {!isOpen && (
           <div className="relative group">
             {/* Ambient pulse effect */}
@@ -122,14 +122,14 @@ export const LiveChat: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsOpen(true)}
-              className="relative flex items-center gap-2.5 px-3.5 sm:px-4 py-3 bg-[#0A4FD5] hover:bg-[#073AA0] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-105 cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-500/30 border border-white/20"
+              className="relative flex items-center gap-2.5 p-3 sm:px-4 sm:py-3 bg-[#0A4FD5] hover:bg-[#073AA0] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-105 cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-500/30 border border-white/20"
               aria-label="Open Live Chat"
             >
               <div className="relative">
                 <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 fill-white/20 text-white" />
                 <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#84CC16] rounded-full border-2 border-[#0A4FD5]"></span>
               </div>
-              <span className="text-xs font-black tracking-wide pr-1">
+              <span className="hidden sm:inline text-xs font-black tracking-wide pr-1">
                 {t.liveChat.launcherTitle}
               </span>
             </button>

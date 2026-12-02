@@ -203,7 +203,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
         {/* Category Switcher Tabs: Employers vs Candidates */}
         <div className="flex justify-center mb-8">
-          <div className="inline-flex p-1.5 bg-white dark:bg-[#131D35] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-md gap-2">
+          <div className="flex flex-col sm:inline-flex sm:flex-row w-full sm:w-auto p-1.5 bg-white dark:bg-[#131D35] rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-md gap-2">
             <button
               type="button"
               onClick={() => {
@@ -211,15 +211,15 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 setSelectedScope('all');
                 setSelectedAudience('all');
               }}
-              className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer ${
+              className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex flex-wrap items-center justify-center gap-2 cursor-pointer ${
                 activeCategory === 'employer'
                   ? 'bg-[#0066CC] text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#1A284A]'
               }`}
             >
-              <Building2 className="w-4 h-4" />
+              <Building2 className="w-4 h-4 shrink-0" />
               <span>For Employers & Recruiters</span>
-              <span className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold uppercase ${
+              <span className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold uppercase whitespace-nowrap ${
                 activeCategory === 'employer' ? 'bg-[#B5E61D] text-[#14243A]' : 'bg-blue-100 text-[#0066CC]'
               }`}>
                 1 Free Post/Wk
@@ -233,15 +233,15 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 setSelectedScope('all');
                 setSelectedAudience('candidate');
               }}
-              className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer ${
+              className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex flex-wrap items-center justify-center gap-2 cursor-pointer ${
                 activeCategory === 'candidate'
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#1A284A]'
               }`}
             >
-              <User className="w-4 h-4" />
+              <User className="w-4 h-4 shrink-0" />
               <span>For Job Seekers & Candidates</span>
-              <span className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold uppercase ${
+              <span className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold uppercase whitespace-nowrap ${
                 activeCategory === 'candidate' ? 'bg-[#B5E61D] text-[#14243A]' : 'bg-emerald-100 text-emerald-800'
               }`}>
                 10 Free Apps/Mo

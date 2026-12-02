@@ -137,11 +137,11 @@ export const PartnerDashboardPreview: React.FC = () => {
           <div className="p-6 space-y-6">
             
             {/* Nav Tabs */}
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-0.5 sm:pb-0">
                 <button
                   onClick={() => setActiveTab('clients')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                     activeTab === 'clients'
                       ? 'bg-lime-500 text-slate-950 shadow'
                       : 'text-slate-300 hover:text-white bg-slate-800'
@@ -151,7 +151,7 @@ export const PartnerDashboardPreview: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setActiveTab('commissions')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                     activeTab === 'commissions'
                       ? 'bg-lime-500 text-slate-950 shadow'
                       : 'text-slate-300 hover:text-white bg-slate-800'
@@ -161,7 +161,7 @@ export const PartnerDashboardPreview: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setActiveTab('leads')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                     activeTab === 'leads'
                       ? 'bg-lime-500 text-slate-950 shadow'
                       : 'text-slate-300 hover:text-white bg-slate-800'
@@ -171,7 +171,7 @@ export const PartnerDashboardPreview: React.FC = () => {
                 </button>
                 <a
                   href="#partner-referrals"
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-lime-400 hover:text-slate-950 bg-lime-500/10 hover:bg-lime-400 border border-lime-500/30 flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-lime-400 hover:text-slate-950 bg-lime-500/10 hover:bg-lime-400 border border-lime-500/30 flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 >
                   <Award className="w-3.5 h-3.5" />
                   <span>Referral Rewards (4,850 pts)</span>

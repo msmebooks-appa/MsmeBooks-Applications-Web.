@@ -4080,7 +4080,7 @@ export const FloatingSupportWidget: React.FC<FloatingSupportWidgetProps> = ({
             rel="noopener noreferrer"
             aria-label={`Chat with Expert from ${currentExpertTemplate.vendor.name} on WhatsApp (${expertCtaStatusSnapshot.statusLabel}). Est. reply ${expertCtaResponseEstimate.estimatedReply}. Support hours: ${expertCtaSupportHours}`}
             title={`Direct WhatsApp consultation with ${currentExpertTemplate.vendor.name} · ${expertCtaResponseEstimate.windowLabel} · Est. reply ${expertCtaResponseEstimate.estimatedReply} · Hours: ${expertCtaSupportHours}`}
-            className="group relative max-w-[calc(100vw-2rem)] sm:max-w-[330px] pl-2.5 pr-3.5 py-2 rounded-2xl bg-gradient-to-r from-[#0F52BA] via-[#135DD1] to-[#16A34A] hover:brightness-105 text-white shadow-xl border border-white/25 flex items-center gap-2.5 transition-all hover:-translate-y-0.5"
+            className="hidden md:flex group relative max-w-[calc(100vw-2rem)] sm:max-w-[330px] pl-2.5 pr-3.5 py-2 rounded-2xl bg-gradient-to-r from-[#0F52BA] via-[#135DD1] to-[#16A34A] hover:brightness-105 text-white shadow-xl border border-white/25 items-center gap-2.5 transition-all hover:-translate-y-0.5"
           >
             <span
               role="tooltip"
@@ -4161,7 +4161,7 @@ export const FloatingSupportWidget: React.FC<FloatingSupportWidgetProps> = ({
             aria-label="Request a Callback"
             aria-expanded={!isOpen && showQuickCallbackPopover}
             title="Request a specialist callback"
-            className={`h-11 px-3 rounded-2xl shadow-lg border flex items-center gap-1.5 text-xs font-extrabold transition-transform hover:scale-103 whitespace-nowrap cursor-pointer ${
+            className={`hidden sm:flex h-11 px-3 rounded-2xl shadow-lg border items-center gap-1.5 text-xs font-extrabold transition-transform hover:scale-103 whitespace-nowrap cursor-pointer ${
               showQuickCallbackPopover && !isOpen
                 ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-700 dark:border-slate-300'
                 : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -4193,7 +4193,7 @@ export const FloatingSupportWidget: React.FC<FloatingSupportWidgetProps> = ({
             aria-label="Show WhatsApp QR code for mobile scan"
             aria-expanded={!isOpen && showQuickQrPopover}
             title="Scan WhatsApp QR code on mobile"
-            className={`h-11 px-3 rounded-2xl shadow-lg border flex items-center gap-1.5 text-xs font-extrabold transition-transform hover:scale-103 whitespace-nowrap cursor-pointer ${
+            className={`hidden sm:flex h-11 px-3 rounded-2xl shadow-lg border items-center gap-1.5 text-xs font-extrabold transition-transform hover:scale-103 whitespace-nowrap cursor-pointer ${
               showQuickQrPopover && !isOpen
                 ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-700 dark:border-slate-300'
                 : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'

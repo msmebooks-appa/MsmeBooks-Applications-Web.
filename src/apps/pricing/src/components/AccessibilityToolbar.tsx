@@ -104,7 +104,7 @@ export const AccessibilityToolbar: React.FC = () => {
     settings.reducedMotion;
 
   return (
-    <div className="fixed top-24 left-4 z-40" role="region" aria-label="Accessibility controls">
+    <div className="hidden lg:block fixed top-24 left-4 z-40" role="region" aria-label="Accessibility controls">
       {/* Trigger Button */}
       {!isOpen ? (
         <button

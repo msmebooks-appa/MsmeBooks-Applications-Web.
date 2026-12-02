@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import confetti from 'canvas-confetti';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -207,9 +208,22 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-slate-900 border border-slate-700/80 rounded-3xl w-full max-w-2xl max-h-[94vh] flex flex-col shadow-2xl text-slate-100 overflow-hidden">
+  const modalMarkup = (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Book Outsourcing Services & Consultation"
+      onClick={() => {
+        setIsConfirmed(false);
+        setErrorMessage('');
+        onClose();
+      }}
+      className="fixed inset-0 z-[9100] flex items-center justify-center p-3 sm:p-4 pt-20 sm:pt-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-slate-900 border border-slate-700/80 rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl text-slate-100 overflow-hidden"
+      >
         
         {/* Header */}
         <div className="p-4 sm:p-5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
@@ -899,4 +913,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return modalMarkup;
+  return createPortal(modalMarkup, document.body);
 };

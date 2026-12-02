@@ -74,7 +74,7 @@ export const LeftNavigationButtons: React.FC<LeftNavigationButtonsProps> = ({
 
   return (
     <div
-      className="fixed left-3 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-40 no-print flex flex-col items-center"
+      className="hidden lg:flex fixed left-3 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-40 no-print flex-col items-center"
       aria-label="Page navigation controls"
     >
       <div className="bg-white/95 dark:bg-[#0A1A2C]/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-lg hover:shadow-xl transition-all p-1.5 flex flex-col items-center gap-1.5">

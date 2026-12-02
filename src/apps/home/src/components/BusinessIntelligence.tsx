@@ -125,21 +125,21 @@ export const BusinessIntelligence: React.FC<BusinessIntelligenceProps> = ({
               </div>
 
               {/* Bar / Trend Visualization */}
-              <div className="h-56 flex items-end justify-between gap-3 sm:gap-6 pt-4 px-2">
+              <div className="h-56 flex items-end justify-between gap-1.5 sm:gap-6 pt-4 px-0.5 sm:px-2">
                 {monthlyData.map((d, idx) => {
                   const revHeight = (d.rev / 3000000) * 100;
                   const profHeight = (d.profit / 3000000) * 100;
                   return (
-                    <div key={idx} className="flex-1 flex flex-col items-center gap-2 group">
+                    <div key={idx} className="flex-1 min-w-0 flex flex-col items-center gap-2 group">
                       <div className="w-full flex items-end justify-center gap-1 sm:gap-1.5 h-44">
                         <div
                           style={{ height: `${revHeight}%` }}
-                          className="w-4 sm:w-6 rounded-t-md bg-[#0866FF] group-hover:bg-blue-700 transition-all relative"
+                          className="w-3 sm:w-6 rounded-t-md bg-[#0866FF] group-hover:bg-blue-700 transition-all relative"
                           title={`Revenue: ${currency.format(d.rev)}`}
                         />
                         <div
                           style={{ height: `${profHeight}%` }}
-                          className="w-4 sm:w-6 rounded-t-md bg-[#B7F000] group-hover:brightness-95 transition-all"
+                          className="w-3 sm:w-6 rounded-t-md bg-[#B7F000] group-hover:brightness-95 transition-all"
                           title={`Profit: ${currency.format(d.profit)}`}
                         />
                       </div>

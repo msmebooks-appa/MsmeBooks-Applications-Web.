@@ -164,8 +164,8 @@ export const PartnerReferralRewardsSection: React.FC<PartnerReferralRewardsSecti
             </div>
 
             {/* Quick Share Pill */}
-            <div className="flex items-center gap-2 bg-white dark:bg-[#061F4A] p-2 rounded-2xl border border-slate-200 dark:border-blue-800 shadow-xs">
-              <span className="text-xs font-mono font-bold text-[#0A3981] dark:text-[#8CE600] px-2 truncate max-w-xs">
+            <div className="w-full lg:w-auto max-w-full flex items-center justify-between gap-2 bg-white dark:bg-[#061F4A] p-2 rounded-2xl border border-slate-200 dark:border-blue-800 shadow-xs">
+              <span className="text-xs font-mono font-bold text-[#0A3981] dark:text-[#8CE600] px-2 truncate min-w-0 flex-1 lg:max-w-xs">
                 {referralLink}
               </span>
               <button

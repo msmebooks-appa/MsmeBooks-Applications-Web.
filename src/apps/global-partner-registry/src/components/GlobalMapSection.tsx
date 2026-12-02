@@ -1825,12 +1825,12 @@ export const GlobalMapSection: React.FC<GlobalMapSectionProps> = ({
                 <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1">
                   <span>Coverage Density Scale:</span>
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[10px] text-amber-400 font-mono font-bold whitespace-nowrap">
                     &lt; 25 (Underserved)
                   </span>
                   <div 
-                    className="w-32 sm:w-44 h-2.5 rounded-full bg-gradient-to-r from-[#ea580c] via-[#6366f1] via-[#0284c7] to-[#059669] border border-slate-700/80 shadow-inner"
+                    className="w-24 sm:w-44 h-2.5 rounded-full bg-gradient-to-r from-[#ea580c] via-[#6366f1] via-[#0284c7] to-[#059669] border border-slate-700/80 shadow-inner"
                     title="Subtle coverage density ramp: Amber (Underserved <25), Indigo (Developing 25-34), Cyan (Adequate 35-69), Emerald (Comprehensive 70+)"
                   ></div>
                   <span className="text-[10px] text-emerald-400 font-mono font-bold whitespace-nowrap">

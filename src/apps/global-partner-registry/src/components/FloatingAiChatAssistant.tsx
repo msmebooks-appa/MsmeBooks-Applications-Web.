@@ -383,7 +383,7 @@ You can specify your **industry**, **budget range**, and **preferred location/co
           <div
             id="ai-assistant-greeting-bubble"
             onClick={() => setIsOpen(true)}
-            className="mb-3 cursor-pointer bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 px-3.5 py-2.5 rounded-2xl shadow-xl border border-lime-500/30 text-xs sm:text-[13px] max-w-xs animate-bounce flex items-start gap-2.5 select-none"
+            className="hidden md:flex mb-3 cursor-pointer bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 px-3.5 py-2.5 rounded-2xl shadow-xl border border-lime-500/30 text-xs sm:text-[13px] max-w-xs animate-bounce items-start gap-2.5 select-none"
           >
             <div className="p-1.5 bg-lime-500/10 text-lime-600 dark:text-lime-400 rounded-lg shrink-0">
               <Sparkles className="w-4 h-4" />

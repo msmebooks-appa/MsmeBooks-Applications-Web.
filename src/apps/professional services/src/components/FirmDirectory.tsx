@@ -334,12 +334,12 @@ export const FirmDirectory: React.FC<FirmDirectoryProps> = ({
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 min-w-max">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 w-full">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setCategoryFilter(cat)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   categoryFilter === cat
                     ? 'bg-[#102B4E] dark:bg-[#1464C8] text-white shadow-xs'
                     : 'bg-slate-100 dark:bg-[#0A1727] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#132842] border border-transparent dark:border-slate-800'

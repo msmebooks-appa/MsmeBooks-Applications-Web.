@@ -196,8 +196,9 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
         </div>
       </aside>
 
-      {/* Mobile Floating Sticky "Jump to Section" Bar */}
-      <div className="lg:hidden fixed bottom-4 left-4 right-4 z-40 no-print">
+      {/* Mobile Floating Sticky "Jump to Section" Bar (appears once scrolled past hero, clear of bottom controls) */}
+      {readProgress > 2 && (
+      <div className="lg:hidden fixed bottom-16 left-3 right-3 z-35 no-print">
         <div className="bg-[#0B3558] dark:bg-[#0A1A2C] text-white p-2.5 rounded-xl shadow-xl flex items-center justify-between border border-blue-900/50 dark:border-slate-700/80 transition-colors">
           <button
             onClick={() => setMobileDrawerOpen(true)}
@@ -222,6 +223,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
           </button>
         </div>
       </div>
+      )}
 
       {/* Mobile Drawer Overlay */}
       {mobileDrawerOpen && (

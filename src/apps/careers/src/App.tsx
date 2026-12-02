@@ -2074,7 +2074,7 @@ export default function App() {
                 </div>
 
                 {/* Global Industry Multi-Select Filter Chip + Market Insight Badge */}
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-1.5 max-w-full">
                   <div className="relative" ref={globalIndustryRef}>
                     {(() => {
                       const selectedIndustries = filters.industries || [];
@@ -2370,7 +2370,7 @@ export default function App() {
                 </button>
 
                 {/* Right Controls */}
-                <div className="flex items-center gap-2.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                   {/* Mobile Filter Button */}
                   <button
                     onClick={() => setMobileFiltersOpen(true)}

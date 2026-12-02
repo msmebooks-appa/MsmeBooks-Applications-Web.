@@ -67,7 +67,7 @@ export const SideScrollButtons: React.FC = () => {
   return (
     <div
       aria-label="Page scroll controls"
-      className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center select-none animate-in fade-in duration-300"
+      className="hidden lg:flex fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 flex-col items-center select-none animate-in fade-in duration-300"
     >
       {/* Floating Pill Dock */}
       <div className="bg-white/90 dark:bg-[#142D4E]/90 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 shadow-xl shadow-slate-900/10 dark:shadow-black/30 rounded-2xl p-1.5 flex flex-col items-center gap-1.5 transition-all hover:shadow-2xl">

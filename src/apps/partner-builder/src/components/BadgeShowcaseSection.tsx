@@ -15,7 +15,7 @@ export const BadgeShowcaseSection: React.FC<BadgeShowcaseSectionProps> = ({
   onOpenVerify
 }) => {
   const { t } = useLanguage();
-  const [selectedBadge, setSelectedBadge] = useState<PartnerTierId | null>('gold');
+  const [selectedBadge, setSelectedBadge] = useState<PartnerTierId | null>(null);
   const [copiedTier, setCopiedTier] = useState<string | null>(null);
   const [embedModalTier, setEmbedModalTier] = useState<PartnerTierId | null>(null);
 

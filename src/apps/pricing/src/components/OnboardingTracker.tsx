@@ -187,7 +187,7 @@ export const OnboardingTracker: React.FC<{ onOpenTrial?: () => void }> = ({ onOp
   };
 
   return (
-    <div className="fixed bottom-5 left-5 z-40 select-none">
+    <div className="hidden md:block fixed bottom-5 left-5 z-40 select-none">
       {/* Collapsed Pill Button */}
       {!isOpen ? (
         <button

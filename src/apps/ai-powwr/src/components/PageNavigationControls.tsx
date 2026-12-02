@@ -155,7 +155,7 @@ export const PageNavigationControls: React.FC = () => {
       aria-label="Page scroll navigation"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-40 select-none flex flex-col items-center group/nav"
+      className="hidden lg:flex fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-40 select-none flex-col items-center group/nav"
     >
       <div className="relative flex flex-col items-center bg-white/95 dark:bg-[#131E36]/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 rounded-2xl shadow-lg p-1.5 gap-1.5 transition-all duration-300 hover:shadow-xl hover:border-[#1254B5]/40 dark:hover:border-[#B7E522]/40">
         {/* UP BUTTON */}

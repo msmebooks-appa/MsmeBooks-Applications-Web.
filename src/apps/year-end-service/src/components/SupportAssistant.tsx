@@ -434,11 +434,11 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
   return (
     <>
       {/* Floating Launcher Button (Bottom-Right, persistent) */}
-      <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end pointer-events-auto">
+      <div className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end pointer-events-auto">
         
-        {/* Teaser notification bubble if closed */}
+        {/* Teaser notification bubble if closed (desktop only to keep mobile hero clean) */}
         {!isOpen && showTooltip && (
-          <div className="mb-3 max-w-xs bg-white dark:bg-[#0c1527] text-slate-800 dark:text-slate-100 p-3.5 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 animate-bounce transition-all duration-300 relative group">
+          <div className="hidden md:block mb-3 max-w-xs bg-white dark:bg-[#0c1527] text-slate-800 dark:text-slate-100 p-3.5 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 animate-bounce transition-all duration-300 relative group">
             <button 
               type="button"
               onClick={(e) => {

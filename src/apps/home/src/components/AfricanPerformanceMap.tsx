@@ -449,11 +449,11 @@ export const AfricanPerformanceMap: React.FC<AfricanPerformanceMapProps> = ({
 
           {/* Bottom Map Legend Bar */}
           <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold text-slate-500 dark:text-slate-400">
                 Performance Intensity Scale:
               </span>
-              <div className="flex items-center gap-1.5 text-[11px] font-mono">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-mono">
                 <span className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
                   <span className="w-2.5 h-2.5 rounded-full bg-indigo-500/80" /> Emerging
                 </span>

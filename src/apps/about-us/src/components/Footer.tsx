@@ -1,7 +1,5 @@
-import React, { useState } from 'react';
-import { Footer as HomeFooter } from '../../../home/src/components/Footer';
-import { LanguageProvider as HomeLanguageProvider } from '../../../home/src/context/LanguageContext';
-import type { CurrencyCode } from '../../../home/src/types';
+import React from 'react';
+import { GlobalFooter } from '@footer';
 
 interface FooterProps {
   onOpenPartnerModal?: () => void;
@@ -10,14 +8,5 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = () => {
-  const [currentCurrency, setCurrentCurrency] = useState<CurrencyCode>('NGN');
-
-  return (
-    <HomeLanguageProvider>
-      <HomeFooter
-        currentCurrency={currentCurrency}
-        onSelectCurrency={setCurrentCurrency}
-      />
-    </HomeLanguageProvider>
-  );
+  return <GlobalFooter />;
 };

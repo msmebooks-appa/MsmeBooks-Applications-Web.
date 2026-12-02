@@ -599,7 +599,7 @@ export const InvoiceCreator: React.FC = () => {
               </div>
 
               {/* Editor Tabs */}
-              <div className="px-5 pt-3 border-b border-slate-200 dark:border-slate-800 flex items-center gap-4 bg-slate-50/50 dark:bg-[#08101f]">
+              <div className="px-4 sm:px-5 pt-3 border-b border-slate-200 dark:border-slate-800 flex items-center gap-4 overflow-x-auto bg-slate-50/50 dark:bg-[#08101f]">
                 {[
                   { id: 'parties', label: 'Seller, Buyer & Sector Refs', icon: Building2 },
                   { id: 'items', label: `Line Items (${draft.items.length})`, icon: FileText },

@@ -2837,7 +2837,7 @@ body {
 
   #msme-page-topbar .msme-tb-inner,
   #msme-page-topbar .msme-tb-stack {
-    padding: 6px 12px;
+    padding: 6px 24px 6px 12px;
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
@@ -2846,6 +2846,8 @@ body {
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
   }
 
   #msme-page-topbar .msme-tb-inner::-webkit-scrollbar,

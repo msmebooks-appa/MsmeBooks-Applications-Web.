@@ -496,7 +496,7 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({
             id="live-chat-teaser-bubble"
             data-testid="live-chat-teaser-bubble"
             onClick={handleOpenChat}
-            className="mb-3 cursor-pointer bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 px-3.5 py-2.5 rounded-2xl shadow-2xl border border-emerald-500/40 text-xs sm:text-[13px] max-w-xs animate-bounce flex items-start gap-2.5 hover:border-emerald-400 transition-all backdrop-blur-md"
+            className="hidden md:flex mb-3 cursor-pointer bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 px-3.5 py-2.5 rounded-2xl shadow-2xl border border-emerald-500/40 text-xs sm:text-[13px] max-w-xs animate-bounce items-start gap-2.5 hover:border-emerald-400 transition-all backdrop-blur-md"
           >
             <div className="relative">
               <img

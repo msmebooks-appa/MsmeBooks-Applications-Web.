@@ -422,15 +422,15 @@ export const PartnerDashboardPreview: React.FC = () => {
                     </div>
 
                     {/* Interactive controls */}
-                    <div className="flex flex-wrap items-center gap-3">
-                      <div className="flex items-center gap-1.5 bg-white dark:bg-[#14233c] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs">
-                        <Sliders className="w-3.5 h-3.5 text-slate-400" />
-                        <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Conversions:</span>
+                    <div className="flex flex-wrap items-center gap-3 w-full">
+                      <div className="flex items-center gap-1.5 bg-white dark:bg-[#14233c] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs max-w-full min-w-0">
+                        <Sliders className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                        <span className="text-xs text-slate-500 dark:text-slate-400 font-medium shrink-0">Conversions:</span>
                         <select
                           value={monthlyConversions}
                           onChange={(e) => setMonthlyConversions(parseInt(e.target.value))}
                           aria-label="New SME Conversions Per Month"
-                          className="text-xs font-bold text-[#1261B5] dark:text-[#B9E51C] bg-transparent focus:outline-none cursor-pointer"
+                          className="min-w-0 max-w-full text-xs font-bold text-[#1261B5] dark:text-[#B9E51C] bg-transparent focus:outline-none cursor-pointer"
                         >
                           <option value={4}>+4 SMEs / month</option>
                           <option value={8}>+8 SMEs / month (Expected)</option>
@@ -439,13 +439,13 @@ export const PartnerDashboardPreview: React.FC = () => {
                         </select>
                       </div>
 
-                      <div className="flex items-center gap-1.5 bg-white dark:bg-[#14233c] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs">
-                        <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Avg Plan:</span>
+                      <div className="flex items-center gap-1.5 bg-white dark:bg-[#14233c] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs max-w-full min-w-0">
+                        <span className="text-xs text-slate-500 dark:text-slate-400 font-medium shrink-0">Avg Plan:</span>
                         <select
                           value={avgPlanValue}
                           onChange={(e) => setAvgPlanValue(parseInt(e.target.value))}
                           aria-label="Average Subscription Plan Value"
-                          className="text-xs font-bold text-[#142D4E] dark:text-white bg-transparent focus:outline-none cursor-pointer"
+                          className="min-w-0 max-w-full text-xs font-bold text-[#142D4E] dark:text-white bg-transparent focus:outline-none cursor-pointer"
                         >
                           <option value={10000} className="bg-white dark:bg-[#14233c] text-slate-800 dark:text-slate-100">{formatFromNGN(10000)} / mo (Starter)</option>
                           <option value={20000} className="bg-white dark:bg-[#14233c] text-slate-800 dark:text-slate-100">{formatFromNGN(20000)} / mo (Pro Retail POS)</option>
@@ -570,8 +570,8 @@ export const PartnerDashboardPreview: React.FC = () => {
                     </button>
                   </div>
 
-                  <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
-                    <table className="w-full text-xs text-left">
+                  <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-x-auto">
+                    <table className="w-full min-w-[460px] text-xs text-left">
                       <thead className="bg-slate-50 dark:bg-[#0c182c] text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-700">
                         <tr>
                           <th className="p-3">Customer Business</th>

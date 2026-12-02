@@ -176,12 +176,12 @@ export const IndustrySolutionsSection: React.FC<IndustrySolutionsProps> = ({
         </div>
 
         {/* Industry Pill Selector */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 min-w-max scrollbar-thin">
+        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 w-full scrollbar-thin">
           {INDUSTRIES_LIST.map((ind) => (
             <button
               key={ind.id}
               onClick={() => setActiveIndustryId(ind.id)}
-              className={`px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
+              className={`px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${
                 activeIndustryId === ind.id
                   ? 'bg-[#102B4E] dark:bg-[#1464C8] text-white shadow-md ring-2 ring-[#B7E532]'
                   : 'bg-slate-100 dark:bg-[#0A1727] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#132842] border border-transparent dark:border-slate-800'

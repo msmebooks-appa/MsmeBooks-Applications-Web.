@@ -179,7 +179,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
               {/* Floating UI Card 1: Bookkeeping Consultation */}
-              <div className="absolute -top-4 -left-4 sm:-left-8 bg-white dark:bg-[#0E2036] p-3.5 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 max-w-[210px] animate-in fade-in slide-in-from-left duration-300">
+              <div className="absolute -top-4 left-2 sm:-left-8 bg-white dark:bg-[#0E2036] p-3.5 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 max-w-[210px] animate-in fade-in slide-in-from-left duration-300">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-lg bg-blue-100 dark:bg-blue-950/80 text-[#1464C8] dark:text-[#B7E532] flex items-center justify-center font-bold">
                     <TrendingUp className="w-5 h-5" />
@@ -198,7 +198,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
               {/* Floating UI Card 2: Tax Advisory Appointment */}
-              <div className="absolute top-1/3 -right-4 sm:-right-6 bg-white dark:bg-[#0E2036] p-3.5 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 max-w-[220px] animate-in fade-in slide-in-from-right duration-300">
+              <div className="absolute top-1/3 right-2 sm:-right-6 bg-white dark:bg-[#0E2036] p-3.5 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 max-w-[220px] animate-in fade-in slide-in-from-right duration-300">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-[#B7E532] flex items-center justify-center">
                     <ShieldCheck className="w-5 h-5" />
@@ -215,7 +215,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
               {/* Floating UI Card 3: Software Implementation + WhatsApp */}
-              <div className="absolute -bottom-6 -left-3 sm:-left-6 bg-[#102B4E] dark:bg-[#08121E] text-white p-3.5 rounded-xl shadow-2xl border border-slate-700/60 dark:border-slate-800 max-w-[240px]">
+              <div className="absolute -bottom-6 left-2 sm:-left-6 bg-[#102B4E] dark:bg-[#08121E] text-white p-3.5 rounded-xl shadow-2xl border border-slate-700/60 dark:border-slate-800 max-w-[240px]">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#B7E532] animate-pulse"></span>

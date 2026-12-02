@@ -189,7 +189,7 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Outer Perspective Wrapper */}
             <div className="relative mx-auto max-w-[620px] lg:max-w-none">
               {/* Soft glow under the 3D dashboard */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-600/10 via-[#B7F000]/15 to-blue-500/10 dark:from-blue-600/20 dark:via-[#B7F000]/20 rounded-3xl blur-2xl -z-10" />
+              <div className="absolute inset-0 sm:-inset-4 bg-gradient-to-r from-blue-600/10 via-[#B7F000]/15 to-blue-500/10 dark:from-blue-600/20 dark:via-[#B7F000]/20 rounded-3xl blur-2xl -z-10 pointer-events-none" />
 
               {/* Main Desktop Screen / Dashboard Frame */}
               <div className="bg-white dark:bg-[#0E172A] rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden transform lg:-rotate-1 lg:hover:rotate-0 transition-transform duration-500">

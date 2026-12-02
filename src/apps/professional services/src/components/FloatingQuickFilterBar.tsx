@@ -23,7 +23,7 @@ export const FloatingQuickFilterBar: React.FC<FloatingQuickFilterBarProps> = ({
   return (
     <aside
       aria-label="Marketplace Quick Filter"
-      className={`fixed left-1/2 -translate-x-1/2 z-35 transition-all duration-300 pointer-events-auto ${
+      className={`hidden md:block fixed left-1/2 -translate-x-1/2 z-35 transition-all duration-300 pointer-events-auto ${
         hasOtherFloatingBars ? 'bottom-24 sm:bottom-24' : 'bottom-6 sm:bottom-7'
       } w-auto max-w-[96vw] sm:max-w-2xl animate-in fade-in slide-in-from-bottom-3 duration-250`}
     >

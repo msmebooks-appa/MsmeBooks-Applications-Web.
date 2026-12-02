@@ -174,8 +174,8 @@ export const TestimonialsSection: React.FC = () => {
               </div>
 
               {/* Author & Assigned Firm */}
-              <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
+              <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <div
                     className={`w-12 h-12 rounded-full bg-gradient-to-br flex items-center justify-center font-black text-sm tracking-wider shadow-sm shrink-0 border-2 ${getInitialsGradient(idx)}`}
                     title={`${item.name} initials`}
@@ -183,7 +183,7 @@ export const TestimonialsSection: React.FC = () => {
                   >
                     {getAuthorInitials(item.name)}
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="font-black text-sm text-[#102B4E] dark:text-white leading-tight">
                       {item.name}
                     </h4>
@@ -191,16 +191,16 @@ export const TestimonialsSection: React.FC = () => {
                       {item.role}, {item.company}
                     </span>
                     <span className="text-[10px] text-slate-400 dark:text-slate-500 flex items-center gap-1 mt-0.5">
-                      <MapPin className="w-3 h-3" /> {item.city}, {item.country}
+                      <MapPin className="w-3 h-3 shrink-0" /> {item.city}, {item.country}
                     </span>
                   </div>
                 </div>
 
-                <div className="text-right shrink-0">
+                <div className="text-left sm:text-right shrink-0">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
                     Partner Assigned
                   </span>
-                  <span className="text-xs font-extrabold text-[#1464C8] dark:text-[#B7E532] flex items-center gap-1 justify-end">
+                  <span className="text-xs font-extrabold text-[#1464C8] dark:text-[#B7E532] flex items-center gap-1 sm:justify-end">
                     <ShieldCheck className="w-3 h-3 text-[#1464C8] dark:text-[#B7E532]" />
                     {item.firmAssigned}
                   </span>

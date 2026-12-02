@@ -86,8 +86,8 @@ export const Hero: React.FC<HeroProps> = ({
               {tr.hero.subheadline}
             </p>
 
-            {/* Primary & Secondary CTAs: responsive 2-col on tiny mobile so Explore & Post a Job never overflow */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-6 sm:mb-8">
+            {/* Primary & Secondary CTAs: full-width stacked on mobile so button labels never truncate */}
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-6 sm:mb-8">
               <button
                 onClick={onExploreClick}
                 className={`px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-semibold text-white bg-[#0066CC] hover:bg-[#0052A3] active:bg-[#003D7A] rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap min-w-0 ${
@@ -220,7 +220,7 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
 
             {/* Decorative soft glow behind card */}
-            <div className="absolute -bottom-4 -right-4 w-48 h-48 bg-[#B5E61D]/20 dark:bg-[#B5E61D]/10 rounded-full blur-2xl -z-10" />
+            <div className="absolute -bottom-4 right-0 sm:-right-4 w-48 h-48 bg-[#B5E61D]/20 dark:bg-[#B5E61D]/10 rounded-full blur-2xl -z-10 pointer-events-none" />
           </div>
         </div>
 

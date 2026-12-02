@@ -241,11 +241,11 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
 
         {/* View Switcher: Grid View vs Interactive Comparison */}
         <div className="flex justify-center mb-10">
-          <div className="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-300/60 dark:border-slate-700">
+          <div className="flex flex-col sm:inline-flex sm:flex-row w-full sm:w-auto p-1 gap-1 sm:gap-0 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-300/60 dark:border-slate-700">
             <button
               type="button"
               onClick={() => setActiveTab('challenges')}
-              className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap ${
+              className={`px-4 py-2 text-xs font-bold rounded-lg transition-all text-center sm:whitespace-nowrap ${
                 activeTab === 'challenges'
                   ? 'bg-white dark:bg-[#0866FF] text-[#0866FF] dark:text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -256,7 +256,7 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
             <button
               type="button"
               onClick={() => setActiveTab('comparison')}
-              className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap ${
+              className={`px-4 py-2 text-xs font-bold rounded-lg transition-all text-center sm:whitespace-nowrap ${
                 activeTab === 'comparison'
                   ? 'bg-[#0866FF] dark:bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'

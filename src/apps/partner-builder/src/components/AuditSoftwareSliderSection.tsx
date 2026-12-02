@@ -379,17 +379,17 @@ print(f"Ingested {len(audit_population['records'])} risk-scored entries.")`;
             <div className="lg:col-span-6 bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
               
               {/* Code Bar Header */}
-              <div className="p-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                  <span className="text-xs font-mono text-slate-400 ml-2 font-medium">
+              <div className="p-3 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <div className="w-3 h-3 rounded-full bg-red-500/80 shrink-0" />
+                  <div className="w-3 h-3 rounded-full bg-amber-500/80 shrink-0" />
+                  <div className="w-3 h-3 rounded-full bg-emerald-500/80 shrink-0" />
+                  <span className="text-xs font-mono text-slate-400 ml-2 font-medium truncate">
                     msmebooks-audit-gateway
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1">
                   <button
                     onClick={() => setCodeTab('curl')}
                     className={`px-2.5 py-1 text-[11px] font-mono rounded-lg transition-colors cursor-pointer ${

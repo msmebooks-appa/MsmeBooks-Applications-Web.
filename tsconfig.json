@@ -19,7 +19,8 @@
       "motion/react": ["src/shims/motion-react.tsx"],
       "motion": ["src/shims/motion-react.tsx"],
       "framer-motion": ["src/shims/motion-react.tsx"],
-      "@brand": ["src/shell/BrandAssets.tsx"]
+      "@brand": ["src/shell/BrandAssets.tsx"],
+      "@footer": ["src/shell/GlobalFooter.tsx"]
     }
   },
   "include": ["src"],

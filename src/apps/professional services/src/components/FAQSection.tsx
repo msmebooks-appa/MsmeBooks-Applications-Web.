@@ -79,7 +79,7 @@ export const FAQSection: React.FC = () => {
           </div>
 
           {/* Category Tabs */}
-          <div className="flex items-center justify-center gap-2 overflow-x-auto pb-2 min-w-max">
+          <div className="flex flex-wrap items-center justify-center gap-2 pb-2">
             {categories.map((cat) => (
               <button
                 key={cat}

@@ -121,12 +121,12 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
           </div>
 
           {/* Sub Navigation Bar inside Dashboard */}
-          <div className="bg-slate-100/80 dark:bg-[#070e1b] px-5 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2">
+          <div className="bg-slate-100/80 dark:bg-[#070e1b] px-4 sm:px-5 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto max-w-full pb-0.5 sm:pb-0">
               <button
                 type="button"
                 onClick={() => setActiveTab('overview')}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-lg font-bold transition-all whitespace-nowrap shrink-0 ${
                   activeTab === 'overview'
                     ? 'bg-white dark:bg-[#0866FF] text-[#0866FF] dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -137,7 +137,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
               <button
                 type="button"
                 onClick={() => setActiveTab('reconciliation')}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-lg font-bold transition-all whitespace-nowrap shrink-0 ${
                   activeTab === 'reconciliation'
                     ? 'bg-white dark:bg-[#0866FF] text-[#0866FF] dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -148,7 +148,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
               <button
                 type="button"
                 onClick={() => setActiveTab('invoices')}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-lg font-bold transition-all whitespace-nowrap shrink-0 ${
                   activeTab === 'invoices'
                     ? 'bg-white dark:bg-[#0866FF] text-[#0866FF] dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -159,7 +159,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
               <button
                 type="button"
                 onClick={() => setActiveTab('tax')}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-lg font-bold transition-all whitespace-nowrap shrink-0 ${
                   activeTab === 'tax'
                     ? 'bg-white dark:bg-[#0866FF] text-[#0866FF] dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
