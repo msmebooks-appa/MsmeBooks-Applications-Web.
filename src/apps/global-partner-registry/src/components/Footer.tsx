@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeIcon, MsmeLogo } from '@brand';
 import { 
   Phone, 
   Globe2, 
@@ -26,9 +27,7 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
           
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-950 border border-lime-500/40 flex items-center justify-center text-lime-400 font-extrabold text-lg">
-              M
-            </div>
+            <MsmeIcon className="w-10 h-10 shadow-md" />
             <div>
               <div className="font-extrabold text-white text-base">MsmeBooks Technologies</div>
               <div className="text-[11px] text-slate-400">All-in-One Accounting, POS & Business Management</div>
@@ -72,8 +71,8 @@ export const Footer: React.FC<FooterProps> = ({
           
           {/* Col 1: About & Positioning */}
           <div className="col-span-2 md:col-span-2 space-y-4">
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-black text-white">MsmeBooks</span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <MsmeLogo size="sm" surface="dark" />
               <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-lime-500/10 text-lime-400 border border-lime-500/20">
                 Partner Network
               </span>

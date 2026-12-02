@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { MsmeIcon } from '@brand';
 import { PartnerCategoryGroup, SignedAgreementRecord, PartnerLevelType } from '../types/partner';
 import { AGREEMENT_META } from '../data/agreementData';
 import {
@@ -188,16 +190,23 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
     setCurrentStep(7);
   };
 
-  return (
-    <div className="fixed inset-0 z-[9100] overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex items-start justify-center pt-24 pb-8 px-3 sm:px-4 animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[calc(100vh-8rem)] transition-colors duration-200">
+  const modalNode = (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="MsmeBooks Partner Programme Onboarding & Electronic Execution"
+      onClick={onClose}
+      className="fixed inset-0 z-[9100] overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex items-start justify-center pt-20 pb-8 px-3 sm:px-4 animate-in fade-in duration-200"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[calc(100vh-7rem)] transition-colors duration-200"
+      >
         
         {/* Modal Top Header */}
         <div className="px-6 py-4 bg-slate-900 dark:bg-slate-950 text-white flex items-center justify-between border-b border-slate-800 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#84CC16] text-slate-900 flex items-center justify-center font-extrabold text-xs">
-              MB
-            </div>
+            <MsmeIcon className="w-8 h-8 rounded-lg shadow-xs" />
             <div>
               <h3 className="text-base font-bold text-white leading-tight">
                 MsmeBooks Partner Programme Onboarding & Electronic Execution
@@ -211,7 +220,8 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+            aria-label="Close partner onboarding modal"
+            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -873,4 +883,7 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return modalNode;
+  return createPortal(modalNode, document.body);
 };

@@ -121,7 +121,7 @@ export const ConnectionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 3500);
       
-      const response = await fetch(`/favicon.ico?_t=${Date.now()}`, {
+      const response = await fetch(`/assets/MsmeBooks%20Icon.png?_t=${Date.now()}`, {
         method: 'HEAD',
         cache: 'no-store',
         signal: controller.signal

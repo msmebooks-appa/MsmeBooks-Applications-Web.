@@ -270,27 +270,6 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
         {/* Mode 1: The 6 Common African Business Challenges (Horizontal Left/Right Slider) */}
         {activeTab === 'challenges' && (
           <div className="relative mb-12 animate-in fade-in duration-300">
-            {maxSlideIndex > 0 && (
-              <>
-                <button
-                  type="button"
-                  onClick={handlePrevSlide}
-                  aria-label="Slide bottlenecks left"
-                  className="absolute -left-2 sm:-left-4 lg:-left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-[#0866FF] dark:text-[#84cc16] hover:bg-[#0866FF] hover:text-white dark:hover:bg-[#84cc16] dark:hover:text-[#0b1528] shadow-lg flex items-center justify-center transition-all cursor-pointer"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNextSlide}
-                  aria-label="Slide bottlenecks right"
-                  className="absolute -right-2 sm:-right-4 lg:-right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-[#0866FF] dark:text-[#84cc16] hover:bg-[#0866FF] hover:text-white dark:hover:bg-[#84cc16] dark:hover:text-[#0b1528] shadow-lg flex items-center justify-center transition-all cursor-pointer"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </>
-            )}
-
             <div className="overflow-hidden py-2">
               <div
                 className="flex transition-transform duration-500 ease-out"
@@ -354,20 +333,40 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onOpenGetStarted
             </div>
 
             {maxSlideIndex > 0 && (
-              <div className="mt-5 flex items-center justify-center gap-2">
-                {Array.from({ length: maxSlideIndex + 1 }, (_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSlideIndex(idx)}
-                    aria-label={`Go to bottleneck slide ${idx + 1}`}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      slideIndex === idx
-                        ? 'w-7 bg-[#0866FF] dark:bg-[#84cc16]'
-                        : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
-                    }`}
-                  />
-                ))}
+              <div className="mt-6 flex items-center justify-center gap-4">
+                <button
+                  type="button"
+                  onClick={handlePrevSlide}
+                  aria-label="Slide bottlenecks left"
+                  className="w-10 h-10 rounded-full bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-[#0866FF] dark:text-[#84cc16] hover:bg-[#0866FF] hover:text-white dark:hover:bg-[#84cc16] dark:hover:text-[#0b1528] shadow-sm flex items-center justify-center transition-all cursor-pointer shrink-0"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <div className="flex items-center justify-center gap-2">
+                  {Array.from({ length: maxSlideIndex + 1 }, (_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setSlideIndex(idx)}
+                      aria-label={`Go to bottleneck slide ${idx + 1}`}
+                      className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                        slideIndex === idx
+                          ? 'w-8 bg-[#0866FF] dark:bg-[#84cc16]'
+                          : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleNextSlide}
+                  aria-label="Slide bottlenecks right"
+                  className="w-10 h-10 rounded-full bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] shadow-md flex items-center justify-center transition-all cursor-pointer shrink-0"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
               </div>
             )}
           </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeLogo } from '@brand';
 import { ShieldCheck, MessageCircle, Globe, Heart, ArrowUp } from 'lucide-react';
 import { POLICY_METADATA } from '../data/policyData';
 import { useLanguage } from '../context/LanguageContext';
@@ -19,16 +20,7 @@ export const Footer: React.FC = () => {
           
           {/* Brand Column */}
           <div className="col-span-2 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-blue-900 flex items-center justify-center text-white ring-1 ring-lime-400/60">
-                <span className="font-extrabold text-base tracking-tighter text-white">
-                  M<span className="text-lime-400">B</span>
-                </span>
-              </div>
-              <span className="text-xl font-bold tracking-tight text-white font-sans">
-                Msme<span className="text-lime-400">Books</span>
-              </span>
-            </div>
+            <MsmeLogo size="md" surface="dark" />
 
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
               {t('footer.brandDesc', 'All-in-one cloud Accounting, Point of Sale (POS), Inventory, and Business Management SaaS platform for micro, small, medium, and growing enterprises across Africa and worldwide.')}

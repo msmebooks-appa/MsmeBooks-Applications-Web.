@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeLogo } from '@brand';
 import { 
   Building2, 
   ShieldCheck, 
@@ -51,21 +52,11 @@ export const Footer: React.FC<FooterProps> = ({
           
           {/* Col 1: Brand & Bio */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 via-blue-600 to-slate-900 border border-blue-400/40 flex items-center justify-center text-white font-extrabold text-xl shadow-lg relative">
-                M
-                <div className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-lime-400 rounded-full border-2 border-slate-900"></div>
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center">
-                  <span className="text-xl font-extrabold text-slate-900 dark:text-white font-grotesk">Msme</span>
-                  <span className="text-xl font-extrabold text-blue-600 dark:text-blue-400 font-grotesk">Books</span>
-                  <span className="ml-1 w-1.5 h-1.5 rounded-full bg-lime-400 inline-block"></span>
-                </div>
-                <span className="text-[10px] tracking-widest font-semibold text-lime-600 dark:text-lime-400 uppercase">
-                  OUTSOURCING PLATFORM
-                </span>
-              </div>
+            <div className="flex flex-col gap-1.5 w-fit">
+              <MsmeLogo size="md" surface="auto" />
+              <span className="text-[10px] tracking-widest font-semibold text-lime-600 dark:text-lime-400 uppercase">
+                OUTSOURCING PLATFORM
+              </span>
             </div>
 
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">

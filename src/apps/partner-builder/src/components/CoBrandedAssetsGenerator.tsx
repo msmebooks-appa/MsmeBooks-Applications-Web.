@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   Download, 
   Sparkles, 
@@ -488,10 +489,8 @@ export const CoBrandedAssetsGenerator: React.FC = () => {
                   +
                 </span>
 
-                {/* MsmeBooks Wordmark & Brand Badge */}
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0A3981] shadow-md flex items-center justify-center font-black text-xl text-white border border-white/30">
-                  <span>M<span className="text-[#8CE600] -ml-0.5">b</span></span>
-                </div>
+                {/* MsmeBooks Official Brand Icon */}
+                <MsmeIcon className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl shadow-md border border-white/30" />
               </div>
 
               {/* Partner Name Typography */}

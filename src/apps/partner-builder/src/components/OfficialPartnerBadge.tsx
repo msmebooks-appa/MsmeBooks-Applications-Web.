@@ -1,4 +1,5 @@
 import React from 'react';
+import { MSME_ICON_SRC } from '@brand';
 import { PartnerTierId } from '../types';
 
 interface OfficialPartnerBadgeProps {
@@ -187,26 +188,19 @@ export const OfficialPartnerBadge: React.FC<OfficialPartnerBadgeProps> = ({
           fill="url(#msmeBlueGlow)"
         />
 
-        {/* MsmeBooks Custom Logo Vector Mark */}
-        <g transform="translate(108, 48)">
-          {/* Books / Financial Ledger Open Pages */}
-          <path
-            d="M5 28 C15 22 28 22 32 26 C36 22 49 22 59 28 L59 8 C49 4 36 4 32 8 C28 4 15 4 5 8 Z"
-            fill="#FFFFFF"
-            opacity="0.95"
-          />
-          {/* Central Binding */}
-          <line x1="32" y1="8" x2="32" y2="26" stroke="#0A3981" strokeWidth="2" />
-          {/* Lemon Green Growth Trajectory Arrow */}
-          <path
-            d="M12 20 L24 12 L36 17 L52 6"
-            stroke="#8CE600"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <polygon points="52,4 54,9 49,8" fill="#8CE600" />
-        </g>
+        {/* MsmeBooks Official Brand Icon */}
+        <clipPath id={`partner-badge-icon-clip-${tier}`}>
+          <rect x="124" y="42" width="32" height="32" rx="7" />
+        </clipPath>
+        <image
+          href={MSME_ICON_SRC}
+          x="122.5"
+          y="40.5"
+          width="35"
+          height="35"
+          clipPath={`url(#partner-badge-icon-clip-${tier})`}
+          preserveAspectRatio="xMidYMid slice"
+        />
 
         {/* MsmeBooks Text */}
         <text

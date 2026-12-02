@@ -1142,7 +1142,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
       '@type': 'Organization',
       name: 'MsmeBooks',
       sameAs: 'https://www.msmebooks.org',
-      logo: 'https://www.msmebooks.org/logo.png',
+      logo: 'https://www.msmebooks.org/assets/MsmeBooks%20Logo.png',
     },
     jobLocation: {
       '@type': 'Place',

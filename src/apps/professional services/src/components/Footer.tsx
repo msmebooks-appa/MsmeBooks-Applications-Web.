@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { MsmeLogo } from '@brand';
 import { 
   Building2, 
   MessageCircle, 
@@ -168,18 +169,11 @@ export const Footer: React.FC<FooterProps> = ({
           
           {/* Brand & Ecosystem Column */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1464C8] to-[#102B4E] flex items-center justify-center text-white shadow-md border border-white/20">
-                <span className="font-extrabold text-lg text-white">M<span className="text-[#B7E532]">B</span></span>
-              </div>
-              <div>
-                <span className="text-2xl font-black tracking-tight text-white">
-                  Msme<span className="text-[#1464C8]">Books</span>
-                </span>
-                <span className="ml-2 text-[10px] font-bold uppercase tracking-wider bg-[#B7E532] text-[#102B4E] px-1.5 py-0.5 rounded">
-                  Services
-                </span>
-              </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <MsmeLogo size="md" surface="dark" />
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-[#B7E532] text-[#102B4E] px-2 py-0.5 rounded">
+                Services
+              </span>
             </div>
 
             <p className="text-xs text-slate-300 leading-relaxed font-normal max-w-sm">

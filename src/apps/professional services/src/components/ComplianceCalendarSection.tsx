@@ -63,7 +63,7 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
       if (typeof window !== 'undefined' && 'Notification' in window) {
         new Notification('MsmeBooks Compliance Alerts Activated', {
           body: `You are subscribed to statutory tax alerts for ${selectedRegion}. Reminders will trigger 3 days before filing deadlines.`,
-          icon: '/favicon.ico',
+          icon: '/assets/MsmeBooks%20Icon.png',
         });
       }
       setPushSubscribedToast(`Subscribed! Real-time alerts activated for ${selectedRegion} tax deadlines.`);
@@ -75,7 +75,7 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
     if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
       new Notification('⚠️ Tax Filing Due in 7 Days', {
         body: `Upcoming deadline: ${regionDeadlines[0]?.title || 'Monthly VAT/WHT Return'}. Avoid statutory penalty under ${regionDeadlines[0]?.authority || 'tax authority'}.`,
-        icon: '/favicon.ico',
+        icon: '/assets/MsmeBooks%20Icon.png',
       });
       setPushSubscribedToast('Sample desktop tax deadline notification delivered!');
       setTimeout(() => setPushSubscribedToast(null), 3500);

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MsmeIcon } from '@brand';
 import { ArrowRight, Award, ShieldCheck, X, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
@@ -64,10 +65,7 @@ export const StickyBottomCtaBar: React.FC<StickyBottomCtaBarProps> = ({
           <div className="bg-white/95 dark:bg-[#061F4A]/95 backdrop-blur-md rounded-2xl border border-slate-200/90 dark:border-blue-800/80 shadow-2xl dark:shadow-[0_12px_30px_rgba(3,17,41,0.6)] px-3.5 py-2.5 sm:px-5 sm:py-3 flex items-center justify-between gap-3 sm:gap-6 transition-colors">
             {/* Left brand indicator & tagline */}
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-[#0A3981] dark:bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs border border-blue-400/20">
-                <span className="font-black text-xs">M</span>
-                <span className="font-black text-xs text-[#8CE600] -ml-0.5">b</span>
-              </div>
+              <MsmeIcon className="w-8 h-8 rounded-xl shadow-xs" />
 
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white leading-tight">

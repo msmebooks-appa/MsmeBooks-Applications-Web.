@@ -18,7 +18,8 @@
     "paths": {
       "motion/react": ["src/shims/motion-react.tsx"],
       "motion": ["src/shims/motion-react.tsx"],
-      "framer-motion": ["src/shims/motion-react.tsx"]
+      "framer-motion": ["src/shims/motion-react.tsx"],
+      "@brand": ["src/shell/BrandAssets.tsx"]
     }
   },
   "include": ["src"],

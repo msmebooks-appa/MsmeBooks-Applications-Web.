@@ -136,28 +136,6 @@ export const SecuritySection: React.FC = () => {
 
         {/* Horizontal Left/Right Slider for Security Features */}
         <div className="relative mb-12">
-          {maxIndex > 0 && (
-            <>
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Slide security cards left"
-                className="absolute -left-2 sm:-left-4 lg:-left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#0866FF] hover:bg-[#B7F000] hover:text-slate-950 shadow-lg flex items-center justify-center transition-all cursor-pointer"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Slide security cards right"
-                className="absolute -right-2 sm:-right-4 lg:-right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#0866FF] hover:bg-[#B7F000] hover:text-slate-950 shadow-lg flex items-center justify-center transition-all cursor-pointer"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </>
-          )}
-
           <div className="overflow-hidden py-1">
             <div
               className="flex transition-transform duration-500 ease-out"
@@ -208,22 +186,42 @@ export const SecuritySection: React.FC = () => {
             </div>
           </div>
 
-          {/* Indicator Dots */}
+          {/* Bottom Pagination & Left/Right Arrows */}
           {maxIndex > 0 && (
-            <div className="mt-6 flex items-center justify-center gap-2">
-              {Array.from({ length: maxIndex + 1 }, (_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setSlideIndex(idx)}
-                  aria-label={`Go to security slide ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    slideIndex === idx
-                      ? 'w-7 bg-[#B7F000]'
-                      : 'w-2 bg-white/35 hover:bg-white/60'
-                  }`}
-                />
-              ))}
+            <div className="mt-6 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Slide security cards left"
+                className="w-10 h-10 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#0866FF] border border-white/25 shadow-sm flex items-center justify-center transition-all cursor-pointer shrink-0"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center justify-center gap-2">
+                {Array.from({ length: maxIndex + 1 }, (_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Go to security slide ${idx + 1}`}
+                    className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                      slideIndex === idx
+                        ? 'w-8 bg-[#B7F000]'
+                        : 'w-2.5 bg-white/35 hover:bg-white/60'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Slide security cards right"
+                className="w-10 h-10 rounded-full bg-[#B7F000] hover:bg-white text-slate-950 hover:text-[#0866FF] shadow-md flex items-center justify-center transition-all cursor-pointer shrink-0"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
             </div>
           )}
         </div>

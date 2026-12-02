@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeLogo } from '@brand';
 import { useMsmeBooks } from '../context/MsmeBooksContext';
 import { useLanguage } from '../context/LanguageContext';
 import { LanguageSelector } from './LanguageSelector';
@@ -467,14 +468,7 @@ export const TrustFaqFooterSection: React.FC = () => {
             
             {/* Brand column */}
             <div className="lg:col-span-2 space-y-4">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-lg">
-                  M
-                </div>
-                <span className="text-xl font-black tracking-tight text-white">
-                  Msme<span className="text-lime-400">Books</span>
-                </span>
-              </div>
+              <MsmeLogo size="md" surface="dark" />
               <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
                 {t('footer.tag')}
               </p>

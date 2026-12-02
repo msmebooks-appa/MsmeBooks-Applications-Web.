@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeLogo } from '@brand';
 import { ArrowUpRight, ShieldCheck, Mail, Phone, MapPin, Globe } from 'lucide-react';
 import { openBookDemoModal } from '../../../../shell/demoModalBus';
 
@@ -20,24 +21,11 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Col 1: Brand & Pan-African Mission */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#1261B5] flex items-center justify-center text-white shadow-xs">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M4 19.5V4.5C4 3.67157 4.67157 3 5.5 3H18.5C19.3284 3 20 3.67157 20 4.5V19.5C20 20.3284 19.3284 21 18.5 21H5.5C4.67157 21 4 20.3284 4 19.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M8 7H16" stroke="#B9E51C" strokeWidth="2" strokeLinecap="round"/>
-                  <path d="M8 11H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                  <path d="M8 15H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                  <circle cx="16.5" cy="15.5" r="1.5" fill="#B9E51C"/>
-                </svg>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xl font-bold tracking-tight text-white leading-none">
-                  Msme<span className="text-[#B9E51C]">Books</span>
-                </span>
-                <span className="text-[10px] font-semibold text-slate-400 tracking-wider uppercase mt-1">
-                  Partner Commission Program
-                </span>
-              </div>
+            <div className="flex flex-col gap-1.5 w-fit">
+              <MsmeLogo size="md" surface="dark" />
+              <span className="text-[10px] font-semibold text-slate-400 tracking-wider uppercase">
+                Partner Commission Program
+              </span>
             </div>
 
             <p className="text-xs text-slate-300 leading-relaxed max-w-sm">

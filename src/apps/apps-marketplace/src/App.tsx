@@ -561,7 +561,7 @@ export default function App() {
         {/* Partner & Developer Recruitment with API Webhook Preview */}
         <PartnerDeveloperSection
           onOpenPartnerOnboardingModal={() => setIsPartnerOnboardingOpen(true)}
-          onOpenAppSubmitModal={() => setIsPartnerModalOpen(true)}
+          onOpenAppSubmitModal={() => setIsPartnerOnboardingOpen(true)}
         />
 
         {/* Comprehensive 15-Question FAQ Accordion */}
@@ -577,7 +577,7 @@ export default function App() {
       {/* 5-Column Official Footer */}
       <Footer
         onNavigateSection={handleNavigateSection}
-        onOpenPartnerModal={() => setIsPartnerModalOpen(true)}
+        onOpenPartnerModal={() => setIsPartnerOnboardingOpen(true)}
         onOpenPartnerOnboardingModal={() => setIsPartnerOnboardingOpen(true)}
       />
 

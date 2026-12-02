@@ -48,7 +48,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
           '@id': 'https://www.msmebooks.org/#organization',
           'name': 'MsmeBooks',
           'url': 'https://www.msmebooks.org',
-          'logo': 'https://www.msmebooks.org/assets/logo.png',
+          'logo': 'https://www.msmebooks.org/assets/MsmeBooks%20Logo.png',
           'description': 'Pan-African cloud accounting, multi-branch POS, and inventory ERP ecosystem.',
           'sameAs': [
             'https://www.linkedin.com/company/msmebooks',

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   X, 
   Printer, 
@@ -145,9 +146,7 @@ This is an authentic computer-generated Pan-African tax receipt.
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#0B4F9C] text-white flex items-center justify-center font-black text-sm shadow-xs">
-                  M
-                </div>
+                <MsmeIcon className="w-8 h-8 rounded-lg shadow-xs" />
                 <div>
                   <h2 className="font-extrabold text-base text-slate-900 dark:text-white leading-tight">
                     MsmeBooks Cloud Technologies Ltd

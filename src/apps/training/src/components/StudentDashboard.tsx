@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   PlayCircle, 
   Award, 
@@ -2633,9 +2634,7 @@ END:VEVENT`.trim()),
                   <div className="relative z-10 space-y-4">
                     <div className="flex items-center justify-between border-b border-slate-300 pb-4">
                       <div className="text-left flex items-center gap-2">
-                        <div className="w-9 h-9 rounded-lg bg-[#0B4F9C] text-white flex items-center justify-center font-black text-base">
-                          M<span className="w-1 h-3 bg-[#72B01D] rounded-full ml-0.5" />
-                        </div>
+                        <MsmeIcon className="w-9 h-9 rounded-lg shadow-xs" />
                         <div>
                           <div className="font-black text-[#0B4F9C] text-sm tracking-tight uppercase">
                             MsmeBooks Academy

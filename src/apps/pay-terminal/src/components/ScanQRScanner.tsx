@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { MsmeIcon } from '@brand';
 import {
   Camera,
   QrCode,
@@ -1214,9 +1215,7 @@ export const ScanQRScanner: React.FC<ScanQRScannerProps> = ({
                     ></div>
                   ))}
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-8 h-8 rounded-md bg-[#0F4C81] flex items-center justify-center text-white text-[9px] font-black border-2 border-white shadow-sm">
-                      M
-                    </div>
+                    <MsmeIcon className="w-8 h-8 rounded-md border-2 border-white shadow-sm" />
                   </div>
                 </div>
               </div>

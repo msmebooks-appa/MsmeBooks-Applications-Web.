@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   LayoutDashboard, 
   CheckCircle2, 
@@ -189,9 +190,7 @@ export const ClientPortalModal: React.FC<ClientPortalModalProps> = ({
         {/* Top Header of Client Portal */}
         <div className="p-4 sm:p-6 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-slate-900 border border-blue-500/40 flex items-center justify-center text-white font-extrabold text-sm">
-              MB
-            </div>
+            <MsmeIcon className="w-10 h-10 rounded-xl shadow-md" />
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-bold font-grotesk text-white">

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { MsmeIcon } from '@brand';
 import {
   MessageSquare,
   X,
@@ -244,9 +245,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({
                   className={`flex gap-2.5 ${isAssistant ? 'justify-start' : 'justify-end'}`}
                 >
                   {isAssistant && (
-                    <div className="w-7 h-7 rounded-lg bg-blue-900 dark:bg-[#102A4C] text-lime-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold border border-transparent dark:border-lime-500/30">
-                      MB
-                    </div>
+                    <MsmeIcon className="w-7 h-7 rounded-lg mt-0.5" />
                   )}
 
                   <div
@@ -264,9 +263,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({
 
             {loading && (
               <div className="flex gap-2.5 justify-start">
-                <div className="w-7 h-7 rounded-lg bg-blue-900 dark:bg-[#102A4C] text-lime-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
-                  MB
-                </div>
+                <MsmeIcon className="w-7 h-7 rounded-lg mt-0.5" />
                 <div className="bg-white dark:bg-[#0E2443] border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-300">
                   <Loader2 className="w-4 h-4 animate-spin text-lime-600 dark:text-lime-400" />
                   <span>{dict.aiAssistant.thinking}</span>

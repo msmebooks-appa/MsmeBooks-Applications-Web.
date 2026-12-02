@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { MsmeIcon } from '@brand';
 import {
   X,
   Printer,
@@ -478,9 +479,7 @@ Thank you for your business! Powered by MsmeBooks
                 {/* Slip Header */}
                 <div className="text-center space-y-1 pb-3 border-b border-dashed border-slate-300">
                   <div className="flex items-center justify-center space-x-1.5 mb-1">
-                    <span className="w-5 h-5 rounded bg-[#0F4C81] text-white font-black text-xs flex items-center justify-center">
-                      M
-                    </span>
+                    <MsmeIcon className="w-5 h-5 rounded" />
                     <p className="font-black text-sm tracking-widest uppercase">MSMEBOOKS PAYTERMINAL</p>
                   </div>
                   <p className="text-[11px] font-bold text-slate-700">MSMEBOOKS ENTERPRISE SUITE</p>
@@ -714,9 +713,7 @@ Thank you for your business! Powered by MsmeBooks
                   <div className="flex items-start justify-between relative z-10">
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
-                        <div className="w-7 h-7 rounded-lg bg-[#84CC16] text-[#0F172A] font-black text-xs flex items-center justify-center shadow-xs">
-                          M
-                        </div>
+                        <MsmeIcon className="w-7 h-7 rounded-lg shadow-xs" />
                         <span className="font-extrabold text-sm tracking-wide">MsmeBooks PayTerminal</span>
                       </div>
                       <p className="text-xs text-blue-100/90 font-medium">

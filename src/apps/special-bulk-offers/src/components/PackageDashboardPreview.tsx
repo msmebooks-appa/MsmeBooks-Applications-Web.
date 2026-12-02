@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { MsmeIcon } from '@brand';
 import { BusinessModule, CurrencyConfig, BillingCycle } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { useMsmeBooks } from '../context/MsmeBooksContext';
@@ -635,11 +636,7 @@ export const PackageDashboardPreview: React.FC<PackageDashboardPreviewProps> = (
           className={`px-4 py-3 text-white border-b flex flex-wrap items-center justify-between gap-3 transition-colors duration-300 ${effectiveSkin.chromeClasses}`}
         >
           <div className="flex items-center gap-3">
-            <div
-              className={`w-7 h-7 rounded-lg flex items-center justify-center font-black text-xs shadow-xs transition-colors ${effectiveSkin.brandBadgeClasses}`}
-            >
-              M
-            </div>
+            <MsmeIcon className="w-7 h-7 rounded-lg shadow-xs" />
             <div>
               <div className="text-xs font-extrabold tracking-tight text-white flex items-center gap-2">
                 <span>MsmeBooks</span>

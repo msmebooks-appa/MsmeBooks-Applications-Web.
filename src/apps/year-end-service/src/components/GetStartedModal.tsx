@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   X, 
   CheckCircle2, 
@@ -59,9 +60,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({
         {/* Modal Top Bar */}
         <div className="bg-[#0866FF] dark:bg-[#0d1a33] text-white px-6 py-4 flex items-center justify-between border-b border-transparent dark:border-slate-800">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#84cc16] text-[#0866FF] flex items-center justify-center font-bold text-sm">
-              MB
-            </div>
+            <MsmeIcon className="w-8 h-8 rounded-lg shadow-xs" />
             <div>
               <h3 className="font-bold text-sm">{t('modals.getStartedTitle')}</h3>
               <p className="text-[11px] text-slate-300">{t('modals.getStartedSubtitle')}</p>

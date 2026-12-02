@@ -55,6 +55,7 @@ export const PartnerDeveloperSection: React.FC<PartnerDeveloperSectionProps> = (
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-3">
               <button
+                type="button"
                 onClick={onOpenPartnerOnboardingModal}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-950 bg-[#84CC16] hover:bg-[#74be0f] active:bg-[#68a80d] rounded-xl shadow-sm transition-all cursor-pointer"
               >
@@ -63,6 +64,7 @@ export const PartnerDeveloperSection: React.FC<PartnerDeveloperSectionProps> = (
               </button>
 
               <button
+                type="button"
                 onClick={onOpenAppSubmitModal}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all cursor-pointer"
               >

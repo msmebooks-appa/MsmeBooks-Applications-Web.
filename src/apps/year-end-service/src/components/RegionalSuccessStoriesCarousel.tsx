@@ -154,8 +154,8 @@ export const RegionalSuccessStoriesCarousel: React.FC<
           </p>
         </div>
 
-        {/* Centered Region Filter Tabs & Carousel Arrows */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+        {/* Centered Region Filter Tabs */}
+        <div className="flex items-center justify-center mb-8">
           <div
             className="flex flex-wrap items-center justify-center gap-2"
             role="tablist"
@@ -182,27 +182,6 @@ export const RegionalSuccessStoriesCarousel: React.FC<
                 </button>
               );
             })}
-          </div>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={handlePrev}
-              disabled={filteredStories.length <= cardsPerView && maxIndex === 0}
-              aria-label="Previous regional story"
-              className="w-10 h-10 rounded-full bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-[#0866FF] dark:text-slate-100 hover:border-[#0866FF] dark:hover:border-[#84cc16] hover:bg-blue-50 dark:hover:bg-[#111e35] flex items-center justify-center transition-colors shadow-xs disabled:opacity-40 cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              disabled={filteredStories.length <= cardsPerView && maxIndex === 0}
-              aria-label="Next regional story"
-              className="w-10 h-10 rounded-full bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] flex items-center justify-center transition-colors shadow-md disabled:opacity-40 cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
           </div>
         </div>
 
@@ -362,26 +341,48 @@ export const RegionalSuccessStoriesCarousel: React.FC<
           </div>
         </div>
 
-        {/* Bottom Carousel Pagination Indicators */}
+        {/* Bottom Carousel Pagination Indicators & Left/Right Arrows */}
         {maxIndex > 0 && (
-          <div className="flex items-center justify-center gap-2 mt-8">
-            {Array.from({ length: maxIndex + 1 }).map((_, idx) => {
-              const isCurrent = idx === safeIndex;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`View interview slide ${idx + 1}`}
-                  aria-current={isCurrent ? 'true' : undefined}
-                  className={`h-2.5 rounded-full transition-all duration-200 ${
-                    isCurrent
-                      ? 'w-8 bg-[#0866FF] dark:bg-[#84cc16]'
-                      : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
-                  }`}
-                />
-              );
-            })}
+          <div className="flex items-center justify-center gap-4 mt-8">
+            <button
+              type="button"
+              onClick={handlePrev}
+              disabled={filteredStories.length <= cardsPerView && maxIndex === 0}
+              aria-label="Previous regional story"
+              className="w-10 h-10 rounded-full bg-white dark:bg-[#0b1424] border border-slate-200 dark:border-slate-700 text-[#0866FF] dark:text-[#84cc16] hover:bg-[#0866FF] hover:text-white dark:hover:bg-[#84cc16] dark:hover:text-[#0b1528] flex items-center justify-center transition-all shadow-sm disabled:opacity-40 cursor-pointer shrink-0"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center justify-center gap-2">
+              {Array.from({ length: maxIndex + 1 }).map((_, idx) => {
+                const isCurrent = idx === safeIndex;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`View interview slide ${idx + 1}`}
+                    aria-current={isCurrent ? 'true' : undefined}
+                    className={`h-2.5 rounded-full transition-all duration-200 cursor-pointer ${
+                      isCurrent
+                        ? 'w-8 bg-[#0866FF] dark:bg-[#84cc16]'
+                        : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              disabled={filteredStories.length <= cardsPerView && maxIndex === 0}
+              aria-label="Next regional story"
+              className="w-10 h-10 rounded-full bg-[#0866FF] dark:bg-[#84cc16] text-white dark:text-[#0b1528] hover:bg-[#0652CC] dark:hover:bg-[#9ae620] flex items-center justify-center transition-all shadow-md disabled:opacity-40 cursor-pointer shrink-0"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
           </div>
         )}
       </div>

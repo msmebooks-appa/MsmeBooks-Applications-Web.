@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { MsmeLogo } from '@brand';
 import {
   BellRing,
   Mail,
@@ -704,13 +705,8 @@ export const JobAlertsSection: React.FC<JobAlertsProps> = ({
             <div className="p-6 overflow-y-auto space-y-6 text-slate-800 dark:text-slate-200 text-xs bg-[#F8FAFC] dark:bg-[#070D1A]">
               {/* Brand Header */}
               <div className="bg-white dark:bg-[#111A30] p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
-                <div className="inline-flex items-center gap-2 mb-2">
-                  <div className="w-7 h-7 rounded-lg bg-[#0066CC] text-white flex items-center justify-center font-bold text-xs">
-                    M
-                  </div>
-                  <span className="text-base font-extrabold text-[#14243A] dark:text-white">
-                    Msme<span className="text-[#0066CC] dark:text-[#38BDF8]">Books</span> Careers
-                  </span>
+                <div className="inline-flex items-center justify-center mb-2">
+                  <MsmeLogo size="sm" surface="auto" />
                 </div>
                 <h3 className="text-lg font-bold text-[#14243A] dark:text-white">
                   New Opportunities Matching Your Alert

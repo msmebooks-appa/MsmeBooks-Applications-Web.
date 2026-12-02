@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { MsmeIcon } from '@brand';
 import QRCode from 'qrcode';
 import {
   X,
@@ -128,9 +129,7 @@ export const PartnerQRBadgeModal: React.FC<PartnerQRBadgeModalProps> = ({
             {/* Badge Brand Top Bar */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 relative z-10">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center font-black text-white text-xs border border-blue-400/40">
-                  M
-                </div>
+                <MsmeIcon className="w-7 h-7 rounded-lg" />
                 <div>
                   <span className="font-extrabold text-xs tracking-tight text-white">
                     Msme<span className="text-lime-400">Books</span>

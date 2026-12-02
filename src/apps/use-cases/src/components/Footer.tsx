@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeLogo } from '@brand';
 import {
   Globe,
   MapPin,
@@ -37,17 +38,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemo }) => {
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="flex items-center gap-2 w-fit"
+              className="inline-flex items-center w-fit"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#0866FF] flex items-center justify-center font-black text-white text-base shadow-md">
-                MB
-              </div>
-              <div className="flex items-center">
-                <span className="font-extrabold text-xl tracking-tight text-white">
-                  Msme<span className="text-[#0866FF]">Books</span>
-                </span>
-                <span className="w-2 h-2 rounded-full bg-[#B7F000] ml-1 mb-2" />
-              </div>
+              <MsmeLogo size="md" surface="dark" />
             </a>
 
             <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">

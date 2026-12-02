@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MSME_ICON_SRC } from '@brand';
 import { 
   Users, 
   Share2, 
@@ -434,11 +435,22 @@ export const ReferAPeer: React.FC<ReferAPeerProps> = ({
                   <rect x="80" y="72" width="6" height="6" fill="#0F172A" rx="1" />
                   <rect x="66" y="84" width="20" height="6" fill="#0A3981" rx="1" />
 
-                  {/* Center Brand Accent Tag */}
-                  <rect x="43" y="43" width="14" height="14" fill="#0A3981" rx="3" />
-                  <text x="50" y="53" fill="#8CE600" fontSize="8" fontWeight="bold" textAnchor="middle" fontFamily="sans-serif">
-                    MB
-                  </text>
+                  {/* Center Brand Icon */}
+                  <defs>
+                    <clipPath id="refer-peer-mb-clip">
+                      <rect x="42" y="42" width="16" height="16" rx="3.5" />
+                    </clipPath>
+                  </defs>
+                  <rect x="41" y="41" width="18" height="18" fill="#FFFFFF" rx="4" />
+                  <image
+                    href={MSME_ICON_SRC}
+                    x="41.5"
+                    y="41.5"
+                    width="17"
+                    height="17"
+                    clipPath="url(#refer-peer-mb-clip)"
+                    preserveAspectRatio="xMidYMid slice"
+                  />
                 </svg>
 
                 <span className="text-[10px] text-slate-500 font-mono mt-2">

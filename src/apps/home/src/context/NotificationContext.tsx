@@ -220,8 +220,8 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
         try {
           const n = new Notification(newAlert.title, {
             body: newAlert.body,
-            icon: '/favicon.ico',
-            badge: '/favicon.ico',
+            icon: '/assets/MsmeBooks%20Icon.png',
+            badge: '/assets/MsmeBooks%20Icon.png',
             tag: newAlert.id,
             requireInteraction: newAlert.priority === 'critical',
           });

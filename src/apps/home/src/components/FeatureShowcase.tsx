@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeIcon } from '@brand';
 import {
   Calculator,
   FileText,
@@ -234,9 +235,7 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({
               <div className="bg-white dark:bg-[#0E172A] rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200/90 dark:border-slate-800 relative">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-[#0866FF] text-white flex items-center justify-center font-bold text-xs">
-                      MB
-                    </div>
+                    <MsmeIcon className="w-8 h-8 rounded-lg" />
                     <div>
                       <span className="text-xs font-bold text-slate-900 dark:text-white">INVOICE #INV-2026-0842</span>
                       <p className="text-[10px] text-slate-400 dark:text-slate-500">Due on receipt &bull; WhatsApp link ready</p>

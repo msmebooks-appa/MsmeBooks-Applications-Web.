@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeIcon } from '@brand';
 import {
   X,
   Printer,
@@ -289,12 +290,7 @@ Thank you for choosing MsmeBooks - Powering African SMEs!
           {/* Header Row: Company Monogram & Status */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-3">
-              <div
-                className="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-black text-2xl shadow-md"
-                style={{ backgroundColor: brandAccentColor }}
-              >
-                M
-              </div>
+              <MsmeIcon className="w-12 h-12 rounded-2xl shadow-md" />
               <div>
                 <h1 className="text-xl font-black text-[#0B192C] dark:text-white print:text-black">
                   Msme<span style={{ color: brandAccentColor }}>Books</span> Technologies Ltd

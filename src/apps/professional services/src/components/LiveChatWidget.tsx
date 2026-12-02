@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   MessageSquare, 
   X, 
@@ -206,8 +207,8 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ onNavigateToServ
       {/* 1. Proactive Greeting Teaser Bubble (when closed) */}
       {!isOpen && !teaserDismissed && (
         <div className="hidden sm:flex items-center gap-3 bg-white dark:bg-[#0A1727] text-slate-800 dark:text-slate-100 py-2.5 px-4 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 text-xs mb-3 animate-in fade-in slide-in-from-right duration-300 max-w-xs">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1464C8] to-[#102B4E] text-white flex items-center justify-center font-bold text-xs shrink-0 relative">
-            <span>MB</span>
+          <div className="relative shrink-0">
+            <MsmeIcon className="w-8 h-8 rounded-full" />
             <span className="w-2 h-2 rounded-full bg-[#B7E532] absolute -bottom-0.5 -right-0.5 ring-2 ring-white dark:ring-slate-900"></span>
           </div>
           <div className="flex-1 cursor-pointer" onClick={handleOpen}>
@@ -279,9 +280,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ onNavigateToServ
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2.5">
                 <div className="relative">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-xs flex items-center justify-center font-extrabold text-[#B7E532] border border-white/20">
-                    MB
-                  </div>
+                  <MsmeIcon className="w-10 h-10 rounded-xl border border-white/20" />
                   <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-[#102B4E] rounded-full"></span>
                 </div>
                 <div>

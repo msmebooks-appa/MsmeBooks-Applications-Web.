@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeLogo } from '@brand';
 import { 
   Briefcase, 
   Send, 
@@ -116,15 +117,7 @@ export const Footer: React.FC<FooterProps> = ({
           
           {/* Brand Column (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0F4C81] to-[#0A2540] flex items-center justify-center border border-white/10 shadow-md">
-                <Briefcase className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <span className="text-xl font-extrabold text-white font-display">MsmeBooks</span>
-                <span className="w-2 h-2 rounded-full bg-[#84CC16] inline-block ml-1"></span>
-              </div>
-            </div>
+            <MsmeLogo size="md" surface="dark" />
 
             {/* Tagline (Prompt Mandate) */}
             <p className="text-sm font-semibold text-slate-200">

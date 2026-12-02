@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeLogo } from '@brand';
 import { Phone, Mail, Globe, ShieldCheck, Lock, Heart, CheckCircle2, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { LanguageSelector } from './LanguageSelector';
@@ -13,15 +14,7 @@ export const Footer: React.FC = () => {
           
           {/* Col 1: Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0A4FD5] to-[#1E60E5] flex items-center justify-center shadow-md">
-                <span className="text-white font-black text-lg">M</span>
-              </div>
-              <span className="text-xl font-black tracking-tight text-white">
-                Msme<span className="text-[#0A4FD5]">Books</span>
-                <span className="ml-1 inline-block w-1.5 h-1.5 bg-[#84CC16] rounded-full"></span>
-              </span>
-            </div>
+            <MsmeLogo size="md" surface="dark" />
 
             <p className="text-slate-300 text-xs leading-relaxed max-w-sm">
               {t.footer.brandDesc}

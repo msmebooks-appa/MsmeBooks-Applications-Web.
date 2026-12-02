@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   MessageSquare, 
   X, 
@@ -124,9 +125,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ onOpenPartnerApp
           <div className="bg-gradient-to-r from-[#0F4C81] via-[#1E40AF] to-[#0A2540] p-4 text-white flex items-center justify-between shrink-0 shadow-sm">
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-bold text-sm text-[#84CC16]">
-                  MB
-                </div>
+                <MsmeIcon className="w-10 h-10 rounded-full border border-white/20" />
                 <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#84CC16] border-2 border-[#0F4C81]" />
               </div>
               <div>

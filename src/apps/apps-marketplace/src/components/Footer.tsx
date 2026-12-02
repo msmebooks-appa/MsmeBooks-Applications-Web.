@@ -21,9 +21,7 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
           {/* Column 1: MsmeBooks Overview */}
           <div className="space-y-4 lg:col-span-1">
-            <div className="bg-white dark:bg-[#0B152B] p-2.5 rounded-xl inline-block border border-slate-200 dark:border-slate-800">
-              <MsmeBooksLogo size="sm" />
-            </div>
+            <MsmeBooksLogo size="md" surface="dark" />
             <p className="text-slate-400 text-xs leading-relaxed">
               MsmeBooks is an all-in-one Accounting, Point of Sale, Inventory and Business Management Platform built
               for micro, small and medium enterprises in Africa and worldwide.

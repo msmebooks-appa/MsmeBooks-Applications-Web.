@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeIcon } from '@brand';
 import {
   ArrowRight,
   Play,
@@ -210,9 +211,7 @@ export const Hero: React.FC<HeroProps> = ({
                     <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-blue-500/20 text-[#B7F000] font-semibold text-[10px]">
                       LIVE SYNC
                     </span>
-                    <div className="w-7 h-7 rounded-full bg-[#0866FF] flex items-center justify-center font-bold text-xs">
-                      MB
-                    </div>
+                    <MsmeIcon className="w-7 h-7 rounded-full" />
                   </div>
                 </div>
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeIcon } from '@brand';
 import {
   Globe,
   ShoppingBag,
@@ -97,9 +98,7 @@ export const EcommerceSection: React.FC<EcommerceSectionProps> = ({ currentCurre
               {/* Storefront Header */}
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-slate-900 text-[#B7F000] font-black flex items-center justify-center text-xs">
-                    MB
-                  </div>
+                  <MsmeIcon className="w-8 h-8 rounded-lg" />
                   <div>
                     <div className="text-xs font-bold text-slate-900 dark:text-white">store.afrimart.com</div>
                     <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">

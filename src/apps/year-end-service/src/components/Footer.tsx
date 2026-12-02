@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeLogo } from '@brand';
 import { 
   ShieldCheck, 
   Globe2, 
@@ -40,15 +41,7 @@ export const Footer: React.FC<FooterProps> = ({
           
           {/* Col 1: Brand & Identity (4 cols) */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0866FF] border border-[#84cc16]/50 flex items-center justify-center text-white shadow-md">
-                <span className="font-extrabold text-lg text-white font-display">M</span>
-                <span className="w-2 h-2 rounded-full bg-[#84cc16] self-end mb-2 -ml-0.5" />
-              </div>
-              <span className="font-extrabold text-2xl tracking-tight text-white font-display">
-                Msme<span className="text-[#84cc16]">Books</span>
-              </span>
-            </div>
+            <MsmeLogo size="md" surface="dark" />
 
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
               {t('footer.tagline')}

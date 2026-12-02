@@ -98,7 +98,7 @@ export default function App() {
           name: 'MsmeBooks',
           logo: {
             '@type': 'ImageObject',
-            url: 'https://www.msmebooks.org/logo.png',
+            url: 'https://www.msmebooks.org/assets/MsmeBooks%20Logo.png',
           },
         },
         datePublished: selectedArticle.publishedAt,

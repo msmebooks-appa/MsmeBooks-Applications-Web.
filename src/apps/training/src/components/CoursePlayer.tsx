@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   Play, 
   Pause, 
@@ -825,9 +826,7 @@ Accredited Training for African SMEs.
             {/* Top Toolbar */}
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-6 no-print">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#0B4F9C] text-white font-bold flex items-center justify-center text-sm">
-                  M
-                </div>
+                <MsmeIcon className="w-8 h-8 rounded-lg" />
                 <div>
                   <h3 className="font-bold text-sm text-slate-900">MsmeBooks Academy Course Notes</h3>
                   <p className="text-[11px] text-slate-500">Official syllabus summary &amp; offline study guide</p>

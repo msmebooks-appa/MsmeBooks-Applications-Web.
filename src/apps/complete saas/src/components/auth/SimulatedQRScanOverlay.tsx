@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MsmeIcon } from '@brand';
 import {
   Smartphone,
   Camera,
@@ -109,9 +110,7 @@ export const SimulatedQRScanOverlay: React.FC<SimulatedQRScanOverlayProps> = ({
         {/* Mobile App Navigation Header */}
         <div className="relative z-30 flex items-center justify-between px-2 pt-2 pb-1.5">
           <div className="flex items-center gap-1.5">
-            <div className="w-6 h-6 rounded-lg bg-[#0F4C81] flex items-center justify-center text-white font-black text-[10px]">
-              MB
-            </div>
+            <MsmeIcon className="w-6 h-6 rounded-lg" />
             <div className="text-left">
               <div className="text-[11px] font-extrabold tracking-tight text-white leading-none">
                 MsmeBooks Mobile

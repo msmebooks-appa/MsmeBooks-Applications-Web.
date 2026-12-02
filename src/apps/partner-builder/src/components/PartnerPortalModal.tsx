@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeIcon } from '@brand';
 import { OfficialPartnerBadge, downloadBadgeSvg } from './OfficialPartnerBadge';
 import { PartnerLeaderboard } from './PartnerLeaderboard';
 import { ReferralLinkGenerator } from './ReferralLinkGenerator';
@@ -162,9 +163,7 @@ export const PartnerPortalModal: React.FC<PartnerPortalModalProps> = ({ isOpen, 
         {/* Top Portal Navigation Header */}
         <div className="bg-white dark:bg-[#072457] px-6 py-4 border-b border-slate-200 dark:border-blue-800/80 flex items-center justify-between gap-4 shrink-0 transition-colors duration-300 ease-in-out">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#0A3981] dark:bg-[#8CE600] text-white dark:text-[#061F4A] flex items-center justify-center font-black text-sm">
-              MB
-            </div>
+            <MsmeIcon className="w-10 h-10 rounded-xl shadow-sm" />
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-black text-slate-900 dark:text-white">Adeyemi Financial & Advisory</h3>

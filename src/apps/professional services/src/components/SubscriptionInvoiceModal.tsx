@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   X, 
   Printer, 
@@ -101,9 +102,7 @@ Partner Support: partners@msmebooks.org | +234 915 848 2622
         {/* Top Header Bar */}
         <div className="sticky top-0 z-10 bg-[#102B4E] text-white px-6 py-4 flex items-center justify-between border-b border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#1464C8] text-white font-black text-sm flex items-center justify-center shadow-xs">
-              MB
-            </div>
+            <MsmeIcon className="w-9 h-9 rounded-xl shadow-xs" />
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-black text-base text-white">

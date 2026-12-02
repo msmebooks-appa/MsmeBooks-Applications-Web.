@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeIcon } from '@brand';
 
 interface BrandLogoProps {
   slug: string;
@@ -380,30 +381,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ slug, className = 'w-10 h-
       );
 
     case 'msmebooks':
-      return (
-        <svg viewBox="0 0 48 48" className={className} role="img" aria-label="MsmeBooks Marketing logo">
-          <defs>
-            <linearGradient id="mb-mkt-bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#1D4ED8" />
-              <stop offset="100%" stopColor="#0F172A" />
-            </linearGradient>
-          </defs>
-          <rect width="48" height="48" rx="12" fill="url(#mb-mkt-bg)" />
-          <path
-            d="M12.5 32V16h4.2l7.3 9.2L31.3 16h4.2v16h-4.1V22.4L24.9 30.5h-1.8l-6.5-8.1V32h-4.1z"
-            fill="#FFFFFF"
-          />
-          <circle cx="37.5" cy="12" r="4.5" fill="#A3E635" />
-          <path
-            d="M35.5 12.2l1.3 1.3 2.7-2.8"
-            fill="none"
-            stroke="#0F172A"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
+      return <MsmeIcon className={className} alt="MsmeBooks Marketing logo" />;
 
     case 'google-analytics':
       return (

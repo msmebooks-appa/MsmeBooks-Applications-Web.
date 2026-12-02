@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   ShieldCheck, 
   Search, 
@@ -146,9 +147,7 @@ export const CertificateVerification: React.FC<CertificateVerificationProps> = (
                   {/* Certificate Top Header */}
                   <div className="flex items-center justify-between border-b-2 border-slate-200 dark:border-slate-800 pb-6">
                     <div className="text-left flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-lg bg-[#0B4F9C] text-white flex items-center justify-center font-black text-lg">
-                        M<span className="w-1 h-3 bg-[#72B01D] rounded-full ml-0.5" />
-                      </div>
+                      <MsmeIcon className="w-10 h-10 rounded-lg shadow-xs" />
                       <div>
                         <h2 className="text-lg font-black text-[#0B4F9C] dark:text-blue-400 tracking-tight">
                           MsmeBooks Academy

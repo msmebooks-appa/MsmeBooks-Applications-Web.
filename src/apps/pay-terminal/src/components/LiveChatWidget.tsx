@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { MsmeIcon } from '@brand';
 import {
   MessageSquare,
   MessageCircle,
@@ -298,9 +299,7 @@ export function LiveChatWidget() {
 
                 {isTyping && (
                   <div className="flex items-center space-x-2 text-slate-500 dark:text-slate-400 text-xs">
-                    <div className="w-7 h-7 rounded-full bg-[#0F4C81] text-[#84CC16] flex items-center justify-center font-bold text-[11px]">
-                      MB
-                    </div>
+                    <MsmeIcon className="w-7 h-7 rounded-full" />
                     <div className="bg-white dark:bg-[#070D1E] border border-slate-200 dark:border-blue-900/50 px-3 py-2 rounded-2xl rounded-bl-none flex items-center space-x-1 shadow-xs">
                       <span className="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 animate-bounce"></span>
                       <span className="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 animate-bounce [animation-delay:0.2s]"></span>

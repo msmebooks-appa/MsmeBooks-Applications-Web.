@@ -18,9 +18,7 @@ export const Footer: React.FC<FooterProps> = ({ t }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 pb-12 border-b border-white/10 dark:border-slate-800">
           {/* Brand Info & Mission */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="bg-white dark:bg-[#0A1A2C] border dark:border-slate-800 p-2.5 rounded-xl inline-block shadow-sm">
-              <Logo size="md" />
-            </div>
+            <Logo size="md" surface="dark" />
             <p className="text-xs text-blue-200/90 dark:text-slate-300 leading-relaxed max-w-sm">
               {t.footer.mission}
             </p>

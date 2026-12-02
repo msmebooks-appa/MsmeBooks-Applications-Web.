@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { MsmeIcon } from '@brand';
 import QRCode from 'qrcode';
 import { RefreshCw, Clock, Check, AlertTriangle, ShieldCheck } from 'lucide-react';
 
@@ -123,9 +124,7 @@ export const GeneratedQRCode: React.FC<GeneratedQRCodeProps> = ({
 
             {/* Central Security Emblem */}
             <div className="absolute inset-auto w-10 h-10 rounded-xl bg-white shadow-md border border-slate-200 flex items-center justify-center p-1 z-10 pointer-events-none">
-              <div className="w-full h-full rounded-lg bg-[#0866FF] flex items-center justify-center text-white font-black text-xs tracking-tighter">
-                MB<span className="inline-block w-1 h-1 rounded-full bg-[#B7F000] ml-0.5 mb-1.5" />
-              </div>
+              <MsmeIcon className="w-full h-full rounded-lg" />
             </div>
           </div>
         )}

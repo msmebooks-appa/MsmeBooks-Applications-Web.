@@ -323,51 +323,39 @@ html.dark #msme-global-header,
 #msme-global-header .msme-gh-brand {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   text-decoration: none;
   flex-shrink: 0;
 }
 
-#msme-global-header .msme-gh-logo-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: #0866ff;
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 900;
+#msme-global-header .msme-gh-logo-wrap {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(8, 102, 255, 0.25);
+  border-radius: 10px;
+  padding: 0;
+  transition: background-color 0.2s ease, padding 0.2s ease;
 }
 
-#msme-global-header .msme-gh-logo-text {
-  display: inline-flex;
-  align-items: center;
-  font-size: 16px;
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.02em;
-  line-height: 1;
+#msme-global-header .msme-gh-logo-img {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 148px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  user-select: none;
 }
 
-html.dark #msme-global-header .msme-gh-logo-text,
-#msme-global-header.msme-gh-dark .msme-gh-logo-text {
-  color: #ffffff;
+html.dark #msme-global-header .msme-gh-logo-wrap,
+#msme-global-header.msme-gh-dark .msme-gh-logo-wrap {
+  background: #ffffff;
+  padding: 3px 9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
-#msme-global-header .msme-gh-logo-accent {
-  color: #0866ff;
-}
-
-#msme-global-header .msme-gh-logo-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #b7f000;
-  margin-left: 3px;
-  margin-bottom: 8px;
+html.dark #msme-global-header .msme-gh-logo-img,
+#msme-global-header.msme-gh-dark .msme-gh-logo-img {
+  height: 38px;
+  mix-blend-mode: normal;
 }
 
 /* Desktop Navigation */

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   SAMPLE_DASHBOARD_CLIENTS 
 } from '../data/partnerData';
@@ -64,9 +65,7 @@ export const DashboardPreview: React.FC<DashboardPreviewProps> = ({
           <div className="bg-[#0A192F] text-white px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800">
             
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0F4C81] flex items-center justify-center font-bold text-white shadow-xs">
-                MB
-              </div>
+              <MsmeIcon className="w-10 h-10 rounded-xl shadow-xs" />
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="font-bold text-base text-white">Adeyemi Advisory Hub Console</h3>

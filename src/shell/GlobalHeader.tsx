@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { MSME_LOGO_SRC } from './BrandAssets';
 import { broadcastGlobalCurrency, broadcastGlobalLanguage } from './globalSync';
 import { prefetchRoute } from '../routes';
 import {
@@ -383,10 +384,13 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
               go('/');
             }}
           >
-            <span className="msme-gh-logo-mark">MB</span>
-            <span className="msme-gh-logo-text">
-              Msme<span className="msme-gh-logo-accent">Books</span>
-              <span className="msme-gh-logo-dot" />
+            <span className="msme-gh-logo-wrap">
+              <img
+                src={MSME_LOGO_SRC}
+                alt="MsmeBooks"
+                className="msme-gh-logo-img"
+                draggable={false}
+              />
             </span>
           </a>
 

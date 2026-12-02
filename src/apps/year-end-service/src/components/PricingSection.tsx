@@ -1,8 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CurrencyCode } from '../types';
 import { CURRENCIES } from '../data/currencies';
 import { useLanguage } from '../context/LanguageContext';
 import { Check, Sparkles, Building2, ArrowRight, ShoppingCart, CreditCard } from 'lucide-react';
+import {
+  YearEndSubscriptionModal,
+  YearEndPlanDefinition,
+  YearEndCartItem,
+} from './YearEndSubscriptionModal';
 
 interface PricingSectionProps {
   selectedCurrency?: CurrencyCode;
@@ -11,16 +16,7 @@ interface PricingSectionProps {
   onOpenConsultation: () => void;
 }
 
-interface YearEndPlan {
-  id: 'year-end-starter' | 'year-end-growth' | 'year-end-pro';
-  tierLabel: string;
-  name: string;
-  tagline: string;
-  ngnMonthly: number;
-  popular: boolean;
-  trialLabel: string;
-  features: string[];
-}
+const YEAREND_CART_STORAGE_KEY = 'msmebooks-yearend-cart';
 
 export const PricingSection: React.FC<PricingSectionProps> = ({
   selectedCurrency = 'NGN',
@@ -28,10 +24,31 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 }) => {
   const { t } = useLanguage();
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
+  const [isCartModalOpen, setIsCartModalOpen] = useState(false);
+  const [cartItems, setCartItems] = useState<YearEndCartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(YEAREND_CART_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return [];
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(YEAREND_CART_STORAGE_KEY, JSON.stringify(cartItems));
+    } catch {
+      // ignore storage errors
+    }
+  }, [cartItems]);
 
   const curr = CURRENCIES[selectedCurrency] || CURRENCIES.NGN;
 
-  const plans: YearEndPlan[] = [
+  const plans: YearEndPlanDefinition[] = [
     {
       id: 'year-end-starter',
       tierLabel: '1 USER • 1 ENTITY',
@@ -99,42 +116,49 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
     return curr.format(Math.round(converted), { compact: false });
   };
 
-  const handleSubscribeToMainCheckout = (plan: YearEndPlan, mode: 'cart' | 'checkout' = 'cart') => {
-    const period = billingCycle === 'annual' ? 'yearly' : 'monthly';
-    const quantity = billingCycle === 'annual' ? 12 : 1;
-    const activeNgn = getActiveNgnPrice(plan.ngnMonthly);
-
-    try {
-      const existingRaw = localStorage.getItem('msmebooks-cart');
-      const existing = existingRaw ? JSON.parse(existingRaw) : [];
-      const list = Array.isArray(existing) ? existing : [];
-
-      const newItem = {
-        id: `item-${Date.now()}-${plan.id}`,
-        planId: plan.id,
-        planName: `Year-End ${plan.name}`,
-        billingPeriod: period,
-        basePriceNgn: activeNgn,
-        quantity,
-        addOns: {
-          extraBranches: 0,
-          extraWarehouses: 0,
-          priorityPhoneSla: false,
+  const handleAddPlanToCart = (
+    plan: YearEndPlanDefinition,
+    cycle: 'monthly' | 'annual' = billingCycle
+  ) => {
+    setCartItems((prev) => {
+      const existing = prev.find((item) => item.planId === plan.id);
+      if (existing) {
+        return prev.map((item) =>
+          item.planId === plan.id ? { ...item, billingCycle: cycle } : item
+        );
+      }
+      return [
+        {
+          planId: plan.id,
+          name: plan.name,
+          tierLabel: plan.tierLabel,
+          billingCycle: cycle,
+          ngnMonthly: plan.ngnMonthly,
+          entities: 1,
+          cpaSignOffAddon: false,
+          extraBranchCount: 0,
         },
-      };
+        ...prev,
+      ];
+    });
+    setIsCartModalOpen(true);
+  };
 
-      const filtered = list.filter((entry: { planId?: string }) => entry?.planId !== plan.id);
-      filtered.unshift(newItem);
-      localStorage.setItem('msmebooks-cart', JSON.stringify(filtered));
-      sessionStorage.setItem('msmebooks_open_pricing_cart', mode);
-    } catch {
-      // Proceed to pricing page even if storage is unavailable
-    }
+  const handleRemoveCartItem = (planId: YearEndPlanDefinition['id']) => {
+    setCartItems((prev) => prev.filter((item) => item.planId !== planId));
+  };
 
-    const targetUrl = mode === 'checkout' ? '/pricing?checkout=1' : '/pricing?openCart=1';
-    window.history.pushState({}, '', targetUrl);
-    window.dispatchEvent(new PopStateEvent('popstate'));
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  const handleUpdateCartItem = (
+    planId: YearEndPlanDefinition['id'],
+    patch: Partial<YearEndCartItem>
+  ) => {
+    setCartItems((prev) =>
+      prev.map((item) => (item.planId === planId ? { ...item, ...patch } : item))
+    );
+  };
+
+  const handleClearCart = () => {
+    setCartItems([]);
   };
 
   return (
@@ -159,33 +183,49 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             )}
           </p>
 
-          {/* Billing Switcher */}
-          <div className="mt-8 inline-flex items-center p-1.5 rounded-2xl bg-slate-100 dark:bg-[#0d1d33] border border-slate-200 dark:border-slate-700">
-            <button
-              type="button"
-              onClick={() => setBillingCycle('monthly')}
-              className={`px-5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                billingCycle === 'monthly'
-                  ? 'bg-[#0866FF] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {t('pricing.billingMonthly', 'Monthly Billing')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setBillingCycle('annual')}
-              className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                billingCycle === 'annual'
-                  ? 'bg-[#0866FF] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              <span>{t('pricing.billingAnnual', 'Annual Billing')}</span>
-              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-[#B7F000] text-slate-950">
-                {t('pricing.saveBadge', 'Save 20%')}
-              </span>
-            </button>
+          {/* Billing Switcher & Active Cart Pill */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="inline-flex items-center p-1.5 rounded-2xl bg-slate-100 dark:bg-[#0d1d33] border border-slate-200 dark:border-slate-700">
+              <button
+                type="button"
+                onClick={() => setBillingCycle('monthly')}
+                className={`px-5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  billingCycle === 'monthly'
+                    ? 'bg-[#0866FF] text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {t('pricing.billingMonthly', 'Monthly Billing')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setBillingCycle('annual')}
+                className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  billingCycle === 'annual'
+                    ? 'bg-[#0866FF] text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <span>{t('pricing.billingAnnual', 'Annual Billing')}</span>
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-[#B7F000] text-slate-950">
+                  {t('pricing.saveBadge', 'Save 20%')}
+                </span>
+              </button>
+            </div>
+
+            {cartItems.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setIsCartModalOpen(true)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#0866FF] hover:bg-[#0652CC] text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+              >
+                <ShoppingCart className="w-3.5 h-3.5 text-[#B7F000]" />
+                <span>View Cart</span>
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-[#B7F000] text-slate-950">
+                  {cartItems.length}
+                </span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -265,11 +305,15 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                     </div>
                     <button
                       type="button"
-                      onClick={() => handleSubscribeToMainCheckout(p, 'cart')}
+                      onClick={() => handleAddPlanToCart(p, billingCycle)}
                       className="w-full py-2.5 px-4 rounded-xl bg-[#0866FF] hover:bg-[#0652CC] text-white font-bold text-xs shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
                     >
                       <ShoppingCart className="w-3.5 h-3.5 text-[#B7F000]" />
-                      <span>Subscribe &amp; Add to Cart</span>
+                      <span>
+                        {cartItems.some((item) => item.planId === p.id)
+                          ? 'In Cart · Open Checkout'
+                          : 'Subscribe & Add to Cart'}
+                      </span>
                     </button>
                   </div>
 
@@ -321,6 +365,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           </button>
         </div>
       </div>
+
+      {/* In-Page Subscription Cart & Checkout Modal */}
+      <YearEndSubscriptionModal
+        isOpen={isCartModalOpen}
+        onClose={() => setIsCartModalOpen(false)}
+        items={cartItems}
+        allPlans={plans}
+        currencyCode={selectedCurrency}
+        formatFromNgn={formatFromNgn}
+        onAddPlan={handleAddPlanToCart}
+        onRemoveItem={handleRemoveCartItem}
+        onUpdateItem={handleUpdateCartItem}
+        onClearCart={handleClearCart}
+      />
     </section>
   );
 };

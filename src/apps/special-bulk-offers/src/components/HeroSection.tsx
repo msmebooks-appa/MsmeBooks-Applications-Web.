@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeIcon } from '@brand';
 import { useMsmeBooks } from '../context/MsmeBooksContext';
 import { useLanguage } from '../context/LanguageContext';
 import { formatCurrencyFromNGN } from '../utils/pricingEngine';
@@ -203,9 +204,7 @@ export const HeroSection: React.FC = () => {
                     {/* Top Header Card inside preview */}
                     <div className="flex items-center justify-between gap-2 p-2 sm:p-2.5 rounded-xl bg-blue-950/70 border border-blue-800/60">
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="hidden sm:flex w-8 h-8 rounded-lg bg-blue-700 items-center justify-center text-white font-bold text-xs shrink-0">
-                          MB
-                        </div>
+                        <MsmeIcon className="hidden sm:inline-flex w-8 h-8 rounded-lg" />
                         <div className="min-w-0">
                           <div className="text-white font-bold text-[11px] sm:text-xs truncate">
                             Kano &amp; Lagos Distribution

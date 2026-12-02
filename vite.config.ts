@@ -19,6 +19,7 @@ export default defineConfig({
       motion: path.resolve(__dirname, 'src/shims/motion-react.tsx'),
       'framer-motion': path.resolve(__dirname, 'src/shims/motion-react.tsx'),
       '@vis.gl/react-google-maps': path.resolve(__dirname, 'src/shims/react-google-maps.tsx'),
+      '@brand': path.resolve(__dirname, 'src/shell/BrandAssets.tsx'),
     },
   },
   optimizeDeps: {

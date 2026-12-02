@@ -1,53 +1,13 @@
 import React from 'react';
+import { MsmeLogo } from '@brand';
 
 // MsmeBooks Official Brand Logo Component
-export const MsmeBooksLogo: React.FC<{ className?: string; size?: 'sm' | 'md' | 'lg' }> = ({
-  className = '',
-  size = 'md',
-}) => {
-  const heightClass = size === 'sm' ? 'h-7' : size === 'lg' ? 'h-11' : 'h-9';
-
-  return (
-    <div className={`flex items-center gap-2.5 select-none ${className}`}>
-      {/* Official MsmeBooks Emblem: Stacked open accounting ledger with lemon-green growth notch */}
-      <svg
-        className={heightClass}
-        viewBox="0 0 36 36"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <rect width="36" height="36" rx="8" fill="#0A58CA" />
-        {/* Ledger Base Pages */}
-        <path
-          d="M9 13C9 11.8954 9.89543 11 11 11H23C24.1046 11 25 11.8954 25 13V24C25 25.1046 24.1046 26 23 26H11C9.89543 26 9 25.1046 9 24V13Z"
-          fill="white"
-          fillOpacity="0.15"
-        />
-        <path
-          d="M11 14C11 12.8954 11.8954 12 13 12H25C26.1046 12 27 12.8954 27 14V25C27 26.1046 26.1046 27 25 27H13C11.8954 27 11 26.1046 11 25V14Z"
-          fill="white"
-        />
-        {/* Lemon green ledger ribbon / growth indicator */}
-        <path
-          d="M17 12V21L19.5 19L22 21V12H17Z"
-          fill="#84CC16"
-        />
-        {/* Accounting ledger subtle lines */}
-        <line x1="14" y1="23.5" x2="23" y2="23.5" stroke="#0A58CA" strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="14" y1="20" x2="16" y2="20" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-
-      <div className="flex flex-col justify-center">
-        <div className="flex items-baseline font-bold tracking-tight text-slate-900 dark:text-white leading-none">
-          <span className="text-xl text-[#0A58CA] dark:text-blue-400">Msme</span>
-          <span className="text-xl text-slate-900 dark:text-white">Books</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#84CC16] ml-0.5 inline-block" />
-        </div>
-        <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-400 dark:text-slate-500 mt-0.5">Marketplace</span>
-      </div>
-    </div>
-  );
+export const MsmeBooksLogo: React.FC<{
+  className?: string;
+  size?: 'sm' | 'md' | 'lg';
+  surface?: 'light' | 'dark' | 'auto';
+}> = ({ className = '', size = 'md', surface = 'auto' }) => {
+  return <MsmeLogo size={size} surface={surface} className={className} />;
 };
 
 // Brand icons for partners

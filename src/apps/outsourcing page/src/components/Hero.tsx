@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   ArrowRight, 
   CheckCircle2, 
@@ -170,9 +171,7 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Card Header simulating active client workspace */}
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white text-xs">
-                    MB
-                  </div>
+                  <MsmeIcon className="w-8 h-8 rounded-lg" />
                   <div>
                     <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                       Apex Retail Ventures Ltd

@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   X, 
   Printer, 
@@ -128,9 +129,7 @@ export const BookingInvoiceModal: React.FC<BookingInvoiceModalProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-6 border-b border-slate-200 dark:border-slate-800">
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#1464C8] text-white flex items-center justify-center font-black text-sm">
-                    MB
-                  </div>
+                  <MsmeIcon className="w-8 h-8 rounded-lg" />
                   <span className="text-xl font-black text-[#102B4E] dark:text-white">
                     Msme<span className="text-[#1464C8]">Books</span> Professional Services
                   </span>

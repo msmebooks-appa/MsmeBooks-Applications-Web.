@@ -190,8 +190,8 @@ export const showBookingNotification = async (
     const registration = await navigator.serviceWorker.ready;
     if (registration && 'showNotification' in registration) {
       await (registration as any).showNotification(title, {
-        icon: '/icon.svg',
-        badge: '/icon.svg',
+        icon: '/assets/MsmeBooks%20Icon.png',
+        badge: '/assets/MsmeBooks%20Icon.png',
         vibrate: [200, 100, 200],
         ...options,
       });
@@ -203,7 +203,7 @@ export const showBookingNotification = async (
 
   try {
     new Notification(title, {
-      icon: '/icon.svg',
+      icon: '/assets/MsmeBooks%20Icon.png',
       ...options,
     });
     return true;

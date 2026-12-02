@@ -66,7 +66,7 @@ export function useNetworkStatus(): NetworkStatus {
     }
     try {
       // Quick lightweight ping or HEAD request
-      const res = await fetch('/favicon.ico', { method: 'HEAD', cache: 'no-store' });
+      const res = await fetch('/assets/MsmeBooks%20Icon.png', { method: 'HEAD', cache: 'no-store' });
       const online = res.ok || res.status === 404; // Server responded
       setIsOnline(online);
       return online;

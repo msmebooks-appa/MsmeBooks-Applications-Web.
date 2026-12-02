@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { MsmeIcon } from '@brand';
 import { motion } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { 
@@ -408,9 +409,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         {/* Top Header */}
         <div className="p-4 sm:p-5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-lime-400 text-slate-950 flex items-center justify-center font-black text-sm shadow-md shadow-lime-400/20">
-              MB
-            </div>
+            <MsmeIcon className="w-9 h-9 rounded-xl shadow-md" />
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm sm:text-base font-bold font-grotesk text-white">
@@ -1192,9 +1191,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 {/* Receipt Header Row */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800 relative z-10">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-lime-400 text-slate-950 flex items-center justify-center font-black text-base shadow-md shadow-lime-400/20">
-                      MB
-                    </div>
+                    <MsmeIcon className="w-10 h-10 rounded-xl shadow-md" />
                     <div>
                       <div className="text-sm font-bold text-white font-grotesk flex items-center gap-2">
                         <span>MsmeBooks Outsourcing Voucher</span>

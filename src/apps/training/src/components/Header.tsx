@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { MsmeLogo } from '@brand';
 import { 
   BookOpen, 
   Menu, 
@@ -530,23 +531,12 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Zone 1: Brand Wordmark */}
         <div 
           onClick={() => onSelectTab('home')}
-          className="flex items-center gap-3 cursor-pointer shrink-0"
+          className="flex items-center gap-2.5 cursor-pointer shrink-0"
         >
-          <div className="w-10 h-10 rounded-lg bg-[#0B4F9C] flex items-center justify-center text-white font-bold shadow-xs border border-blue-700">
-            <span className="text-xl tracking-tight text-white font-black">M</span>
-            <span className="w-1.5 h-4 bg-[#72B01D] rounded-full ml-0.5" />
-          </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-xl font-extrabold text-[#0B4F9C] dark:text-blue-400 tracking-tight">MsmeBooks</span>
-              <span className="text-xs font-bold uppercase tracking-wider text-white bg-[#72B01D] px-1.5 py-0.5 rounded-sm">
-                Academy
-              </span>
-            </div>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium tracking-wide">
-              Learn Smarter · Manage Better · Grow Faster
-            </p>
-          </div>
+          <MsmeLogo size="sm" surface="auto" />
+          <span className="text-xs font-bold uppercase tracking-wider text-white bg-[#72B01D] px-2 py-0.5 rounded-sm">
+            Academy
+          </span>
         </div>
 
         {/* Zone 2: Navigation Links */}

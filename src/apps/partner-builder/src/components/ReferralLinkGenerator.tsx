@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MSME_ICON_SRC } from '@brand';
 import { 
   Copy, 
   Check, 
@@ -371,19 +372,21 @@ export const ReferralLinkGenerator: React.FC<ReferralLinkGeneratorProps> = ({
                     <rect x="40" y="70" width="8" height="16" />
                     <rect x="18" y="90" width="8" height="12" />
                     <rect x="34" y="95" width="14" height="8" />
-                    <rect x="70" y="70" width="40" height="40" rx="8" fill="#0A3981" />
-                    <circle cx="90" cy="90" r="14" fill="#8CE600" />
-                    <text
-                      x="90"
-                      y="94"
-                      textAnchor="middle"
-                      fill="#061F4A"
-                      fontSize="9"
-                      fontWeight="900"
-                      fontFamily="sans-serif"
-                    >
-                      MB
-                    </text>
+                    <defs>
+                      <clipPath id="referral-qr-mb-clip">
+                        <rect x="72" y="72" width="36" height="36" rx="8" />
+                      </clipPath>
+                    </defs>
+                    <rect x="70" y="70" width="40" height="40" rx="9" fill="#FFFFFF" />
+                    <image
+                      href={MSME_ICON_SRC}
+                      x="70.5"
+                      y="70.5"
+                      width="39"
+                      height="39"
+                      clipPath="url(#referral-qr-mb-clip)"
+                      preserveAspectRatio="xMidYMid slice"
+                    />
                     <rect x="120" y="70" width="12" height="8" />
                     <rect x="140" y="70" width="18" height="8" />
                     <rect x="125" y="85" width="8" height="18" />

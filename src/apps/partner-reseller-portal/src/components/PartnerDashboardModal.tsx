@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeIcon } from '@brand';
 import { CustomerReferral, CommissionPayout, PartnerResourceItem, SignedAgreementRecord } from '../types/partner';
 import { useCurrency } from '../context/CurrencyContext';
 import { CurrencySelector } from './CurrencySelector';
@@ -85,9 +86,7 @@ export const PartnerDashboardModal: React.FC<PartnerDashboardModalProps> = ({
         {/* Top Navbar */}
         <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-3.5 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#0046B8] flex items-center justify-center text-white font-extrabold text-sm">
-              MB
-            </div>
+            <MsmeIcon className="w-9 h-9 rounded-xl shadow-xs" />
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeLogo } from '@brand';
 import {
   Search,
   ShoppingCart,
@@ -255,22 +256,10 @@ export const Header: React.FC<HeaderProps> = ({
               }}
               className="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-hidden"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#0A3D91] to-[#0F52BA] flex items-center justify-center text-white shadow-md shadow-blue-900/20 group-hover:scale-105 transition-transform">
-                <Layers className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xl font-extrabold tracking-tight text-[#0A3D91] dark:text-white">
-                    Msme<span className="text-[#0F52BA] dark:text-[#84CC16]">Books</span>
-                  </span>
-                  <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-lime-100 dark:bg-lime-950/80 text-lime-800 dark:text-[#84CC16] border border-lime-300 dark:border-lime-700/60 uppercase tracking-wide hidden sm:inline">
-                    Marketplace
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium tracking-wide hidden sm:block">
-                  Themes, POS & Templates
-                </p>
-              </div>
+              <MsmeLogo size="sm" surface="auto" />
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-lime-100 dark:bg-lime-950/80 text-lime-800 dark:text-[#84CC16] border border-lime-300 dark:border-lime-700/60 uppercase tracking-wide hidden sm:inline">
+                Marketplace
+              </span>
             </button>
           </div>
 

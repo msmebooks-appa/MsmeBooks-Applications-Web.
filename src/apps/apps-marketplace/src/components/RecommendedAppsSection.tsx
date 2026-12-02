@@ -61,6 +61,7 @@ export const RecommendedAppsSection: React.FC<RecommendedAppsSectionProps> = ({
   const [connectingAppId, setConnectingAppId] = useState<string | null>(null);
   const [selectedIndustryFilter, setSelectedIndustryFilter] = useState<string>('All Stack Matches');
   const [viewMode, setViewMode] = useState<'carousel' | 'grid'>('carousel');
+  const [activeCarouselDot, setActiveCarouselDot] = useState<number>(0);
 
   const activeIndustry = workspace?.industry || 'Retail and Supermarkets';
   const userIndustryTags = useMemo(() => {
@@ -244,14 +245,40 @@ export const RecommendedAppsSection: React.FC<RecommendedAppsSectionProps> = ({
     );
   }, [recommendationMatches, selectedIndustryFilter, dynamicFilterPills]);
 
+  const carouselDotCount = Math.max(1, Math.min(6, Math.ceil(filteredRecommendations.length / 2)));
+
+  const scrollToDot = (dotIndex: number) => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const ratio = carouselDotCount > 1 ? dotIndex / (carouselDotCount - 1) : 0;
+    setActiveCarouselDot(dotIndex);
+    el.scrollTo({
+      left: Math.round(maxScroll * ratio),
+      behavior: 'smooth',
+    });
+  };
+
   const scroll = (direction: 'left' | 'right') => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = 340;
-      scrollContainerRef.current.scrollBy({
-        left: direction === 'left' ? -scrollAmount : scrollAmount,
-        behavior: 'smooth',
-      });
-    }
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const nextDot =
+      direction === 'left'
+        ? activeCarouselDot <= 0
+          ? carouselDotCount - 1
+          : activeCarouselDot - 1
+        : activeCarouselDot >= carouselDotCount - 1
+          ? 0
+          : activeCarouselDot + 1;
+    scrollToDot(nextDot);
+  };
+
+  const handleCarouselScroll = () => {
+    const el = scrollContainerRef.current;
+    if (!el || carouselDotCount <= 1) return;
+    const maxScroll = Math.max(1, el.scrollWidth - el.clientWidth);
+    const progress = Math.min(1, Math.max(0, el.scrollLeft / maxScroll));
+    setActiveCarouselDot(Math.round(progress * (carouselDotCount - 1)));
   };
 
   const handleConnectAction = (e: React.MouseEvent, app: MarketplaceApp) => {
@@ -323,28 +350,6 @@ export const RecommendedAppsSection: React.FC<RecommendedAppsSectionProps> = ({
             </button>
           </div>
 
-          {/* Carousel Left/Right Buttons */}
-          {viewMode === 'carousel' && (
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => scroll('left')}
-                className="p-2 rounded-xl bg-white dark:bg-[#132345] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-[#0A58CA] dark:hover:text-[#84CC16] hover:bg-slate-50 shadow-2xs transition-all active:scale-95"
-                title="Previous recommendations"
-                aria-label="Previous recommendations"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => scroll('right')}
-                className="p-2 rounded-xl bg-white dark:bg-[#132345] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-[#0A58CA] dark:hover:text-[#84CC16] hover:bg-slate-50 shadow-2xs transition-all active:scale-95"
-                title="Next recommendations"
-                aria-label="Next recommendations"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          )}
-
           {/* Filter Entire Catalogue Toggle */}
           {onFilterRecommended && (
             <button
@@ -392,29 +397,72 @@ export const RecommendedAppsSection: React.FC<RecommendedAppsSectionProps> = ({
       {/* Cards Display (Carousel Mode vs Grid Mode) */}
       <div className="relative z-10">
         {viewMode === 'carousel' ? (
-          <div
-            ref={scrollContainerRef}
-            className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory no-scrollbar"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {filteredRecommendations.map((match) => (
-              <div
-                key={match.app.id}
-                className="w-[290px] sm:w-[320px] shrink-0 snap-start flex flex-col"
-              >
-                <RecommendationCard
-                  match={match}
-                  isConnecting={connectingAppId === match.app.id}
-                  isNotified={notifiedAppIds.includes(match.app.id)}
-                  onNotifyMe={() => onNotifyMe?.(match.app)}
-                  onConnect={(e) => handleConnectAction(e, match.app)}
-                  onViewDetails={() => onViewDetails(match.app)}
-                  formatAppPrice={formatAppPrice}
-                  getSubscriptionPricing={getSubscriptionPricing}
-                />
+          <>
+            <div
+              ref={scrollContainerRef}
+              onScroll={handleCarouselScroll}
+              className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory no-scrollbar"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
+              {filteredRecommendations.map((match) => (
+                <div
+                  key={match.app.id}
+                  className="w-[290px] sm:w-[320px] shrink-0 snap-start flex flex-col"
+                >
+                  <RecommendationCard
+                    match={match}
+                    isConnecting={connectingAppId === match.app.id}
+                    isNotified={notifiedAppIds.includes(match.app.id)}
+                    onNotifyMe={() => onNotifyMe?.(match.app)}
+                    onConnect={(e) => handleConnectAction(e, match.app)}
+                    onViewDetails={() => onViewDetails(match.app)}
+                    formatAppPrice={formatAppPrice}
+                    getSubscriptionPricing={getSubscriptionPricing}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {carouselDotCount > 1 && (
+              <div className="mt-5 flex items-center justify-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => scroll('left')}
+                  title="Previous recommendations"
+                  aria-label="Previous recommendations"
+                  className="w-10 h-10 rounded-full bg-white dark:bg-[#0F1B33] border border-slate-200 dark:border-slate-700 text-[#0A58CA] dark:text-[#84CC16] hover:bg-[#0A58CA] hover:text-white dark:hover:bg-[#84CC16] dark:hover:text-slate-950 shadow-sm flex items-center justify-center transition-all cursor-pointer shrink-0"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <div className="flex items-center justify-center gap-2">
+                  {Array.from({ length: carouselDotCount }, (_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => scrollToDot(idx)}
+                      aria-label={`Go to recommended apps slide ${idx + 1}`}
+                      className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                        activeCarouselDot === idx
+                          ? 'w-8 bg-[#0A58CA] dark:bg-[#84CC16]'
+                          : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => scroll('right')}
+                  title="Next recommendations"
+                  aria-label="Next recommendations"
+                  className="w-10 h-10 rounded-full bg-[#0A58CA] dark:bg-[#84CC16] text-white dark:text-slate-950 hover:bg-[#07419A] dark:hover:bg-[#9AE61C] shadow-md flex items-center justify-center transition-all cursor-pointer shrink-0"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
               </div>
-            ))}
-          </div>
+            )}
+          </>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {filteredRecommendations.map((match) => (

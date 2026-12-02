@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeIcon } from '@brand';
 import {
   CreditCard,
   Wifi,
@@ -190,9 +191,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     {/* Live Smart Banner */}
                     <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                       <div className="flex items-center space-x-2">
-                        <div className="w-6 h-6 rounded-md bg-[#0F4C81] flex items-center justify-center text-white text-[10px] font-black">
-                          M
-                        </div>
+                        <MsmeIcon className="w-6 h-6 rounded-md" />
                         <div>
                           <p className="text-[11px] font-bold text-[#0F4C81]">MsmeBooks Pay POS</p>
                           <p className="text-[9px] text-slate-400">Victoria Island, Lagos</p>

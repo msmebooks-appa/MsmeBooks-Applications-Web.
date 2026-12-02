@@ -34,15 +34,16 @@ export const FinalConversionSection: React.FC<FinalConversionSectionProps> = ({
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
           <button
+            type="button"
             onClick={onExploreClick}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-bold text-[#0A58CA] bg-white hover:bg-blue-50 active:bg-blue-100 rounded-xl shadow-lg transition-all"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-bold text-[#0A58CA] bg-white hover:bg-blue-50 active:bg-blue-100 rounded-xl shadow-lg transition-all cursor-pointer"
           >
             <span>Explore the Marketplace</span>
             <ArrowRight className="w-4 h-4" />
           </button>
 
           <a
-            href="/get-started"
+            href="/get-started?screen=signup-personal"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-bold text-slate-950 bg-[#84CC16] hover:bg-[#74be0f] rounded-xl shadow-md transition-all"
           >
             <span>Get Started Free</span>
@@ -50,8 +51,9 @@ export const FinalConversionSection: React.FC<FinalConversionSectionProps> = ({
           </a>
 
           <button
+            type="button"
             onClick={onPartnerClick}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-xl transition-all"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-xl transition-all cursor-pointer"
           >
             <span>Partner With MsmeBooks</span>
           </button>

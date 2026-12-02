@@ -1,4 +1,5 @@
 import React from 'react';
+import { MsmeLogo } from '@brand';
 import { ShieldCheck, MessageCircle, Phone, Globe, Mail } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -17,19 +18,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenApply, onOpenVerify }) => 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800 dark:border-blue-900/60 transition-colors duration-300 ease-in-out">
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0A3981] dark:bg-[#061F4A] flex items-center justify-center text-white font-black text-xl border border-blue-400/30 dark:border-[#8CE600]/40">
-                <span>M</span>
-                <span className="text-[#8CE600] -ml-0.5">b</span>
-              </div>
-              <div>
-                <span className="text-xl font-bold tracking-tight text-white leading-tight">
-                  MsmeBooks
-                </span>
-                <span className="block text-[11px] font-semibold text-slate-400 dark:text-slate-400 tracking-wider uppercase">
-                  Partner Programme Ecosystem
-                </span>
-              </div>
+            <div className="flex flex-col gap-1.5 w-fit">
+              <MsmeLogo size="md" surface="dark" />
+              <span className="block text-[11px] font-semibold text-slate-400 dark:text-slate-400 tracking-wider uppercase">
+                Partner Programme Ecosystem
+              </span>
             </div>
 
             <p className="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">

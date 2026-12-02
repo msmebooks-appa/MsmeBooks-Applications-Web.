@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MsmeIcon } from '@brand';
 import { 
   TrendingUp, 
   TrendingDown, 
@@ -75,9 +76,7 @@ export const ProductDashboardShowcase: React.FC<ProductDashboardShowcaseProps> =
           {/* Top App Header Bar */}
           <div className="bg-[#0866FF] dark:bg-[#0b1830] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 dark:border-slate-800">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0652CC] to-[#0866FF] border border-white/20 flex items-center justify-center font-bold text-sm">
-                MB
-              </div>
+              <MsmeIcon className="w-9 h-9 rounded-xl shadow-xs" />
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-bold text-white">Adeleke FMCG Enterprises Ltd</span>
