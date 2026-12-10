@@ -6,7 +6,10 @@ import {
   signInWithPopup,
   User,
 } from 'firebase/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
+import firebaseAppletConfig from '../../firebase-applet-config.json';
+
+// The API key comes from the root .env file (see .env.example), never from source.
+const firebaseConfig = { ...firebaseAppletConfig, apiKey: import.meta.env.VITE_YEAR_END_SERVICE_FIREBASE_API_KEY };
 import { ComputedTaxDeadline } from '../data/regionalTaxCalendar';
 
 export const GOOGLE_CALENDAR_SCOPES = [

@@ -1,7 +1,10 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
-import firebaseConfig from '../../firebase-applet-config.json';
+import firebaseAppletConfig from '../../firebase-applet-config.json';
+
+// The API key comes from the root .env file (see .env.example), never from source.
+const firebaseConfig = { ...firebaseAppletConfig, apiKey: import.meta.env.VITE_CAREERS_FIREBASE_API_KEY };
 
 // Initialize Firebase with unique app name to prevent collisions with other apps
 const APP_NAME = 'msmebooks-careers';

@@ -6,7 +6,10 @@ import {
   onAuthStateChanged,
   User,
 } from 'firebase/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
+import firebaseAppletConfig from '../../firebase-applet-config.json';
+
+// The API key comes from the root .env file (see .env.example), never from source.
+const firebaseConfig = { ...firebaseAppletConfig, apiKey: import.meta.env.VITE_PROFESSIONAL_SERVICES_FIREBASE_API_KEY };
 import { BookingRecord } from '../types/booking';
 
 export const SCOPES = [

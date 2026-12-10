@@ -116,7 +116,7 @@ export const TerminalHealthMap: React.FC<TerminalHealthMapProps> = ({
   const { t } = useLanguage();
 
   const apiKey =
-    import.meta.env.VITE_GOOGLE_MAPS_API_KEY || 'AIzaSyDkSqqcGOy73eoACOEf0ZEWj7EO1ctqYnM';
+    import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
   // Filters & State
   const [statusFilter, setStatusFilter] = useState<'all' | TerminalStatus>('all');
