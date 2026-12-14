@@ -26,19 +26,19 @@ export const VideoSection: React.FC<VideoSectionProps> = ({ onPlayVideoModal }) 
   const currentVideo = VIDEO_SHOWCASE_ITEMS[activeVideoIndex];
 
   return (
-    <section id="videos" className="py-20 bg-white relative">
+    <section id="videos" className="py-20 bg-white dark:bg-[#061F4A] relative transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#84CC16]/20 text-[#365314] text-xs font-bold uppercase tracking-wider mb-3">
-            <Tv className="w-3.5 h-3.5 text-[#65A30D]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#84CC16]/20 dark:bg-[#8CE600]/15 text-[#365314] dark:text-[#8CE600] text-xs font-bold uppercase tracking-wider mb-3 border border-transparent dark:border-[#8CE600]/30">
+            <Tv className="w-3.5 h-3.5 text-[#65A30D] dark:text-[#8CE600]" />
             Video Showcase
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0A192F] tracking-tight font-display">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0A192F] dark:text-white tracking-tight font-display">
             See MsmeBooks in Action
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
             Watch how African accountants, IT resellers, and SME business owners streamline their books, expand their businesses, and build sustainable recurring partner revenue.
           </p>
         </div>
@@ -133,32 +133,32 @@ export const VideoSection: React.FC<VideoSectionProps> = ({ onPlayVideoModal }) 
                 }}
                 className={`text-left rounded-xl p-3.5 transition-all duration-200 border flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-blue-50 border-[#0F4C81] shadow-md ring-1 ring-[#0F4C81]'
-                    : 'bg-white hover:bg-slate-50 border-slate-200'
+                    ? 'bg-blue-50 dark:bg-[#0D3370] border-[#0F4C81] dark:border-[#8CE600] shadow-md ring-1 ring-[#0F4C81] dark:ring-[#8CE600]/60'
+                    : 'bg-white dark:bg-[#0A2552] hover:bg-slate-50 dark:hover:bg-[#0C2F66] border-slate-200 dark:border-blue-800/80'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${
-                      isSelected ? 'bg-[#0F4C81] text-white' : 'bg-slate-100 text-slate-600'
+                      isSelected ? 'bg-[#0F4C81] dark:bg-[#8CE600] text-white dark:text-[#061F4A]' : 'bg-slate-100 dark:bg-blue-950/90 text-slate-600 dark:text-sky-200'
                     }`}>
                       {video.tag}
                     </span>
-                    <span className="text-[10px] font-mono font-semibold text-slate-400">
+                    <span className="text-[10px] font-mono font-semibold text-slate-400 dark:text-slate-400">
                       {video.duration}
                     </span>
                   </div>
-                  <h4 className="text-xs font-bold text-slate-900 line-clamp-2 leading-snug">
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white line-clamp-2 leading-snug">
                     {video.title}
                   </h4>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                  <span className={`font-semibold ${isSelected ? 'text-[#0F4C81]' : 'text-slate-500'}`}>
+                <div className="mt-3 pt-2 border-t border-slate-100 dark:border-blue-900/70 flex items-center justify-between text-[11px]">
+                  <span className={`font-semibold ${isSelected ? 'text-[#0F4C81] dark:text-[#8CE600]' : 'text-slate-500 dark:text-slate-300'}`}>
                     {isSelected ? 'Now Viewing' : 'Select Video'}
                   </span>
                   <div className={`w-5 h-5 rounded-full flex items-center justify-center ${
-                    isSelected ? 'bg-[#84CC16] text-[#0A192F]' : 'bg-slate-200 text-slate-600'
+                    isSelected ? 'bg-[#84CC16] text-[#0A192F]' : 'bg-slate-200 dark:bg-blue-900 text-slate-600 dark:text-slate-200'
                   }`}>
                     <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
                   </div>

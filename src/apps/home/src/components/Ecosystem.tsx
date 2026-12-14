@@ -35,6 +35,51 @@ import { ECOSYSTEM_MODULES, CURRENCIES } from '../data/mockData';
 import { CurrencyCode, CurrencyConfig } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
 
+// Dedicated local visual assets representing each of the 20 MsmeBooks ecosystem modules
+import imgAccounting from '../../../partner-builder/src/assets/images/african_accountant_consultant_1793445549640.jpg';
+import imgInvoicing from '../../../about-us/src/assets/images/story_african_businesswoman_laptop_1792324718542.jpg';
+import imgPos from '../../../pay-terminal/src/assets/images/usecase_supermarket_checkout_1792856091311.jpg';
+import imgInventory from '../../../training/src/assets/images/course_inventory_warehouse_1793446484901.jpg';
+import imgCustomers from '../../../contact/src/assets/images/african_retailer_pos_1792327889659.jpg';
+import imgSuppliers from '../../../pay-terminal/src/assets/images/usecase_wholesale_depot_1792856139491.jpg';
+import imgExpenses from '../../../training/src/assets/images/course_accounting_pos_1793446483397.jpg';
+import imgBanking from '../../../contact/src/assets/images/african_executives_partnership_1792327888590.jpg';
+import imgPayroll from '../../../about-us/src/assets/images/team_african_professionals_meeting_1792324719569.jpg';
+import imgHr from '../../../partner-page/src/assets/images/african_business_team_1789327088093.jpg';
+import imgProjects from '../../../about-us/src/assets/images/pan_african_tech_collaboration_1792324719375.jpg';
+import imgProcurement from '../../../pricing/src/assets/images/case_study_logistics_joburg_1794604122174.jpg';
+import imgFixedAssets from '../../../about-us/src/assets/images/commerce_african_sme_fulfillment_1792325291673.jpg';
+import imgTax from '../../../partner-page/src/assets/images/african_consultant_partner_1789327129833.jpg';
+import imgReports from '../../../partner-builder/src/assets/images/hero_african_business_team_1793445604973.jpg';
+import imgEcommerce from '../../../pay-terminal/src/assets/images/usecase_boutique_fashion_1792856153530.jpg';
+import imgBi from '../../../contact/src/assets/images/hero_african_tech_team_1792327888460.jpg';
+import imgAi from '../../../about-us/src/assets/images/hero_african_entrepreneurs_tech_1792324718011.jpg';
+import imgMultiBranch from '../../../pay-terminal/src/assets/images/usecase_delivery_agent_1792856168130.jpg';
+import imgTreasury from '../../../partner-builder/src/assets/images/nigeria_partner_story_1794143923812.jpg';
+
+const MODULE_PREVIEW_IMAGES: Record<string, { src: string; caption: string; tag: string }> = {
+  accounting: { src: imgAccounting, caption: 'Automated General Ledger, P&L & Balance Sheets', tag: 'Core Finance' },
+  invoicing: { src: imgInvoicing, caption: 'Instant E-Invoices with M-Pesa & Paystack Payment Links', tag: 'E-Invoicing' },
+  pos: { src: imgPos, caption: 'Offline-Ready Retail & Hospitality Cloud POS Checkout', tag: 'Point of Sale' },
+  inventory: { src: imgInventory, caption: 'Multi-Warehouse Stock Control & Re-Order Automation', tag: 'Stock Sync' },
+  customers: { src: imgCustomers, caption: 'Customer Ledgers, Loyalty Tiers & Credit Controls', tag: 'CRM Suite' },
+  suppliers: { src: imgSuppliers, caption: 'Vendor Bills, Purchase Orders & Credit Schedules', tag: 'Vendor Hub' },
+  expenses: { src: imgExpenses, caption: 'Receipt Scanning, Petty Cash & Approval Workflows', tag: 'Spend Control' },
+  banking: { src: imgBanking, caption: 'Live Bank Feeds & 1-Click Reconciliation Engine', tag: 'Open Banking' },
+  payroll: { src: imgPayroll, caption: 'Automated PAYE, Pension, NHF & Payslip Runs', tag: 'Statutory Payroll' },
+  hr: { src: imgHr, caption: 'Staff Attendance, Leave, Roles & Commission Tracking', tag: 'People & HR' },
+  projects: { src: imgProjects, caption: 'Job Costing, Milestones & Client Profitability Tracking', tag: 'Project Ops' },
+  procurement: { src: imgProcurement, caption: 'Requisition Workflows, RFQs & Supplier Approvals', tag: 'Supply Chain' },
+  'fixed-assets': { src: imgFixedAssets, caption: 'Asset Register, Tagging & Automated Depreciation', tag: 'Asset Control' },
+  tax: { src: imgTax, caption: 'FIRS, KRA eTIMS, GRA & SARS Audit-Ready Schedules', tag: 'Tax Engine' },
+  reports: { src: imgReports, caption: '60+ Executive Financial & Operational Dashboards', tag: 'Analytics' },
+  ecommerce: { src: imgEcommerce, caption: 'Live Online Storefront Synced Directly to Inventory', tag: 'Digital Store' },
+  bi: { src: imgBi, caption: 'Predictive Sales Velocity & Margin Intelligence', tag: 'BI Insights' },
+  ai: { src: imgAi, caption: 'Natural-Language AI Business & Treasury Copilot', tag: 'MsmeBooks AI' },
+  'multi-branch': { src: imgMultiBranch, caption: 'Consolidated HQ Oversight Across Every Branch & Depot', tag: 'Multi-Branch' },
+  treasury: { src: imgTreasury, caption: 'Multi-Currency Liquidity & Realized FX Gain/Loss', tag: 'Treasury & FX' },
+};
+
 const iconMap: Record<string, any> = {
   Calculator,
   FileText,
@@ -1081,6 +1126,34 @@ export const Ecosystem: React.FC<EcosystemProps> = ({
                     )}
                   </div>
                 </div>
+
+                {/* Visual Module Representative Preview Image */}
+                {(() => {
+                  const preview = MODULE_PREVIEW_IMAGES[selectedModule.id] || MODULE_PREVIEW_IMAGES.accounting;
+                  return (
+                    <div className="pt-1">
+                      <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-slate-950/70 shadow-xl aspect-[16/10] group">
+                        <img
+                          key={selectedModule.id}
+                          src={preview.src}
+                          alt={`${selectedModule.name} — ${preview.caption}`}
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
+                        <div className="absolute top-2.5 left-2.5">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#B7F000] text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-sm">
+                            {preview.tag}
+                          </span>
+                        </div>
+                        <div className="absolute bottom-2.5 left-3 right-3">
+                          <p className="text-[11px] font-bold text-white leading-snug drop-shadow-xs">
+                            {preview.caption}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
 
               <div className="pt-4 space-y-2">

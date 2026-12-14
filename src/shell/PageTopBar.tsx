@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { broadcastGlobalCurrency, broadcastGlobalLanguage } from './globalSync';
+import { openSupportModal } from './supportModalBus';
 import {
   Phone,
   Wifi,
@@ -18,6 +19,7 @@ import {
   Coins,
   ChevronDown,
   Store,
+  Headphones,
 } from 'lucide-react';
 
 interface PageTopBarProps {
@@ -53,6 +55,7 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
+  const [isSimOffline, setIsSimOffline] = useState<boolean>(false);
   const [isDark, setIsDark] = useState<boolean>(() =>
     typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
   );
@@ -82,6 +85,9 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
     const onOffline = () => setIsOnline(false);
+    const onSimOffline = (e: Event) => {
+      setIsSimOffline(Boolean((e as CustomEvent<boolean>).detail));
+    };
     const onTheme = (e: Event) => {
       const detail = (e as CustomEvent<string>).detail;
       setIsDark(detail === 'dark');
@@ -99,12 +105,14 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     };
     window.addEventListener('online', onOnline);
     window.addEventListener('offline', onOffline);
+    window.addEventListener('msme:offline-simulation', onSimOffline);
     window.addEventListener('msme:theme', onTheme);
     window.addEventListener('msme:language', onLanguage);
     window.addEventListener('msme:currency', onCurrency);
     return () => {
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
+      window.removeEventListener('msme:offline-simulation', onSimOffline);
       window.removeEventListener('msme:theme', onTheme);
       window.removeEventListener('msme:language', onLanguage);
       window.removeEventListener('msme:currency', onCurrency);
@@ -135,8 +143,62 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     broadcastGlobalCurrency(code);
   };
 
+  const effectiveOnline = isOnline && !isSimOffline;
   const selectedLang = LANGUAGES.find((l) => l.code === language) || LANGUAGES[0];
+  const selectedCurr = CURRENCIES.find((c) => c.code === currency) || CURRENCIES[1];
   const selectedCountry = COUNTRIES.find((c) => c.code === countryCode) || COUNTRIES[0];
+
+  const renderTopbarCurrencyLang = (light = false) => (
+    <>
+      <label
+        className={`${light ? 'msme-tb-pill-light' : 'msme-tb-pill msme-tb-pill-blue'} msme-tb-select-wrap`}
+        data-no-translate="true"
+        data-no-currency-convert="true"
+        title="Select Currency"
+      >
+        <span className={light ? 'msme-tb-code-slate' : 'msme-tb-code-muted'}>{selectedCurr.country}</span>
+        <select
+          aria-label="Currency"
+          value={currency}
+          onChange={(e) => changeCurrency(e.target.value)}
+          className={light ? 'msme-tb-select-dark' : 'msme-tb-select'}
+        >
+          {CURRENCIES.map((c) => (
+            <option key={c.code} value={c.code}>{c.code}</option>
+          ))}
+        </select>
+      </label>
+
+      <label
+        className={`${light ? 'msme-tb-pill-light' : 'msme-tb-pill msme-tb-pill-blue'} msme-tb-select-wrap`}
+        data-no-translate="true"
+        data-no-currency-convert="true"
+        title="Select Language"
+      >
+        <span className={light ? 'msme-tb-code-slate' : 'msme-tb-code-muted'}>{selectedLang.country}</span>
+        <select
+          aria-label="Language"
+          value={language}
+          onChange={(e) => changeLanguage(e.target.value)}
+          className={light ? 'msme-tb-select-dark' : 'msme-tb-select'}
+        >
+          {LANGUAGES.map((l) => (
+            <option key={l.code} value={l.code}>{l.code}</option>
+          ))}
+        </select>
+      </label>
+    </>
+  );
+
+  const renderOnlinePill = (light = false) => (
+    <span
+      className={light ? 'msme-tb-pill-light' : 'msme-tb-pill msme-tb-pill-blue'}
+      title={effectiveOnline ? 'Cloud sync connected' : 'Offline mode active'}
+    >
+      <span className={`msme-tb-dot ${effectiveOnline ? 'msme-tb-dot-emerald' : 'msme-tb-dot-amber'}`} />
+      <span>{effectiveOnline ? 'Online' : 'Offline'}</span>
+    </span>
+  );
 
   if (!routeId) return null;
 
@@ -245,6 +307,8 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               www.msmebooks.org
             </a>
             <span className="msme-tb-sep">|</span>
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
             <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -261,22 +325,25 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
       <div id="msme-page-topbar" className="msme-tb msme-tb-partner" role="region" aria-label="Partner announcement bar">
         <div className="msme-tb-inner">
           <div className="msme-tb-group">
-            <span className="msme-tb-badge-new">New</span>
-            <span>Pan-African MSME Partner Program: Up to 40% Recurring Revenue Share</span>
+            <span className="msme-tb-lime-bold">Pan-African MSME Partner Program:</span>
+            <span>Earn Up to 15% - 40% Recurring Revenue Share</span>
           </div>
 
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
             <Globe size={13} className="msme-tb-icon-lime" />
-            <span className="msme-tb-muted-light">Nigeria • Kenya • Ghana • Rwanda • South Africa • Tanzania</span>
+            <span className="msme-tb-muted-light">Nigeria • Kenya • Ghana • Rwanda • South Africa • Tanzania • USA</span>
             <span className="msme-tb-sep">|</span>
             <button
               type="button"
-              onClick={() => onNavigate('/contact-us')}
+              onClick={() => openSupportModal({ source: 'partners', enquiryType: 'Partner & Reseller Support' })}
               className="msme-tb-link-btn"
             >
-              Partner Support
+              <Headphones size={12} className="msme-tb-icon-lime" />
+              <span>Partner Support</span>
             </button>
             <span className="msme-tb-sep">|</span>
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
             <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -313,6 +380,8 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <ExternalLink size={12} />
             </a>
             <span className="msme-tb-sep-dark">|</span>
+            {renderTopbarCurrencyLang(true)}
+            {renderOnlinePill(true)}
             <button type="button" onClick={toggleTheme} className="msme-tb-pill-light msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -346,6 +415,8 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <ExternalLink size={12} />
             </a>
             <span className="msme-tb-sep">|</span>
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
             <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -373,16 +444,18 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
             </span>
           </div>
 
-          <div className="msme-tb-group">
-            <a href="tel:+2349158482622" className="msme-tb-link">
-              <Phone size={13} className="msme-tb-icon-lime" />
-              <strong>+234 915 848 2622</strong>
-            </a>
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
+            <button
+              type="button"
+              onClick={() => openSupportModal({ source: 'pricing', enquiryType: 'Pricing & Subscriptions' })}
+              className="msme-tb-link-btn"
+            >
+              <Headphones size={13} className="msme-tb-icon-lime" />
+              <span>Support</span>
+            </button>
             <span className="msme-tb-sep">|</span>
-            <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="msme-tb-link">
-              www.msmebooks.org
-            </a>
-            <span className="msme-tb-sep">|</span>
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
             <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -618,10 +691,8 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <strong>+234 915 848 2622</strong>
             </a>
             <span className="msme-tb-sep">|</span>
-            <span className="msme-tb-pill msme-tb-pill-blue">
-              <span className={`msme-tb-dot ${isOnline ? 'msme-tb-dot-emerald' : 'msme-tb-dot-amber'}`} />
-              <span>{isOnline ? 'Online' : 'Offline'}</span>
-            </span>
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
             <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -650,6 +721,8 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <strong>Direct Support: +234 915 848 2622</strong>
             </a>
             <span className="msme-tb-sep">|</span>
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
             <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -711,6 +784,7 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <span>Docs &amp; Support</span>
             </button>
             <span className="msme-tb-sep">|</span>
+            {renderTopbarCurrencyLang(false)}
             <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -739,6 +813,8 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <strong>Audit Desk: +234 915 848 2622</strong>
             </a>
             <span className="msme-tb-sep">|</span>
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
             <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -756,7 +832,7 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
         <div className="msme-tb-inner">
           <div className="msme-tb-group">
             <span className="msme-tb-dot msme-tb-dot-lime" />
-            <span className="msme-tb-strong">MsmeBooks Universal Payment Terminal Ecosystem</span>
+            <span className="msme-tb-strong">MsmeBooks Universal Payment &amp; POS Terminal Ecosystem</span>
             <span className="msme-tb-sep">|</span>
             <span className="msme-tb-badge-fx">
               <ShieldCheck size={12} className="msme-tb-icon-lime" />
@@ -764,14 +840,18 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
             </span>
           </div>
 
-          <div className="msme-tb-group">
-            <a href="tel:+2349158482622" className="msme-tb-link">
-              <Phone size={13} className="msme-tb-icon-lime" />
-              <strong>+234 915 848 2622</strong>
-            </a>
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
+            <button
+              type="button"
+              onClick={() => openSupportModal({ source: 'pay-terminal', enquiryType: 'PayTerminal Hardware Support' })}
+              className="msme-tb-link-btn"
+            >
+              <Headphones size={13} className="msme-tb-icon-lime" />
+              <span>Support</span>
+            </button>
             <span className="msme-tb-sep">|</span>
-            <span className="msme-tb-badge-new">LIVE v3.4</span>
-            <span className="msme-tb-sep">|</span>
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
             <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -782,27 +862,28 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     );
   }
 
-  /* 14. Default utility topbar for all other pages */
+  /* 14. Default utility topbar (Home & all other pages) */
   return (
     <div id="msme-page-topbar" className="msme-tb msme-tb-default" role="region" aria-label="MsmeBooks utility topbar">
       <div className="msme-tb-inner">
         <div className="msme-tb-group">
           <ShieldCheck size={14} className="msme-tb-icon-lime" />
-          <span className="msme-tb-lime-bold">MsmeBooks Pan-African Cloud Software</span>
-          <span className="msme-tb-sep">•</span>
-          <span>Accounting, POS, Payroll &amp; Invoicing Platform</span>
+          <span className="msme-tb-lime-bold">MsmeBooks Pan-African Cloud Software.</span>
+          <span>Accounting, E-Invoicing, POS, Inventory, Payroll &amp; HR Platform</span>
         </div>
 
-        <div className="msme-tb-group">
-          <a href="tel:+2349158482622" className="msme-tb-link">
-            <Phone size={13} className="msme-tb-icon-lime" />
-            <span>Support: +234 915 848 2622</span>
-          </a>
+        <div className="msme-tb-group msme-tb-controls msme-tb-right">
+          <button
+            type="button"
+            onClick={() => openSupportModal({ source: routeId || 'home', enquiryType: 'Technical & Software Support' })}
+            className="msme-tb-link-btn"
+          >
+            <Headphones size={13} className="msme-tb-icon-lime" />
+            <span>Support</span>
+          </button>
           <span className="msme-tb-sep">|</span>
-          <span className="msme-tb-pill msme-tb-pill-blue">
-            <span className={`msme-tb-dot ${isOnline ? 'msme-tb-dot-emerald' : 'msme-tb-dot-amber'}`} />
-            <span>{isOnline ? 'Online' : 'Offline'}</span>
-          </span>
+          {renderTopbarCurrencyLang(false)}
+          {renderOnlinePill(false)}
           <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
             {isDark ? <Sun size={12} /> : <Moon size={12} />}
             <span>{isDark ? 'Light' : 'Dark'}</span>

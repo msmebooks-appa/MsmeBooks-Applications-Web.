@@ -108,7 +108,7 @@ export const PartnerCategoriesSection: React.FC<PartnerCategoriesSectionProps> =
             Partner Categories — Who Can Join?
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-blue-100/80 font-normal">
-            Whether your core expertise lies in accounting, retail POS hardware, ERP migration, digital banking, or business consulting, our 15 tailored partner tracks provide immediate revenue opportunities.
+            Whether your core expertise lies in accounting, retail POS hardware, ERP migration, digital banking, or business consulting, our {PARTNER_CATEGORIES.length} tailored partner tracks provide immediate revenue opportunities.
           </p>
         </div>
 

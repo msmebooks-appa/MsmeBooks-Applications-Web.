@@ -3,11 +3,16 @@ import { MSME_LOGO_SRC } from './BrandAssets';
 import { broadcastGlobalCurrency, broadcastGlobalLanguage } from './globalSync';
 import { prefetchRoute } from '../routes';
 import {
+  Bell,
+  BellOff,
   CalendarDays,
   Check,
+  CheckCheck,
   ChevronDown,
+  Clock,
   Globe,
   Menu,
+  Search,
   Wifi,
   WifiOff,
   X,
@@ -134,44 +139,235 @@ const LANGUAGE_OPTIONS: LanguageOption[] = [
   },
 ];
 
-const TAX_CALENDAR_ENTRIES = [
+interface TaxDeadlineItem {
+  tax: string;
+  due: string;
+  dayOfMonth?: number;
+}
+
+interface TaxCountryEntry {
+  id: string;
+  country: string;
+  region: 'West Africa' | 'East Africa' | 'Southern Africa' | 'North Africa' | 'Central Africa';
+  flag: string;
+  authority: string;
+  deadlines: TaxDeadlineItem[];
+}
+
+const TAX_CALENDAR_ENTRIES: TaxCountryEntry[] = [
   {
-    country: 'Nigeria (FIRS & State IRS)',
+    id: 'ng',
+    country: 'Nigeria',
+    region: 'West Africa',
     flag: '🇳🇬',
+    authority: 'FIRS TaxPro-Max & State IRS',
     deadlines: [
-      { tax: 'PAYE Remittance', due: '10th of every month' },
-      { tax: 'Monthly VAT & WHT Filing', due: '21st of every month' },
+      { tax: 'PAYE Remittance', due: '10th of every month', dayOfMonth: 10 },
+      { tax: 'Monthly VAT (7.5%) & WHT Filing', due: '21st of every month', dayOfMonth: 21 },
       { tax: 'Company Income Tax (CIT)', due: '6 months after financial year-end' },
     ],
   },
   {
-    country: 'Kenya (KRA eTIMS)',
+    id: 'ke',
+    country: 'Kenya',
+    region: 'East Africa',
     flag: '🇰🇪',
+    authority: 'KRA eTIMS & iTax',
     deadlines: [
-      { tax: 'PAYE, NSSF & SHA', due: '9th of every month' },
-      { tax: 'VAT & Excise Duty Returns', due: '20th of every month' },
+      { tax: 'PAYE, NSSF & SHA Remittance', due: '9th of every month', dayOfMonth: 9 },
+      { tax: 'VAT (16%) & Excise Duty Returns', due: '20th of every month', dayOfMonth: 20 },
       { tax: 'Annual Corporate Tax Return', due: 'Last day of 6th month post year-end' },
     ],
   },
   {
-    country: 'Ghana (GRA)',
+    id: 'gh',
+    country: 'Ghana',
+    region: 'West Africa',
     flag: '🇬🇭',
+    authority: 'Ghana Revenue Authority (GRA)',
     deadlines: [
-      { tax: 'PAYE & Withholding Tax', due: '15th of every month' },
-      { tax: 'VAT, NHIL & GETFund', due: 'Last working day of following month' },
+      { tax: 'PAYE & Withholding Tax', due: '15th of every month', dayOfMonth: 15 },
+      { tax: 'VAT, NHIL & GETFund Levies', due: 'Last working day of following month', dayOfMonth: 28 },
       { tax: 'Annual Corporate Tax Return', due: '4 months after accounting year-end' },
     ],
   },
   {
-    country: 'South Africa (SARS)',
+    id: 'za',
+    country: 'South Africa',
+    region: 'Southern Africa',
     flag: '🇿🇦',
+    authority: 'SARS eFiling',
     deadlines: [
-      { tax: 'EMP201 (PAYE, UIF, SDL)', due: '7th of every month' },
-      { tax: 'VAT201 Electronic Filing', due: 'Last business day of following month' },
+      { tax: 'EMP201 (PAYE, UIF, SDL)', due: '7th of every month', dayOfMonth: 7 },
+      { tax: 'VAT201 Electronic Filing', due: '25th / last business day of following month', dayOfMonth: 25 },
       { tax: 'Provisional Tax (IRP6)', due: '6 months & end of tax year' },
     ],
   },
+  {
+    id: 'rw',
+    country: 'Rwanda',
+    region: 'East Africa',
+    flag: '🇷🇼',
+    authority: 'RRA EBM v2 Portal',
+    deadlines: [
+      { tax: 'PAYE, RSSB & Monthly VAT (18%)', due: '15th of every month', dayOfMonth: 15 },
+      { tax: 'Withholding Tax (15%)', due: '15th of following month', dayOfMonth: 15 },
+      { tax: 'Annual Corporate Income Tax', due: '31st March annually' },
+    ],
+  },
+  {
+    id: 'ug',
+    country: 'Uganda',
+    region: 'East Africa',
+    flag: '🇺🇬',
+    authority: 'URA EFRIS Portal',
+    deadlines: [
+      { tax: 'PAYE, NSSF & Monthly VAT (18%)', due: '15th of every month', dayOfMonth: 15 },
+      { tax: 'Local Service & WHT Returns', due: '15th of following month', dayOfMonth: 15 },
+      { tax: 'Annual Final Income Tax', due: '6 months after year-end' },
+    ],
+  },
+  {
+    id: 'tz',
+    country: 'Tanzania',
+    region: 'East Africa',
+    flag: '🇹🇿',
+    authority: 'TRA VFD & EFDMS',
+    deadlines: [
+      { tax: 'PAYE & Skills Development Levy (SDL)', due: '7th of every month', dayOfMonth: 7 },
+      { tax: 'Monthly VAT Return (18%)', due: '20th of every month', dayOfMonth: 20 },
+      { tax: 'Final Corporate Tax Return', due: '6 months after accounting period' },
+    ],
+  },
+  {
+    id: 'ci',
+    country: "Côte d'Ivoire",
+    region: 'West Africa',
+    flag: '🇨🇮',
+    authority: 'DGI • SYSCOHADA',
+    deadlines: [
+      { tax: 'TVA (18%) & Payroll Taxes (ITS/CNPS)', due: '15th of every month', dayOfMonth: 15 },
+      { tax: 'BIC / Corporate Tax Installments', due: '15th of Apr, Jun, Sep' },
+      { tax: 'États Financiers SYSCOHADA', due: '30th May / 30th June annually' },
+    ],
+  },
+  {
+    id: 'sn',
+    country: 'Senegal',
+    region: 'West Africa',
+    flag: '🇸🇳',
+    authority: 'DGID • e-Tax Senegal',
+    deadlines: [
+      { tax: 'TVA (18%) & BRS Withholding', due: '15th of every month', dayOfMonth: 15 },
+      { tax: 'Payroll Deductions (IR / TRIMF / IPRES)', due: '15th of every month', dayOfMonth: 15 },
+      { tax: 'Annual Corporate Tax (IS)', due: '30th April annually' },
+    ],
+  },
+  {
+    id: 'eg',
+    country: 'Egypt',
+    region: 'North Africa',
+    flag: '🇪🇬',
+    authority: 'ETA e-Invoicing Portal',
+    deadlines: [
+      { tax: 'Monthly VAT Return (14%)', due: 'End of following month', dayOfMonth: 28 },
+      { tax: 'Salary Tax & Social Insurance', due: '15th of every month', dayOfMonth: 15 },
+      { tax: 'Corporate Income Tax (CIT)', due: '4 months after fiscal year-end' },
+    ],
+  },
+  {
+    id: 'zm',
+    country: 'Zambia',
+    region: 'Southern Africa',
+    flag: '🇿🇲',
+    authority: 'ZRA Smart Invoice',
+    deadlines: [
+      { tax: 'PAYE & NAPSA Contributions', due: '10th of every month', dayOfMonth: 10 },
+      { tax: 'VAT Return (16%) & WHT', due: '18th of every month', dayOfMonth: 18 },
+      { tax: 'Annual Income Tax Return', due: '21st June annually' },
+    ],
+  },
+  {
+    id: 'cm',
+    country: 'Cameroon',
+    region: 'Central Africa',
+    flag: '🇨🇲',
+    authority: 'DGI • OHADA Tax Portal',
+    deadlines: [
+      { tax: 'Monthly VAT (19.25%) & IRPP Payroll', due: '15th of every month', dayOfMonth: 15 },
+      { tax: 'Corporate Tax Monthly Advance (Acompte)', due: '15th of every month', dayOfMonth: 15 },
+      { tax: 'Annual Statistical & Tax Return (DSF)', due: '15th March annually' },
+    ],
+  },
+  {
+    id: 'et',
+    country: 'Ethiopia',
+    region: 'East Africa',
+    flag: '🇪🇹',
+    authority: 'Ministry of Revenues (MOR)',
+    deadlines: [
+      { tax: 'VAT (15%), PAYE & Pension Filing', due: '30th of every month', dayOfMonth: 30 },
+      { tax: 'Withholding Tax Remittance', due: '30th of following month', dayOfMonth: 30 },
+      { tax: 'Annual Business Profit Tax', due: '4 months post fiscal year-end' },
+    ],
+  },
+  {
+    id: 'ma',
+    country: 'Morocco',
+    region: 'North Africa',
+    flag: '🇲🇦',
+    authority: 'DGI Simpl-TVA / Simpl-IR',
+    deadlines: [
+      { tax: 'Monthly VAT (TVA 20%) Filing', due: '20th of every month', dayOfMonth: 20 },
+      { tax: 'Payroll IR & CNSS Contributions', due: 'End of following month', dayOfMonth: 28 },
+      { tax: 'Corporate Tax (IS) Declaration', due: '3 months after fiscal year-end' },
+    ],
+  },
 ];
+
+function computeDaysUntil(dayOfMonth: number): number {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const today = now.getDate();
+  const targetThisMonth = new Date(year, month, Math.min(dayOfMonth, new Date(year, month + 1, 0).getDate()));
+  if (dayOfMonth >= today) {
+    return Math.max(0, Math.round((targetThisMonth.getTime() - new Date(year, month, today).getTime()) / 86400000));
+  }
+  const nextMonthLast = new Date(year, month + 2, 0).getDate();
+  const targetNextMonth = new Date(year, month + 1, Math.min(dayOfMonth, nextMonthLast));
+  return Math.max(1, Math.round((targetNextMonth.getTime() - new Date(year, month, today).getTime()) / 86400000));
+}
+
+interface LiveTaxAlert {
+  id: string;
+  country: string;
+  flag: string;
+  authority: string;
+  tax: string;
+  due: string;
+  daysLeft: number;
+}
+
+function buildLiveTaxAlerts(): LiveTaxAlert[] {
+  const alerts: LiveTaxAlert[] = [];
+  TAX_CALENDAR_ENTRIES.forEach((entry) => {
+    entry.deadlines.forEach((d, idx) => {
+      if (typeof d.dayOfMonth === 'number') {
+        alerts.push({
+          id: `${entry.id}-${idx}`,
+          country: entry.country,
+          flag: entry.flag,
+          authority: entry.authority,
+          tax: d.tax,
+          due: d.due,
+          daysLeft: computeDaysUntil(d.dayOfMonth),
+        });
+      }
+    });
+  });
+  return alerts.sort((a, b) => a.daysLeft - b.daysLeft);
+}
 
 export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavigate }) => {
   const [openMenu, setOpenMenu] = useState<'industries' | 'company' | 'currency' | 'language' | null>(null);
@@ -179,6 +375,16 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
   const [mobileAccordion, setMobileAccordion] = useState<'industries' | 'company' | null>(null);
   const [mobilePicker, setMobilePicker] = useState<'currency' | 'language' | null>(null);
   const [taxCalendarOpen, setTaxCalendarOpen] = useState(false);
+  const [taxSearch, setTaxSearch] = useState('');
+  const [taxRegionFilter, setTaxRegionFilter] = useState<string>('All');
+  const [taxTab, setTaxTab] = useState<'alerts' | 'directory'>('alerts');
+  const liveTaxAlerts = React.useMemo(() => buildLiveTaxAlerts(), []);
+  const [unreadAlertIds, setUnreadAlertIds] = useState<string[]>(() =>
+    buildLiveTaxAlerts().slice(0, 6).map((a) => a.id),
+  );
+  const [alertsPaused, setAlertsPaused] = useState<boolean>(false);
+  const [activeTaxToast, setActiveTaxToast] = useState<LiveTaxAlert | null>(null);
+  const toastCursorRef = useRef<number>(0);
   const [isOnline, setIsOnline] = useState<boolean>(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
@@ -211,6 +417,9 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
     const onOffline = () => setIsOnline(false);
+    const onSimOffline = (e: Event) => {
+      setIsOnline(!Boolean((e as CustomEvent<boolean>).detail) && (typeof navigator !== 'undefined' ? navigator.onLine : true));
+    };
     const onThemeSync = (e: Event) => {
       const detail = (e as CustomEvent<string>).detail;
       setIsDark(detail === 'dark');
@@ -227,17 +436,42 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
     };
     window.addEventListener('online', onOnline);
     window.addEventListener('offline', onOffline);
+    window.addEventListener('msme:offline-simulation', onSimOffline);
     window.addEventListener('msme:theme', onThemeSync);
     window.addEventListener('msme:currency', onCurrencySync);
     window.addEventListener('msme:language', onLanguageSync);
     return () => {
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
+      window.removeEventListener('msme:offline-simulation', onSimOffline);
       window.removeEventListener('msme:theme', onThemeSync);
       window.removeEventListener('msme:currency', onCurrencySync);
       window.removeEventListener('msme:language', onLanguageSync);
     };
   }, []);
+
+  // Periodic live Tax Compliance notification toast (dismissible & pauseable)
+  useEffect(() => {
+    if (alertsPaused || liveTaxAlerts.length === 0) return;
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const showNext = () => {
+      const next = liveTaxAlerts[toastCursorRef.current % Math.min(liveTaxAlerts.length, 8)];
+      toastCursorRef.current += 1;
+      setActiveTaxToast(next);
+      setUnreadAlertIds((prev) => (prev.includes(next.id) ? prev : [next.id, ...prev].slice(0, 8)));
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => setActiveTaxToast(null), 6500);
+    };
+
+    const initialTimer = setTimeout(showNext, 9000);
+    const intervalTimer = setInterval(showNext, 45000);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(intervalTimer);
+      if (hideTimer) clearTimeout(hideTimer);
+    };
+  }, [alertsPaused, liveTaxAlerts]);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -397,6 +631,18 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
           {/* Primary Desktop Navigation */}
           <nav className="msme-gh-nav" aria-label="Main Navigation">
             <a
+              href="/"
+              className={`msme-gh-link ${isActive('/') ? 'is-active' : ''}`}
+              onMouseEnter={() => prefetchRoute('/')}
+              onClick={(e) => {
+                e.preventDefault();
+                go('/');
+              }}
+            >
+              Home
+            </a>
+
+            <a
               href="/pay-terminal"
               className={`msme-gh-link ${isActive('/pay-terminal') ? 'is-active' : ''}`}
               onClick={(e) => {
@@ -532,75 +778,24 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
             </div>
           </nav>
 
-          {/* Right Utility & Action Bar (Matching Screenshots + Tax Calendar) */}
+          {/* Right Action Bar (Utility pills moved to top bar; live Tax Calendar notification + Get Started) */}
           <div className="msme-gh-actions">
-            {/* Online Status Pill */}
-            <span
-              className={`msme-gh-status ${isOnline ? 'is-online' : 'is-offline'}`}
-              title={isOnline ? 'Cloud sync connected' : 'Working offline'}
-            >
-              <span className="msme-gh-status-dot" />
-              {isOnline ? <Wifi className="msme-gh-ico-sm" /> : <WifiOff className="msme-gh-ico-sm" />}
-              <span>{isOnline ? 'Online' : 'Offline'}</span>
-            </span>
-
-            {/* Currency Picker */}
-            <div className="msme-gh-picker-wrap">
-              <button
-                type="button"
-                className={`msme-gh-pill-btn ${openMenu === 'currency' ? 'is-open' : ''}`}
-                aria-label="Select Currency"
-                aria-expanded={openMenu === 'currency'}
-                data-no-translate="true"
-                data-no-currency-convert="true"
-                onClick={() => setOpenMenu(openMenu === 'currency' ? null : 'currency')}
-              >
-                <span className="msme-gh-code-sub">{currency.country}</span>
-                <span className="msme-gh-code-main">{currency.code}</span>
-                <ChevronDown className={`msme-gh-ico-xs msme-gh-chevron ${openMenu === 'currency' ? 'is-rotated' : ''}`} />
-              </button>
-              {openMenu === 'currency' && renderCurrencyMenu(false)}
-            </div>
-
-            {/* Language Picker */}
-            <div className="msme-gh-picker-wrap">
-              <button
-                type="button"
-                className={`msme-gh-pill-btn ${openMenu === 'language' ? 'is-open' : ''}`}
-                aria-label="Select Language"
-                aria-expanded={openMenu === 'language'}
-                data-no-translate="true"
-                data-no-currency-convert="true"
-                onClick={() => setOpenMenu(openMenu === 'language' ? null : 'language')}
-              >
-                <span className="msme-gh-code-sub">{language.country}</span>
-                <span className="msme-gh-code-main">{language.code}</span>
-                <ChevronDown className={`msme-gh-ico-xs msme-gh-chevron ${openMenu === 'language' ? 'is-rotated' : ''}`} />
-              </button>
-              {openMenu === 'language' && renderLanguageMenu(false)}
-            </div>
-
-            {/* Explore Demo */}
+            {/* Dynamic Tax Calendar Notification Button */}
             <button
               type="button"
-              className="msme-gh-outline-btn"
-              onMouseEnter={() => prefetchRoute('/get-started')}
-              onFocus={() => prefetchRoute('/get-started')}
-              onClick={() => go('/get-started?screen=select-company')}
-            >
-              Explore Demo
-            </button>
-
-            {/* Tax Calendar (Replaced Book a Demo) */}
-            <button
-              type="button"
-              className="msme-gh-outline-btn"
+              className="msme-gh-outline-btn msme-gh-tax-btn"
+              aria-label={`Pan-African Tax Calendar Notifications (${unreadAlertIds.length} upcoming alerts)`}
               onClick={() => {
                 setOpenMenu(null);
+                setActiveTaxToast(null);
                 setTaxCalendarOpen(true);
               }}
             >
-              Tax Calendar
+              <Bell className="msme-gh-ico-sm msme-gh-tax-bell" />
+              <span>Tax Calendar</span>
+              {unreadAlertIds.length > 0 && (
+                <span className="msme-gh-tax-badge">{unreadAlertIds.length}</span>
+              )}
             </button>
 
             {/* Get Started CTA */}
@@ -649,6 +844,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
         {mobileOpen && (
           <div className="msme-gh-drawer">
             <div className="msme-gh-drawer-links">
+              <a href="/" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/'); }}>Home</a>
               <a href="/pay-terminal" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/pay-terminal'); }}>Payterminal</a>
               <a href="/pricing" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/pricing'); }}>Prices</a>
               <a href="/special-bulk-offers" className="msme-gh-drawer-link" onClick={(e) => { e.preventDefault(); go('/special-bulk-offers'); }}>Special Offers</a>
@@ -776,13 +972,72 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
         )}
       </header>
 
-      {/* Interactive Pan-African Tax Calendar Modal */}
+      {/* Live Floating Tax Compliance Notification Toast */}
+      {activeTaxToast && !taxCalendarOpen && (
+        <div
+          id="msme-tax-toast"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="msme-tax-toast-icon">
+            <Bell className="msme-gh-ico-sm" />
+          </div>
+          <div className="msme-tax-toast-body">
+            <div className="msme-tax-toast-meta">
+              <span>{activeTaxToast.flag} {activeTaxToast.country}</span>
+              <span className="msme-tax-toast-due-pill">
+                {activeTaxToast.daysLeft === 0
+                  ? 'Due Today'
+                  : activeTaxToast.daysLeft === 1
+                  ? 'Due Tomorrow'
+                  : `Due in ${activeTaxToast.daysLeft}d`}
+              </span>
+            </div>
+            <div className="msme-tax-toast-title">{activeTaxToast.tax}</div>
+            <div className="msme-tax-toast-sub">
+              {activeTaxToast.authority} • {activeTaxToast.due}
+            </div>
+            <div className="msme-tax-toast-actions">
+              <button
+                type="button"
+                className="msme-tax-toast-open"
+                onClick={() => {
+                  setActiveTaxToast(null);
+                  setTaxCalendarOpen(true);
+                }}
+              >
+                Open Tax Calendar (14 Countries) →
+              </button>
+              <button
+                type="button"
+                className="msme-tax-toast-mute"
+                onClick={() => {
+                  setAlertsPaused(true);
+                  setActiveTaxToast(null);
+                }}
+              >
+                Mute
+              </button>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="msme-tax-toast-close"
+            aria-label="Dismiss tax notification"
+            onClick={() => setActiveTaxToast(null)}
+          >
+            <X className="msme-gh-ico-xs" />
+          </button>
+        </div>
+      )}
+
+      {/* Interactive Pan-African Tax Calendar & Live Notifications Modal (14 African Markets) */}
       {taxCalendarOpen && (
         <div
           id="msme-tax-modal-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label="Pan-African Tax Compliance Calendar"
+          aria-label="Pan-African Tax Compliance Calendar and Notifications"
           onClick={() => setTaxCalendarOpen(false)}
         >
           <div className="msme-tax-modal" onClick={(e) => e.stopPropagation()}>
@@ -790,8 +1045,8 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
               <div className="msme-tax-modal-title">
                 <CalendarDays className="msme-gh-ico-md" />
                 <div>
-                  <h3>Pan-African Statutory Tax Calendar</h3>
-                  <p>Key filing &amp; remittance deadlines automated by MsmeBooks</p>
+                  <h3>Pan-African Statutory Tax Calendar &amp; Live Alerts</h3>
+                  <p>Live filing countdowns across {TAX_CALENDAR_ENTRIES.length} African tax jurisdictions</p>
                 </div>
               </div>
               <button
@@ -804,41 +1059,183 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
               </button>
             </div>
 
-            <div className="msme-tax-grid">
-              {TAX_CALENDAR_ENTRIES.map((region) => (
-                <div key={region.country} className="msme-tax-card">
-                  <div className="msme-tax-card-head">
-                    <span>{region.flag}</span>
-                    <strong>{region.country}</strong>
-                  </div>
-                  <ul>
-                    {region.deadlines.map((item) => (
-                      <li key={item.tax}>
-                        <CheckCircle2 className="msme-gh-ico-xs msme-tax-check" />
-                        <div>
-                          <div className="msme-tax-name">{item.tax}</div>
-                          <div className="msme-tax-due">{item.due}</div>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            {/* Interactive Toolbar: Live Alerts vs Full Country Directory + Search & Mute Controls */}
+            <div className="msme-tax-toolbar">
+              <div className="msme-tax-tabs">
+                <button
+                  type="button"
+                  onClick={() => setTaxTab('alerts')}
+                  className={`msme-tax-tab ${taxTab === 'alerts' ? 'is-active' : ''}`}
+                >
+                  <Bell className="msme-gh-ico-xs" />
+                  <span>Live Deadlines ({liveTaxAlerts.length})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTaxTab('directory')}
+                  className={`msme-tax-tab ${taxTab === 'directory' ? 'is-active' : ''}`}
+                >
+                  <Globe className="msme-gh-ico-xs" />
+                  <span>All {TAX_CALENDAR_ENTRIES.length} African Countries</span>
+                </button>
+              </div>
+
+              <div className="msme-tax-toolbar-right">
+                {unreadAlertIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setUnreadAlertIds([])}
+                    className="msme-tax-tool-btn"
+                  >
+                    <CheckCheck className="msme-gh-ico-xs" />
+                    <span>Mark all read</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setAlertsPaused((v) => !v)}
+                  className="msme-tax-tool-btn"
+                >
+                  {alertsPaused ? <Bell className="msme-gh-ico-xs" /> : <BellOff className="msme-gh-ico-xs" />}
+                  <span>{alertsPaused ? 'Resume Alerts' : 'Pause Alerts'}</span>
+                </button>
+              </div>
             </div>
 
+            {taxTab === 'alerts' ? (
+              <div className="msme-tax-alerts-list">
+                {liveTaxAlerts.slice(0, 12).map((alert) => {
+                  const isUnread = unreadAlertIds.includes(alert.id);
+                  const urgency =
+                    alert.daysLeft <= 3 ? 'is-urgent' : alert.daysLeft <= 10 ? 'is-soon' : 'is-normal';
+                  return (
+                    <div
+                      key={alert.id}
+                      className={`msme-tax-alert-row ${isUnread ? 'is-unread' : ''}`}
+                      onClick={() =>
+                        setUnreadAlertIds((prev) => prev.filter((id) => id !== alert.id))
+                      }
+                    >
+                      <div className="msme-tax-alert-left">
+                        <span className="msme-tax-alert-flag">{alert.flag}</span>
+                        <div>
+                          <div className="msme-tax-alert-title">
+                            <strong>{alert.country}:</strong> {alert.tax}
+                          </div>
+                          <div className="msme-tax-alert-sub">
+                            {alert.authority} • {alert.due}
+                          </div>
+                        </div>
+                      </div>
+                      <span className={`msme-tax-countdown ${urgency}`}>
+                        <Clock className="msme-gh-ico-xs" />
+                        <span>
+                          {alert.daysLeft === 0
+                            ? 'Due Today'
+                            : alert.daysLeft === 1
+                            ? 'Due Tomorrow'
+                            : `In ${alert.daysLeft} days`}
+                        </span>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <>
+                <div className="msme-tax-filter-bar">
+                  <div className="msme-tax-search-wrap">
+                    <Search className="msme-gh-ico-xs msme-tax-search-ico" />
+                    <input
+                      type="search"
+                      value={taxSearch}
+                      onChange={(e) => setTaxSearch(e.target.value)}
+                      placeholder="Search country, tax authority (FIRS, KRA, GRA, SARS, RRA, URA, TRA, ZRA...)"
+                      className="msme-tax-search-input"
+                    />
+                  </div>
+                  <div className="msme-tax-region-pills">
+                    {['All', 'West Africa', 'East Africa', 'Southern Africa', 'North Africa', 'Central Africa'].map((reg) => (
+                      <button
+                        key={reg}
+                        type="button"
+                        onClick={() => setTaxRegionFilter(reg)}
+                        className={`msme-tax-region-pill ${taxRegionFilter === reg ? 'is-active' : ''}`}
+                      >
+                        {reg}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="msme-tax-grid">
+                  {TAX_CALENDAR_ENTRIES.filter((entry) => {
+                    const matchesRegion = taxRegionFilter === 'All' || entry.region === taxRegionFilter;
+                    const q = taxSearch.trim().toLowerCase();
+                    const matchesSearch =
+                      !q ||
+                      entry.country.toLowerCase().includes(q) ||
+                      entry.authority.toLowerCase().includes(q) ||
+                      entry.deadlines.some((d) => d.tax.toLowerCase().includes(q));
+                    return matchesRegion && matchesSearch;
+                  }).map((region) => (
+                    <div key={region.id} className="msme-tax-card">
+                      <div className="msme-tax-card-head">
+                        <span>{region.flag}</span>
+                        <div>
+                          <strong>{region.country}</strong>
+                          <div className="msme-tax-card-auth">{region.authority}</div>
+                        </div>
+                      </div>
+                      <ul>
+                        {region.deadlines.map((item) => (
+                          <li key={item.tax}>
+                            <CheckCircle2 className="msme-gh-ico-xs msme-tax-check" />
+                            <div>
+                              <div className="msme-tax-name">{item.tax}</div>
+                              <div className="msme-tax-due">
+                                {item.due}
+                                {typeof item.dayOfMonth === 'number' && (
+                                  <span className="msme-tax-inline-days">
+                                    {' '}• {computeDaysUntil(item.dayOfMonth) === 0 ? 'Due Today' : `${computeDaysUntil(item.dayOfMonth)}d left`}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
             <div className="msme-tax-modal-foot">
-              <span>Never miss a statutory deadline with automated VAT, WHT &amp; PAYE alerts.</span>
-              <button
-                type="button"
-                className="msme-gh-primary-btn"
-                onClick={() => {
-                  setTaxCalendarOpen(false);
-                  go('/get-started?screen=signup-personal');
-                }}
-              >
-                <span>Automate My Tax Filing</span>
-                <span className="msme-gh-primary-dot" />
-              </button>
+              <span>Never miss a statutory deadline across 14+ African tax authorities.</span>
+              <div className="msme-tax-foot-actions">
+                <button
+                  type="button"
+                  className="msme-gh-outline-btn"
+                  onClick={() => {
+                    setTaxCalendarOpen(false);
+                    go('/get-started?screen=select-company');
+                  }}
+                >
+                  Explore Live Demo
+                </button>
+                <button
+                  type="button"
+                  className="msme-gh-primary-btn"
+                  onClick={() => {
+                    setTaxCalendarOpen(false);
+                    go('/get-started?screen=signup-personal');
+                  }}
+                >
+                  <span>Automate My Tax Filing</span>
+                  <span className="msme-gh-primary-dot" />
+                </button>
+              </div>
             </div>
           </div>
         </div>

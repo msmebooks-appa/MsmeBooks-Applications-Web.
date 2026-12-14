@@ -15,7 +15,8 @@ import {
   Phone,
   Mail,
   User,
-  Crown
+  Crown,
+  MessageCircle
 } from 'lucide-react';
 import { VideoItem, CaseStudy, EventItem } from '../types';
 
@@ -438,47 +439,68 @@ interface ContactModalProps {
 
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   const [sent, setSent] = useState(false);
+  const [nameTitle, setNameTitle] = useState('');
+  const [workEmail, setWorkEmail] = useState('');
+  const [telephone, setTelephone] = useState('');
+  const [preferWhatsApp, setPreferWhatsApp] = useState(true);
+  const [supportNotes, setSupportNotes] = useState('');
 
   if (!isOpen) return null;
 
+  const whatsappDirectUrl = `https://wa.me/2349158482622?text=${encodeURIComponent(
+    `Hello MsmeBooks Partnership Team, I am ${nameTitle || 'a prospective partner'}${telephone ? ` (${telephone})` : ''}${workEmail ? `, email: ${workEmail}` : ''}. ${supportNotes || 'I would like to discuss joining the MsmeBooks Partner Program.'}`
+  )}`;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+      <div className="bg-white dark:bg-[#072457] text-slate-900 dark:text-slate-100 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 dark:border-blue-800 relative max-h-[92vh] overflow-y-auto transition-colors">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors"
+          aria-label="Close partnership contact modal"
+          className="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 dark:bg-blue-900/70 hover:bg-slate-200 dark:hover:bg-blue-800 text-slate-500 dark:text-slate-200 flex items-center justify-center transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
 
         {sent ? (
           <div className="text-center py-8">
-            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+            <div className="w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-3">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-xl font-bold text-[#0A192F]">Inquiry Sent Successfully</h3>
-            <p className="text-xs text-slate-600 mt-2">
-              Our Pan-African Channel Director will contact you via email or phone within 4 business hours.
+            <h3 className="text-xl font-bold text-[#0A192F] dark:text-white">Inquiry Sent Successfully</h3>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              Our Pan-African Channel Director will contact you via {preferWhatsApp ? 'WhatsApp, phone, or email' : 'email or phone'} ({telephone || workEmail}) within 4 business hours.
             </p>
-            <button
-              onClick={() => {
-                setSent(false);
-                onClose();
-              }}
-              className="mt-6 px-6 py-2.5 rounded-xl bg-[#0F4C81] text-white font-bold text-xs"
-            >
-              Close
-            </button>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+              <a
+                href={whatsappDirectUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-extrabold text-xs transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Connect on WhatsApp Now</span>
+              </a>
+              <button
+                onClick={() => {
+                  setSent(false);
+                  onClose();
+                }}
+                className="px-6 py-2.5 rounded-xl bg-[#0F4C81] dark:bg-[#8CE600] text-white dark:text-[#061F4A] font-bold text-xs cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
           </div>
         ) : (
           <div>
-            <span className="text-xs font-bold text-[#0F4C81] uppercase tracking-wider block mb-1">
+            <span className="text-xs font-bold text-[#0F4C81] dark:text-[#8CE600] uppercase tracking-wider block mb-1">
               Direct Channel Advisory
             </span>
-            <h3 className="text-2xl font-extrabold text-[#0A192F] font-display">
+            <h3 className="text-2xl font-extrabold text-[#0A192F] dark:text-white font-display">
               Talk to the MsmeBooks Partnership Team
             </h3>
-            <p className="text-xs text-slate-600 mt-1 mb-6">
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 mb-5">
               Connect directly with our regional alliance directors in Lagos, Nairobi, Accra, or Kigali.
             </p>
 
@@ -490,42 +512,89 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               className="space-y-4 text-xs"
             >
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Your Name & Title</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Your Name &amp; Title *</label>
                 <input
                   type="text"
                   required
+                  value={nameTitle}
+                  onChange={(e) => setNameTitle(e.target.value)}
                   placeholder="e.g. Sandra Mwangi, Managing Partner"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#0F4C81]"
+                  className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-blue-800 bg-white dark:bg-[#061F4A] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0F4C81] dark:focus:border-[#8CE600]"
                 />
               </div>
 
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">Work Email</label>
-                <input
-                  type="email"
-                  required
-                  placeholder="sandra@advisors.ke"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#0F4C81]"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Work Email *</label>
+                  <input
+                    type="email"
+                    required
+                    value={workEmail}
+                    onChange={(e) => setWorkEmail(e.target.value)}
+                    placeholder="sandra@advisors.ke"
+                    className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-blue-800 bg-white dark:bg-[#061F4A] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0F4C81] dark:focus:border-[#8CE600]"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Telephone Number *</label>
+                  <div className="relative">
+                    <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="tel"
+                      required
+                      value={telephone}
+                      onChange={(e) => setTelephone(e.target.value)}
+                      placeholder="+234 803 000 0000"
+                      className="w-full pl-8 pr-3 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-blue-800 bg-white dark:bg-[#061F4A] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0F4C81] dark:focus:border-[#8CE600]"
+                    />
+                  </div>
+                </div>
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">How can we support your firm?</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">How can we support your firm? *</label>
                 <textarea
                   rows={3}
                   required
+                  value={supportNotes}
+                  onChange={(e) => setSupportNotes(e.target.value)}
                   placeholder="Tell us about your client base, current software stack, or co-marketing requirements..."
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#0F4C81]"
+                  className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-blue-800 bg-white dark:bg-[#061F4A] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0F4C81] dark:focus:border-[#8CE600]"
                 />
               </div>
 
-              <button
-                type="submit"
-                className="w-full py-3 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5"
-              >
-                <span>Request Strategic Callback</span>
-                <Send className="w-3.5 h-3.5" />
-              </button>
+              {/* Direct WhatsApp Preference */}
+              <label className="flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={preferWhatsApp}
+                  onChange={(e) => setPreferWhatsApp(e.target.checked)}
+                  className="w-4 h-4 rounded accent-emerald-600"
+                />
+                <span className="text-[11px] font-semibold text-emerald-900 dark:text-emerald-200">
+                  Also reach me directly on WhatsApp using this telephone number
+                </span>
+              </label>
+
+              <div className="space-y-2.5 pt-1">
+                <button
+                  type="submit"
+                  className="w-full py-3 rounded-xl bg-[#0F4C81] dark:bg-[#8CE600] hover:bg-[#0A3861] dark:hover:bg-[#9be81c] text-white dark:text-[#061F4A] font-extrabold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <span>Request Strategic Callback</span>
+                  <Send className="w-3.5 h-3.5" />
+                </button>
+
+                <a
+                  href={whatsappDirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366] text-emerald-800 dark:text-emerald-200 hover:text-slate-950 border border-[#25D366]/50 font-extrabold text-xs transition-all flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Direct WhatsApp Connection with Partnership Director</span>
+                </a>
+              </div>
             </form>
           </div>
         )}
@@ -555,55 +624,55 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-      <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative max-h-[90vh] overflow-y-auto">
+      <div className="bg-white dark:bg-[#072457] text-slate-900 dark:text-slate-100 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 dark:border-blue-800 relative max-h-[90vh] overflow-y-auto">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors"
+          className="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 dark:bg-blue-900/70 hover:bg-slate-200 dark:hover:bg-blue-800 text-slate-500 dark:text-slate-200 flex items-center justify-center transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#0F4C81] text-white">
+        <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#0F4C81] dark:bg-[#8CE600] text-white dark:text-[#061F4A]">
           {caseStudy.tag} • {caseStudy.location}
         </span>
 
-        <h3 className="text-2xl font-extrabold text-[#0A192F] font-display mt-2">
+        <h3 className="text-2xl font-extrabold text-[#0A192F] dark:text-white font-display mt-2">
           {caseStudy.title}
         </h3>
-        <p className="text-xs font-semibold text-slate-500 mt-0.5">
+        <p className="text-xs font-semibold text-slate-500 dark:text-slate-300 mt-0.5">
           Organization: {caseStudy.firmName}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6 text-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6 text-center bg-slate-50 dark:bg-[#061B3E] p-4 rounded-2xl border border-slate-100 dark:border-blue-800/70">
           {caseStudy.growthStats.map((st, i) => (
             <div key={i}>
-              <span className="text-xl font-extrabold text-[#0F4C81] block">{st.value}</span>
-              <span className="text-xs text-slate-500">{st.label}</span>
+              <span className="text-xl font-extrabold text-[#0F4C81] dark:text-[#8CE600] block">{st.value}</span>
+              <span className="text-xs text-slate-500 dark:text-slate-300">{st.label}</span>
             </div>
           ))}
         </div>
 
-        <div className="space-y-4 text-xs sm:text-sm text-slate-700">
-          <div className="bg-rose-50/70 p-4 rounded-xl border border-rose-100">
-            <h4 className="font-bold text-rose-800 text-xs uppercase mb-1">Operational Bottleneck (Before):</h4>
+        <div className="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+          <div className="bg-rose-50/70 dark:bg-rose-950/40 p-4 rounded-xl border border-rose-100 dark:border-rose-900/60">
+            <h4 className="font-bold text-rose-800 dark:text-rose-300 text-xs uppercase mb-1">Operational Bottleneck (Before):</h4>
             <p className="leading-relaxed">{caseStudy.before}</p>
           </div>
 
-          <div className="bg-blue-50/70 p-4 rounded-xl border border-blue-100">
-            <h4 className="font-bold text-[#0F4C81] text-xs uppercase mb-1">MsmeBooks Technology Solution:</h4>
+          <div className="bg-blue-50/70 dark:bg-blue-950/50 p-4 rounded-xl border border-blue-100 dark:border-blue-800/60">
+            <h4 className="font-bold text-[#0F4C81] dark:text-sky-300 text-xs uppercase mb-1">MsmeBooks Technology Solution:</h4>
             <p className="leading-relaxed">{caseStudy.solution}</p>
           </div>
 
-          <div className="bg-lime-50/80 p-4 rounded-xl border border-lime-200">
-            <h4 className="font-bold text-[#3F6212] text-xs uppercase mb-1">Business Transformation (Outcome):</h4>
-            <p className="leading-relaxed font-medium text-emerald-950">{caseStudy.outcome}</p>
+          <div className="bg-lime-50/80 dark:bg-emerald-950/50 p-4 rounded-xl border border-lime-200 dark:border-emerald-800/60">
+            <h4 className="font-bold text-[#3F6212] dark:text-[#8CE600] text-xs uppercase mb-1">Business Transformation (Outcome):</h4>
+            <p className="leading-relaxed font-medium text-emerald-950 dark:text-emerald-100">{caseStudy.outcome}</p>
           </div>
         </div>
 
-        <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+        <div className="mt-6 pt-4 border-t border-slate-100 dark:border-blue-800/70 flex items-center justify-between">
           <button
             onClick={onClose}
-            className="text-xs text-slate-500 hover:text-slate-800 font-semibold"
+            className="text-xs text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white font-semibold cursor-pointer"
           >
             Back to Overview
           </button>

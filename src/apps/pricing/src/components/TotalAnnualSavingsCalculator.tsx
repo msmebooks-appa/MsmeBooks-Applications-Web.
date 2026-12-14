@@ -178,120 +178,144 @@ export const TotalAnnualSavingsCalculator: React.FC<TotalAnnualSavingsCalculator
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left Column: Fragmented SaaS Tool Sliders */}
-          <div className="lg:col-span-7 bg-white dark:bg-[#0D1C30] p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-6">
-              <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
-                  <Calculator className="w-5 h-5 text-[#0A4FD5] dark:text-blue-400" />
-                  <span>Your Current Fragmented Tool Stack</span>
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Select the standalone apps your business currently uses or plans to purchase:
-                </p>
+          <div className="lg:col-span-7 bg-white dark:bg-[#0D1C30] p-6 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-5">
+                <div>
+                  <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+                    <Calculator className="w-5 h-5 text-[#0A4FD5] dark:text-blue-400" />
+                    <span>Your Current Fragmented Tool Stack</span>
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Select the standalone apps your business currently uses or plans to purchase:
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTools({
+                      accounting: true,
+                      pos: true,
+                      payroll_hr: true,
+                      crm_marketing: true,
+                      inventory_barcode: true,
+                      ecommerce_connector: true,
+                    });
+                  }}
+                  className="text-xs font-bold text-[#0A4FD5] dark:text-blue-400 hover:underline cursor-pointer shrink-0"
+                >
+                  Reset All
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTools({
-                    accounting: true,
-                    pos: true,
-                    payroll_hr: true,
-                    crm_marketing: true,
-                    inventory_barcode: true,
-                    ecommerce_connector: true,
-                  });
-                }}
-                className="text-xs font-bold text-[#0A4FD5] dark:text-blue-400 hover:underline cursor-pointer"
-              >
-                Reset All
-              </button>
-            </div>
 
-            <div className="space-y-4">
-              {FRAGMENTED_TOOLS.map((tool) => {
-                const isActive = !!activeTools[tool.id];
-                const currentCost = toolCosts[tool.id] || tool.defaultMonthlyNgn;
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {FRAGMENTED_TOOLS.map((tool) => {
+                  const isActive = !!activeTools[tool.id];
+                  const currentCost = toolCosts[tool.id] || tool.defaultMonthlyNgn;
 
-                return (
-                  <div
-                    key={tool.id}
-                    className={`p-4 rounded-xl border transition-all ${
-                      isActive
-                        ? 'bg-slate-50/80 dark:bg-[#0A1627] border-slate-200 dark:border-slate-700/80 shadow-xs'
-                        : 'bg-white/40 dark:bg-[#0A1627]/40 border-slate-100 dark:border-slate-800/60 opacity-60'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-3">
-                        <button
-                          type="button"
-                          onClick={() => toggleTool(tool.id)}
-                          className={`w-5 h-5 mt-0.5 rounded flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
-                            isActive
-                              ? 'bg-[#0A4FD5] text-white'
-                              : 'border-2 border-slate-300 dark:border-slate-600 bg-transparent'
-                          }`}
-                          aria-label={`Toggle ${tool.name}`}
-                        >
-                          {isActive && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-                        </button>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-base">{tool.icon}</span>
-                            <span className="text-sm font-bold text-slate-900 dark:text-white">
-                              {tool.name}
+                  return (
+                    <div
+                      key={tool.id}
+                      className={`p-3.5 rounded-xl border transition-all flex flex-col justify-between ${
+                        isActive
+                          ? 'bg-slate-50/80 dark:bg-[#0A1627] border-slate-200 dark:border-slate-700/80 shadow-xs'
+                          : 'bg-white/40 dark:bg-[#0A1627]/40 border-slate-100 dark:border-slate-800/60 opacity-60'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start gap-2.5 min-w-0">
+                          <button
+                            type="button"
+                            onClick={() => toggleTool(tool.id)}
+                            className={`w-5 h-5 mt-0.5 rounded flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+                              isActive
+                                ? 'bg-[#0A4FD5] text-white'
+                                : 'border-2 border-slate-300 dark:border-slate-600 bg-transparent'
+                            }`}
+                            aria-label={`Toggle ${tool.name}`}
+                          >
+                            {isActive && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                          </button>
+                          <div className="min-w-0">
+                            <div className="flex items-start gap-1.5">
+                              <span className="text-sm shrink-0">{tool.icon}</span>
+                              <span className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                                {tool.name}
+                              </span>
+                            </div>
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-0.5 truncate">
+                              {tool.typicalProvider}
                             </span>
                           </div>
-                          <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5">
-                            Typical tools: {tool.typicalProvider}
+                        </div>
+
+                        {/* Cost Display & Input */}
+                        <div className="text-right shrink-0">
+                          <span className={`text-xs sm:text-sm font-black ${isActive ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-slate-500 line-through'}`}>
+                            {formatCurrency(currentCost, currency)}
                           </span>
+                          <span className="text-[10px] text-slate-400 block">/mo</span>
                         </div>
                       </div>
 
-                      {/* Cost Display & Input */}
-                      <div className="text-right shrink-0">
-                        <span className={`text-sm font-black ${isActive ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-slate-500 line-through'}`}>
-                          {formatCurrency(currentCost, currency)}
-                        </span>
-                        <span className="text-[10px] text-slate-400 block">/month</span>
-                      </div>
+                      {/* Cost Slider when active */}
+                      {isActive && (
+                        <div className="mt-2.5 pt-2.5 border-t border-slate-200/50 dark:border-slate-800">
+                          <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 mb-1">
+                            <span>Monthly spend:</span>
+                            <span className="font-semibold text-slate-700 dark:text-slate-300">
+                              {formatCurrency(currentCost, currency)}/mo
+                            </span>
+                          </div>
+                          <input
+                            type="range"
+                            min="0"
+                            max="80000"
+                            step="2500"
+                            value={currentCost}
+                            onChange={(e) => updateToolCost(tool.id, Number(e.target.value))}
+                            className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#0A4FD5]"
+                          />
+                          <div className="mt-2 text-[10.5px] text-emerald-700 dark:text-emerald-400 font-medium flex items-start gap-1.5 leading-snug">
+                            <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-0.5" />
+                            <span>{tool.includedInMsmeBooks}</span>
+                          </div>
+                        </div>
+                      )}
                     </div>
+                  );
+                })}
+              </div>
+            </div>
 
-                    {/* Cost Slider when active */}
-                    {isActive && (
-                      <div className="mt-3 pt-3 border-t border-slate-200/50 dark:border-slate-800">
-                        <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mb-1">
-                          <span>Adjust estimated monthly spend:</span>
-                          <span className="font-semibold text-slate-700 dark:text-slate-300">
-                            {formatCurrency(currentCost, currency)}/mo
-                          </span>
-                        </div>
-                        <input
-                          type="range"
-                          min="0"
-                          max="80000"
-                          step="2500"
-                          value={currentCost}
-                          onChange={(e) => updateToolCost(tool.id, Number(e.target.value))}
-                          className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#0A4FD5]"
-                        />
-                        <div className="mt-2 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
-                          <span>Included in MsmeBooks: {tool.includedInMsmeBooks}</span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+            {/* Consolidation Summary Footer inside Left Card */}
+            <div className="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0A1627] border border-slate-200/80 dark:border-slate-800 p-3">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tools Consolidated</div>
+                <div className="text-sm font-black text-slate-900 dark:text-white mt-0.5">
+                  {Object.values(activeTools).filter(Boolean).length} of {FRAGMENTED_TOOLS.length} Standalone Apps
+                </div>
+              </div>
+              <div className="rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-900/60 p-3">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#0A4FD5] dark:text-blue-300">3-Year Projected Savings</div>
+                <div className="text-sm font-black text-[#0A4FD5] dark:text-lime-400 mt-0.5">
+                  {formatCurrency(annualSavingsNgn * 3, currency)}
+                </div>
+              </div>
+              <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50 p-3">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Zero-Risk Migration</div>
+                <div className="text-sm font-black text-emerald-800 dark:text-white mt-0.5">
+                  48-Hr Guided Onboarding
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Right Column: Comparison Card & ROI Metrics */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-5">
             
             {/* Savings Result Card */}
             <div className="bg-gradient-to-b from-[#0E2447] via-[#0B1C38] to-[#08152B] text-white p-7 sm:p-8 rounded-2xl sm:rounded-3xl border border-blue-900/60 shadow-xl shadow-blue-950/40 relative overflow-hidden">

@@ -1287,8 +1287,8 @@ html.dark #msme-global-header .msme-gh-outline-btn:hover,
   }
 }
 
-/* Switch to Full Desktop Header at 1240px so nothing ever overflows horizontally */
-@media (min-width: 1240px) {
+/* Switch to Full Desktop Header at 1080px (spacious now that utility pills live in PageTopBar) */
+@media (min-width: 1080px) {
   #msme-global-header .msme-gh-nav {
     display: flex;
   }
@@ -3036,4 +3036,477 @@ body {
     font-size: clamp(1.65rem, 7.5vw, 2.35rem);
     line-height: 1.16;
   }
+}
+
+/* ========================================================================== */
+/* Topbar Right Alignment & Dynamic Tax Calendar Notification Center          */
+/* ========================================================================== */
+#msme-page-topbar .msme-tb-right {
+  margin-left: auto;
+}
+
+#msme-global-header .msme-gh-tax-btn {
+  position: relative;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+#msme-global-header .msme-gh-tax-bell {
+  color: #0866ff;
+}
+
+html.dark #msme-global-header .msme-gh-tax-bell,
+#msme-global-header.msme-gh-dark .msme-gh-tax-bell {
+  color: #b7f000;
+}
+
+#msme-global-header .msme-gh-tax-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #84cc16;
+  color: #06142e;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+html.dark #msme-global-header .msme-gh-tax-badge,
+#msme-global-header.msme-gh-dark .msme-gh-tax-badge {
+  box-shadow: 0 0 0 2px #0f172a;
+}
+
+/* Floating Live Tax Compliance Notification Toast */
+#msme-tax-toast {
+  position: fixed;
+  top: 112px;
+  right: 16px;
+  z-index: 8800;
+  width: min(350px, calc(100vw - 32px));
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #84cc16;
+  box-shadow: 0 18px 40px rgba(8, 25, 58, 0.22);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+html.dark #msme-tax-toast {
+  background: #0b172b;
+  color: #f8fafc;
+  border-color: #1e293b;
+  border-left-color: #b7f000;
+}
+
+#msme-tax-toast .msme-tax-toast-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: rgba(8, 102, 255, 0.12);
+  color: #0866ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+html.dark #msme-tax-toast .msme-tax-toast-icon {
+  background: rgba(183, 240, 0, 0.14);
+  color: #b7f000;
+}
+
+#msme-tax-toast .msme-tax-toast-body {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+}
+
+#msme-tax-toast .msme-tax-toast-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 11px;
+  color: #475569;
+  margin-bottom: 2px;
+}
+
+html.dark #msme-tax-toast .msme-tax-toast-meta {
+  color: #94a3b8;
+}
+
+#msme-tax-toast .msme-tax-toast-due-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+html.dark #msme-tax-toast .msme-tax-toast-due-pill {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+#msme-tax-toast .msme-tax-toast-title {
+  font-weight: 800;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+#msme-tax-toast .msme-tax-toast-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+html.dark #msme-tax-toast .msme-tax-toast-sub {
+  color: #94a3b8;
+}
+
+#msme-tax-toast .msme-tax-toast-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+#msme-tax-toast .msme-tax-toast-open {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #0866ff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+html.dark #msme-tax-toast .msme-tax-toast-open {
+  color: #b7f000;
+}
+
+#msme-tax-toast .msme-tax-toast-mute {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#msme-tax-toast .msme-tax-toast-close {
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 2px;
+}
+
+/* Enhanced Tax Calendar Modal Toolbar, Tabs, Live Alerts & 14-Country Directory */
+#msme-tax-modal-backdrop .msme-tax-modal {
+  width: min(880px, 100%);
+}
+
+#msme-tax-modal-backdrop .msme-tax-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-toolbar {
+  background: #0b1528;
+  border-bottom-color: #1e293b;
+}
+
+#msme-tax-modal-backdrop .msme-tax-tabs {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#msme-tax-modal-backdrop .msme-tax-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-tab {
+  background: #131e35;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+#msme-tax-modal-backdrop .msme-tax-tab.is-active {
+  background: #0866ff;
+  border-color: #0866ff;
+  color: #ffffff;
+}
+
+#msme-tax-modal-backdrop .msme-tax-toolbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#msme-tax-modal-backdrop .msme-tax-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-tool-btn {
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 24px;
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-alert-row {
+  background: #131e35;
+  border-color: #1e293b;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-row.is-unread {
+  border-left: 3px solid #84cc16;
+  background: #f0f9ff;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-alert-row.is-unread {
+  background: #0e2444;
+  border-left-color: #b7f000;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-flag {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-title {
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-alert-sub {
+  color: #94a3b8;
+}
+
+#msme-tax-modal-backdrop .msme-tax-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#msme-tax-modal-backdrop .msme-tax-countdown.is-urgent {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+#msme-tax-modal-backdrop .msme-tax-countdown.is-soon {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+#msme-tax-modal-backdrop .msme-tax-countdown.is-normal {
+  background: #ecfccb;
+  color: #3f6212;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-countdown.is-urgent {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-countdown.is-soon {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-countdown.is-normal {
+  background: rgba(132, 204, 22, 0.2);
+  color: #bef264;
+}
+
+#msme-tax-modal-backdrop .msme-tax-filter-bar {
+  padding: 14px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#msme-tax-modal-backdrop .msme-tax-search-wrap {
+  position: relative;
+}
+
+#msme-tax-modal-backdrop .msme-tax-search-ico {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+#msme-tax-modal-backdrop .msme-tax-search-input {
+  width: 100%;
+  padding: 9px 12px 9px 34px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 12.5px;
+  outline: none;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-search-input {
+  background: #131e35;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+#msme-tax-modal-backdrop .msme-tax-region-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#msme-tax-modal-backdrop .msme-tax-region-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-region-pill {
+  background: #131e35;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+#msme-tax-modal-backdrop .msme-tax-region-pill.is-active {
+  background: #0866ff;
+  border-color: #0866ff;
+  color: #ffffff;
+}
+
+#msme-tax-modal-backdrop .msme-tax-card-auth {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-card-auth {
+  color: #94a3b8;
+}
+
+#msme-tax-modal-backdrop .msme-tax-inline-days {
+  color: #0866ff;
+  font-weight: 700;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-inline-days {
+  color: #b7f000;
+}
+
+#msme-tax-modal-backdrop .msme-tax-foot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#msme-tax-modal-backdrop .msme-gh-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-gh-outline-btn {
+  background: #131e35;
+  border-color: #334155;
+  color: #f1f5f9;
 }

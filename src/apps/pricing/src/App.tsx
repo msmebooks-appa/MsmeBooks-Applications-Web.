@@ -23,8 +23,6 @@ import { ConnectionProvider } from './context/ConnectionContext';
 import { CurrencyProvider } from './context/CurrencyContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { CartProvider } from './context/CartContext';
-import { CurrencyMismatchBanner } from './components/CurrencyMismatchBanner';
-import { OfflinePricingBanner } from './components/OfflinePricingBanner';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { InvoiceReceiptModal } from './components/InvoiceReceiptModal';
@@ -64,11 +62,39 @@ export default function App() {
     registerCurrencyIfMissing(newCurr, getLiveExchangeRate(newCurr));
     setCurrencyState(newCurr);
     try {
+      const prev = localStorage.getItem('msmebooks-currency');
       localStorage.setItem('msmebooks-currency', newCurr);
+      if (prev !== newCurr) {
+        window.dispatchEvent(new CustomEvent('msme:currency', { detail: newCurr }));
+      }
     } catch {
       // Ignore
     }
   };
+
+  useEffect(() => {
+    const onGlobalCurrency = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as Currency;
+      if (code) {
+        registerCurrencyIfMissing(code, getLiveExchangeRate(code));
+        setCurrencyState(code);
+      }
+    };
+    const onGlobalTheme = (e: Event) => {
+      const detail = (e as CustomEvent<'light' | 'dark'>).detail;
+      if (detail === 'dark' || detail === 'light') {
+        setTheme(detail);
+      } else {
+        setTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      }
+    };
+    window.addEventListener('msme:currency', onGlobalCurrency);
+    window.addEventListener('msme:theme', onGlobalTheme);
+    return () => {
+      window.removeEventListener('msme:currency', onGlobalCurrency);
+      window.removeEventListener('msme:theme', onGlobalTheme);
+    };
+  }, []);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPlanForModal, setSelectedPlanForModal] = useState<string>('professional');
   const [isDemoMode, setIsDemoMode] = useState(false);
@@ -141,15 +167,6 @@ export default function App() {
               onOpenMilestones={() => setIsMilestonesOpen(true)}
               onOpenUpgradeAdvisor={() => setIsUpgradeModalOpen(true)}
             />
-
-            {/* Subtle Currency Mismatch Banner (Based on detected IP location) */}
-            <CurrencyMismatchBanner
-              currentCurrency={currency}
-              onCurrencyChange={setCurrency}
-            />
-
-            {/* Offline Service Worker Status & Pricing Cache Reassurance Banner */}
-            <OfflinePricingBanner />
 
             {/* Accessibility Toolbar (WCAG 2.1 AA) */}
             <AccessibilityToolbar />

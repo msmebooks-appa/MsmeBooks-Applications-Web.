@@ -213,43 +213,43 @@ export const CertificatePreview: React.FC<CertificatePreviewProps> = ({
 
         {/* Right Column: Dynamically Rendered Mock Certification Badge & Diploma */}
         <div className="lg:col-span-6 flex flex-col items-center justify-center">
-          <div className="w-full max-w-md bg-white text-slate-900 rounded-2xl p-5 sm:p-6 border-4 border-double border-[#0A3981] shadow-2xl relative transition-all">
+          <div className="w-full max-w-md bg-white dark:bg-[#04183A] text-slate-900 dark:text-slate-100 rounded-2xl p-5 sm:p-6 border-4 border-double border-[#0A3981] dark:border-[#3B82F6] shadow-2xl relative transition-all">
             {/* Top Certificate Header */}
-            <div className="text-center border-b border-slate-200 pb-3 mb-3">
-              <div className="w-9 h-9 mx-auto rounded-full bg-[#0A3981] text-[#8CE600] flex items-center justify-center mb-1.5 shadow">
+            <div className="text-center border-b border-slate-200 dark:border-blue-800/80 pb-3 mb-3">
+              <div className="w-9 h-9 mx-auto rounded-full bg-[#0A3981] dark:bg-blue-900 text-[#8CE600] flex items-center justify-center mb-1.5 shadow border border-transparent dark:border-[#8CE600]/40">
                 <GraduationCap className="w-5 h-5" />
               </div>
-              <div className="text-[9px] font-black uppercase tracking-widest text-[#0A3981]">
+              <div className="text-[9px] font-black uppercase tracking-widest text-[#0A3981] dark:text-[#8CE600]">
                 MsmeBooks Global Learning & Technical Academy
               </div>
-              <div className="text-sm sm:text-base font-black text-slate-900 font-display">
+              <div className="text-sm sm:text-base font-black text-slate-900 dark:text-white font-display">
                 Certificate of Professional Accreditation
               </div>
             </div>
 
             {/* Candidate Name Section */}
             <div className={`text-center py-2 space-y-1 transition-opacity duration-300 ${isAnimating ? 'opacity-30' : 'opacity-100'}`}>
-              <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">
+              <div className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">
                 This acknowledges that
               </div>
-              <div className="text-base sm:text-lg font-black text-[#0A3981] border-b-2 border-[#8CE600] inline-block px-4 pb-0.5 tracking-tight">
+              <div className="text-base sm:text-lg font-black text-[#0A3981] dark:text-white border-b-2 border-[#8CE600] inline-block px-4 pb-0.5 tracking-tight">
                 {renderedName}
               </div>
-              <div className="text-[11px] font-medium text-slate-600 italic">
+              <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300 italic">
                 of {renderedCompany}
               </div>
-              <div className="text-[11px] text-slate-600 pt-1">
+              <div className="text-[11px] text-slate-600 dark:text-slate-300 pt-1">
                 has successfully completed all requirements for
               </div>
-              <div className="text-xs font-bold text-slate-900 bg-blue-50 py-1 px-3 rounded-lg border border-blue-100 mt-1 inline-block">
+              <div className="text-xs font-bold text-slate-900 dark:text-[#8CE600] bg-blue-50 dark:bg-blue-950/90 py-1 px-3 rounded-lg border border-blue-100 dark:border-blue-800 mt-1 inline-block">
                 {renderedTrack}
               </div>
             </div>
 
             {/* Dynamically Rendered Official Metallic Badge Preview */}
-            <div className="my-3 py-3 border-y border-dashed border-slate-200 flex flex-col items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-xl">
-              <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-[#0A3981]" />
+            <div className="my-3 py-3 border-y border-dashed border-slate-200 dark:border-blue-800/80 flex flex-col items-center justify-center bg-gradient-to-b from-slate-50 to-white dark:from-[#072252] dark:to-[#051B42] rounded-xl">
+              <div className="text-[10px] font-bold text-slate-500 dark:text-sky-300 uppercase tracking-widest mb-1 flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-[#0A3981] dark:text-[#8CE600]" />
                 Official Metallic Partner Credential
               </div>
               <OfficialPartnerBadge
@@ -261,25 +261,25 @@ export const CertificatePreview: React.FC<CertificatePreviewProps> = ({
             </div>
 
             {/* Certificate Footer with Signatures & Barcode */}
-            <div className="pt-2 flex items-center justify-between text-[10px] text-slate-500 border-t border-slate-100">
+            <div className="pt-2 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-blue-900/70">
               <div>
-                <span className="font-bold text-slate-700 block">Dr. Kenneth Nnadi, Ph.D</span>
-                <span className="text-[9px] text-slate-400">Head of Academic Accreditation</span>
+                <span className="font-bold text-slate-700 dark:text-slate-200 block">Dr. Kenneth Nnadi, Ph.D</span>
+                <span className="text-[9px] text-slate-400 dark:text-slate-400">Head of Academic Accreditation</span>
               </div>
               <div className="text-right font-mono">
-                <span className="font-bold text-emerald-700 block flex items-center justify-end gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600" /> VERIFIED
+                <span className="font-bold text-emerald-700 dark:text-[#8CE600] block flex items-center justify-end gap-1">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-[#8CE600]" /> VERIFIED
                 </span>
                 <span className="text-[9px] text-slate-400">{certId}</span>
               </div>
             </div>
 
             {/* Bottom quick action bar */}
-            <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+            <div className="mt-3 pt-3 border-t border-slate-200 dark:border-blue-800/80 flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => downloadBadgeSvg(renderedTier, certId)}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0A3981] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0A3981] dark:text-[#8CE600] hover:underline cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 Download Vector Badge (.SVG)
@@ -288,7 +288,7 @@ export const CertificatePreview: React.FC<CertificatePreviewProps> = ({
               <button
                 type="button"
                 onClick={() => handlePreviewCertification()}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 dark:text-slate-300 hover:text-slate-700 dark:hover:text-white cursor-pointer"
               >
                 <RefreshCw className={`w-3 h-3 ${isAnimating ? 'animate-spin' : ''}`} />
                 Refresh ID

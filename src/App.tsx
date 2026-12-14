@@ -15,6 +15,9 @@ import { applyDocumentMeta } from './shell/definePage';
 import { GlobalHeader } from './shell/GlobalHeader';
 import { PageTopBar } from './shell/PageTopBar';
 import { GlobalDemoModal } from './shell/GlobalDemoModal';
+import { GlobalSupportModal } from './shell/GlobalSupportModal';
+import { GlobalOfflineBanner } from './shell/GlobalOfflineBanner';
+import { GlobalCurrencyMismatchBanner } from './shell/GlobalCurrencyMismatchBanner';
 import { openBookDemoModal } from './shell/demoModalBus';
 import { initGlobalLocalization, triggerGlobalLocalizationRefresh } from './shell/globalLocalization';
 import './shell/shell.css';
@@ -327,6 +330,8 @@ export default function App() {
     <>
       <PageTopBar routeId={route?.id ?? null} onNavigate={navigate} />
       <GlobalHeader currentPath={path} onNavigate={navigate} />
+      <GlobalCurrencyMismatchBanner routeId={route?.id ?? null} />
+      <GlobalOfflineBanner routeId={route?.id ?? null} />
       <div id="msme-page-root">
         {route && Page ? (
           // Suspense sits outside the keyed boundary so that, during a navigation
@@ -342,6 +347,7 @@ export default function App() {
       </div>
       <PageSwitcher active={route} onNavigate={navigate} />
       <GlobalDemoModal />
+      <GlobalSupportModal onNavigate={navigate} />
     </>
   );
 }

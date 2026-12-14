@@ -245,11 +245,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </button>
 
             <a
-              href="https://john.stockysaas.xyz/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-bold text-base px-7 py-3.5 rounded-xl shadow-md shadow-emerald-600/20 hover:shadow-lg transition-all cursor-pointer group"
-              title="Explore Live Interactive Demo Application"
+              href="/get-started?screen=signup-personal"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#B7F000] hover:bg-[#A3E635] text-[#0B192C] font-extrabold text-base px-7 py-3.5 rounded-xl shadow-md shadow-lime-400/25 hover:shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer group"
+              title="Explore Live Interactive Demo & Sign Up"
             >
               <span>Explore Live Demo</span>
               <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

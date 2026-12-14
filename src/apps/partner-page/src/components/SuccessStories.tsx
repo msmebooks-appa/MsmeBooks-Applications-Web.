@@ -43,8 +43,8 @@ export const SuccessStories: React.FC<SuccessStoriesProps> = ({
           </div>
         ) : (
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F4C81]/10 text-[#0F4C81] text-xs font-bold uppercase tracking-wider mb-3">
-              <TrendingUp className="w-3.5 h-3.5 text-[#65A30D]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F4C81]/10 dark:bg-blue-950/80 text-[#0F4C81] dark:text-[#8CE600] border border-transparent dark:border-blue-800 text-xs font-bold uppercase tracking-wider mb-3">
+              <TrendingUp className="w-3.5 h-3.5 text-[#65A30D] dark:text-[#8CE600]" />
               Measurable Transformation
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0A192F] dark:text-white tracking-tight font-display">
@@ -61,7 +61,7 @@ export const SuccessStories: React.FC<SuccessStoriesProps> = ({
           {CASE_STUDIES.map((study) => (
             <div
               key={study.id}
-              className="group rounded-2xl bg-slate-50 border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-[#0F4C81]/10 transition-all duration-300 flex flex-col justify-between"
+              className="group rounded-2xl bg-slate-50 dark:bg-[#0A2552] border border-slate-200/90 dark:border-blue-800/80 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-[#0F4C81]/10 dark:hover:shadow-black/30 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {/* Photo Thumbnail */}
@@ -93,46 +93,46 @@ export const SuccessStories: React.FC<SuccessStoriesProps> = ({
 
                 {/* Content */}
                 <div className="p-6">
-                  <h3 className="text-lg font-bold text-[#0A192F] group-hover:text-[#0F4C81] transition-colors mb-4 font-display leading-snug">
+                  <h3 className="text-lg font-bold text-[#0A192F] dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-[#8CE600] transition-colors mb-4 font-display leading-snug">
                     {study.title}
                   </h3>
 
                   {/* Before / Solution / Outcome Blocks */}
                   <div className="space-y-3 text-xs mb-6">
-                    <div className="bg-white p-3 rounded-xl border border-slate-100">
-                      <span className="text-rose-600 font-bold uppercase tracking-wider text-[10px] block mb-1">
+                    <div className="bg-white dark:bg-[#061F4A] p-3 rounded-xl border border-slate-100 dark:border-blue-900/70">
+                      <span className="text-rose-600 dark:text-rose-400 font-bold uppercase tracking-wider text-[10px] block mb-1">
                         Before:
                       </span>
-                      <p className="text-slate-600 line-clamp-2 leading-relaxed">
+                      <p className="text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
                         {study.before}
                       </p>
                     </div>
 
-                    <div className="bg-white p-3 rounded-xl border border-slate-100">
-                      <span className="text-blue-700 font-bold uppercase tracking-wider text-[10px] block mb-1">
+                    <div className="bg-white dark:bg-[#061F4A] p-3 rounded-xl border border-slate-100 dark:border-blue-900/70">
+                      <span className="text-blue-700 dark:text-sky-400 font-bold uppercase tracking-wider text-[10px] block mb-1">
                         Solution:
                       </span>
-                      <p className="text-slate-600 line-clamp-2 leading-relaxed">
+                      <p className="text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
                         {study.solution}
                       </p>
                     </div>
 
-                    <div className="bg-lime-50/70 p-3 rounded-xl border border-lime-200/80">
-                      <span className="text-emerald-800 font-bold uppercase tracking-wider text-[10px] block mb-1">
+                    <div className="bg-lime-50/70 dark:bg-emerald-950/50 p-3 rounded-xl border border-lime-200/80 dark:border-[#8CE600]/30">
+                      <span className="text-emerald-800 dark:text-[#8CE600] font-bold uppercase tracking-wider text-[10px] block mb-1">
                         Outcome:
                       </span>
-                      <p className="text-emerald-900 font-medium line-clamp-2 leading-relaxed">
+                      <p className="text-emerald-900 dark:text-emerald-100 font-medium line-clamp-2 leading-relaxed">
                         {study.outcome}
                       </p>
                     </div>
                   </div>
 
                   {/* Quick stats badge */}
-                  <div className="grid grid-cols-3 gap-2 text-center py-2.5 bg-slate-100/80 rounded-xl mb-4 text-[11px]">
+                  <div className="grid grid-cols-3 gap-2 text-center py-2.5 bg-slate-100/80 dark:bg-[#061F4A] border border-transparent dark:border-blue-900/60 rounded-xl mb-4 text-[11px]">
                     {study.growthStats.map((st, i) => (
                       <div key={i}>
-                        <span className="font-extrabold text-[#0F4C81] block">{st.value}</span>
-                        <span className="text-[10px] text-slate-500 block leading-tight">{st.label}</span>
+                        <span className="font-extrabold text-[#0F4C81] dark:text-[#8CE600] block">{st.value}</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-300 block leading-tight">{st.label}</span>
                       </div>
                     ))}
                   </div>
@@ -144,7 +144,7 @@ export const SuccessStories: React.FC<SuccessStoriesProps> = ({
               <div className="px-6 pb-6 pt-0">
                 <button
                   onClick={() => onOpenCaseStudyModal(study)}
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-[#0F4C81] hover:text-white bg-blue-50 hover:bg-[#0F4C81] border border-blue-200 hover:border-transparent transition-all flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-[#0F4C81] dark:text-[#061F4A] hover:text-white dark:hover:text-[#061F4A] bg-blue-50 dark:bg-[#8CE600] hover:bg-[#0F4C81] dark:hover:bg-[#9BE81C] border border-blue-200 dark:border-transparent hover:border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>Read Success Story</span>
                   <ArrowRight className="w-3.5 h-3.5" />

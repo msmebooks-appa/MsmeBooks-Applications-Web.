@@ -227,7 +227,7 @@ export const ROUTES: RouteDef[] = [
     meta: {
       title: 'MsmeBooks Partner Programme & African Business Ecosystem',
       htmlClass: 'scroll-smooth',
-      bodyClass: 'bg-white text-slate-900 antialiased selection:bg-[#8CE600]/30 selection:text-[#0A3981]',
+      bodyClass: 'bg-white dark:bg-[#061F4A] text-slate-900 dark:text-slate-100 antialiased selection:bg-[#8CE600]/30 selection:text-[#0A3981]',
     },
     load: () => import('./pages/partner-builder'),
   },

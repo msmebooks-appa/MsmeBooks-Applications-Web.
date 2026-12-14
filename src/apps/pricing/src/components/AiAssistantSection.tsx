@@ -147,14 +147,13 @@ export const AiAssistantSection: React.FC<AiAssistantSectionProps> = ({ onOpenTr
             </div>
 
             <div className="pt-4">
-              <button
-                type="button"
-                onClick={onOpenTrial}
+              <a
+                href="/get-started?screen=signup-personal"
                 className="inline-flex items-center gap-2 bg-[#84CC16] hover:bg-[#65A30D] text-[#0B192C] font-black text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-lime-500/20 hover:shadow-lime-500/30 transition-all cursor-pointer"
               >
                 <span>Explore AI-Powered Business Management</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
 

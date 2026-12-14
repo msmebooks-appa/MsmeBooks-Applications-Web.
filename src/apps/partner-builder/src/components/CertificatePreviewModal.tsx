@@ -440,12 +440,12 @@ Registry Validation: https://www.msmebooks.org/partners#verify?id=${credentialId
             {viewMode === 'certificate' && (
               <div 
                 ref={certificateRef}
-                className="w-full max-w-2xl bg-white text-slate-900 rounded-xl shadow-2xl border-8 border-double border-[#0A3981] p-6 sm:p-10 relative overflow-hidden transition-all print:border-none print:shadow-none"
+                className="w-full max-w-2xl bg-white dark:bg-[#061F4A] text-slate-900 dark:text-slate-100 rounded-xl shadow-2xl border-8 border-double border-[#0A3981] dark:border-[#3B82F6] p-6 sm:p-10 relative overflow-hidden transition-all print:bg-white print:text-slate-900 print:border-none print:shadow-none"
               >
                 {/* Background Watermark Crest */}
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.035]">
-                  <div className="w-96 h-96 rounded-full border-[20px] border-[#0A3981] flex items-center justify-center">
-                    <GraduationCap className="w-48 h-48 text-[#0A3981]" />
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.035] dark:opacity-[0.07]">
+                  <div className="w-96 h-96 rounded-full border-[20px] border-[#0A3981] dark:border-[#8CE600] flex items-center justify-center">
+                    <GraduationCap className="w-48 h-48 text-[#0A3981] dark:text-[#8CE600]" />
                   </div>
                 </div>
 
@@ -461,54 +461,54 @@ Registry Validation: https://www.msmebooks.org/partners#verify?id=${credentialId
                     <GraduationCap className="w-7 h-7 text-[#8CE600]" />
                   </div>
 
-                  <div className="text-[11px] font-black uppercase tracking-[0.25em] text-[#0A3981] mb-1 font-mono">
+                  <div className="text-[11px] font-black uppercase tracking-[0.25em] text-[#0A3981] dark:text-[#8CE600] mb-1 font-mono">
                     MsmeBooks Global Learning Academy
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-black text-slate-900 font-display tracking-tight">
+                  <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white font-display tracking-tight">
                     Certificate of Technical Mastery
                   </h1>
-                  <p className="text-xs text-slate-500 italic mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-300 italic mt-0.5">
                     Accredited Partner Implementation & Advisory Credential
                   </p>
                 </div>
 
                 {/* Recipient Announcement */}
                 <div className="text-center my-6 relative z-10">
-                  <p className="text-xs text-slate-500 uppercase tracking-widest font-semibold mb-2">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest font-semibold mb-2">
                     This official diploma is conferred upon
                   </p>
                   
                   {/* Candidate Name with Calligraphic Flourish */}
-                  <div className="text-xl sm:text-3xl font-black text-[#0A3981] pb-1 border-b-2 border-[#D97706]/60 inline-block px-8 tracking-wide min-w-[280px]">
+                  <div className="text-xl sm:text-3xl font-black text-[#0A3981] dark:text-white pb-1 border-b-2 border-[#D97706]/60 inline-block px-8 tracking-wide min-w-[280px]">
                     {candidateName || 'Candidate Full Name'}
                   </div>
 
                   {companyName && (
-                    <div className="text-xs font-semibold text-slate-600 mt-1">
+                    <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1">
                       {companyName}
                     </div>
                   )}
                 </div>
 
                 {/* Competency Statement */}
-                <div className="text-center max-w-lg mx-auto text-xs sm:text-sm text-slate-700 leading-relaxed my-5 relative z-10">
+                <div className="text-center max-w-lg mx-auto text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed my-5 relative z-10">
                   for demonstrating verified competence, practical assessment completion, and professional mastery as an accredited:
-                  <div className="mt-2 py-1 px-3 rounded-lg bg-blue-50 border border-blue-200 text-[#0A3981] font-bold text-sm sm:text-base">
+                  <div className="mt-2 py-1 px-3 rounded-lg bg-blue-50 dark:bg-blue-950/90 border border-blue-200 dark:border-blue-800 text-[#0A3981] dark:text-[#8CE600] font-bold text-sm sm:text-base">
                     {currentTrack.title}
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-1.5 italic">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-300 mt-1.5 italic">
                     Specializing in {currentTrack.focus} under the official <strong>{tierConfig.name} Partner Tier</strong>.
                   </div>
                 </div>
 
                 {/* Bottom Badges, QR Code & Signatures */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-6 border-t border-slate-200 mt-6 relative z-10">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-6 border-t border-slate-200 dark:border-blue-800/80 mt-6 relative z-10">
                   {/* Seal 1: Left Authority Signature */}
                   <div className="text-center">
-                    <div className="font-serif italic text-base text-[#0A3981] font-bold border-b border-slate-300 pb-0.5 mb-1">
+                    <div className="font-serif italic text-base text-[#0A3981] dark:text-sky-200 font-bold border-b border-slate-300 dark:border-blue-700 pb-0.5 mb-1">
                       Dr. K. Nwachukwu
                     </div>
-                    <div className="text-[10px] font-bold text-slate-800 uppercase tracking-wider">
+                    <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                       Director of Enablement
                     </div>
                     <div className="text-[9px] text-slate-400">MsmeBooks Learning Council</div>
@@ -523,17 +523,17 @@ Registry Validation: https://www.msmebooks.org/partners#verify?id=${credentialId
                         <span className="text-[6px] font-mono text-slate-300">2026 SEAL</span>
                       </div>
                     </div>
-                    <span className="text-[9px] font-mono font-bold text-[#0A3981] mt-1">
+                    <span className="text-[9px] font-mono font-bold text-[#0A3981] dark:text-[#8CE600] mt-1">
                       {tierConfig.name} Partner
                     </span>
                   </div>
 
                   {/* Seal 3: Right CTO Signature & QR */}
                   <div className="text-center">
-                    <div className="font-serif italic text-base text-[#0A3981] font-bold border-b border-slate-300 pb-0.5 mb-1">
+                    <div className="font-serif italic text-base text-[#0A3981] dark:text-sky-200 font-bold border-b border-slate-300 dark:border-blue-700 pb-0.5 mb-1">
                       Engr. Tariq Hassan
                     </div>
-                    <div className="text-[10px] font-bold text-slate-800 uppercase tracking-wider">
+                    <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                       Chief Technology Officer
                     </div>
                     <div className="text-[9px] text-slate-400">Cloud & Platform Architecture</div>
@@ -541,10 +541,10 @@ Registry Validation: https://www.msmebooks.org/partners#verify?id=${credentialId
                 </div>
 
                 {/* Certificate Footer Verification Strip */}
-                <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-[10px] text-slate-400 font-mono">
-                  <div>Verification Code: <strong className="text-slate-700">{credentialId}</strong></div>
-                  <div>Issued: <strong>{issueDate}</strong></div>
-                  <div>Status: <strong className="text-emerald-700">Official Central Registry</strong></div>
+                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-blue-900/70 flex flex-wrap items-center justify-between text-[10px] text-slate-400 font-mono">
+                  <div>Verification Code: <strong className="text-slate-700 dark:text-slate-200">{credentialId}</strong></div>
+                  <div>Issued: <strong className="text-slate-700 dark:text-slate-200">{issueDate}</strong></div>
+                  <div>Status: <strong className="text-emerald-700 dark:text-[#8CE600]">Official Central Registry</strong></div>
                 </div>
               </div>
             )}

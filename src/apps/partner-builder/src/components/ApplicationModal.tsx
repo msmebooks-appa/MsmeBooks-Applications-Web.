@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PARTNER_CATEGORIES, PARTNER_TIERS } from '../data/partnersData';
 import { PartnerTierId } from '../types';
 import { ALL_WORLD_COUNTRIES, getStatesForCountry, findCountry } from '../data/worldCountriesAndStates';
-import { CheckCircle2, ArrowRight, ArrowLeft, Shield, FileText, Check, AlertCircle, Globe, MapPin } from 'lucide-react';
+import { CheckCircle2, ArrowRight, ArrowLeft, Shield, FileText, Check, AlertCircle, Globe, MapPin, Search } from 'lucide-react';
 
 interface ApplicationModalProps {
   isOpen: boolean;
@@ -25,6 +25,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
   initialTier = 'gold'
 }) => {
   const [currentStep, setCurrentStep] = useState(1);
+  const [categorySearch, setCategorySearch] = useState('');
   const [formData, setFormData] = useState({
     partnerType: initialCategory || PARTNER_CATEGORIES[0].title,
     preferredTier: initialTier,
@@ -212,11 +213,31 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
               </div>
             </div>
 
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-              Primary Partner Category ({PARTNER_CATEGORIES.length} Tracks) *
-            </label>
-            <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1 mb-6">
-              {PARTNER_CATEGORIES.map((cat) => (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Primary Partner Category ({PARTNER_CATEGORIES.length} Tracks) *
+              </label>
+              <div className="relative w-full sm:w-60">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={categorySearch}
+                  onChange={(e) => setCategorySearch(e.target.value)}
+                  placeholder="Filter partner categories..."
+                  className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-slate-50 dark:bg-[#061F4A] border border-slate-200 dark:border-blue-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0A3981] dark:focus:ring-[#8CE600]"
+                />
+              </div>
+            </div>
+            <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1 mb-6">
+              {PARTNER_CATEGORIES.filter((cat) => {
+                const q = categorySearch.trim().toLowerCase();
+                if (!q) return true;
+                return (
+                  cat.title.toLowerCase().includes(q) ||
+                  cat.shortDesc.toLowerCase().includes(q) ||
+                  cat.group.toLowerCase().includes(q)
+                );
+              }).map((cat) => (
                 <label
                   key={cat.id}
                   className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${

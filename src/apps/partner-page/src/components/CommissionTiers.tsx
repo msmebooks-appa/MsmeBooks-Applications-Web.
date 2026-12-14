@@ -73,30 +73,30 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
   const getTierIcon = (id: string) => {
     switch (id) {
       case 'platinum':
-        return <Crown className="w-5 h-5 text-emerald-600" />;
+        return <Crown className="w-5 h-5 text-emerald-600 dark:text-[#84CC16]" />;
       case 'partner':
-        return <Sparkles className="w-5 h-5 text-blue-600" />;
+        return <Sparkles className="w-5 h-5 text-blue-600 dark:text-sky-400" />;
       case 'silver':
-        return <ShieldCheck className="w-5 h-5 text-slate-600" />;
+        return <ShieldCheck className="w-5 h-5 text-slate-600 dark:text-slate-300" />;
       default:
-        return <Award className="w-5 h-5 text-amber-700" />;
+        return <Award className="w-5 h-5 text-amber-700 dark:text-amber-400" />;
     }
   };
 
   return (
-    <section id="commission-tiers" className="py-20 bg-gradient-to-b from-[#F8FAFC] via-white to-[#F8FAFC] relative">
+    <section id="commission-tiers" className="py-20 bg-gradient-to-b from-[#F8FAFC] via-white to-[#F8FAFC] dark:from-[#04183A] dark:via-[#061F4A] dark:to-[#04183A] relative transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#84CC16]/20 text-[#3F6212] text-xs font-bold uppercase tracking-wider mb-3">
-            <TrendingUp className="w-3.5 h-3.5 text-[#65A30D]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#84CC16]/20 dark:bg-[#84CC16]/15 text-[#3F6212] dark:text-[#A3E635] text-xs font-bold uppercase tracking-wider mb-3 border border-transparent dark:border-[#84CC16]/30">
+            <TrendingUp className="w-3.5 h-3.5 text-[#65A30D] dark:text-[#A3E635]" />
             Recurring Revenue Engine
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0A192F] tracking-tight font-display">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0A192F] dark:text-white tracking-tight font-display">
             Earn More as You Grow With MsmeBooks
           </h2>
-          <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+          <p className="mt-4 text-lg text-slate-600 dark:text-blue-100/80 leading-relaxed">
             Our partner program rewards professionals and organizations for bringing more businesses into the MsmeBooks ecosystem. Build a long-term recurring revenue stream while helping African businesses become more organized, profitable and digitally enabled.
           </p>
         </div>
@@ -113,7 +113,7 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
                 className={`relative rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
                   isPlatinum
                     ? 'bg-gradient-to-b from-[#0F4C81] via-[#0A2540] to-[#0A192F] text-white shadow-2xl ring-2 ring-[#84CC16] scale-[1.02] lg:-translate-y-2'
-                    : 'bg-white border border-slate-200 hover:border-slate-300 text-slate-900 shadow-sm hover:shadow-lg'
+                    : 'bg-white dark:bg-[#0A2552] border border-slate-200 dark:border-blue-800/70 hover:border-slate-300 dark:hover:border-blue-600 text-slate-900 dark:text-slate-100 shadow-sm hover:shadow-lg'
                 }`}
               >
                 {/* Platinum Dominance Badge */}
@@ -131,14 +131,14 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
                       className={`text-xs font-extrabold tracking-wider uppercase px-2.5 py-1 rounded-md ${
                         isPlatinum
                           ? 'bg-white/10 text-emerald-300 border border-white/10'
-                          : 'bg-slate-100 text-slate-700'
+                          : 'bg-slate-100 dark:bg-[#061B3E] text-slate-700 dark:text-blue-200 border border-transparent dark:border-blue-800/70'
                       }`}
                     >
                       {tier.badge}
                     </span>
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                        isPlatinum ? 'bg-emerald-500/20 text-[#84CC16]' : 'bg-slate-100'
+                        isPlatinum ? 'bg-emerald-500/20 text-[#84CC16]' : 'bg-slate-100 dark:bg-[#061B3E]'
                       }`}
                     >
                       {getTierIcon(tier.id)}
@@ -150,16 +150,16 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
                     <div className="flex items-baseline gap-1">
                       <span
                         className={`text-4xl sm:text-5xl font-extrabold tracking-tight font-display ${
-                          isPlatinum ? 'text-[#84CC16]' : 'text-[#0F4C81]'
+                          isPlatinum ? 'text-[#84CC16]' : 'text-[#0F4C81] dark:text-[#8CE600]'
                         }`}
                       >
                         {tier.percentage}%
                       </span>
-                      <span className={`text-xs font-semibold ${isPlatinum ? 'text-slate-300' : 'text-slate-500'}`}>
+                      <span className={`text-xs font-semibold ${isPlatinum ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'}`}>
                         / recurring mo.
                       </span>
                     </div>
-                    <p className={`text-xs font-bold uppercase tracking-wider mt-1 ${isPlatinum ? 'text-white' : 'text-slate-800'}`}>
+                    <p className={`text-xs font-bold uppercase tracking-wider mt-1 ${isPlatinum ? 'text-white' : 'text-slate-800 dark:text-white'}`}>
                       {tier.percentageLabel}
                     </p>
                   </div>
@@ -169,7 +169,7 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
                     className={`text-xs p-2.5 rounded-xl mb-6 font-medium ${
                       isPlatinum
                         ? 'bg-white/5 border border-white/10 text-slate-300'
-                        : 'bg-slate-50 border border-slate-100 text-slate-600'
+                        : 'bg-slate-50 dark:bg-[#061B3E] border border-slate-100 dark:border-blue-800/60 text-slate-600 dark:text-slate-300'
                     }`}
                   >
                     {tier.forWhom}
@@ -177,19 +177,19 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
 
                   {/* Features List */}
                   <div className="space-y-3 mb-8">
-                    <p className={`text-xs font-bold uppercase tracking-wider ${isPlatinum ? 'text-slate-400' : 'text-slate-400'}`}>
+                    <p className={`text-xs font-bold uppercase tracking-wider ${isPlatinum ? 'text-slate-400' : 'text-slate-400 dark:text-slate-400'}`}>
                       What's Included:
                     </p>
                     {tier.features.map((feature, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs leading-relaxed">
                         <span
                           className={`mt-0.5 rounded-full p-0.5 shrink-0 ${
-                            isPlatinum ? 'bg-[#84CC16] text-[#0A192F]' : 'bg-[#0F4C81]/10 text-[#0F4C81]'
+                            isPlatinum ? 'bg-[#84CC16] text-[#0A192F]' : 'bg-[#0F4C81]/10 dark:bg-[#8CE600]/20 text-[#0F4C81] dark:text-[#8CE600]'
                           }`}
                         >
                           <Check className="w-3 h-3" />
                         </span>
-                        <span className={isPlatinum ? 'text-slate-200' : 'text-slate-700'}>
+                        <span className={isPlatinum ? 'text-slate-200' : 'text-slate-700 dark:text-slate-200'}>
                           {feature}
                         </span>
                       </div>
@@ -201,10 +201,10 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
                 <div>
                   <button
                     onClick={() => onOpenApplyModal(tier.id)}
-                    className={`w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 ${
+                    className={`w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer ${
                       isPlatinum
                         ? 'bg-[#84CC16] hover:bg-[#9BE22D] text-[#0A192F] shadow-lg shadow-[#84CC16]/20'
-                        : 'bg-[#0F4C81] hover:bg-[#0A3861] text-white shadow-xs'
+                        : 'bg-[#0F4C81] dark:bg-blue-600 hover:bg-[#0A3861] dark:hover:bg-blue-500 text-white shadow-xs'
                     }`}
                   >
                     <span>{tier.ctaText}</span>
@@ -219,31 +219,31 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
 
         {/* Mandatory Note from User Prompt */}
         <div className="text-center mb-14">
-          <p className="text-xs text-slate-500 max-w-2xl mx-auto italic">
+          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-2xl mx-auto italic">
             * Partner benefits and commission eligibility may be subject to MsmeBooks partner-program terms and qualification requirements.
           </p>
         </div>
 
         {/* INTERACTIVE COMMISSION CALCULATOR (Value-add feature for conversion) */}
-        <div className="rounded-3xl bg-white border border-slate-200 shadow-xl p-6 sm:p-8 md:p-10 max-w-5xl mx-auto relative overflow-hidden">
+        <div className="rounded-3xl bg-white dark:bg-[#0A2552] border border-slate-200 dark:border-blue-800/80 shadow-xl p-6 sm:p-8 md:p-10 max-w-5xl mx-auto relative overflow-hidden">
           
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-blue-800/70">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#65A30D]">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-[#061B3E] border border-emerald-200 dark:border-blue-800 flex items-center justify-center text-[#65A30D] dark:text-[#8CE600]">
                 <Calculator className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#0A192F] font-display">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#0A192F] dark:text-white font-display">
                   Interactive Partner Revenue Calculator
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-300">
                   Estimate your predictable recurring monthly earnings based on active client subscriptions.
                 </p>
               </div>
             </div>
 
             {/* Currency selector tabs */}
-            <div className="flex items-center bg-slate-100 p-1 rounded-xl" data-no-currency-convert="true">
+            <div className="flex items-center bg-slate-100 dark:bg-[#061B3E] p-1 rounded-xl border border-transparent dark:border-blue-800/60" data-no-currency-convert="true">
               {(['NGN', 'KES', 'USD', 'EUR', 'GBP'] as const).map((code) => (
                 <button
                   key={code}
@@ -255,10 +255,10 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
                       window.dispatchEvent(new CustomEvent('msme:currency', { detail: code }));
                     } catch {}
                   }}
-                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
+                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                     selectedCurrency === code
-                      ? 'bg-white text-[#0F4C81] shadow-xs'
-                      : 'text-slate-500 hover:text-slate-900'
+                      ? 'bg-white dark:bg-[#0F4C81] text-[#0F4C81] dark:text-white shadow-xs'
+                      : 'text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   {code}
@@ -275,10 +275,10 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
               {/* Slider: Number of clients */}
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-bold text-slate-800">
+                  <label className="text-sm font-bold text-slate-800 dark:text-white">
                     Active SME Clients Onboarded:
                   </label>
-                  <span className="text-base font-extrabold text-[#0F4C81] bg-blue-50 px-3 py-1 rounded-lg border border-blue-200">
+                  <span className="text-base font-extrabold text-[#0F4C81] dark:text-[#8CE600] bg-blue-50 dark:bg-[#061B3E] px-3 py-1 rounded-lg border border-blue-200 dark:border-blue-800">
                     {clientCount} Businesses
                   </span>
                 </div>
@@ -288,7 +288,7 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
                   max="200"
                   value={clientCount}
                   onChange={(e) => setClientCount(Number(e.target.value))}
-                  className="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0F4C81]"
+                  className="w-full h-2.5 bg-slate-200 dark:bg-blue-950 rounded-lg appearance-none cursor-pointer accent-[#0F4C81] dark:accent-[#8CE600]"
                 />
                 <div className="flex justify-between text-[11px] text-slate-400 font-semibold mt-1">
                   <span>2 (Bronze)</span>
@@ -299,23 +299,23 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onOpenApplyMod
               </div>
 
               {/* Dynamic Qualified Tier Pill */}
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#061B3E] border border-slate-200 dark:border-blue-800/70 flex items-center justify-between">
                 <div>
                   <span className="text-[11px] text-slate-400 font-bold uppercase">Estimated Tier</span>
-                  <p className="text-base font-bold text-slate-900 flex items-center gap-1.5">
+                  <p className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                     {activeTier.badge}
                   </p>
                 </div>
                 <div className="text-right">
                   <span className="text-[11px] text-slate-400 font-bold uppercase">Commission Rate</span>
-                  <p className="text-base font-extrabold text-[#65A30D]">
+                  <p className="text-base font-extrabold text-[#65A30D] dark:text-[#8CE600]">
                     {activeTier.percentage}% Recurring
                   </p>
                 </div>
               </div>
 
               {/* Typical Client Use Case note */}
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-xs text-slate-500 dark:text-slate-300 leading-relaxed">
                 Calculated using an average baseline SME subscription of {curr.symbol}{curr.baseAvgFee.toLocaleString()}/month per business (e.g. Invoicing + Inventory + Automated Bank Sync).
               </p>
 

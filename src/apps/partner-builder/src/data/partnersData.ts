@@ -185,6 +185,78 @@ export const PARTNER_CATEGORIES: PartnerCategory[] = [
     shortDesc: 'Integrate or partner with MsmeBooks to deliver broader financial and business technology solutions.',
     opportunities: ['Strategic API partnership & embedded finance integration', 'Revenue share on co-branded SME accounting & POS', 'Automated bank feed sync, credit scoring & merchant settlement'],
     icon: 'Landmark'
+  },
+  {
+    id: 'financial_consultants',
+    title: 'Financial Consultants & Fractional CFOs',
+    group: 'finance',
+    shortDesc: 'Corporate finance advisors, fractional CFOs, and valuation specialists building SME cashflow forecasts and investor reporting.',
+    opportunities: ['Real-time executive BI & cashflow dashboards for clients', 'Recurring monthly commission across client portfolios', 'Bank-ready and investor-ready financial reporting packs'],
+    icon: 'TrendingUp'
+  },
+  {
+    id: 'saas_cloud_consultants',
+    title: 'SaaS & Cloud Migration Consultants',
+    group: 'technology',
+    shortDesc: 'Digital transformation specialists migrating legacy desktop accounting systems to modern Pan-African cloud software.',
+    opportunities: ['Retain 100% of data migration & implementation fees', 'Earn 15%–40% recurring subscription annuity', 'Dedicated sandbox and migration import toolkit'],
+    icon: 'Workflow'
+  },
+  {
+    id: 'systems_integrators',
+    title: 'Systems Integrators & API Developers',
+    group: 'technology',
+    shortDesc: 'Integration engineers connecting MsmeBooks with CRM, e-commerce storefronts, payment gateways, and logistics APIs.',
+    opportunities: ['Developer REST API & webhook integration access', 'App Marketplace revenue share opportunities', 'Dedicated technical engineering escalation desk'],
+    icon: 'Cpu'
+  },
+  {
+    id: 'pos_hardware_dealers',
+    title: 'POS Hardware Dealers & OEM Distributors',
+    group: 'retail',
+    shortDesc: 'Importers and distributors of Android POS handhelds, touch terminals, barcode scanners, and fiscal receipt printers.',
+    opportunities: ['Pre-install MsmeBooks POS across every device shipped', 'Turn one-time hardware buyers into recurring software revenue', 'Wholesale hardware-software co-marketing bundles'],
+    icon: 'Monitor'
+  },
+  {
+    id: 'independent_sales_agents',
+    title: 'Independent Sales Agents & Field Reps',
+    group: 'advisory',
+    shortDesc: 'Commission-driven B2B sales professionals pitching, demoing, and onboarding commercial businesses on the ground.',
+    opportunities: ['Up to 30%–40% recurring monthly commission payouts', 'Ready-to-use pitch decks, brochures & demo sandboxes', 'Performance bonuses on monthly client milestones'],
+    icon: 'Share2'
+  },
+  {
+    id: 'franchise_channel_partners',
+    title: 'Franchise & Multi-Branch Channel Partners',
+    group: 'retail',
+    shortDesc: 'Franchisors, retail chain coordinators, and regional channel managers standardizing multi-store accounting and POS.',
+    opportunities: ['Master multi-branch HQ dashboard & royalty oversight', 'Enterprise volume licensing & custom rollout support', 'Dedicated channel executive and priority SLA'],
+    icon: 'Layers'
+  },
+  {
+    id: 'entrepreneurship_hubs',
+    title: 'Entrepreneurship Hubs, Incubators & Accelerators',
+    group: 'advisory',
+    shortDesc: 'Co-working spaces, venture studios, and startup accelerators equipping founder cohorts with financial governance.',
+    opportunities: ['Portfolio-wide founder onboarding & promo vouchers', 'Co-hosted financial literacy workshops & demo days', 'Recurring institutional partner revenue share'],
+    icon: 'GraduationCap'
+  },
+  {
+    id: 'digital_agencies_affiliates',
+    title: 'Digital Marketing Agencies & Affiliate Partners',
+    group: 'advisory',
+    shortDesc: 'Web agencies, e-commerce builders, content creators, and digital affiliates introducing SMEs to cloud business tools.',
+    opportunities: ['Bundle cloud accounting & inventory with client websites', 'Trackable affiliate referral links with lifetime attribution', 'Co-branded landing pages & marketing asset kits'],
+    icon: 'Briefcase'
+  },
+  {
+    id: 'industry_associations',
+    title: 'Industry Associations & Chambers of Commerce',
+    group: 'advisory',
+    shortDesc: 'Trade associations, chambers of commerce, and merchant guilds driving digital bookkeeping across member businesses.',
+    opportunities: ['Member-wide discounted group subscription programs', 'Association welfare recurring revenue share', 'Digitized member compliance clinics & townhalls'],
+    icon: 'ShieldCheck'
   }
 ];
 
