@@ -1,48 +1,65 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { BillingPeriod, Currency } from './types';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { BillingToggle } from './components/BillingToggle';
 import { PricingCards } from './components/PricingCards';
-import { PlanRecommender } from './components/PlanRecommender';
-import { ComparisonTable } from './components/ComparisonTable';
-import { FreeTrialCta } from './components/FreeTrialCta';
-import { ValueRoiSection } from './components/ValueRoiSection';
-import { AiAssistantSection } from './components/AiAssistantSection';
-import { AfricanBusinessFocus } from './components/AfricanBusinessFocus';
-import { CustomerTrustSection } from './components/CustomerTrustSection';
-import { FaqSection } from './components/FaqSection';
-import { FinalCta } from './components/FinalCta';
-import { Footer } from './components/Footer';
-import { TrialModal } from './components/TrialModal';
-import { LiveChat } from './components/LiveChat';
-import { FloatingAiPricingAssistant } from './components/FloatingAiPricingAssistant';
 import { BackToTop } from './components/BackToTop';
 import { LeftScrollNavigation } from './components/LeftScrollNavigation';
 import { ConnectionProvider } from './context/ConnectionContext';
 import { CurrencyProvider } from './context/CurrencyContext';
 import { LanguageProvider } from './context/LanguageContext';
-import { CartProvider } from './context/CartContext';
-import { CartDrawer } from './components/CartDrawer';
-import { CheckoutModal } from './components/CheckoutModal';
-import { InvoiceReceiptModal } from './components/InvoiceReceiptModal';
-import { SecurityTrustBar } from './components/SecurityTrustBar';
+import { CartProvider, useCart } from './context/CartContext';
 import { ImpactCounter } from './components/ImpactCounter';
 import { AccessibilityToolbar } from './components/AccessibilityToolbar';
-import { OnboardingTracker } from './components/OnboardingTracker';
 import { MotionSection } from './components/MotionSection';
-import { TotalAnnualSavingsCalculator } from './components/TotalAnnualSavingsCalculator';
-import { RegionalComplianceSidebar } from './components/RegionalComplianceSidebar';
-import { GrowthMilestonesModal } from './components/GrowthMilestonesModal';
-import { PlanUpgradeSuggestionModal } from './components/PlanUpgradeSuggestionModal';
-import { CelebrationToast, MilestoneCelebrationData } from './components/CelebrationToast';
+import type { MilestoneCelebrationData } from './components/CelebrationToast';
 import { openBookDemoModal } from '../../../shell/demoModalBus';
+import { LazySection } from '../../../shell/LazySection';
 import {
   SUPPORTED_CURRENCIES,
   detectUserCurrency,
   registerCurrencyIfMissing,
   getLiveExchangeRate,
 } from './utils/currency';
+
+// Below-the-fold sections (deferred until viewport approaches — keeps 5MB of case-study images & charts off initial paint!)
+const TotalAnnualSavingsCalculator = lazy(() => import('./components/TotalAnnualSavingsCalculator').then((m) => ({ default: m.TotalAnnualSavingsCalculator })));
+const SecurityTrustBar = lazy(() => import('./components/SecurityTrustBar').then((m) => ({ default: m.SecurityTrustBar })));
+const PlanRecommender = lazy(() => import('./components/PlanRecommender').then((m) => ({ default: m.PlanRecommender })));
+const ComparisonTable = lazy(() => import('./components/ComparisonTable').then((m) => ({ default: m.ComparisonTable })));
+const FreeTrialCta = lazy(() => import('./components/FreeTrialCta').then((m) => ({ default: m.FreeTrialCta })));
+const ValueRoiSection = lazy(() => import('./components/ValueRoiSection').then((m) => ({ default: m.ValueRoiSection })));
+const AiAssistantSection = lazy(() => import('./components/AiAssistantSection').then((m) => ({ default: m.AiAssistantSection })));
+const AfricanBusinessFocus = lazy(() => import('./components/AfricanBusinessFocus').then((m) => ({ default: m.AfricanBusinessFocus })));
+const CustomerTrustSection = lazy(() => import('./components/CustomerTrustSection').then((m) => ({ default: m.CustomerTrustSection })));
+const FaqSection = lazy(() => import('./components/FaqSection').then((m) => ({ default: m.FaqSection })));
+const FinalCta = lazy(() => import('./components/FinalCta').then((m) => ({ default: m.FinalCta })));
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
+
+// On-demand modals, checkout drawers & floating widgets (zero cost until clicked!)
+const TrialModal = lazy(() => import('./components/TrialModal').then((m) => ({ default: m.TrialModal })));
+const CartDrawer = lazy(() => import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer })));
+const CheckoutModal = lazy(() => import('./components/CheckoutModal').then((m) => ({ default: m.CheckoutModal })));
+const InvoiceReceiptModal = lazy(() => import('./components/InvoiceReceiptModal').then((m) => ({ default: m.InvoiceReceiptModal })));
+const RegionalComplianceSidebar = lazy(() => import('./components/RegionalComplianceSidebar').then((m) => ({ default: m.RegionalComplianceSidebar })));
+const GrowthMilestonesModal = lazy(() => import('./components/GrowthMilestonesModal').then((m) => ({ default: m.GrowthMilestonesModal })));
+const PlanUpgradeSuggestionModal = lazy(() => import('./components/PlanUpgradeSuggestionModal').then((m) => ({ default: m.PlanUpgradeSuggestionModal })));
+const CelebrationToast = lazy(() => import('./components/CelebrationToast').then((m) => ({ default: m.CelebrationToast })));
+const LiveChat = lazy(() => import('./components/LiveChat').then((m) => ({ default: m.LiveChat })));
+const FloatingAiPricingAssistant = lazy(() => import('./components/FloatingAiPricingAssistant').then((m) => ({ default: m.FloatingAiPricingAssistant })));
+const OnboardingTracker = lazy(() => import('./components/OnboardingTracker').then((m) => ({ default: m.OnboardingTracker })));
+
+function PricingCartModals() {
+  const { isCartOpen, isCheckoutOpen, isInvoiceModalOpen } = useCart();
+  return (
+    <Suspense fallback={null}>
+      {isCartOpen && <CartDrawer />}
+      {isCheckoutOpen && <CheckoutModal />}
+      {isInvoiceModalOpen && <InvoiceReceiptModal />}
+    </Suspense>
+  );
+}
 
 export default function App() {
   const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>('yearly');
@@ -205,86 +222,96 @@ export default function App() {
               </MotionSection>
 
               {/* Total Annual Savings Calculator (Fragmented SaaS vs MsmeBooks) */}
-              <MotionSection>
-                <TotalAnnualSavingsCalculator
-                  currency={currency}
-                  onSelectPlan={handleOpenTrial}
-                />
-              </MotionSection>
+              <LazySection minHeight={480}>
+                <MotionSection>
+                  <TotalAnnualSavingsCalculator
+                    currency={currency}
+                    onSelectPlan={handleOpenTrial}
+                  />
+                </MotionSection>
+              </LazySection>
 
               {/* Security Compliance Trust Bar (ISO 27001, GDPR, PCI-DSS Level 1, NDPR, SOC 2 Type II) */}
-              <MotionSection>
-                <SecurityTrustBar />
-              </MotionSection>
+              <LazySection minHeight={260}>
+                <MotionSection>
+                  <SecurityTrustBar />
+                </MotionSection>
+              </LazySection>
 
               {/* 5. "Which Plan Is Right For Me?" Interactive Recommendation Section */}
-              <MotionSection>
-                <PlanRecommender onSelectPlan={handleOpenTrial} currency={currency} />
-              </MotionSection>
+              <LazySection id="plan-recommender" minHeight={500}>
+                <MotionSection>
+                  <PlanRecommender onSelectPlan={handleOpenTrial} currency={currency} />
+                </MotionSection>
+              </LazySection>
 
               {/* 6. Feature Comparison Table */}
-              <MotionSection>
-                <ComparisonTable onSelectPlan={handleOpenTrial} currency={currency} />
-              </MotionSection>
+              <LazySection id="comparison" minHeight={640}>
+                <MotionSection>
+                  <ComparisonTable onSelectPlan={handleOpenTrial} currency={currency} />
+                </MotionSection>
+              </LazySection>
 
               {/* 7. Free Trial CTA Section */}
-              <MotionSection>
-                <FreeTrialCta
-                  onOpenTrial={() => handleOpenTrial('professional')}
-                  onOpenDemo={handleOpenDemo}
-                />
-              </MotionSection>
+              <LazySection minHeight={340}>
+                <MotionSection>
+                  <FreeTrialCta
+                    onOpenTrial={() => handleOpenTrial('professional')}
+                    onOpenDemo={handleOpenDemo}
+                  />
+                </MotionSection>
+              </LazySection>
 
               {/* 8. Value / ROI Section */}
-              <MotionSection>
-                <ValueRoiSection onOpenTrial={() => handleOpenTrial('professional')} />
-              </MotionSection>
+              <LazySection minHeight={460}>
+                <MotionSection>
+                  <ValueRoiSection onOpenTrial={() => handleOpenTrial('professional')} />
+                </MotionSection>
+              </LazySection>
 
               {/* 9. AI Business Assistant Section */}
-              <MotionSection>
-                <AiAssistantSection onOpenTrial={() => handleOpenTrial('professional')} currency={currency} />
-              </MotionSection>
+              <LazySection minHeight={480}>
+                <MotionSection>
+                  <AiAssistantSection onOpenTrial={() => handleOpenTrial('professional')} currency={currency} />
+                </MotionSection>
+              </LazySection>
 
               {/* 10. African Business Focus Section */}
-              <MotionSection>
-                <AfricanBusinessFocus onOpenTrial={() => handleOpenTrial('professional')} />
-              </MotionSection>
+              <LazySection id="african-focus" minHeight={560}>
+                <MotionSection>
+                  <AfricanBusinessFocus onOpenTrial={() => handleOpenTrial('professional')} />
+                </MotionSection>
+              </LazySection>
 
               {/* 11. Customer Trust & Testimonial Section */}
-              <MotionSection>
-                <CustomerTrustSection onOpenTrial={handleOpenTrial} />
-              </MotionSection>
+              <LazySection id="testimonials" minHeight={640}>
+                <MotionSection>
+                  <CustomerTrustSection onOpenTrial={handleOpenTrial} />
+                </MotionSection>
+              </LazySection>
 
               {/* 12. FAQ Accordion Section (17 questions) */}
-              <MotionSection>
-                <FaqSection />
-              </MotionSection>
+              <LazySection id="faq" minHeight={520}>
+                <MotionSection>
+                  <FaqSection />
+                </MotionSection>
+              </LazySection>
 
               {/* 13. Final CTA Banner */}
-              <MotionSection>
-                <FinalCta
-                  onOpenTrial={() => handleOpenTrial('professional')}
-                  onOpenDemo={handleOpenDemo}
-                />
-              </MotionSection>
+              <LazySection minHeight={340}>
+                <MotionSection>
+                  <FinalCta
+                    onOpenTrial={() => handleOpenTrial('professional')}
+                    onOpenDemo={handleOpenDemo}
+                  />
+                </MotionSection>
+              </LazySection>
             </main>
 
             {/* Footer */}
-            <Footer />
-
-            {/* Floating 24/7 Live Support Chat Dialog at bottom-right */}
-            <LiveChat />
-
-            {/* Floating AI Pricing & Plan Advisor at bottom-right */}
-            <FloatingAiPricingAssistant
-              currency={currency}
-              billingPeriod={billingPeriod}
-              onSelectPlan={handleOpenTrial}
-              onOpenDemo={handleOpenDemo}
-            />
-
-            {/* Floating 'First 7 Days' Onboarding Progress Roadmap */}
-            <OnboardingTracker onOpenTrial={() => handleOpenTrial('professional')} />
+            <LazySection minHeight={360}>
+              <Footer />
+            </LazySection>
 
             {/* Floating 'Back to Top' button (appears after scrolling past pricing cards) */}
             <BackToTop />
@@ -292,65 +319,86 @@ export default function App() {
             {/* Left-side Up and Down page navigation buttons */}
             <LeftScrollNavigation />
 
-            {/* Interactive Free Trial / Demo Modal */}
-            <TrialModal
-              isOpen={isModalOpen}
-              onClose={() => setIsModalOpen(false)}
-              initialPlanId={selectedPlanForModal}
-              isDemoMode={isDemoMode}
-              currency={currency}
-            />
+            {/* On-Demand Floating Assistants & Modals */}
+            <Suspense fallback={null}>
+              {/* Floating 24/7 Live Support Chat Dialog at bottom-right */}
+              <LiveChat />
 
-            {/* Shopping Cart Drawer */}
-            <CartDrawer />
+              {/* Floating AI Pricing & Plan Advisor at bottom-right */}
+              <FloatingAiPricingAssistant
+                currency={currency}
+                billingPeriod={billingPeriod}
+                onSelectPlan={handleOpenTrial}
+                onOpenDemo={handleOpenDemo}
+              />
 
-            {/* Comprehensive Multi-Region Checkout Modal */}
-            <CheckoutModal />
+              {/* Floating 'First 7 Days' Onboarding Progress Roadmap */}
+              <OnboardingTracker onOpenTrial={() => handleOpenTrial('professional')} />
 
-            {/* Official Tax Invoice & Payment Receipt Modal */}
-            <InvoiceReceiptModal />
+              {/* Interactive Free Trial / Demo Modal */}
+              {isModalOpen && (
+                <TrialModal
+                  isOpen={isModalOpen}
+                  onClose={() => setIsModalOpen(false)}
+                  initialPlanId={selectedPlanForModal}
+                  isDemoMode={isDemoMode}
+                  currency={currency}
+                />
+              )}
 
-            {/* Regional Tax Compliance Calendar Drawer */}
-            <RegionalComplianceSidebar
-              isOpen={isComplianceOpen}
-              onClose={() => setIsComplianceOpen(false)}
-              currency={currency}
-              onSelectPlan={handleOpenTrial}
-            />
+              {/* Regional Tax Compliance Calendar Drawer */}
+              {isComplianceOpen && (
+                <RegionalComplianceSidebar
+                  isOpen={isComplianceOpen}
+                  onClose={() => setIsComplianceOpen(false)}
+                  currency={currency}
+                  onSelectPlan={handleOpenTrial}
+                />
+              )}
 
-            {/* Growth Milestones & Badges Modal */}
-            <GrowthMilestonesModal
-              isOpen={isMilestonesOpen}
-              onClose={() => setIsMilestonesOpen(false)}
-              onTriggerMilestoneDemo={(milestone) => {
-                setActiveMilestoneCelebration(milestone);
-              }}
-            />
+              {/* Growth Milestones & Badges Modal */}
+              {isMilestonesOpen && (
+                <GrowthMilestonesModal
+                  isOpen={isMilestonesOpen}
+                  onClose={() => setIsMilestonesOpen(false)}
+                  onTriggerMilestoneDemo={(milestone) => {
+                    setActiveMilestoneCelebration(milestone);
+                  }}
+                />
+              )}
 
-            {/* Plan Upgrade Suggestion Advisor Modal */}
-            <PlanUpgradeSuggestionModal
-              isOpen={isUpgradeModalOpen}
-              onClose={() => setIsUpgradeModalOpen(false)}
-              currency={currency}
-              currentPlanId="starter"
-              onUpgradeSuccess={() => {
-                setActiveMilestoneCelebration({
-                  id: 'plan_upgraded',
-                  title: 'Plan Upgraded Successfully!',
-                  badgeName: 'High-Growth Enterprise',
-                  icon: '🚀',
-                  perk: 'Unlocked all advanced modules + priority African support',
-                  points: 500,
-                });
-              }}
-            />
+              {/* Plan Upgrade Suggestion Advisor Modal */}
+              {isUpgradeModalOpen && (
+                <PlanUpgradeSuggestionModal
+                  isOpen={isUpgradeModalOpen}
+                  onClose={() => setIsUpgradeModalOpen(false)}
+                  currency={currency}
+                  currentPlanId="starter"
+                  onUpgradeSuccess={() => {
+                    setActiveMilestoneCelebration({
+                      id: 'plan_upgraded',
+                      title: 'Plan Upgraded Successfully!',
+                      badgeName: 'High-Growth Enterprise',
+                      icon: '🚀',
+                      perk: 'Unlocked all advanced modules + priority African support',
+                      points: 500,
+                    });
+                  }}
+                />
+              )}
 
-            {/* Celebration Toast with Confetti Animation */}
-            <CelebrationToast
-              milestone={activeMilestoneCelebration}
-              onClose={() => setActiveMilestoneCelebration(null)}
-              onViewDashboard={() => setIsMilestonesOpen(true)}
-            />
+              {/* Celebration Toast with Confetti Animation */}
+              {activeMilestoneCelebration && (
+                <CelebrationToast
+                  milestone={activeMilestoneCelebration}
+                  onClose={() => setActiveMilestoneCelebration(null)}
+                  onViewDashboard={() => setIsMilestonesOpen(true)}
+                />
+              )}
+            </Suspense>
+
+            {/* On-Demand Cart Drawer, Multi-Region Checkout & Invoice Modal */}
+            <PricingCartModals />
           </div>
         </CartProvider>
       </CurrencyProvider>

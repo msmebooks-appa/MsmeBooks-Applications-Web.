@@ -14,13 +14,19 @@ import type { PageProps } from './shell/definePage';
 import { applyDocumentMeta } from './shell/definePage';
 import { GlobalHeader } from './shell/GlobalHeader';
 import { PageTopBar } from './shell/PageTopBar';
-import { GlobalDemoModal } from './shell/GlobalDemoModal';
-import { GlobalSupportModal } from './shell/GlobalSupportModal';
 import { GlobalOfflineBanner } from './shell/GlobalOfflineBanner';
 import { GlobalCurrencyMismatchBanner } from './shell/GlobalCurrencyMismatchBanner';
-import { openBookDemoModal } from './shell/demoModalBus';
+import { OPEN_DEMO_MODAL_EVENT, openBookDemoModal, type OpenDemoModalOptions } from './shell/demoModalBus';
+import { OPEN_SUPPORT_MODAL_EVENT, type OpenSupportModalOptions } from './shell/supportModalBus';
 import { initGlobalLocalization, triggerGlobalLocalizationRefresh } from './shell/globalLocalization';
 import './shell/shell.css';
+
+const GlobalDemoModal = lazy(() =>
+  import('./shell/GlobalDemoModal').then((m) => ({ default: m.GlobalDemoModal }))
+);
+const GlobalSupportModal = lazy(() =>
+  import('./shell/GlobalSupportModal').then((m) => ({ default: m.GlobalSupportModal }))
+);
 
 const PAGES: Record<string, ComponentType<PageProps>> = Object.fromEntries(
   ROUTES.map((route) => [route.id, lazy(() => loadRoute(route))]),
@@ -179,9 +185,52 @@ function PageSwitcher({ active, onNavigate }: { active: RouteDef | null; onNavig
 /* -------------------------------------------------------------------------- */
 export default function App() {
   const [path, setPath] = useState(currentPath);
+  const [demoModalMounted, setDemoModalMounted] = useState(false);
+  const [supportModalMounted, setSupportModalMounted] = useState(false);
+  const pendingDemoDetailRef = useRef<OpenDemoModalOptions | null>(null);
+  const pendingSupportDetailRef = useRef<OpenSupportModalOptions | null>(null);
   const skipNextPopRef = useRef(false);
   const match = matchRoute(path);
   const route = match?.route ?? null;
+
+  // Mount lazy shell modals only on first request and replay the trigger event once mounted
+  useEffect(() => {
+    if (demoModalMounted) {
+      if (pendingDemoDetailRef.current !== null) {
+        const detail = pendingDemoDetailRef.current;
+        pendingDemoDetailRef.current = null;
+        requestAnimationFrame(() => {
+          window.dispatchEvent(new CustomEvent<OpenDemoModalOptions>(OPEN_DEMO_MODAL_EVENT, { detail }));
+        });
+      }
+      return;
+    }
+    const onOpenDemo = (e: Event) => {
+      pendingDemoDetailRef.current = (e as CustomEvent<OpenDemoModalOptions>).detail ?? {};
+      setDemoModalMounted(true);
+    };
+    window.addEventListener(OPEN_DEMO_MODAL_EVENT, onOpenDemo);
+    return () => window.removeEventListener(OPEN_DEMO_MODAL_EVENT, onOpenDemo);
+  }, [demoModalMounted]);
+
+  useEffect(() => {
+    if (supportModalMounted) {
+      if (pendingSupportDetailRef.current !== null) {
+        const detail = pendingSupportDetailRef.current;
+        pendingSupportDetailRef.current = null;
+        requestAnimationFrame(() => {
+          window.dispatchEvent(new CustomEvent<OpenSupportModalOptions>(OPEN_SUPPORT_MODAL_EVENT, { detail }));
+        });
+      }
+      return;
+    }
+    const onOpenSupport = (e: Event) => {
+      pendingSupportDetailRef.current = (e as CustomEvent<OpenSupportModalOptions>).detail ?? {};
+      setSupportModalMounted(true);
+    };
+    window.addEventListener(OPEN_SUPPORT_MODAL_EVENT, onOpenSupport);
+    return () => window.removeEventListener(OPEN_SUPPORT_MODAL_EVENT, onOpenSupport);
+  }, [supportModalMounted]);
 
   // Alias URLs (e.g. /about -> /about-us) are rewritten to the canonical path.
   useEffect(() => {
@@ -255,11 +304,14 @@ export default function App() {
       }
     };
     const onPointerOver = (e: PointerEvent) => prefetchFromTarget(e.target);
+    const onTouchStart = (e: TouchEvent) => prefetchFromTarget(e.target);
     const onFocusIn = (e: FocusEvent) => prefetchFromTarget(e.target);
     document.addEventListener('pointerover', onPointerOver, { passive: true });
+    document.addEventListener('touchstart', onTouchStart, { passive: true });
     document.addEventListener('focusin', onFocusIn, { passive: true });
     return () => {
       document.removeEventListener('pointerover', onPointerOver);
+      document.removeEventListener('touchstart', onTouchStart);
       document.removeEventListener('focusin', onFocusIn);
     };
   }, []);
@@ -346,8 +398,16 @@ export default function App() {
         )}
       </div>
       <PageSwitcher active={route} onNavigate={navigate} />
-      <GlobalDemoModal />
-      <GlobalSupportModal onNavigate={navigate} />
+      {demoModalMounted && (
+        <Suspense fallback={null}>
+          <GlobalDemoModal />
+        </Suspense>
+      )}
+      {supportModalMounted && (
+        <Suspense fallback={null}>
+          <GlobalSupportModal onNavigate={navigate} />
+        </Suspense>
+      )}
     </>
   );
 }

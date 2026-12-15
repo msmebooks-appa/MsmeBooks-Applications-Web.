@@ -109,7 +109,7 @@ const BUSINESS_TOOLS_LINKS = [
 const COMPANY_LINKS = [
   { label: 'About Us', href: '/about-us' },
   { label: 'Contact Us', href: '/contact-us' },
-  { label: 'News & Events', href: '/blog' },
+  { label: 'News & Events', href: '/news-and-events' },
   { label: 'AI Powered FAQ', href: '/faq' },
   { label: 'Use Cases & Stories', href: '/use-cases-success-stories' },
   { label: 'Career & Recruitment', href: '/careers' },

@@ -55,7 +55,7 @@ const COMPANY_GROUPS = [
       { label: 'About Us', path: '/about-us' },
       { label: 'Contact Us', path: '/contact-us' },
       { label: 'Success Stories', path: '/use-cases-success-stories' },
-      { label: 'News & Events', path: '/blog' },
+      { label: 'News & Events', path: '/news-and-events' },
       { label: 'AI Powered FAQ', path: '/faq' },
       { label: 'Career & Recruitment', path: '/careers' },
     ],

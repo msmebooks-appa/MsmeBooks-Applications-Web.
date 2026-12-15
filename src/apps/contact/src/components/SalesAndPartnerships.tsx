@@ -162,13 +162,13 @@ export const SalesAndPartnerships: React.FC<SalesAndPartnershipsProps> = ({
               </div>
             </div>
 
-            <button
-              onClick={onPartnerClick}
-              className="w-full py-3.5 px-6 rounded-lg text-xs font-bold text-slate-950 bg-[#70C038] hover:bg-[#5fa62c] hover:text-white transition-all flex items-center justify-center gap-2 shadow-sm"
+            <a
+              href="/partner-reseller-portal?modal=onboarding"
+              className="w-full py-3.5 px-6 rounded-lg text-xs font-bold text-slate-950 bg-[#70C038] hover:bg-[#5fa62c] hover:text-white transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
               <span>Become a Partner</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
       </div>

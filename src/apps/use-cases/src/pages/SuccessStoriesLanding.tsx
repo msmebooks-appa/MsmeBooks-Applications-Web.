@@ -599,12 +599,12 @@ export const SuccessStoriesLanding: React.FC<SuccessStoriesLandingProps> = ({
               >
                 Book a Free Demo
               </button>
-              <button
-                onClick={() => onOpenDemo()}
-                className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer"
+              <a
+                href="/get-started?screen=signup-personal"
+                className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer inline-flex items-center justify-center"
               >
                 Sign Up for Free
-              </button>
+              </a>
               <button
                 onClick={() => onNavigate('/contact-us')}
                 className="px-4 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition-colors cursor-pointer flex items-center gap-1"

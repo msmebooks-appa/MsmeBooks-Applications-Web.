@@ -86,12 +86,12 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenDemo, onOpenGetSta
             >
               {t.nav_book_demo}
             </button>
-            <button
-              onClick={onOpenGetStarted}
+            <a
+              href="/get-started?screen=signup-personal"
               className="text-xs font-semibold px-4 py-2 bg-[#0B4EA2] text-white rounded-lg hover:bg-[#083770] transition-colors cursor-pointer"
             >
               {t.nav_get_started}
-            </button>
+            </a>
           </div>
         </div>
 

@@ -38,7 +38,7 @@ export const EN_TRANSLATIONS: Translations = {
   hero_title_1: 'Empowering African Businesses.',
   hero_title_2: 'Enabling Global Success.',
   hero_desc:
-    'MsmeBooks is an innovative, cloud-based business management platform built to simplify accounting, point of sale, inventory, and everyday business operations. We empower micro, small, and medium-sized enterprises with intelligent, accessible, and scalable technology to operate efficiently, make informed decisions, and grow with confidence.',
+    'MsmeBooks is an innovative, Modern, cloud-based business management platform built to simplify accounting, point of sale (POS), inventory, Fixed Asset, and everyday business operations. We empower micro, small, and medium-sized enterprises with intelligent, accessible, and scalable technology to operate efficiently, make informed decisions, and grow with confidence.',
   hero_cta_discover: 'Discover Our Platform',
   hero_cta_start: 'Start Free',
   hero_trust_allinone: 'All-In-One Cloud',

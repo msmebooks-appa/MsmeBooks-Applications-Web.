@@ -121,7 +121,7 @@ export default function App() {
             {/* Section 8: Dedicated Sales and Partnership Enquiries */}
             <SalesAndPartnerships
               onSalesClick={() => scrollToForm('Sales & Pricing')}
-              onPartnerClick={() => scrollToForm('Reseller / Distributor Partnership')}
+              onPartnerClick={() => navigateTo('/partner-reseller-portal?modal=onboarding')}
             />
 
             {/* Section 9: Product Support & Help Centre */}

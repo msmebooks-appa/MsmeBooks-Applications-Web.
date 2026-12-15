@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { INDUSTRY_USE_CASES } from '../data/industries';
 import { SuccessStory } from '../types';
@@ -118,8 +118,28 @@ export const IndustryUseCasesPage: React.FC<IndustryUseCasesPageProps> = ({
 }) => {
   const { t } = useLanguage();
   const [selectedTagId, setSelectedTagId] = useState<string>('all');
-  const [selectedIndustryId, setSelectedIndustryId] = useState<string>('retail');
+  const [selectedIndustryId, setSelectedIndustryId] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const param = new URLSearchParams(window.location.search).get('industry');
+      if (param && INDUSTRY_USE_CASES.some((ind) => ind.id === param)) {
+        return param;
+      }
+    }
+    return 'retail';
+  });
   const [searchQuery, setSearchQuery] = useState<string>('');
+
+  useEffect(() => {
+    const syncIndustryFromQuery = () => {
+      const param = new URLSearchParams(window.location.search).get('industry');
+      if (param && INDUSTRY_USE_CASES.some((ind) => ind.id === param)) {
+        setSelectedTagId('all');
+        setSelectedIndustryId(param);
+      }
+    };
+    window.addEventListener('popstate', syncIndustryFromQuery);
+    return () => window.removeEventListener('popstate', syncIndustryFromQuery);
+  }, []);
 
   // Active Tag Object
   const activeTag = useMemo(() => {

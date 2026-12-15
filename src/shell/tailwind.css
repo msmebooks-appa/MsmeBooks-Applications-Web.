@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* Ignore leftover nested build caches / server scripts when scanning classes */
+/* Ignore leftover nested build caches, unused duplicate folders & server scripts when scanning classes */
 @source not "../apps/global-partner-registry/dev-dist";
+@source not "../apps/complete saas";
 @source not "../apps/*/server.ts";
 
 @custom-variant dark (&:where(.dark, .dark *));

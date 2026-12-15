@@ -18,7 +18,6 @@ import { buildModuleDependencySubgraph } from '../utils/moduleDependencies';
 import { computeCompatibilityScoreMap } from '../utils/bundleOptimizer';
 import { getModuleTechnicalRequirements } from '../utils/moduleTechnicalSpecs';
 import { HighlightedText } from './HighlightedText';
-import { generatePackageQuotePDF } from '../utils/pdfGenerator';
 import { ModuleQuickViewModal } from './ModuleQuickViewModal';
 import { QrDocPopoverModal } from './QrDocPopoverModal';
 import { DependencyValidationModal } from './DependencyValidationModal';
@@ -617,7 +616,7 @@ export const AddOnMarketplace: React.FC = () => {
     setTimeout(() => setQuickAddFeedback(null), 2600);
   };
 
-  const handleExportBulkQuote = () => {
+  const handleExportBulkQuote = async () => {
     if (bulkCheckedIds.length === 0) return;
     const bulkSelectedModules = modules.filter(m => bulkCheckedIds.includes(m.id));
     const calc = calculateCustomPackage(
@@ -633,6 +632,7 @@ export const AddOnMarketplace: React.FC = () => {
       selectedCurrency
     );
     const tier = getTierForCount(getPaidAddonCount(bulkSelectedModules), bulkTiers);
+    const { generatePackageQuotePDF } = await import('../utils/pdfGenerator');
     const doc = generatePackageQuotePDF({
       businessType: packageBuilder.businessType,
       users: packageBuilder.users,

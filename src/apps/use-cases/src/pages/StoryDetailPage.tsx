@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
+import ctaTeamImage from '../../../contact/src/assets/images/hero_african_tech_team_1792327888460.jpg';
 
 interface StoryDetailPageProps {
   story: SuccessStory;
@@ -609,15 +610,18 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({
         </section>
       )}
 
-      {/* Section M: Conversion CTA */}
+      {/* Section M: Conversion CTA with Right-Side Photography */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
-        <div className="bg-[#0A3D62] dark:bg-[#0A2942] text-white rounded-2xl p-8 sm:p-12 relative overflow-hidden shadow-xl">
-          <div className="max-w-2xl space-y-4 relative z-10">
+        <div className="bg-[#0A3D62] dark:bg-[#0A2942] text-white rounded-2xl relative overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center space-y-4 relative z-10">
+            <span className="text-xs font-bold text-[#90CF24] uppercase tracking-wider block">
+              Take the Next Step
+            </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Ready to Build a More Connected Business?
             </h2>
-            <p className="text-sm text-slate-200 leading-relaxed">
-              Discover how MsmeBooks can help your business connect accounting, sales, inventory and daily operations.
+            <p className="text-sm text-slate-200 leading-relaxed max-w-xl">
+              Discover how MsmeBooks can help your business connect accounting, sales, inventory and daily operations from one intelligent, accessible platform.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-3">
               <button
@@ -626,20 +630,30 @@ export const StoryDetailPage: React.FC<StoryDetailPageProps> = ({
               >
                 Book a Free Demo
               </button>
-              <button
-                onClick={() => onOpenDemo(story.industry)}
-                className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer"
+              <a
+                href="/get-started?screen=signup-personal"
+                className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer inline-flex items-center justify-center"
               >
                 Sign Up for Free
-              </button>
+              </a>
               <button
-                onClick={() => onNavigate('/use-cases')}
+                onClick={() => onNavigate('/contact-us')}
                 className="px-4 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition-colors cursor-pointer flex items-center gap-1"
               >
                 <span>Talk to Our Team</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
+          </div>
+
+          <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-[320px] bg-slate-900 overflow-hidden">
+            <img
+              src={ctaTeamImage}
+              alt="African business leaders collaborating with MsmeBooks platform"
+              className="w-full h-full object-cover object-center"
+              referrerPolicy="no-referrer"
+            />
+            <div className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0A3D62] dark:from-[#0A2942] to-transparent pointer-events-none" />
           </div>
         </div>
       </section>

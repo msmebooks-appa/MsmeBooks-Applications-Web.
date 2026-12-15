@@ -1,38 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { SmartServiceMatcher } from './components/SmartServiceMatcher';
-import { ServiceMarketplace } from './components/ServiceMarketplace';
-import { FirmDirectory } from './components/FirmDirectory';
-import { IndustrySolutionsSection } from './components/IndustrySolutionsSection';
-import { HowItWorksSection } from './components/HowItWorksSection';
-import { WhyChooseSection } from './components/WhyChooseSection';
-import { BecomeProviderSection } from './components/BecomeProviderSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import { FAQSection } from './components/FAQSection';
-import { ConversionBanner } from './components/ConversionBanner';
-import { Footer } from './components/Footer';
-import { LiveChatWidget } from './components/LiveChatWidget';
-import { SocialProofToast } from './components/SocialProofToast';
 import { LeftScrollControls } from './components/LeftScrollControls';
-
-import { ServiceDetailModal } from './components/ServiceDetailModal';
-import { BookingModal } from './components/BookingModal';
-import { CustomerDashboardModal } from './components/CustomerDashboardModal';
-import { ProviderPortalModal } from './components/ProviderPortalModal';
-import { AdminPortalModal } from './components/AdminPortalModal';
-import { PartnerRegistrationModal } from './components/PartnerRegistrationModal';
-import { BusinessToolkitModal } from './components/BusinessToolkitModal';
-import { ServiceCostEstimator } from './components/ServiceCostEstimator';
-import { CommunityForumSection } from './components/CommunityForumSection';
 import { AskExpertFAB } from './components/AskExpertFAB';
-import { AskExpertModal } from './components/AskExpertModal';
-import { SubscriptionPricingSection } from './components/SubscriptionPricingSection';
-import { EmailInboxModal } from './components/EmailInboxModal';
-import { UserSettingsModal } from './components/UserSettingsModal';
-import { BiometricAuthModal } from './components/BiometricAuthModal';
 import { autoDetectUserCountry } from './utils/geolocation';
-import { syncAutoInvoicesForCompletedBookings } from './utils/autoInvoiceService';
 import {
   UserProfileSettings,
   USER_SETTINGS_CHANGED_EVENT,
@@ -40,8 +12,39 @@ import {
 } from './utils/biometricAuth';
 
 import { ServiceItem, ServicePackage, SERVICES_CATALOGUE } from './data/servicesData';
-import { ProfessionalFirm, PROFESSIONAL_FIRMS } from './data/firmsData';
+import { ProfessionalFirm } from './data/firmsData';
 import { BookingRecord, INITIAL_DEMO_BOOKINGS } from './types/booking';
+import { LazySection } from '../../../shell/LazySection';
+
+// Below-the-fold sections (lazy-loaded as viewport approaches)
+const ServiceMarketplace = lazy(() => import('./components/ServiceMarketplace').then((m) => ({ default: m.ServiceMarketplace })));
+const FirmDirectory = lazy(() => import('./components/FirmDirectory').then((m) => ({ default: m.FirmDirectory })));
+const SubscriptionPricingSection = lazy(() => import('./components/SubscriptionPricingSection').then((m) => ({ default: m.SubscriptionPricingSection })));
+const IndustrySolutionsSection = lazy(() => import('./components/IndustrySolutionsSection').then((m) => ({ default: m.IndustrySolutionsSection })));
+const HowItWorksSection = lazy(() => import('./components/HowItWorksSection').then((m) => ({ default: m.HowItWorksSection })));
+const WhyChooseSection = lazy(() => import('./components/WhyChooseSection').then((m) => ({ default: m.WhyChooseSection })));
+const ServiceCostEstimator = lazy(() => import('./components/ServiceCostEstimator').then((m) => ({ default: m.ServiceCostEstimator })));
+const CommunityForumSection = lazy(() => import('./components/CommunityForumSection').then((m) => ({ default: m.CommunityForumSection })));
+const BecomeProviderSection = lazy(() => import('./components/BecomeProviderSection').then((m) => ({ default: m.BecomeProviderSection })));
+const TestimonialsSection = lazy(() => import('./components/TestimonialsSection').then((m) => ({ default: m.TestimonialsSection })));
+const FAQSection = lazy(() => import('./components/FAQSection').then((m) => ({ default: m.FAQSection })));
+const ConversionBanner = lazy(() => import('./components/ConversionBanner').then((m) => ({ default: m.ConversionBanner })));
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
+
+// On-demand modals & floating widgets (keeps firebase, jspdf & portal dashboards off initial load!)
+const LiveChatWidget = lazy(() => import('./components/LiveChatWidget').then((m) => ({ default: m.LiveChatWidget })));
+const SocialProofToast = lazy(() => import('./components/SocialProofToast').then((m) => ({ default: m.SocialProofToast })));
+const ServiceDetailModal = lazy(() => import('./components/ServiceDetailModal').then((m) => ({ default: m.ServiceDetailModal })));
+const BookingModal = lazy(() => import('./components/BookingModal').then((m) => ({ default: m.BookingModal })));
+const CustomerDashboardModal = lazy(() => import('./components/CustomerDashboardModal').then((m) => ({ default: m.CustomerDashboardModal })));
+const ProviderPortalModal = lazy(() => import('./components/ProviderPortalModal').then((m) => ({ default: m.ProviderPortalModal })));
+const AdminPortalModal = lazy(() => import('./components/AdminPortalModal').then((m) => ({ default: m.AdminPortalModal })));
+const PartnerRegistrationModal = lazy(() => import('./components/PartnerRegistrationModal').then((m) => ({ default: m.PartnerRegistrationModal })));
+const BusinessToolkitModal = lazy(() => import('./components/BusinessToolkitModal').then((m) => ({ default: m.BusinessToolkitModal })));
+const AskExpertModal = lazy(() => import('./components/AskExpertModal').then((m) => ({ default: m.AskExpertModal })));
+const EmailInboxModal = lazy(() => import('./components/EmailInboxModal').then((m) => ({ default: m.EmailInboxModal })));
+const UserSettingsModal = lazy(() => import('./components/UserSettingsModal').then((m) => ({ default: m.UserSettingsModal })));
+const BiometricAuthModal = lazy(() => import('./components/BiometricAuthModal').then((m) => ({ default: m.BiometricAuthModal })));
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('hero');
@@ -134,10 +137,28 @@ export default function App() {
     } catch (e) {
       console.error(e);
     }
-    syncAutoInvoicesForCompletedBookings(bookings, {
-      notify: hasSyncedAutoInvoicesRef.current,
-    });
+    const shouldNotify = hasSyncedAutoInvoicesRef.current;
     hasSyncedAutoInvoicesRef.current = true;
+    // Defer PDF auto-invoice generation until idle so jsPDF never loads during initial paint
+    if (!bookings.some((b) => b.status === 'Completed')) return;
+    let cancelled = false;
+    const run = () => {
+      if (cancelled) return;
+      import('./utils/autoInvoiceService')
+        .then(({ syncAutoInvoicesForCompletedBookings }) => {
+          if (!cancelled) {
+            syncAutoInvoicesForCompletedBookings(bookings, { notify: shouldNotify });
+          }
+        })
+        .catch(() => {
+          // Ignore optional background invoice sync error
+        });
+    };
+    const timer = window.setTimeout(run, shouldNotify ? 200 : 2500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, [bookings]);
 
   useEffect(() => {
@@ -361,196 +382,242 @@ export default function App() {
         />
 
         {/* Section 4 & 5: Services Catalogue & Marketplace */}
-        <ServiceMarketplace
-          selectedCategory={selectedCategory}
-          setSelectedCategory={setSelectedCategory}
-          selectedCountry={selectedCountry}
-          onSelectService={handleOpenServiceDetail}
-          onBookService={handleOpenBooking}
-          searchFilter={searchFilter}
-        />
+        <LazySection id="services-catalogue" minHeight={720}>
+          <ServiceMarketplace
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+            selectedCountry={selectedCountry}
+            onSelectService={handleOpenServiceDetail}
+            onBookService={handleOpenBooking}
+            searchFilter={searchFilter}
+          />
+        </LazySection>
 
         {/* Section 7: Professional Firms & Consultant Directory */}
-        <FirmDirectory
-          onBookWithFirm={handleBookWithFirm}
-          selectedCountry={selectedCountry}
-        />
+        <LazySection id="firms-directory" minHeight={680}>
+          <FirmDirectory
+            onBookWithFirm={handleBookWithFirm}
+            selectedCountry={selectedCountry}
+          />
+        </LazySection>
 
         {/* Section: Professional Business & Partner Showcase Subscriptions */}
-        <SubscriptionPricingSection
-          selectedCountry={selectedCountry}
-          onOpenMyBookings={handleOpenCustomerDashboard}
-        />
+        <LazySection minHeight={520}>
+          <SubscriptionPricingSection
+            selectedCountry={selectedCountry}
+            onOpenMyBookings={handleOpenCustomerDashboard}
+          />
+        </LazySection>
 
         {/* Section 4 Category I: Industry-Specific Solutions */}
-        <IndustrySolutionsSection
-          onSelectService={handleOpenServiceDetail}
-          onBookService={handleOpenBooking}
-        />
+        <LazySection minHeight={480}>
+          <IndustrySolutionsSection
+            onSelectService={handleOpenServiceDetail}
+            onBookService={handleOpenBooking}
+          />
+        </LazySection>
 
         {/* Section 11: How It Works (4-Step Workflow) */}
-        <HowItWorksSection
-          onExploreClick={() => scrollToSection('services-catalogue')}
-        />
+        <LazySection minHeight={440}>
+          <HowItWorksSection
+            onExploreClick={() => scrollToSection('services-catalogue')}
+          />
+        </LazySection>
 
         {/* Section 12: Why Choose MsmeBooks? */}
-        <WhyChooseSection />
+        <LazySection minHeight={420}>
+          <WhyChooseSection />
+        </LazySection>
 
         {/* Interactive Service Cost Estimator */}
         <div id="service-cost-estimator">
-          <ServiceCostEstimator onBookEstimatedService={(srv) => handleOpenBooking(srv)} />
+          <LazySection minHeight={520}>
+            <ServiceCostEstimator onBookEstimatedService={(srv) => handleOpenBooking(srv)} />
+          </LazySection>
         </div>
 
         {/* Professional Community Forum & Technical Q&A */}
         <div id="community-forum">
-          <CommunityForumSection onAskQuestionClick={() => setIsAskExpertOpen(true)} />
+          <LazySection minHeight={520}>
+            <CommunityForumSection onAskQuestionClick={() => setIsAskExpertOpen(true)} />
+          </LazySection>
         </div>
 
         {/* Section 13: Become a Service Provider & Partner Tiers */}
-        <BecomeProviderSection
-          onRegisterClick={() => setIsRegisterFirmOpen(true)}
-        />
+        <LazySection minHeight={440}>
+          <BecomeProviderSection
+            onRegisterClick={() => setIsRegisterFirmOpen(true)}
+          />
+        </LazySection>
 
         {/* Section 15: Authentic SME Testimonials & Success Stories */}
-        <TestimonialsSection />
+        <LazySection minHeight={440}>
+          <TestimonialsSection />
+        </LazySection>
 
         {/* Section 16: Comprehensive FAQs (25 Questions) */}
-        <FAQSection />
+        <LazySection minHeight={480}>
+          <FAQSection />
+        </LazySection>
 
         {/* Section 17: Final Conversion Section */}
-        <ConversionBanner
-          onExploreClick={() => scrollToSection('services-catalogue')}
-          onFindFirmClick={() => scrollToSection('firms-directory')}
-        />
+        <LazySection minHeight={340}>
+          <ConversionBanner
+            onExploreClick={() => scrollToSection('services-catalogue')}
+            onFindFirmClick={() => scrollToSection('firms-directory')}
+          />
+        </LazySection>
       </main>
 
       {/* Global Footer */}
-      <Footer
-        onNavClick={scrollToSection}
-        onOpenRegisterFirm={() => setIsRegisterFirmOpen(true)}
-        onOpenProviderPortal={() => setIsProviderPortalOpen(true)}
-        selectedCountry={selectedCountry}
-      />
+      <LazySection minHeight={360}>
+        <Footer
+          onNavClick={scrollToSection}
+          onOpenRegisterFirm={() => setIsRegisterFirmOpen(true)}
+          onOpenProviderPortal={() => setIsProviderPortalOpen(true)}
+          selectedCountry={selectedCountry}
+        />
+      </LazySection>
 
-      {/* Floating Live Chat & Support Agent Help Dialog */}
-      <LiveChatWidget onNavigateToServices={() => scrollToSection('services-catalogue')} />
-
-      {/* Persistent 'Ask an Expert' Floating Action Button (FAB) with Audio Voice Recording */}
+      {/* Persistent 'Ask an Expert' Floating Action Button (FAB) */}
       <AskExpertFAB onClick={() => setIsAskExpertOpen(true)} />
 
       {/* Floating Left Side Scroll Up & Down Controls */}
       <LeftScrollControls />
 
-      {/* Real-Time Social Proof Booking Toast Alert */}
-      <SocialProofToast lastUserBooking={lastUserBooking} />
+      {/* On-Demand Modals & Floating Assistants */}
+      <Suspense fallback={null}>
+        <LiveChatWidget onNavigateToServices={() => scrollToSection('services-catalogue')} />
+        <SocialProofToast lastUserBooking={lastUserBooking} />
 
-      {/* MODALS */}
+        {/* 1. Service Detail Modal */}
+        {selectedServiceForDetail && (
+          <ServiceDetailModal
+            service={selectedServiceForDetail}
+            onClose={() => setSelectedServiceForDetail(null)}
+            onBookService={handleOpenBooking}
+            onSelectFirm={(firm) => {
+              if (selectedServiceForDetail) {
+                handleBookWithFirm(selectedServiceForDetail, firm);
+              }
+            }}
+          />
+        )}
 
-      {/* 1. Service Detail Modal */}
-      <ServiceDetailModal
-        service={selectedServiceForDetail}
-        onClose={() => setSelectedServiceForDetail(null)}
-        onBookService={handleOpenBooking}
-        onSelectFirm={(firm) => {
-          if (selectedServiceForDetail) {
-            handleBookWithFirm(selectedServiceForDetail, firm);
-          }
-        }}
-      />
+        {/* 2. Interactive 5-Step Booking Modal */}
+        {isBookingModalOpen && (
+          <BookingModal
+            isOpen={isBookingModalOpen}
+            onClose={() => setIsBookingModalOpen(false)}
+            initialService={bookingService}
+            initialPackage={bookingPackage}
+            initialFirm={bookingFirm}
+            initialDate={bookingDate}
+            initialTimeSlot={bookingTimeSlot}
+            initialRequirements={bookingNotes}
+            onBookingConfirmed={handleBookingConfirmed}
+            onViewConfirmationEmail={(emailId) => {
+              setViewEmailId(emailId);
+              setIsEmailInboxOpen(true);
+            }}
+          />
+        )}
 
-      {/* 2. Interactive 5-Step Booking Modal */}
-      <BookingModal
-        isOpen={isBookingModalOpen}
-        onClose={() => setIsBookingModalOpen(false)}
-        initialService={bookingService}
-        initialPackage={bookingPackage}
-        initialFirm={bookingFirm}
-        initialDate={bookingDate}
-        initialTimeSlot={bookingTimeSlot}
-        initialRequirements={bookingNotes}
-        onBookingConfirmed={handleBookingConfirmed}
-        onViewConfirmationEmail={(emailId) => {
-          setViewEmailId(emailId);
-          setIsEmailInboxOpen(true);
-        }}
-      />
+        {/* 3. Customer Dashboard Modal ("My Bookings") */}
+        {isMyBookingsOpen && (
+          <CustomerDashboardModal
+            isOpen={isMyBookingsOpen}
+            onClose={() => setIsMyBookingsOpen(false)}
+            bookings={bookings}
+            onCancelBooking={handleCancelBooking}
+            onRescheduleBooking={handleRescheduleBooking}
+            userCountry={selectedCountry}
+            onNewBookingClick={() => {
+              setIsMyBookingsOpen(false);
+              handleOpenBooking(SERVICES_CATALOGUE[0]);
+            }}
+          />
+        )}
 
-      {/* 3. Customer Dashboard Modal ("My Bookings") */}
-      <CustomerDashboardModal
-        isOpen={isMyBookingsOpen}
-        onClose={() => setIsMyBookingsOpen(false)}
-        bookings={bookings}
-        onCancelBooking={handleCancelBooking}
-        onRescheduleBooking={handleRescheduleBooking}
-        userCountry={selectedCountry}
-        onNewBookingClick={() => {
-          setIsMyBookingsOpen(false);
-          handleOpenBooking(SERVICES_CATALOGUE[0]);
-        }}
-      />
+        {/* 4. Provider Management Portal Modal */}
+        {isProviderPortalOpen && (
+          <ProviderPortalModal
+            isOpen={isProviderPortalOpen}
+            onClose={() => setIsProviderPortalOpen(false)}
+          />
+        )}
 
-      {/* 4. Provider Management Portal Modal */}
-      <ProviderPortalModal
-        isOpen={isProviderPortalOpen}
-        onClose={() => setIsProviderPortalOpen(false)}
-      />
+        {/* 5. MsmeBooks Platform Admin Portal Modal */}
+        {isAdminPortalOpen && (
+          <AdminPortalModal
+            isOpen={isAdminPortalOpen}
+            onClose={() => setIsAdminPortalOpen(false)}
+          />
+        )}
 
-      {/* 5. MsmeBooks Platform Admin Portal Modal */}
-      <AdminPortalModal
-        isOpen={isAdminPortalOpen}
-        onClose={() => setIsAdminPortalOpen(false)}
-      />
+        {/* 6. Partner Firm Registration Modal */}
+        {isRegisterFirmOpen && (
+          <PartnerRegistrationModal
+            isOpen={isRegisterFirmOpen}
+            onClose={() => setIsRegisterFirmOpen(false)}
+          />
+        )}
 
-      {/* 6. Partner Firm Registration Modal */}
-      <PartnerRegistrationModal
-        isOpen={isRegisterFirmOpen}
-        onClose={() => setIsRegisterFirmOpen(false)}
-      />
+        {/* 7. Ask an Expert Technical Inquiry Modal */}
+        {isAskExpertOpen && (
+          <AskExpertModal
+            isOpen={isAskExpertOpen}
+            onClose={() => setIsAskExpertOpen(false)}
+          />
+        )}
 
-      {/* 7. Ask an Expert Technical Inquiry Modal */}
-      <AskExpertModal
-        isOpen={isAskExpertOpen}
-        onClose={() => setIsAskExpertOpen(false)}
-      />
+        {/* 8. Downloadable SME Business Toolkit Modal */}
+        {isToolkitOpen && (
+          <BusinessToolkitModal
+            isOpen={isToolkitOpen}
+            onClose={() => setIsToolkitOpen(false)}
+          />
+        )}
 
-      {/* 8. Downloadable SME Business Toolkit Modal */}
-      <BusinessToolkitModal
-        isOpen={isToolkitOpen}
-        onClose={() => setIsToolkitOpen(false)}
-      />
+        {/* 9. Booking Confirmation Email Notification & Transaction Vault Modal */}
+        {isEmailInboxOpen && (
+          <EmailInboxModal
+            isOpen={isEmailInboxOpen}
+            onClose={() => setIsEmailInboxOpen(false)}
+            initialSelectedEmailId={viewEmailId}
+          />
+        )}
 
-      {/* 9. Booking Confirmation Email Notification & Transaction Vault Modal */}
-      <EmailInboxModal
-        isOpen={isEmailInboxOpen}
-        onClose={() => setIsEmailInboxOpen(false)}
-        initialSelectedEmailId={viewEmailId}
-      />
+        {/* 10. User Settings & Biometric Security Modal */}
+        {isUserSettingsOpen && (
+          <UserSettingsModal
+            isOpen={isUserSettingsOpen}
+            onClose={() => setIsUserSettingsOpen(false)}
+            settings={userSettings}
+            onSettingsChange={setUserSettings}
+            onOpenCustomerDashboardWithBiometrics={() => setIsBiometricPromptOpen(true)}
+          />
+        )}
 
-      {/* 10. User Settings & Biometric Security Modal */}
-      <UserSettingsModal
-        isOpen={isUserSettingsOpen}
-        onClose={() => setIsUserSettingsOpen(false)}
-        settings={userSettings}
-        onSettingsChange={setUserSettings}
-        onOpenCustomerDashboardWithBiometrics={() => setIsBiometricPromptOpen(true)}
-      />
-
-      {/* 11. Biometric FaceID / Fingerprint Verification Modal */}
-      <BiometricAuthModal
-        isOpen={isBiometricPromptOpen}
-        onClose={() => setIsBiometricPromptOpen(false)}
-        settings={userSettings}
-        mode="unlock-dashboard"
-        onVerified={(updated) => {
-          setUserSettings(updated);
-          setIsBiometricPromptOpen(false);
-          setIsMyBookingsOpen(true);
-        }}
-        onFallbackStandard={() => {
-          setIsBiometricPromptOpen(false);
-          setIsMyBookingsOpen(true);
-        }}
-      />
+        {/* 11. Biometric FaceID / Fingerprint Verification Modal */}
+        {isBiometricPromptOpen && (
+          <BiometricAuthModal
+            isOpen={isBiometricPromptOpen}
+            onClose={() => setIsBiometricPromptOpen(false)}
+            settings={userSettings}
+            mode="unlock-dashboard"
+            onVerified={(updated) => {
+              setUserSettings(updated);
+              setIsBiometricPromptOpen(false);
+              setIsMyBookingsOpen(true);
+            }}
+            onFallbackStandard={() => {
+              setIsBiometricPromptOpen(false);
+              setIsMyBookingsOpen(true);
+            }}
+          />
+        )}
+      </Suspense>
 
       {/* Geolocation Auto-Detection Toast Banner */}
       {geoDetectedToast && (

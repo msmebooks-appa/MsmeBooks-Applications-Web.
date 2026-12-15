@@ -3,53 +3,52 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { PartnerConsoleShowcase } from './components/PartnerConsoleShowcase';
 import { PartnerActivityTicker } from './components/PartnerActivityTicker';
-import { BadgeShowcaseSection } from './components/BadgeShowcaseSection';
-import { WhyPartnerSection } from './components/WhyPartnerSection';
-import { HowItWorksSection } from './components/HowItWorksSection';
-import { PartnerCategoriesSection } from './components/PartnerCategoriesSection';
-import { AuditSoftwareSliderSection } from './components/AuditSoftwareSliderSection';
-import { ComparisonTableSection } from './components/ComparisonTableSection';
-import { PartnerDirectorySection } from './components/PartnerDirectorySection';
-import { CommissionCalculatorSection } from './components/CommissionCalculatorSection';
-import { TrainingAcademySection } from './components/TrainingAcademySection';
-import { PartnerImpactSection } from './components/PartnerImpactSection';
-import { SuccessStoriesSection } from './components/SuccessStoriesSection';
-import { TestimonialScroll } from './components/TestimonialScroll';
-import { PartnerReferralRewardsSection } from './components/PartnerReferralRewardsSection';
-import { PartnerSocialWallSection } from './components/PartnerSocialWallSection';
 import { LeftScrollControls } from './components/LeftScrollControls';
-import { PartnerAIAssistant } from './components/PartnerAIAssistant';
 import { StickyBottomCtaBar } from './components/StickyBottomCtaBar';
 import { SEOHead } from './components/SEOHead';
-import { ResourcesSection } from './components/ResourcesSection';
-import { FAQSection } from './components/FAQSection';
-import { FinalConversionSection } from './components/FinalConversionSection';
-import { Footer } from './components/Footer';
-
-// Merged Sections & Modals from partner-page
-import { CommissionTiers } from '../../partner-page/src/components/CommissionTiers';
-import { EventsCommunity } from '../../partner-page/src/components/EventsCommunity';
-import { VideoSection } from '../../partner-page/src/components/VideoSection';
-import { SuccessStories as PartnerCaseStudiesSection } from '../../partner-page/src/components/SuccessStories';
-import { PartnerCta } from '../../partner-page/src/components/PartnerCta';
-import {
-  VideoModal,
-  ContactModal,
-  CaseStudyModal
-} from '../../partner-page/src/components/Modals';
+import { LazySection } from '../../../shell/LazySection';
 import type { VideoItem, CaseStudy, EventItem } from '../../partner-page/src/types';
-
-// Modals
-import { ApplicationModal } from './components/ApplicationModal';
-import { PartnerVerificationModal } from './components/PartnerVerificationModal';
-import { PartnerPortalModal } from './components/PartnerPortalModal';
-import { AdminConsoleModal } from './components/AdminConsoleModal';
 import { PartnerTierId } from './types';
+
+// Below-the-fold sections code-split so Partner Hero mounts instantaneously
+const BadgeShowcaseSection = lazy(() => import('./components/BadgeShowcaseSection').then((m) => ({ default: m.BadgeShowcaseSection })));
+const CommissionTiers = lazy(() => import('../../partner-page/src/components/CommissionTiers').then((m) => ({ default: m.CommissionTiers })));
+const WhyPartnerSection = lazy(() => import('./components/WhyPartnerSection').then((m) => ({ default: m.WhyPartnerSection })));
+const HowItWorksSection = lazy(() => import('./components/HowItWorksSection').then((m) => ({ default: m.HowItWorksSection })));
+const PartnerCategoriesSection = lazy(() => import('./components/PartnerCategoriesSection').then((m) => ({ default: m.PartnerCategoriesSection })));
+const AuditSoftwareSliderSection = lazy(() => import('./components/AuditSoftwareSliderSection').then((m) => ({ default: m.AuditSoftwareSliderSection })));
+const EventsCommunity = lazy(() => import('../../partner-page/src/components/EventsCommunity').then((m) => ({ default: m.EventsCommunity })));
+const VideoSection = lazy(() => import('../../partner-page/src/components/VideoSection').then((m) => ({ default: m.VideoSection })));
+const ComparisonTableSection = lazy(() => import('./components/ComparisonTableSection').then((m) => ({ default: m.ComparisonTableSection })));
+const PartnerDirectorySection = lazy(() => import('./components/PartnerDirectorySection').then((m) => ({ default: m.PartnerDirectorySection })));
+const CommissionCalculatorSection = lazy(() => import('./components/CommissionCalculatorSection').then((m) => ({ default: m.CommissionCalculatorSection })));
+const TrainingAcademySection = lazy(() => import('./components/TrainingAcademySection').then((m) => ({ default: m.TrainingAcademySection })));
+const PartnerImpactSection = lazy(() => import('./components/PartnerImpactSection').then((m) => ({ default: m.PartnerImpactSection })));
+const SuccessStoriesSection = lazy(() => import('./components/SuccessStoriesSection').then((m) => ({ default: m.SuccessStoriesSection })));
+const PartnerCaseStudiesSection = lazy(() => import('../../partner-page/src/components/SuccessStories').then((m) => ({ default: m.SuccessStories })));
+const TestimonialScroll = lazy(() => import('./components/TestimonialScroll').then((m) => ({ default: m.TestimonialScroll })));
+const PartnerCta = lazy(() => import('../../partner-page/src/components/PartnerCta').then((m) => ({ default: m.PartnerCta })));
+const PartnerReferralRewardsSection = lazy(() => import('./components/PartnerReferralRewardsSection').then((m) => ({ default: m.PartnerReferralRewardsSection })));
+const PartnerSocialWallSection = lazy(() => import('./components/PartnerSocialWallSection').then((m) => ({ default: m.PartnerSocialWallSection })));
+const ResourcesSection = lazy(() => import('./components/ResourcesSection').then((m) => ({ default: m.ResourcesSection })));
+const FAQSection = lazy(() => import('./components/FAQSection').then((m) => ({ default: m.FAQSection })));
+const FinalConversionSection = lazy(() => import('./components/FinalConversionSection').then((m) => ({ default: m.FinalConversionSection })));
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
+
+// Modals & AI assistant loaded on demand
+const ApplicationModal = lazy(() => import('./components/ApplicationModal').then((m) => ({ default: m.ApplicationModal })));
+const PartnerVerificationModal = lazy(() => import('./components/PartnerVerificationModal').then((m) => ({ default: m.PartnerVerificationModal })));
+const PartnerPortalModal = lazy(() => import('./components/PartnerPortalModal').then((m) => ({ default: m.PartnerPortalModal })));
+const AdminConsoleModal = lazy(() => import('./components/AdminConsoleModal').then((m) => ({ default: m.AdminConsoleModal })));
+const VideoModal = lazy(() => import('../../partner-page/src/components/Modals').then((m) => ({ default: m.VideoModal })));
+const ContactModal = lazy(() => import('../../partner-page/src/components/Modals').then((m) => ({ default: m.ContactModal })));
+const CaseStudyModal = lazy(() => import('../../partner-page/src/components/Modals').then((m) => ({ default: m.CaseStudyModal })));
+const PartnerAIAssistant = lazy(() => import('./components/PartnerAIAssistant').then((m) => ({ default: m.PartnerAIAssistant })));
 
 function mapExternalTierToPartnerTier(tierId?: string): PartnerTierId {
   if (tierId === 'bronze' || tierId === 'silver' || tierId === 'gold' || tierId === 'platinum') {
@@ -148,10 +147,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-white dark:bg-[#061F4A] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
-      {/* Dynamic SEO Meta & JSON-LD Structured Data */}
       <SEOHead />
 
-      {/* Internal Navbar (disabled when GlobalHeader is active) */}
       <Navbar
         onOpenApply={() => handleOpenApply('gold')}
         onOpenVerify={() => handleOpenVerify('MSME-PT-8421')}
@@ -161,176 +158,219 @@ export default function App() {
         onToggleDarkMode={handleToggleDarkMode}
       />
 
-      {/* Unified Partner Page — Exact 25-Section Layout Order */}
       <main className="flex-1">
-        {/* 1. Hero Section + Trust Statement + 6 Real-Time Ecosystem Statistics */}
+        {/* 1–3. Above-the-Fold Hero & Console Overview (Immediate Paint) */}
         <HeroSection
           onOpenApply={() => handleOpenApply('gold')}
           onOpenVerify={() => handleOpenVerify('MSME-PT-8421')}
         />
 
-        {/* 2. 4 Value Badges + Interactive Partner Console Overview Showcase */}
         <PartnerConsoleShowcase
           onOpenApply={() => handleOpenApply('gold')}
           onOpenPortal={() => setIsPortalOpen(true)}
         />
 
-        {/* 3. Real-Time Partner Activity Ticker */}
         <PartnerActivityTicker />
 
-        {/* 4. Official Metallic Partner Badges & Cryptographic Credential Architecture */}
-        <BadgeShowcaseSection
-          onSelectTierToApply={(tier) => handleOpenApply(tier)}
-          onOpenVerify={handleOpenVerify}
-        />
+        {/* 4–24. Deferred Below-the-Fold Sections */}
+        <LazySection id="tiers" minHeight={520}>
+          <BadgeShowcaseSection
+            onSelectTierToApply={(tier) => handleOpenApply(tier)}
+            onOpenVerify={handleOpenVerify}
+          />
+        </LazySection>
 
-        {/* 5. Earn More as You Grow With MsmeBooks + Interactive Partner Revenue Calculator */}
-        <CommissionTiers onOpenApplyModal={handleOpenApplyFromTierString} />
+        <LazySection minHeight={600}>
+          <CommissionTiers onOpenApplyModal={handleOpenApplyFromTierString} />
+        </LazySection>
 
-        {/* 6. Why Partner with MsmeBooks? (Horizontal Slider with Bottom Controls) */}
-        <WhyPartnerSection onOpenApply={() => handleOpenApply('gold')} />
+        <LazySection minHeight={480}>
+          <WhyPartnerSection onOpenApply={() => handleOpenApply('gold')} />
+        </LazySection>
 
-        {/* 7. How the Partner Programme Works (Merged Dark-Navy 5-Step Journey) */}
-        <HowItWorksSection onOpenApply={() => handleOpenApply('gold')} />
+        <LazySection minHeight={520}>
+          <HowItWorksSection onOpenApply={() => handleOpenApply('gold')} />
+        </LazySection>
 
-        {/* 8. Partner Categories — 15 Tracks Slider + Multi-Tenant Architecture Banner */}
-        <PartnerCategoriesSection
-          onSelectCategoryToApply={(category) => handleOpenApply('gold', category)}
-          onOpenContact={() => setIsContactOpen(true)}
-        />
+        <LazySection id="categories" minHeight={520}>
+          <PartnerCategoriesSection
+            onSelectCategoryToApply={(category) => handleOpenApply('gold', category)}
+            onOpenContact={() => setIsContactOpen(true)}
+          />
+        </LazySection>
 
-        {/* 9. Audit Software Integration Ecosystem (25 Platforms + API Workspace) */}
-        <AuditSoftwareSliderSection onOpenApply={() => handleOpenApply('gold')} />
+        <LazySection minHeight={480}>
+          <AuditSoftwareSliderSection onOpenApply={() => handleOpenApply('gold')} />
+        </LazySection>
 
-        {/* 10. Pan-African Partner Community & Upcoming Tour / Meetup Dates */}
-        <EventsCommunity onOpenEventRegister={handleRegisterEvent} />
+        <LazySection id="community" minHeight={560}>
+          <EventsCommunity onOpenEventRegister={handleRegisterEvent} />
+        </LazySection>
 
-        {/* 11. Video Showcase — See MsmeBooks in Action */}
-        <VideoSection onPlayVideoModal={handlePlayVideo} />
+        <LazySection id="videos" minHeight={560}>
+          <VideoSection onPlayVideoModal={handlePlayVideo} />
+        </LazySection>
 
-        {/* 12. Compare Partner Membership Benefits (Unified Application CTA) */}
-        <ComparisonTableSection
-          onSelectTierToApply={(tier) => handleOpenApply(tier)}
-        />
+        <LazySection minHeight={520}>
+          <ComparisonTableSection
+            onSelectTierToApply={(tier) => handleOpenApply(tier)}
+          />
+        </LazySection>
 
-        {/* 13. Find a Certified Partner (D3 Map + Aligned Badges + Pagination + Global Registry Box) */}
-        <PartnerDirectorySection
-          onVerifyPartnerCode={handleOpenVerify}
-          onOpenApply={() => handleOpenApply('gold')}
-        />
+        <LazySection id="directory" minHeight={640}>
+          <PartnerDirectorySection
+            onVerifyPartnerCode={handleOpenVerify}
+            onOpenApply={() => handleOpenApply('gold')}
+          />
+        </LazySection>
 
-        {/* 14. Multi-Currency Recurring Revenue Earnings Estimator & 12-Month Projection */}
-        <CommissionCalculatorSection
-          onOpenApplyWithTier={(tier) => handleOpenApply(tier)}
-        />
+        <LazySection id="calculator" minHeight={560}>
+          <CommissionCalculatorSection
+            onOpenApplyWithTier={(tier) => handleOpenApply(tier)}
+          />
+        </LazySection>
 
-        {/* 15. Partner Training & Certification Academy (Countdown + Certificate Studio + 6-Module Slider) */}
-        <TrainingAcademySection onOpenApply={() => handleOpenApply('gold')} />
+        <LazySection id="academy" minHeight={640}>
+          <TrainingAcademySection onOpenApply={() => handleOpenApply('gold')} />
+        </LazySection>
 
-        {/* 16. Measurable Partner Economic Impact Visualizer (D3 Analytics) */}
-        <PartnerImpactSection />
+        <LazySection id="impact" minHeight={520}>
+          <PartnerImpactSection />
+        </LazySection>
 
-        {/* 17a. Partner Success Stories Across Africa (Country Filter + Horizontal Slider) */}
-        <SuccessStoriesSection />
+        <LazySection minHeight={480}>
+          <SuccessStoriesSection />
+        </LazySection>
 
-        {/* 17b. Featured Transformation Case Studies (Before / Solution / Outcome from Partner Ecosystem) */}
-        <PartnerCaseStudiesSection
-          onOpenCaseStudyModal={handleOpenCaseStudy}
-          compact
-        />
+        <LazySection id="partner-case-studies" minHeight={520}>
+          <PartnerCaseStudiesSection
+            onOpenCaseStudyModal={handleOpenCaseStudy}
+            compact
+          />
+        </LazySection>
 
-        {/* 18. What Top African Partners Say About MsmeBooks (Bottom-Controlled Carousel) */}
-        <TestimonialScroll />
+        <LazySection minHeight={420}>
+          <TestimonialScroll />
+        </LazySection>
 
-        {/* 19. Your Network Is Your Opportunity (Gradient Partner CTA) */}
-        <PartnerCta
-          onOpenApplyModal={() => handleOpenApply('gold')}
-          onOpenContactModal={() => setIsContactOpen(true)}
-        />
+        <LazySection id="partner-cta" minHeight={400}>
+          <PartnerCta
+            onOpenApplyModal={() => handleOpenApply('gold')}
+            onOpenContactModal={() => setIsContactOpen(true)}
+          />
+        </LazySection>
 
-        {/* 20. Structured Partner Referral Rewards ($150 Bonus + 5% Lifetime Override) */}
-        <PartnerReferralRewardsSection onOpenApply={() => handleOpenApply('gold')} />
+        <LazySection id="partner-rewards" minHeight={440}>
+          <PartnerReferralRewardsSection onOpenApply={() => handleOpenApply('gold')} />
+        </LazySection>
 
-        {/* 21. Partner Community Social Wall (#MsmeBooksPartner — Horizontal Slider) */}
-        <PartnerSocialWallSection />
+        <LazySection minHeight={420}>
+          <PartnerSocialWallSection />
+        </LazySection>
 
-        {/* 22. Partner Resources Centre (ZIP Pack + Resource Slider + Co-Branded Generator + Refer-a-Peer) */}
-        <ResourcesSection onOpenApply={() => handleOpenApply('gold')} />
+        <LazySection minHeight={520}>
+          <ResourcesSection onOpenApply={() => handleOpenApply('gold')} />
+        </LazySection>
 
-        {/* 23. Merged Partner FAQ (Category Filters + Search + Channel Director Inquiry) */}
-        <FAQSection onOpenContact={() => setIsContactOpen(true)} />
+        <LazySection id="faq" minHeight={480}>
+          <FAQSection onOpenContact={() => setIsContactOpen(true)} />
+        </LazySection>
 
-        {/* 24. Ready to Grow with MsmeBooks? (Single-Row 3-Button CTA Bar + Verify a Partner Modal Trigger) */}
-        <FinalConversionSection
+        <LazySection minHeight={340}>
+          <FinalConversionSection
+            onOpenApply={() => handleOpenApply('gold')}
+            onOpenVerify={() => handleOpenVerify('MSME-PT-8421')}
+          />
+        </LazySection>
+      </main>
+
+      <LazySection minHeight={320}>
+        <Footer
           onOpenApply={() => handleOpenApply('gold')}
           onOpenVerify={() => handleOpenVerify('MSME-PT-8421')}
         />
-      </main>
+      </LazySection>
 
-      {/* Footer */}
-      <Footer
-        onOpenApply={() => handleOpenApply('gold')}
-        onOpenVerify={() => handleOpenVerify('MSME-PT-8421')}
-      />
+      {/* Modals (Only mounted & fetched when opened) */}
+      {isApplyOpen && (
+        <Suspense fallback={null}>
+          <ApplicationModal
+            isOpen={isApplyOpen}
+            onClose={() => setIsApplyOpen(false)}
+            initialCategory={applyInitialCategory}
+            initialTier={applyInitialTier}
+          />
+        </Suspense>
+      )}
 
-      {/* Unified Partner Application Modal */}
-      <ApplicationModal
-        isOpen={isApplyOpen}
-        onClose={() => setIsApplyOpen(false)}
-        initialCategory={applyInitialCategory}
-        initialTier={applyInitialTier}
-      />
+      {isVerifyOpen && (
+        <Suspense fallback={null}>
+          <PartnerVerificationModal
+            isOpen={isVerifyOpen}
+            onClose={() => setIsVerifyOpen(false)}
+            initialCode={verifyInitialCode}
+          />
+        </Suspense>
+      )}
 
-      {/* Official Partner Verification Modal */}
-      <PartnerVerificationModal
-        isOpen={isVerifyOpen}
-        onClose={() => setIsVerifyOpen(false)}
-        initialCode={verifyInitialCode}
-      />
+      {isPortalOpen && (
+        <Suspense fallback={null}>
+          <PartnerPortalModal
+            isOpen={isPortalOpen}
+            onClose={() => setIsPortalOpen(false)}
+          />
+        </Suspense>
+      )}
 
-      {/* Partner Portal & Admin Console Modals */}
-      <PartnerPortalModal
-        isOpen={isPortalOpen}
-        onClose={() => setIsPortalOpen(false)}
-      />
+      {isAdminOpen && (
+        <Suspense fallback={null}>
+          <AdminConsoleModal
+            isOpen={isAdminOpen}
+            onClose={() => setIsAdminOpen(false)}
+          />
+        </Suspense>
+      )}
 
-      <AdminConsoleModal
-        isOpen={isAdminOpen}
-        onClose={() => setIsAdminOpen(false)}
-      />
+      {isContactOpen && (
+        <Suspense fallback={null}>
+          <ContactModal
+            isOpen={isContactOpen}
+            onClose={() => setIsContactOpen(false)}
+          />
+        </Suspense>
+      )}
 
-      {/* Direct Channel Advisory Contact Modal */}
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-      />
+      {isVideoOpen && (
+        <Suspense fallback={null}>
+          <VideoModal
+            video={activeVideo}
+            isOpen={isVideoOpen}
+            onClose={() => setIsVideoOpen(false)}
+          />
+        </Suspense>
+      )}
 
-      {/* Fullscreen Video Showcase Player Modal */}
-      <VideoModal
-        video={activeVideo}
-        isOpen={isVideoOpen}
-        onClose={() => setIsVideoOpen(false)}
-      />
+      {isCaseStudyOpen && (
+        <Suspense fallback={null}>
+          <CaseStudyModal
+            caseStudy={activeCaseStudy}
+            isOpen={isCaseStudyOpen}
+            onClose={() => setIsCaseStudyOpen(false)}
+            onApply={() => handleOpenApply('gold')}
+          />
+        </Suspense>
+      )}
 
-      {/* Partner Transformation Case Study Deep Dive Modal */}
-      <CaseStudyModal
-        caseStudy={activeCaseStudy}
-        isOpen={isCaseStudyOpen}
-        onClose={() => setIsCaseStudyOpen(false)}
-        onApply={() => handleOpenApply('gold')}
-      />
-
-      {/* Floating Scroll Controls on Left Side of Page */}
       <LeftScrollControls />
 
-      {/* Floating Live AI Assistant for Partner Onboarding and Questions */}
-      <PartnerAIAssistant
-        onOpenApply={(tier) => handleOpenApply(tier || 'gold')}
-        onOpenVerify={() => handleOpenVerify('MSME-PT-8421')}
-        onOpenPortal={() => setIsPortalOpen(true)}
-      />
+      <Suspense fallback={null}>
+        <PartnerAIAssistant
+          onOpenApply={(tier) => handleOpenApply(tier || 'gold')}
+          onOpenVerify={() => handleOpenVerify('MSME-PT-8421')}
+          onOpenPortal={() => setIsPortalOpen(true)}
+        />
+      </Suspense>
 
-      {/* Subtle Bottom Sticky CTA Bar (triggers past Hero section) */}
       <StickyBottomCtaBar
         onOpenApply={() => handleOpenApply('gold')}
         onOpenVerify={() => handleOpenVerify('MSME-PT-8421')}

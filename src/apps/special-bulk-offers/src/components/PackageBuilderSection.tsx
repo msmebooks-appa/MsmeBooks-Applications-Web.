@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useMsmeBooks } from '../context/MsmeBooksContext';
 import { useLanguage } from '../context/LanguageContext';
 import { calculateCustomPackage, convertFromNGN, formatCurrency, getTierForCount, getPaidAddonCount, isPaidAddonModule } from '../utils/pricingEngine';
-import { generatePackageQuotePDF } from '../utils/pdfGenerator';
 import { PackageDashboardPreview } from './PackageDashboardPreview';
 import { OperationalCoverageRadar } from './OperationalCoverageRadar';
 import { BundleShowcaseModal } from './BundleShowcaseModal';
@@ -210,6 +209,60 @@ export const PackageBuilderSection: React.FC = () => {
     clearSavedForLater
   } = useMsmeBooks();
   const { t } = useLanguage();
+
+  const [isDesktopLayout, setIsDesktopLayout] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+  const [leftColHeight, setLeftColHeight] = useState<number>(0);
+  const [rightScrollState, setRightScrollState] = useState<{ canUp: boolean; canDown: boolean; progress: number }>({
+    canUp: false,
+    canDown: true,
+    progress: 0,
+  });
+  const leftColRef = useRef<HTMLDivElement | null>(null);
+  const rightScrollRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const onResize = () => setIsDesktopLayout(window.innerWidth >= 1024);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
+    const el = leftColRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const syncHeight = () => {
+      const h = Math.round(el.getBoundingClientRect().height);
+      if (h > 0) setLeftColHeight(h);
+    };
+    syncHeight();
+    const ro = new ResizeObserver(syncHeight);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const syncRightScrollMetrics = () => {
+    const el = rightScrollRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    const top = el.scrollTop;
+    const progress = maxScroll > 0 ? Math.min(100, Math.max(0, Math.round((top / maxScroll) * 100))) : 0;
+    setRightScrollState({
+      canUp: top > 8,
+      canDown: maxScroll > 8 && top < maxScroll - 8,
+      progress,
+    });
+  };
+
+  useEffect(() => {
+    syncRightScrollMetrics();
+  }, [leftColHeight, selectedModuleIds.length]);
+
+  const scrollRightPanel = (direction: 'up' | 'down') => {
+    const el = rightScrollRef.current;
+    if (!el) return;
+    el.scrollBy({ top: direction === 'down' ? 360 : -360, behavior: 'smooth' });
+  };
 
   const [selectedType, setSelectedType] = useState<string>(BUSINESS_TYPES[0].id);
   const [isIndustryAutoRecommend, setIsIndustryAutoRecommend] = useState<boolean>(true);
@@ -629,8 +682,9 @@ export const PackageBuilderSection: React.FC = () => {
     setIsBrochureOpen(true);
   };
 
-  const handleDownloadPdfQuote = () => {
+  const handleDownloadPdfQuote = async () => {
     const appliedTier = getTierForCount(getPaidAddonCount(currentSelectedModules), bulkTiers);
+    const { generatePackageQuotePDF } = await import('../utils/pdfGenerator');
     const doc = generatePackageQuotePDF({
       businessType: packageBuilder.businessType,
       users: packageBuilder.users,
@@ -747,7 +801,10 @@ export const PackageBuilderSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Controls Column (Left) */}
-          <div className="lg:col-span-7 bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-7">
+          <div
+            ref={leftColRef}
+            className="lg:col-span-7 bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-7"
+          >
             
             {/* 1. Business Type Selection + Recommended Based on Industry Toggle */}
             <div>
@@ -1347,8 +1404,18 @@ export const PackageBuilderSection: React.FC = () => {
 
           </div>
 
-          {/* Right Column: Real-Time Quotation + Enterprise Image + Moved Left Boxes (Bulk Status & Coverage Radar) */}
-          <div className="lg:col-span-5 space-y-6">
+          {/* Right Column: Height-Matched Scrollable Quotation + Coverage Radar with Dedicated Side Scroll Controls */}
+          <div className="lg:col-span-5 relative flex items-stretch gap-2">
+            <div
+              ref={rightScrollRef}
+              onScroll={syncRightScrollMetrics}
+              style={
+                isDesktopLayout && leftColHeight > 0
+                  ? { maxHeight: `${leftColHeight}px` }
+                  : undefined
+              }
+              className="flex-1 min-w-0 space-y-6 lg:overflow-y-auto lg:pr-1 scroll-smooth"
+            >
             {/* Real-time Calculation Summary Card */}
             <div id="package-builder-checkout" className="bg-gradient-to-b from-blue-950 via-blue-900 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-2xl border border-blue-700/80">
             
@@ -1980,6 +2047,56 @@ export const PackageBuilderSection: React.FC = () => {
               />
             </div>
 
+            </div>
+
+            {/* Dedicated Scroll Up / Down Control Rail by the Side of the Right Column */}
+            <div
+              aria-label="Scroll quotation and coverage panel"
+              className="hidden lg:flex flex-col items-center justify-center shrink-0 self-stretch"
+            >
+              <div className="sticky top-28 flex flex-col items-center gap-1.5 p-1 rounded-xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 shadow-md">
+                <button
+                  type="button"
+                  onClick={() => scrollRightPanel('up')}
+                  disabled={!rightScrollState.canUp}
+                  aria-label="Scroll right panel up"
+                  title="Scroll quotation panel up"
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all cursor-pointer ${
+                    rightScrollState.canUp
+                      ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-blue-700 hover:text-white active:scale-95'
+                      : 'text-slate-300 dark:text-slate-700 cursor-not-allowed opacity-45'
+                  }`}
+                >
+                  <ChevronUp className="w-4 h-4 stroke-[2.5]" />
+                </button>
+
+                <div className="w-1.5 h-16 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden relative">
+                  <div
+                    className="w-full bg-gradient-to-b from-blue-600 to-lime-500 rounded-full transition-all duration-150"
+                    style={{ height: `${Math.max(18, rightScrollState.progress)}%` }}
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => scrollRightPanel('down')}
+                  disabled={!rightScrollState.canDown}
+                  aria-label="Scroll right panel down"
+                  title="Scroll quotation panel down"
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all cursor-pointer ${
+                    rightScrollState.canDown
+                      ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-blue-700 hover:text-white active:scale-95'
+                      : 'text-slate-300 dark:text-slate-700 cursor-not-allowed opacity-45'
+                  }`}
+                >
+                  <ChevronDown className="w-4 h-4 stroke-[2.5]" />
+                </button>
+
+                <span className="text-[8px] font-mono font-bold text-slate-400 dark:text-slate-500 leading-none pt-0.5">
+                  {rightScrollState.progress}%
+                </span>
+              </div>
+            </div>
           </div>
 
         </div>

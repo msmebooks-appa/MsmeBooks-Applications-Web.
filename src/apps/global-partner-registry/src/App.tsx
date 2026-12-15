@@ -1,35 +1,10 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, Suspense, lazy } from 'react';
 import { FilterState, Partner, SuccessStoryScale } from './types';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { TrustStats } from './components/TrustStats';
-import { GlobalMapSection } from './components/GlobalMapSection';
-import { DirectorySection } from './components/DirectorySection';
-import { SmartMatchSection } from './components/SmartMatchSection';
-import { IndustryDirectorySection } from './components/IndustryDirectorySection';
-import { CountryDirectorySection } from './components/CountryDirectorySection';
-import { ClientSpotlight } from './components/ClientSpotlight';
-import { ReviewsAndStoriesSection } from './components/ReviewsAndStoriesSection';
-import { WhyWorkWithPartnerSection } from './components/WhyWorkWithPartnerSection';
-import { BecomePartnerSection } from './components/BecomePartnerSection';
-import { PartnerDashboardPreview } from './components/PartnerDashboardPreview';
-import { PartnerReferralSection } from './components/PartnerReferralSection';
-import { VideoAndAfricanDesignSection } from './components/VideoAndAfricanDesignSection';
-import { CtaAndFaqSection } from './components/CtaAndFaqSection';
-import { Footer } from './components/Footer';
-import { PartnerProfileModal } from './components/PartnerProfileModal';
-import { 
-  ContactPartnerModal, 
-  RequestConsultationModal 
-} from './components/InteractiveModals';
-import { PartnerOnboardingModal } from '../../partner-reseller-portal/src/components/PartnerOnboardingModal';
 import { INITIAL_CATEGORY_GROUPS } from '../../partner-reseller-portal/src/data/categoriesData';
-import { PartnerInquiryChatModal } from './components/PartnerInquiryChatModal';
-import { FloatingAiChatAssistant } from './components/FloatingAiChatAssistant';
-import { LiveSupportChat } from './components/LiveSupportChat';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
-import { PartnerComparisonModal } from './components/PartnerComparisonModal';
-import { PartnerComparisonDock } from './components/PartnerComparisonDock';
 import { PARTNERS_DATA } from './data/partnersData';
 import { ThemeProvider } from './context/ThemeContext';
 import { CurrencyProvider } from './context/CurrencyContext';
@@ -37,12 +12,41 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { LiveSchedulingProvider } from './context/LiveSchedulingContext';
 import { OfflineStatusIndicator } from './components/OfflineStatusIndicator';
 import { recordPartnerInteraction, recordCategoryFilter } from './utils/browsingHistory';
-import { PartnerQRScannerModal } from './components/PartnerQRScannerModal';
-import { PartnerQRBadgeModal } from './components/PartnerQRBadgeModal';
-import { AuditSoftwareIntegrationSection } from './components/AuditSoftwareIntegrationSection';
-import { AccessibilityDevTreeSidebar, AnnouncementLogEntry } from './components/AccessibilityDevTreeSidebar';
+import type { AnnouncementLogEntry } from './components/AccessibilityDevTreeSidebar';
 import { LeftScrollNavigator } from './components/LeftScrollNavigator';
 import { filterAndSortPartners } from './utils/partnerFiltering';
+import { LazySection } from '../../../shell/LazySection';
+
+// Below-the-fold sections (lazy-loaded as viewport approaches)
+const GlobalMapSection = lazy(() => import('./components/GlobalMapSection').then((m) => ({ default: m.GlobalMapSection })));
+const AuditSoftwareIntegrationSection = lazy(() => import('./components/AuditSoftwareIntegrationSection').then((m) => ({ default: m.AuditSoftwareIntegrationSection })));
+const DirectorySection = lazy(() => import('./components/DirectorySection').then((m) => ({ default: m.DirectorySection })));
+const SmartMatchSection = lazy(() => import('./components/SmartMatchSection').then((m) => ({ default: m.SmartMatchSection })));
+const IndustryDirectorySection = lazy(() => import('./components/IndustryDirectorySection').then((m) => ({ default: m.IndustryDirectorySection })));
+const CountryDirectorySection = lazy(() => import('./components/CountryDirectorySection').then((m) => ({ default: m.CountryDirectorySection })));
+const ClientSpotlight = lazy(() => import('./components/ClientSpotlight').then((m) => ({ default: m.ClientSpotlight })));
+const ReviewsAndStoriesSection = lazy(() => import('./components/ReviewsAndStoriesSection').then((m) => ({ default: m.ReviewsAndStoriesSection })));
+const WhyWorkWithPartnerSection = lazy(() => import('./components/WhyWorkWithPartnerSection').then((m) => ({ default: m.WhyWorkWithPartnerSection })));
+const BecomePartnerSection = lazy(() => import('./components/BecomePartnerSection').then((m) => ({ default: m.BecomePartnerSection })));
+const PartnerDashboardPreview = lazy(() => import('./components/PartnerDashboardPreview').then((m) => ({ default: m.PartnerDashboardPreview })));
+const PartnerReferralSection = lazy(() => import('./components/PartnerReferralSection').then((m) => ({ default: m.PartnerReferralSection })));
+const VideoAndAfricanDesignSection = lazy(() => import('./components/VideoAndAfricanDesignSection').then((m) => ({ default: m.VideoAndAfricanDesignSection })));
+const CtaAndFaqSection = lazy(() => import('./components/CtaAndFaqSection').then((m) => ({ default: m.CtaAndFaqSection })));
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
+
+// On-demand modals & floating tools (zero cost until clicked/opened)
+const PartnerProfileModal = lazy(() => import('./components/PartnerProfileModal').then((m) => ({ default: m.PartnerProfileModal })));
+const ContactPartnerModal = lazy(() => import('./components/InteractiveModals').then((m) => ({ default: m.ContactPartnerModal })));
+const RequestConsultationModal = lazy(() => import('./components/InteractiveModals').then((m) => ({ default: m.RequestConsultationModal })));
+const PartnerOnboardingModal = lazy(() => import('../../partner-reseller-portal/src/components/PartnerOnboardingModal').then((m) => ({ default: m.PartnerOnboardingModal })));
+const PartnerInquiryChatModal = lazy(() => import('./components/PartnerInquiryChatModal').then((m) => ({ default: m.PartnerInquiryChatModal })));
+const PartnerComparisonModal = lazy(() => import('./components/PartnerComparisonModal').then((m) => ({ default: m.PartnerComparisonModal })));
+const PartnerComparisonDock = lazy(() => import('./components/PartnerComparisonDock').then((m) => ({ default: m.PartnerComparisonDock })));
+const PartnerQRScannerModal = lazy(() => import('./components/PartnerQRScannerModal').then((m) => ({ default: m.PartnerQRScannerModal })));
+const PartnerQRBadgeModal = lazy(() => import('./components/PartnerQRBadgeModal').then((m) => ({ default: m.PartnerQRBadgeModal })));
+const FloatingAiChatAssistant = lazy(() => import('./components/FloatingAiChatAssistant').then((m) => ({ default: m.FloatingAiChatAssistant })));
+const LiveSupportChat = lazy(() => import('./components/LiveSupportChat').then((m) => ({ default: m.LiveSupportChat })));
+const AccessibilityDevTreeSidebar = lazy(() => import('./components/AccessibilityDevTreeSidebar').then((m) => ({ default: m.AccessibilityDevTreeSidebar })));
 
 function DirectoryApp() {
   // Global filter state for partner discovery
@@ -314,234 +318,295 @@ function DirectoryApp() {
       <TrustStats />
 
       {/* 4. Global Partner Interactive Map */}
-      <GlobalMapSection
-        filteredPartners={activeFilteredPartners}
-        isDirectoryFiltered={isDirectoryFiltered}
-        onResetDirectoryFilters={handleResetFilters}
-        onSelectCountry={handleSelectCountry}
-        onSelectPartner={handleSelectPartnerForProfile}
-        onContactPartner={handleSelectPartnerForContact}
-        onOpenBecomePartner={() => setBecomePartnerModalOpen(true)}
-        focusedPartnerId={focusedMarkerId}
-        onFocusedPartnerChange={setFocusedMarkerId}
-        onLogAnnouncement={handleLogAnnouncement}
-        onSyncLocationFilters={(country, city) => {
-          setFilters((prev) => ({ ...prev, country, city }));
-        }}
-      />
+      <LazySection id="map-section" minHeight={640}>
+        <GlobalMapSection
+          filteredPartners={activeFilteredPartners}
+          isDirectoryFiltered={isDirectoryFiltered}
+          onResetDirectoryFilters={handleResetFilters}
+          onSelectCountry={handleSelectCountry}
+          onSelectPartner={handleSelectPartnerForProfile}
+          onContactPartner={handleSelectPartnerForContact}
+          onOpenBecomePartner={() => setBecomePartnerModalOpen(true)}
+          focusedPartnerId={focusedMarkerId}
+          onFocusedPartnerChange={setFocusedMarkerId}
+          onLogAnnouncement={handleLogAnnouncement}
+          onSyncLocationFilters={(country, city) => {
+            setFilters((prev) => ({ ...prev, country, city }));
+          }}
+        />
+      </LazySection>
 
       {/* 4b. Audit Software Integration Dual Sliding Logo Showcase (25 software platforms) */}
-      <AuditSoftwareIntegrationSection />
+      <LazySection minHeight={360}>
+        <AuditSoftwareIntegrationSection />
+      </LazySection>
 
       {/* 5, 6, 7. Core Directory, Partner Levels & Cards Grid */}
-      <DirectorySection
-        filters={filters}
-        onUpdateFilters={handleUpdateFilters}
-        onApplyFilters={(preset) => {
-          if (preset.partnerType) {
-            recordCategoryFilter(preset.partnerType);
-          }
-          setFilters(preset);
-          scrollToDirectory();
-        }}
-        onResetFilters={handleResetFilters}
-        onSelectPartner={handleSelectPartnerForProfile}
-        onContactPartner={handleSelectPartnerForContact}
-        onRequestConsultation={handleSelectPartnerForConsultation}
-        selectedComparePartners={selectedComparePartners}
-        onToggleComparePartner={handleToggleComparePartner}
-        onOpenComparisonModal={() => setIsComparisonModalOpen(true)}
-        onOpenQrBadge={(partner) => setQrBadgePartner(partner)}
-        onOpenQRScanner={() => setIsQrScannerOpen(true)}
-        onAskQuestion={handleSelectPartnerForChat}
-        onFilteredPartnersChange={handleDirectoryFilteredChange}
-      />
+      <LazySection id="directory" minHeight={900}>
+        <DirectorySection
+          filters={filters}
+          onUpdateFilters={handleUpdateFilters}
+          onApplyFilters={(preset) => {
+            if (preset.partnerType) {
+              recordCategoryFilter(preset.partnerType);
+            }
+            setFilters(preset);
+            scrollToDirectory();
+          }}
+          onResetFilters={handleResetFilters}
+          onSelectPartner={handleSelectPartnerForProfile}
+          onContactPartner={handleSelectPartnerForContact}
+          onRequestConsultation={handleSelectPartnerForConsultation}
+          selectedComparePartners={selectedComparePartners}
+          onToggleComparePartner={handleToggleComparePartner}
+          onOpenComparisonModal={() => setIsComparisonModalOpen(true)}
+          onOpenQrBadge={(partner) => setQrBadgePartner(partner)}
+          onOpenQRScanner={() => setIsQrScannerOpen(true)}
+          onAskQuestion={handleSelectPartnerForChat}
+          onFilteredPartnersChange={handleDirectoryFilteredChange}
+        />
+      </LazySection>
 
       {/* 8. Smart "Best Match" Matching Engine */}
-      <SmartMatchSection
-        onSelectPartner={handleSelectPartnerForProfile}
-        onContactPartner={handleSelectPartnerForContact}
-      />
+      <LazySection id="smart-match" minHeight={520}>
+        <SmartMatchSection
+          onSelectPartner={handleSelectPartnerForProfile}
+          onContactPartner={handleSelectPartnerForContact}
+        />
+      </LazySection>
 
       {/* 9. Industry Directory (18 visual categories) */}
-      <IndustryDirectorySection onSelectIndustry={handleSelectIndustry} />
+      <LazySection minHeight={480}>
+        <IndustryDirectorySection onSelectIndustry={handleSelectIndustry} />
+      </LazySection>
 
       {/* 10. Country Directory Grid */}
-      <CountryDirectorySection onSelectCountry={handleSelectCountry} />
+      <LazySection minHeight={420}>
+        <CountryDirectorySection onSelectCountry={handleSelectCountry} />
+      </LazySection>
 
       {/* 11 & 12. Client Spotlight: SME Success Stories & Video Testimonials */}
-      <ClientSpotlight
-        onOpenDirectory={scrollToDirectory}
-        onSelectPartnerByName={handleSelectPartnerByName}
-      />
+      <LazySection minHeight={520}>
+        <ClientSpotlight
+          onOpenDirectory={scrollToDirectory}
+          onSelectPartnerByName={handleSelectPartnerByName}
+        />
+      </LazySection>
 
       {/* 13 & 14. Reviews & Success Transformation Stories */}
-      <ReviewsAndStoriesSection 
-        onOpenDirectory={scrollToDirectory} 
-        onFilterByScale={handleFilterBySuccessScale}
-      />
+      <LazySection minHeight={520}>
+        <ReviewsAndStoriesSection 
+          onOpenDirectory={scrollToDirectory} 
+          onFilterByScale={handleFilterBySuccessScale}
+        />
+      </LazySection>
 
       {/* 15. Why Work With A Partner */}
-      <WhyWorkWithPartnerSection
-        onOpenDirectory={scrollToDirectory}
-        onOpenBecomePartner={() => setBecomePartnerModalOpen(true)}
-      />
+      <LazySection minHeight={460}>
+        <WhyWorkWithPartnerSection
+          onOpenDirectory={scrollToDirectory}
+          onOpenBecomePartner={() => setBecomePartnerModalOpen(true)}
+        />
+      </LazySection>
 
       {/* 16 & 17. Become a Partner & Benefits */}
-      <BecomePartnerSection
-        onOpenBecomePartnerModal={() => setBecomePartnerModalOpen(true)}
-      />
+      <LazySection minHeight={480}>
+        <BecomePartnerSection
+          onOpenBecomePartnerModal={() => setBecomePartnerModalOpen(true)}
+        />
+      </LazySection>
 
       {/* 18. Partner Dashboard Preview */}
-      <PartnerDashboardPreview />
+      <LazySection minHeight={480}>
+        <PartnerDashboardPreview />
+      </LazySection>
 
       {/* 18b. Partner Referral & Rewards Dashboard */}
-      <PartnerReferralSection onOpenDirectory={scrollToDirectory} />
+      <LazySection id="partner-referrals" minHeight={460}>
+        <PartnerReferralSection onOpenDirectory={scrollToDirectory} />
+      </LazySection>
 
       {/* 19 & 20. Video Section & African-First Global Design */}
-      <VideoAndAfricanDesignSection />
+      <LazySection minHeight={480}>
+        <VideoAndAfricanDesignSection />
+      </LazySection>
 
       {/* 21 & 22. Full-Width CTA & FAQ Section */}
-      <CtaAndFaqSection
-        onOpenDirectory={scrollToDirectory}
-        onOpenBecomePartner={() => setBecomePartnerModalOpen(true)}
-      />
+      <LazySection minHeight={480}>
+        <CtaAndFaqSection
+          onOpenDirectory={scrollToDirectory}
+          onOpenBecomePartner={() => setBecomePartnerModalOpen(true)}
+        />
+      </LazySection>
 
       {/* 23. Comprehensive Footer */}
-      <Footer
-        onOpenDirectory={scrollToDirectory}
-        onOpenBecomePartner={() => setBecomePartnerModalOpen(true)}
-      />
-
-      {/* Modals */}
-      <PartnerProfileModal
-        partner={selectedPartnerForProfile}
-        onClose={() => setSelectedPartnerForProfile(null)}
-        onContactPartner={(p) => {
-          setSelectedPartnerForProfile(null);
-          setSelectedPartnerForContact(p);
-        }}
-        onRequestConsultation={(p) => {
-          setSelectedPartnerForProfile(null);
-          setSelectedPartnerForConsultation(p);
-        }}
-        onOpenQrBadge={(p) => setQrBadgePartner(p)}
-        onAskQuestion={(p) => {
-          setSelectedPartnerForProfile(null);
-          handleSelectPartnerForChat(p);
-        }}
-      />
-
-      {becomePartnerModalOpen && (
-        <PartnerOnboardingModal
-          isOpen={becomePartnerModalOpen}
-          onClose={() => setBecomePartnerModalOpen(false)}
-          categoryGroups={INITIAL_CATEGORY_GROUPS}
-          onApplicationCompleted={() => {}}
+      <LazySection minHeight={360}>
+        <Footer
+          onOpenDirectory={scrollToDirectory}
+          onOpenBecomePartner={() => setBecomePartnerModalOpen(true)}
         />
-      )}
+      </LazySection>
 
-      <ContactPartnerModal
-        partner={selectedPartnerForContact}
-        onClose={() => setSelectedPartnerForContact(null)}
-      />
+      {/* Modals (mounted on demand) */}
+      <Suspense fallback={null}>
+        {selectedPartnerForProfile && (
+          <PartnerProfileModal
+            partner={selectedPartnerForProfile}
+            onClose={() => setSelectedPartnerForProfile(null)}
+            onContactPartner={(p) => {
+              setSelectedPartnerForProfile(null);
+              setSelectedPartnerForContact(p);
+            }}
+            onRequestConsultation={(p) => {
+              setSelectedPartnerForProfile(null);
+              setSelectedPartnerForConsultation(p);
+            }}
+            onOpenQrBadge={(p) => setQrBadgePartner(p)}
+            onAskQuestion={(p) => {
+              setSelectedPartnerForProfile(null);
+              handleSelectPartnerForChat(p);
+            }}
+          />
+        )}
 
-      <RequestConsultationModal
-        partner={selectedPartnerForConsultation}
-        onClose={() => setSelectedPartnerForConsultation(null)}
-      />
+        {becomePartnerModalOpen && (
+          <PartnerOnboardingModal
+            isOpen={becomePartnerModalOpen}
+            onClose={() => setBecomePartnerModalOpen(false)}
+            categoryGroups={INITIAL_CATEGORY_GROUPS}
+            onApplicationCompleted={() => {}}
+          />
+        )}
 
-      {/* Dedicated Partner Inquiry Chat Modal */}
-      <PartnerInquiryChatModal
-        partner={selectedPartnerForChat}
-        isOpen={Boolean(selectedPartnerForChat)}
-        onClose={() => setSelectedPartnerForChat(null)}
-        onRequestConsultation={(p) => {
-          setSelectedPartnerForChat(null);
-          handleSelectPartnerForConsultation(p);
-        }}
-        onViewProfile={(p) => {
-          setSelectedPartnerForChat(null);
-          handleSelectPartnerForProfile(p);
-        }}
-      />
+        {selectedPartnerForContact && (
+          <ContactPartnerModal
+            partner={selectedPartnerForContact}
+            onClose={() => setSelectedPartnerForContact(null)}
+          />
+        )}
 
-      {/* Side-by-Side Partner Comparison Modal */}
-      <PartnerComparisonModal
-        isOpen={isComparisonModalOpen}
-        onClose={() => setIsComparisonModalOpen(false)}
-        selectedPartners={selectedComparePartners}
-        allPartners={PARTNERS_DATA}
-        activeFilterCategory={filters.partnerType}
-        onRemovePartner={handleRemoveComparePartner}
-        onAddPartner={handleAddComparePartner}
-        onClearAll={handleClearComparison}
-        onSelectPartnerForProfile={(p) => {
-          setIsComparisonModalOpen(false);
-          handleSelectPartnerForProfile(p);
-        }}
-        onContactPartner={(p) => {
-          setIsComparisonModalOpen(false);
-          handleSelectPartnerForContact(p);
-        }}
-        onRequestConsultation={(p) => {
-          setIsComparisonModalOpen(false);
-          handleSelectPartnerForConsultation(p);
-        }}
-      />
+        {selectedPartnerForConsultation && (
+          <RequestConsultationModal
+            partner={selectedPartnerForConsultation}
+            onClose={() => setSelectedPartnerForConsultation(null)}
+          />
+        )}
 
-      {/* Persistent Bottom Comparison Dock */}
-      <PartnerComparisonDock
-        selectedPartners={selectedComparePartners}
-        onRemovePartner={handleRemoveComparePartner}
-        onClearAll={handleClearComparison}
-        onOpenModal={() => setIsComparisonModalOpen(true)}
-      />
+        {/* Dedicated Partner Inquiry Chat Modal */}
+        {selectedPartnerForChat && (
+          <PartnerInquiryChatModal
+            partner={selectedPartnerForChat}
+            isOpen={Boolean(selectedPartnerForChat)}
+            onClose={() => setSelectedPartnerForChat(null)}
+            onRequestConsultation={(p) => {
+              setSelectedPartnerForChat(null);
+              handleSelectPartnerForConsultation(p);
+            }}
+            onViewProfile={(p) => {
+              setSelectedPartnerForChat(null);
+              handleSelectPartnerForProfile(p);
+            }}
+          />
+        )}
 
-      {/* Partner Physical Badge & Business Card QR Scanner Modal */}
-      <PartnerQRScannerModal
-        isOpen={isQrScannerOpen}
-        onClose={() => setIsQrScannerOpen(false)}
-        onSelectPartner={(partner) => {
-          handleSelectPartnerForProfile(partner);
-        }}
-        onSearchDirectory={(term) => {
-          setFilters((prev) => ({ ...prev, search: term }));
-          scrollToDirectory();
-        }}
-      />
+        {/* Side-by-Side Partner Comparison Modal */}
+        {isComparisonModalOpen && (
+          <PartnerComparisonModal
+            isOpen={isComparisonModalOpen}
+            onClose={() => setIsComparisonModalOpen(false)}
+            selectedPartners={selectedComparePartners}
+            allPartners={PARTNERS_DATA}
+            activeFilterCategory={filters.partnerType}
+            onRemovePartner={handleRemoveComparePartner}
+            onAddPartner={handleAddComparePartner}
+            onClearAll={handleClearComparison}
+            onSelectPartnerForProfile={(p) => {
+              setIsComparisonModalOpen(false);
+              handleSelectPartnerForProfile(p);
+            }}
+            onContactPartner={(p) => {
+              setIsComparisonModalOpen(false);
+              handleSelectPartnerForContact(p);
+            }}
+            onRequestConsultation={(p) => {
+              setIsComparisonModalOpen(false);
+              handleSelectPartnerForConsultation(p);
+            }}
+          />
+        )}
 
-      {/* Partner Scannable Digital Badge / QR Business Card Modal */}
-      <PartnerQRBadgeModal
-        partner={qrBadgePartner}
-        isOpen={Boolean(qrBadgePartner)}
-        onClose={() => setQrBadgePartner(null)}
-        onOpenScanner={() => {
-          setQrBadgePartner(null);
-          setIsQrScannerOpen(true);
-        }}
-      />
+        {/* Persistent Bottom Comparison Dock */}
+        {selectedComparePartners.length > 0 && (
+          <PartnerComparisonDock
+            selectedPartners={selectedComparePartners}
+            onRemovePartner={handleRemoveComparePartner}
+            onClearAll={handleClearComparison}
+            onOpenModal={() => setIsComparisonModalOpen(true)}
+          />
+        )}
 
-      {/* Floating AI Chat Assistant */}
-      <FloatingAiChatAssistant
-        partners={PARTNERS_DATA}
-        onSelectPartner={handleSelectPartnerForProfile}
-        onContactPartner={handleSelectPartnerForContact}
-        onRequestConsultation={handleSelectPartnerForConsultation}
-        onApplyFilters={(newFilters) => {
-          handleUpdateFilters(newFilters);
-          scrollToDirectory();
-        }}
-      />
+        {/* Partner Physical Badge & Business Card QR Scanner Modal */}
+        {isQrScannerOpen && (
+          <PartnerQRScannerModal
+            isOpen={isQrScannerOpen}
+            onClose={() => setIsQrScannerOpen(false)}
+            onSelectPartner={(partner) => {
+              handleSelectPartnerForProfile(partner);
+            }}
+            onSearchDirectory={(term) => {
+              setFilters((prev) => ({ ...prev, search: term }));
+              scrollToDirectory();
+            }}
+          />
+        )}
 
-      {/* Floating Live Chat Support Desk Icon & Help Dialog */}
-      <LiveSupportChat
-        onSelectPartner={handleSelectPartnerForProfile}
-        onContactPartner={handleSelectPartnerForContact}
-        onRequestConsultation={handleSelectPartnerForConsultation}
-        onOpenBecomePartner={() => setBecomePartnerModalOpen(true)}
-        onScrollToDirectory={scrollToDirectory}
-      />
+        {/* Partner Scannable Digital Badge / QR Business Card Modal */}
+        {qrBadgePartner && (
+          <PartnerQRBadgeModal
+            partner={qrBadgePartner}
+            isOpen={Boolean(qrBadgePartner)}
+            onClose={() => setQrBadgePartner(null)}
+            onOpenScanner={() => {
+              setQrBadgePartner(null);
+              setIsQrScannerOpen(true);
+            }}
+          />
+        )}
+
+        {/* Floating AI Chat Assistant */}
+        <FloatingAiChatAssistant
+          partners={PARTNERS_DATA}
+          onSelectPartner={handleSelectPartnerForProfile}
+          onContactPartner={handleSelectPartnerForContact}
+          onRequestConsultation={handleSelectPartnerForConsultation}
+          onApplyFilters={(newFilters) => {
+            handleUpdateFilters(newFilters);
+            scrollToDirectory();
+          }}
+        />
+
+        {/* Floating Live Chat Support Desk Icon & Help Dialog */}
+        <LiveSupportChat
+          onSelectPartner={handleSelectPartnerForProfile}
+          onContactPartner={handleSelectPartnerForContact}
+          onRequestConsultation={handleSelectPartnerForConsultation}
+          onOpenBecomePartner={() => setBecomePartnerModalOpen(true)}
+          onScrollToDirectory={scrollToDirectory}
+        />
+
+        {/* Internal Development Debugging Tool: Accessible Navigation Tree & Sequence Inspector */}
+        <AccessibilityDevTreeSidebar
+          onFocusMarker={(partnerId) => {
+            setFocusedMarkerId(partnerId);
+            scrollToSection('map-section');
+          }}
+          onSelectPartner={handleSelectPartnerForProfile}
+          announcementLogs={announcementLogs}
+          onClearLogs={() => setAnnouncementLogs([])}
+          currentFocusedMarkerId={focusedMarkerId}
+          filteredPartners={activeFilteredPartners}
+        />
+      </Suspense>
 
       {/* Floating Scroll to Top Button (Appears past Hero section) */}
       <ScrollToTopButton heroElementId="hero" targetElementId="navbar" />
@@ -551,19 +616,6 @@ function DirectoryApp() {
 
       {/* Offline Status Connectivity Banner */}
       <OfflineStatusIndicator />
-
-      {/* Internal Development Debugging Tool: Accessible Navigation Tree & Sequence Inspector */}
-      <AccessibilityDevTreeSidebar
-        onFocusMarker={(partnerId) => {
-          setFocusedMarkerId(partnerId);
-          scrollToSection('map-section');
-        }}
-        onSelectPartner={handleSelectPartnerForProfile}
-        announcementLogs={announcementLogs}
-        onClearLogs={() => setAnnouncementLogs([])}
-        currentFocusedMarkerId={focusedMarkerId}
-        filteredPartners={activeFilteredPartners}
-      />
 
     </div>
   );

@@ -1,12 +1,12 @@
-import { jsPDF } from 'jspdf';
 import { CurrencyCode, PurchasedProduct } from '../types/marketplace';
 import { CURRENCIES } from '../data/mockData';
 import { formatCurrency, calculateTax } from './currency';
 
-export const downloadPurchaseInvoicePdf = (
+export const downloadPurchaseInvoicePdf = async (
   invoice: PurchasedProduct,
   selectedCurrency: CurrencyCode
 ) => {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',

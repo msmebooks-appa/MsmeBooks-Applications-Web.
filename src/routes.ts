@@ -287,13 +287,13 @@ export const ROUTES: RouteDef[] = [
   },
   {
     id: 'blog',
-    path: '/blog',
-    aliases: ['/saas-blog'],
-    label: 'Blog',
+    path: '/news-and-events',
+    aliases: ['/blog', '/saas-blog', '/news', '/news-events'],
+    label: 'News & Events',
     group: 'Resources',
     folder: 'saas-blog',
     meta: {
-      title: 'MsmeBooks - SaaS Blog & Business Knowledge Center',
+      title: 'MsmeBooks - News & Events | Business Knowledge Center',
       bodyClass: 'bg-slate-50 text-slate-900 antialiased selection:bg-lime-300 selection:text-slate-900',
     },
     load: () => import('./pages/saas-blog'),
@@ -459,68 +459,11 @@ export function prefetchRoute(pathOrId: string): void {
   });
 }
 
-const PRIMARY_PREFETCH_IDS = [
-  'home',
-  'pay-terminal',
-  'pricing',
-  'special-bulk-offers',
-  'partners',
-  'complete-saas',
-];
-
 /**
- * Gently warm primary top-navigation routes sequentially during idle time
- * (respecting Save-Data / slow cellular connections).
+ * Avoid blasting megabytes of unrelated route bundles over the network right after
+ * initial load (which competes directly with user clicks & hero image downloads).
+ * Pages prefetch cleanly on hover, touchstart, or focus right before navigation.
  */
-export function schedulePrimaryRoutePrefetch(activeRouteId?: string): () => void {
-  if (typeof window === 'undefined') return () => {};
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') {
-    return () => {};
-  }
-
-  let cancelled = false;
-  const queue = PRIMARY_PREFETCH_IDS.filter((id) => id !== activeRouteId && !routeModulePromises.has(id));
-  const timers: number[] = [];
-
-  const runNext = (index: number) => {
-    if (cancelled || index >= queue.length) return;
-    const id = queue[index];
-    const route = ROUTES.find((r) => r.id === id);
-    if (!route || routeModulePromises.has(route.id)) {
-      runNext(index + 1);
-      return;
-    }
-    loadRoute(route)
-      .catch(() => {})
-      .finally(() => {
-        if (!cancelled) {
-          const t = window.setTimeout(() => runNext(index + 1), 220);
-          timers.push(t);
-        }
-      });
-  };
-
-  const start = () => {
-    if (!cancelled) runNext(0);
-  };
-
-  const win = window as Window & {
-    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-    cancelIdleCallback?: (id: number) => void;
-  };
-  let idleId: number | null = null;
-  if (typeof win.requestIdleCallback === 'function') {
-    idleId = win.requestIdleCallback(start, { timeout: 2500 });
-  } else {
-    timers.push(window.setTimeout(start, 1200));
-  }
-
-  return () => {
-    cancelled = true;
-    if (idleId !== null && typeof win.cancelIdleCallback === 'function') {
-      win.cancelIdleCallback(idleId);
-    }
-    timers.forEach((t) => window.clearTimeout(t));
-  };
+export function schedulePrimaryRoutePrefetch(_activeRouteId?: string): () => void {
+  return () => {};
 }

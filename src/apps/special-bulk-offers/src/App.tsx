@@ -1,128 +1,141 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { LanguageProvider } from './context/LanguageContext';
-import { MsmeBooksProvider } from './context/MsmeBooksContext';
+import { MsmeBooksProvider, useMsmeBooks } from './context/MsmeBooksContext';
 import { CountdownBanner } from './components/CountdownBanner';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SpecialBulkOfferBanner } from './components/SpecialBulkOfferBanner';
 import { DynamicModuleSelectorBar } from './components/DynamicModuleSelectorBar';
-import { RecommendedForYouSection } from './components/RecommendedForYouSection';
-import { AddOnMarketplace } from './components/AddOnMarketplace';
-import { PackageBuilderSection } from './components/PackageBuilderSection';
-import { SavingsCalculatorSection } from './components/SavingsCalculatorSection';
-import { MultiBranchSection } from './components/MultiBranchSection';
-import { AfricaGlobalPricingSection } from './components/AfricaGlobalPricingSection';
-import { VideoTestimonialsSection } from './components/VideoTestimonialsSection';
-import { CustomerSuccessStoriesSection } from './components/CustomerSuccessStoriesSection';
-import { ReferBusinessSection } from './components/ReferBusinessSection';
-import { TrustFaqFooterSection } from './components/TrustFaqFooterSection';
-import { ModuleDetailModal } from './components/ModuleDetailModal';
-import { ModuleDemoSandbox } from './components/ModuleDemoSandbox';
-import { CheckoutModal } from './components/CheckoutModal';
-import { CustomQuoteModal } from './components/CustomQuoteModal';
-import { AdminPanelModal } from './components/AdminPanelModal';
-import { BrochureModal } from './components/BrochureModal';
-import { RequestDemoModal } from './components/RequestDemoModal';
-import { OnboardingWizardModal } from './components/OnboardingWizardModal';
-import { ChatWithSalesWidget } from './components/ChatWithSalesWidget';
-import { RewardToastManager } from './components/RewardToastManager';
-import { ModuleCompareModal } from './components/ModuleCompareModal';
-import { CompareDockBar } from './components/CompareDockBar';
-import { ThemeToggle } from './components/ThemeToggle';
 import { ConnectionStatusIndicator } from './components/ConnectionStatusIndicator';
 import { ScrollNavigationController } from './components/ScrollNavigationController';
-import { SubmitFeedbackModal } from './components/SubmitFeedbackModal';
-import { BillingHistoryModal } from './components/BillingHistoryModal';
-import { QuickStartWizardModal } from './components/QuickStartWizardModal';
-import { SyncStatusDashboardModal } from './components/SyncStatusDashboardModal';
-import { OnboardingTourOverlay } from './components/OnboardingTourOverlay';
-import { FavoriteModulesSidebar } from './components/FavoriteModulesSidebar';
+import { ThemeToggle } from './components/ThemeToggle';
+import { CompareDockBar } from './components/CompareDockBar';
+import { RewardToastManager } from './components/RewardToastManager';
+import { LazySection } from '../../../shell/LazySection';
+
+// Below-the-fold heavy sections (marketplace, builder, calculators, charts, videos)
+const RecommendedForYouSection = lazy(() => import('./components/RecommendedForYouSection').then((m) => ({ default: m.RecommendedForYouSection })));
+const AddOnMarketplace = lazy(() => import('./components/AddOnMarketplace').then((m) => ({ default: m.AddOnMarketplace })));
+const PackageBuilderSection = lazy(() => import('./components/PackageBuilderSection').then((m) => ({ default: m.PackageBuilderSection })));
+const SavingsCalculatorSection = lazy(() => import('./components/SavingsCalculatorSection').then((m) => ({ default: m.SavingsCalculatorSection })));
+const MultiBranchSection = lazy(() => import('./components/MultiBranchSection').then((m) => ({ default: m.MultiBranchSection })));
+const AfricaGlobalPricingSection = lazy(() => import('./components/AfricaGlobalPricingSection').then((m) => ({ default: m.AfricaGlobalPricingSection })));
+const VideoTestimonialsSection = lazy(() => import('./components/VideoTestimonialsSection').then((m) => ({ default: m.VideoTestimonialsSection })));
+const CustomerSuccessStoriesSection = lazy(() => import('./components/CustomerSuccessStoriesSection').then((m) => ({ default: m.CustomerSuccessStoriesSection })));
+const ReferBusinessSection = lazy(() => import('./components/ReferBusinessSection').then((m) => ({ default: m.ReferBusinessSection })));
+const TrustFaqFooterSection = lazy(() => import('./components/TrustFaqFooterSection').then((m) => ({ default: m.TrustFaqFooterSection })));
+
+// Heavy modals & widgets loaded on demand (keeps vendor-pdf & modal JS off initial load!)
+const ModuleDetailModal = lazy(() => import('./components/ModuleDetailModal').then((m) => ({ default: m.ModuleDetailModal })));
+const ModuleDemoSandbox = lazy(() => import('./components/ModuleDemoSandbox').then((m) => ({ default: m.ModuleDemoSandbox })));
+const CheckoutModal = lazy(() => import('./components/CheckoutModal').then((m) => ({ default: m.CheckoutModal })));
+const CustomQuoteModal = lazy(() => import('./components/CustomQuoteModal').then((m) => ({ default: m.CustomQuoteModal })));
+const AdminPanelModal = lazy(() => import('./components/AdminPanelModal').then((m) => ({ default: m.AdminPanelModal })));
+const BrochureModal = lazy(() => import('./components/BrochureModal').then((m) => ({ default: m.BrochureModal })));
+const RequestDemoModal = lazy(() => import('./components/RequestDemoModal').then((m) => ({ default: m.RequestDemoModal })));
+const OnboardingWizardModal = lazy(() => import('./components/OnboardingWizardModal').then((m) => ({ default: m.OnboardingWizardModal })));
+const SubmitFeedbackModal = lazy(() => import('./components/SubmitFeedbackModal').then((m) => ({ default: m.SubmitFeedbackModal })));
+const BillingHistoryModal = lazy(() => import('./components/BillingHistoryModal').then((m) => ({ default: m.BillingHistoryModal })));
+const QuickStartWizardModal = lazy(() => import('./components/QuickStartWizardModal').then((m) => ({ default: m.QuickStartWizardModal })));
+const SyncStatusDashboardModal = lazy(() => import('./components/SyncStatusDashboardModal').then((m) => ({ default: m.SyncStatusDashboardModal })));
+const OnboardingTourOverlay = lazy(() => import('./components/OnboardingTourOverlay').then((m) => ({ default: m.OnboardingTourOverlay })));
+const FavoriteModulesSidebar = lazy(() => import('./components/FavoriteModulesSidebar').then((m) => ({ default: m.FavoriteModulesSidebar })));
+const ModuleCompareModal = lazy(() => import('./components/ModuleCompareModal').then((m) => ({ default: m.ModuleCompareModal })));
+const ChatWithSalesWidget = lazy(() => import('./components/ChatWithSalesWidget').then((m) => ({ default: m.ChatWithSalesWidget })));
+
+function ConditionalModals() {
+  const ctx = useMsmeBooks();
+  return (
+    <Suspense fallback={null}>
+      {ctx.inspectingModule && <ModuleDetailModal />}
+      {ctx.sandboxModule && <ModuleDemoSandbox />}
+      {ctx.isCheckoutOpen && <CheckoutModal />}
+      {ctx.isQuoteModalOpen && <CustomQuoteModal />}
+      {ctx.isAdminOpen && <AdminPanelModal />}
+      {ctx.isBrochureOpen && <BrochureModal />}
+      {ctx.isDemoModalOpen && <RequestDemoModal />}
+      {ctx.isOnboardingOpen && <OnboardingWizardModal />}
+      {ctx.isFeedbackOpen && <SubmitFeedbackModal />}
+      {ctx.isBillingHistoryOpen && <BillingHistoryModal />}
+      {ctx.isQuickStartOpen && <QuickStartWizardModal />}
+      {ctx.isSyncDashboardOpen && <SyncStatusDashboardModal />}
+      {ctx.isOnboardingTourActive && <OnboardingTourOverlay />}
+      {ctx.isCompareModalOpen && <ModuleCompareModal />}
+      <FavoriteModulesSidebar />
+      <ChatWithSalesWidget />
+    </Suspense>
+  );
+}
 
 export default function App() {
   return (
     <LanguageProvider>
       <MsmeBooksProvider>
         <div className="min-h-screen overflow-x-clip bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-lime-300 selection:text-slate-950 transition-colors duration-200">
-        {/* Top Countdown Banner */}
-        <CountdownBanner />
+          {/* Top Countdown Banner */}
+          <CountdownBanner />
 
-        {/* Global Navigation */}
-        <Navbar />
+          {/* Global Navigation */}
+          <Navbar />
 
-        {/* Dynamic Offline Resilience Banner */}
-        <ConnectionStatusIndicator variant="banner" />
+          {/* Dynamic Offline Resilience Banner */}
+          <ConnectionStatusIndicator variant="banner" />
 
-        {/* Hero Section */}
-        <HeroSection />
+          {/* Above-the-Fold Hero & Offer Controls (Immediate Paint) */}
+          <HeroSection />
+          <SpecialBulkOfferBanner />
+          <DynamicModuleSelectorBar />
 
-        {/* Bulk Offer Discount Structure Banner */}
-        <SpecialBulkOfferBanner />
+          {/* Below-the-Fold Sections (Streamed smoothly as viewport approaches) */}
+          <LazySection minHeight={360}>
+            <RecommendedForYouSection />
+          </LazySection>
 
-        {/* Sticky Dynamic Module Selector Bar */}
-        <DynamicModuleSelectorBar />
+          <LazySection id="marketplace" minHeight={720}>
+            <AddOnMarketplace />
+          </LazySection>
 
-        {/* Personalized Recommendations Based on Cart Categories */}
-        <RecommendedForYouSection />
+          <LazySection id="package-builder" minHeight={800}>
+            <PackageBuilderSection />
+          </LazySection>
 
-        {/* Full Module Marketplace */}
-        <AddOnMarketplace />
+          <LazySection minHeight={520}>
+            <SavingsCalculatorSection />
+          </LazySection>
 
-        {/* Interactive Custom Package Builder */}
-        <PackageBuilderSection />
+          <LazySection minHeight={480}>
+            <MultiBranchSection />
+          </LazySection>
 
-        {/* ROI & Savings Calculator */}
-        <SavingsCalculatorSection />
+          <LazySection minHeight={480}>
+            <AfricaGlobalPricingSection />
+          </LazySection>
 
-        {/* Multi-Entity / Multi-Branch Capabilities */}
-        <MultiBranchSection />
+          <LazySection id="video-testimonials" minHeight={640}>
+            <VideoTestimonialsSection />
+          </LazySection>
 
-        {/* Africa & Global Pricing with Gateways */}
-        <AfricaGlobalPricingSection />
+          <LazySection minHeight={480}>
+            <CustomerSuccessStoriesSection />
+          </LazySection>
 
-        {/* Owner Video Testimonials */}
-        <VideoTestimonialsSection />
+          <LazySection minHeight={400}>
+            <ReferBusinessSection />
+          </LazySection>
 
-        {/* Customer Success Stories Carousel */}
-        <CustomerSuccessStoriesSection />
+          <LazySection minHeight={480}>
+            <TrustFaqFooterSection />
+          </LazySection>
 
-        {/* Refer a Business Community Program */}
-        <ReferBusinessSection />
+          {/* On-Demand Modals & Sidebars */}
+          <ConditionalModals />
 
-        {/* Trust, Reliability, FAQs & Official Footer */}
-        <TrustFaqFooterSection />
-
-        {/* Dynamic Modals */}
-        <ModuleDetailModal />
-        <ModuleDemoSandbox />
-        <CheckoutModal />
-        <CustomQuoteModal />
-        <AdminPanelModal />
-        <BrochureModal />
-        <RequestDemoModal />
-        <OnboardingWizardModal />
-        <SubmitFeedbackModal />
-        <BillingHistoryModal />
-        <QuickStartWizardModal />
-        <SyncStatusDashboardModal />
-        <OnboardingTourOverlay />
-        <FavoriteModulesSidebar />
-
-        {/* Floating Chat with Sales Widget */}
-        <ChatWithSalesWidget />
-
-        {/* Micro-Interaction & Celebration Reward Toast Manager */}
-        <RewardToastManager />
-
-        {/* Floating Module Comparison Dock Bar & Comparison Matrix Modal */}
-        <CompareDockBar />
-        <ModuleCompareModal />
-
-        {/* Global Floating Quick Theme Switcher */}
-        <ThemeToggle variant="floating" />
-
-        {/* Floating Interactive Scroll Controller & In-Page Discovery Guide */}
-        <ScrollNavigationController />
-      </div>
+          {/* Lightweight Floating UI Controls */}
+          <RewardToastManager />
+          <CompareDockBar />
+          <ThemeToggle variant="floating" />
+          <ScrollNavigationController />
+        </div>
       </MsmeBooksProvider>
     </LanguageProvider>
   );
