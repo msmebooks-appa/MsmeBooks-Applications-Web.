@@ -203,7 +203,7 @@ export const GlobalOfflineBanner: React.FC<GlobalOfflineBannerProps> = ({ routeI
   return (
     <div
       id="msme-global-offline-banner"
-      className="bg-slate-50/95 dark:bg-[#071322]/95 border-b border-slate-200/80 dark:border-slate-800 text-xs py-1.5 px-4 transition-colors"
+      className="hidden md:block bg-slate-50/95 dark:bg-[#071322]/95 border-b border-slate-200/80 dark:border-slate-800 text-xs py-1.5 px-4 transition-colors"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">

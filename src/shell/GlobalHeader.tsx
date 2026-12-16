@@ -458,8 +458,11 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
     const showNext = () => {
       const next = liveTaxAlerts[toastCursorRef.current % Math.min(liveTaxAlerts.length, 8)];
       toastCursorRef.current += 1;
-      setActiveTaxToast(next);
       setUnreadAlertIds((prev) => (prev.includes(next.id) ? prev : [next.id, ...prev].slice(0, 8)));
+      // On phones the pop-up would cover the page content; the bell badge
+      // still counts the alert, so only show the floating toast from tablet up.
+      if (window.matchMedia('(max-width: 767px)').matches) return;
+      setActiveTaxToast(next);
       if (hideTimer) clearTimeout(hideTimer);
       hideTimer = setTimeout(() => setActiveTaxToast(null), 6500);
     };

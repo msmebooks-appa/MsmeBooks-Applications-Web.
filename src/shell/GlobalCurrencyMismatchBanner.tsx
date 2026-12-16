@@ -155,18 +155,18 @@ export const GlobalCurrencyMismatchBanner: React.FC<GlobalCurrencyMismatchBanner
       aria-label="Currency detection suggestion"
       className="relative bg-gradient-to-r from-[#0B1E38] via-[#0D2648] to-[#0A1A2E] text-white border-b border-blue-500/30 py-2.5 px-4 sm:px-6 shadow-md transition-all duration-300 z-40"
     >
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5 text-xs">
-        <div className="flex items-center gap-2.5 flex-wrap justify-center md:justify-start">
+      <div className="max-w-7xl mx-auto flex flex-row items-center justify-between gap-2 sm:gap-2.5 text-xs">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 sm:flex-wrap justify-start">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 font-bold text-[11px] shrink-0">
             <MapPin className="w-3.5 h-3.5 text-[#A3E635]" />
             <span>
               {visitor.code} {visitor.name}
             </span>
-            <span className="opacity-75 font-normal">({visitor.city})</span>
+            <span className="opacity-75 font-normal hidden sm:inline">({visitor.city})</span>
           </span>
 
           {isMismatch ? (
-            <p className="text-slate-200 leading-snug text-center md:text-left">
+            <p className="text-slate-200 leading-snug text-left hidden sm:block">
               We noticed you are visiting from <strong>{visitor.name}</strong>. Currently viewing prices in{' '}
               <span className="font-bold text-slate-300">
                 {currentInfo.name} ({currentCurrency})
@@ -178,7 +178,7 @@ export const GlobalCurrencyMismatchBanner: React.FC<GlobalCurrencyMismatchBanner
               ?
             </p>
           ) : (
-            <p className="text-slate-200 leading-snug text-center md:text-left">
+            <p className="text-slate-200 leading-snug text-left hidden sm:block">
               Local pricing active for <strong>{visitor.name}</strong> — viewing amounts in{' '}
               <span className="font-extrabold text-[#B7F000]">
                 {currentInfo.name} ({currentInfo.symbol})
@@ -186,9 +186,12 @@ export const GlobalCurrencyMismatchBanner: React.FC<GlobalCurrencyMismatchBanner
               . Prefer international billing?
             </p>
           )}
+          <span className="sm:hidden font-bold text-[#B7F000] whitespace-nowrap" data-no-currency-convert="true">
+            {currentInfo.symbol} {currentCurrency}
+          </span>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 flex-wrap justify-center">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 justify-end">
           {isMismatch ? (
             <>
               <button
@@ -202,16 +205,16 @@ export const GlobalCurrencyMismatchBanner: React.FC<GlobalCurrencyMismatchBanner
                 ) : (
                   <Check className="w-3.5 h-3.5 stroke-[3]" />
                 )}
-                <span>
-                  Switch to {visitor.currency} ({visitor.symbol})
+                <span className="whitespace-nowrap">
+                  Switch to {visitor.currency}<span className="hidden sm:inline"> ({visitor.symbol})</span>
                 </span>
-                <ArrowRight className="w-3 h-3" />
+                <ArrowRight className="w-3 h-3 hidden sm:block" />
               </button>
 
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="px-2.5 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors font-semibold text-xs cursor-pointer"
+                className="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors font-semibold text-xs cursor-pointer"
               >
                 Keep {currentCurrency}
               </button>
@@ -228,13 +231,13 @@ export const GlobalCurrencyMismatchBanner: React.FC<GlobalCurrencyMismatchBanner
               ) : (
                 <ArrowRight className="w-3 h-3" />
               )}
-              <span>
-                View in {alternateCurrency} ({alternateInfo.symbol})
+              <span className="whitespace-nowrap">
+                View in {alternateCurrency}<span className="hidden sm:inline"> ({alternateInfo.symbol})</span>
               </span>
             </button>
           )}
 
-          <div className="relative">
+          <div className="relative hidden sm:block">
             <button
               type="button"
               onClick={() => setShowSimulator((v) => !v)}
