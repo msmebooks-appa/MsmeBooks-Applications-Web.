@@ -368,10 +368,8 @@ export function generateQuoteDocument(data: QuoteData): void {
             <span class="badge">OFFICIAL QUOTATION</span>
           </div>
           <div class="company-sub">
-            MsmeBooks Enterprise Technologies Limited<br>
-            CAC RC: 1789240 | FIRS E-Invoicing Reg: 24810932-0001<br>
-            Plot 14 Admiralty Way, Lekki Phase 1, Lagos, Nigeria<br>
-            Pan-African Hub: Westlands Office Park, Nairobi, Kenya<br>
+            Next Software &amp; Technology Ltd.<br>
+            Ikeja Lagos, Nigeria. Pan-African Headquarters<br>
             Email: billing@msmebooks.com | Web: www.msmebooks.com
           </div>
         </td>

@@ -3784,3 +3784,30 @@ html.dark #msme-scroll-top .msme-scroll-top-progress {
     display: none !important;
   }
 }
+
+
+/* ---------------------------------------------------------------------------
+ * Phones: compact floating launchers (see MobileFloatingManager.tsx).
+ * Keeps the icon and absolutely positioned badges/dots, hides text labels.
+ * ------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  [data-msme-fab-compact] {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    border-radius: 9999px !important;
+  }
+  [data-msme-fab-compact] > *:not(svg):not(:has(svg)):not(.absolute) {
+    display: none !important;
+  }
+  [data-msme-fab-compact] > :has(svg) {
+    margin: 0 !important;
+  }
+  [data-msme-fab-compact] > :has(svg) > *:not(svg):not(:has(svg)):not(.absolute) {
+    display: none !important;
+  }
+}

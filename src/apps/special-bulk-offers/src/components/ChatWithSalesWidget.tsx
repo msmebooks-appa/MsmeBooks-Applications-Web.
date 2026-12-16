@@ -76,6 +76,8 @@ export const ChatWithSalesWidget: React.FC = () => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
+      // Phones: no auto teaser bubble; it would cover the page content.
+      if (window.matchMedia('(max-width: 639px)').matches) return;
       if (!isChatOpen && !isOnboardingOpen && !hasInteracted) {
         setShowTeaser(true);
       }

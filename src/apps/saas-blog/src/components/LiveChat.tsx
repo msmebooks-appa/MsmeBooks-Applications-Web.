@@ -179,6 +179,8 @@ export const LiveChat: React.FC<LiveChatProps> = ({
   // Show a gentle proactive greeting after 4 seconds if not opened
   useEffect(() => {
     const timer = setTimeout(() => {
+      // Phones: no auto greeting bubble; it would cover the article.
+      if (window.matchMedia('(max-width: 639px)').matches) return;
       if (!isOpen) {
         setShowProactiveBadge(true);
       }

@@ -14,6 +14,7 @@ import { GlobalHeader } from './shell/GlobalHeader';
 import { PageTopBar } from './shell/PageTopBar';
 import { GlobalOfflineBanner } from './shell/GlobalOfflineBanner';
 import { ScrollToTopButton } from './shell/ScrollToTopButton';
+import { MobileFloatingManager } from './shell/MobileFloatingManager';
 import { GlobalCurrencyMismatchBanner } from './shell/GlobalCurrencyMismatchBanner';
 import { OPEN_DEMO_MODAL_EVENT, openBookDemoModal } from './shell/demoModalBus';
 import { OPEN_SUPPORT_MODAL_EVENT } from './shell/supportModalBus';
@@ -316,6 +317,7 @@ export default function App() {
         )}
       </div>
       <ScrollToTopButton routeKey={route?.id} />
+      <MobileFloatingManager routeKey={route?.id} />
       {demoModalMounted && (
         <Suspense fallback={null}>
           <GlobalDemoModal />

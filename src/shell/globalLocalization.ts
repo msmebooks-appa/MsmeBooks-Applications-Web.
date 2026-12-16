@@ -24,7 +24,11 @@ let dictPromise: Promise<LoadedDict> | null = null;
 function ensureDictionaryLoaded(): Promise<LoadedDict> {
   if (loadedDict) return Promise.resolve(loadedDict);
   if (!dictPromise) {
-    dictPromise = import('./globalDictionary').then((mod) => {
+    dictPromise = Promise.all([import('./globalDictionary'), import('./globalPagePhrases')]).then(([mod, pages]) => {
+      // Page phrases extend the exact-phrase table (shell entries win on clashes).
+      for (const [key, tuple] of Object.entries(pages.PAGE_PHRASES)) {
+        if (!mod.EXACT_PHRASES[key]) mod.EXACT_PHRASES[key] = tuple;
+      }
       const sorted = [...mod.COLLOCATIONS].sort((a, b) => b[0].length - a[0].length);
       const collocationRegexes = sorted.map(([phrase, tuple]) => ({
         re: new RegExp(`(?<![A-Za-zÀ-ÿ])${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-zÀ-ÿ])`, 'gi'),
@@ -275,8 +279,14 @@ export function translateText(raw: string, lang: GlobalLanguageCode): string {
     }
   }
 
+  // Word-by-word fallback is only safe for short labels where every word is
+  // known; anything longer (or with unknown words) would come out as a mix of
+  // two languages, so it stays in English until a full phrase is added.
+  let contentWords = 0;
+  let unknownWords = 0;
   working = working.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, (word) => {
     if (isProtectedToken(word, dict)) return word;
+    contentWords += 1;
     const lower = word.toLowerCase();
 
     const direct = dict.WORD_MAP[lower];
@@ -298,8 +308,16 @@ export function translateText(raw: string, lang: GlobalLanguageCode): string {
       }
     }
 
+    unknownWords += 1;
     return word;
   });
+
+  const collocationHits = stash.length; // includes protected tokens, harmless
+  const totalWords = (core.match(/[A-Za-z]+/g) || []).length;
+  if (unknownWords > 0 || contentWords > 4 || totalWords > 6 || (contentWords === 0 && collocationHits === 0)) {
+    translationCache.set(cacheKey, raw);
+    return raw;
+  }
 
   const restored = working.replace(/\uE000(\d+)\uE001/g, (_, idStr) => stash[Number(idStr)] ?? '');
   const finalOut = `${lead}${restored}${trail}`;
