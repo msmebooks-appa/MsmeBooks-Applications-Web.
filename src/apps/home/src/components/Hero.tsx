@@ -447,8 +447,10 @@ export const Hero: React.FC<HeroProps> = ({
               className="group relative rounded-2xl overflow-hidden cursor-pointer bg-slate-950 aspect-[16/9] sm:aspect-[16/8.2] w-full"
             >
               <img
-                src="/assets/seamlesshr_meeting.png"
+                src="/assets/seamlesshr_meeting.jpg"
                 alt="African Business Professionals in Meeting"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-center filter brightness-90 group-hover:scale-105 group-hover:brightness-95 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-slate-950/10" />

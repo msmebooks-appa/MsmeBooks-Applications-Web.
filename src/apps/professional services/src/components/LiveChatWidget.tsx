@@ -505,7 +505,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ onNavigateToServ
                   className="mt-2 w-full py-2.5 px-4 bg-[#B7E532] hover:bg-[#a6d729] text-[#102B4E] font-black text-xs rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 text-[#102B4E]" />
-                  <span>Launch WhatsApp (+234 915 848 2622)</span>
+                  <span>Launch WhatsApp (+234 905 244 6787)</span>
                 </a>
               </div>
 

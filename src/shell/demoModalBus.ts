@@ -28,8 +28,17 @@ export interface DemoBookingPayload {
 export const OPEN_DEMO_MODAL_EVENT = 'msmebooks:open-demo-modal';
 export const DEMO_BOOKED_EVENT = 'msmebooks:demo-booked';
 
+let pendingDemoOptions: OpenDemoModalOptions | null = null;
+
+export function consumePendingDemoModal(): OpenDemoModalOptions | null {
+  const next = pendingDemoOptions;
+  pendingDemoOptions = null;
+  return next;
+}
+
 export function openBookDemoModal(options?: OpenDemoModalOptions): void {
   if (typeof window === 'undefined') return;
+  pendingDemoOptions = options ?? {};
   window.dispatchEvent(
     new CustomEvent<OpenDemoModalOptions>(OPEN_DEMO_MODAL_EVENT, {
       detail: options ?? {},

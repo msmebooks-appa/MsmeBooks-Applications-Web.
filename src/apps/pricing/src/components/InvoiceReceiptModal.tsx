@@ -46,10 +46,10 @@ export const InvoiceReceiptModal: React.FC = () => {
   const handleDownloadText = () => {
     const textData = `
 ==================================================================
-           MSMEBOOKS TECHNOLOGIES LIMITED - OFFICIAL ${docType.toUpperCase()}
+           NEXT SOFTWARE & TECHNOLOGY LTD. - OFFICIAL ${docType.toUpperCase()}
 ==================================================================
-RC Number: 1829402 | TIN: 24810932-0001 | VAT Reg: 10482910-0001
-Address: 14 Admiralty Way, Lekki Phase 1, Lagos, Nigeria
+Entity Name: Next Software & Technology Ltd.
+Address: Ikeja Lagos, Nigeria. Pan-African Headquarters
 Phone: +234 915 848 2622 | Email: billing@msmebooks.org
 Web: https://www.msmebooks.org
 
@@ -293,13 +293,10 @@ Thank you for choosing MsmeBooks - Powering African SMEs!
               <MsmeIcon className="w-12 h-12 rounded-2xl shadow-md" />
               <div>
                 <h1 className="text-xl font-black text-[#0B192C] dark:text-white print:text-black">
-                  Msme<span style={{ color: brandAccentColor }}>Books</span> Technologies Ltd
+                  Next Software &amp; Technology Ltd.
                 </h1>
-                <p className="text-xs text-slate-500">
-                  RC: 1829402 • TIN: {customTin} • VAT Reg: 10482910-0001
-                </p>
-                <p className="text-[11px] text-slate-400">
-                  14 Admiralty Way, Lekki Phase 1, Lagos, Nigeria • +234 915 848 2622
+                <p className="text-xs text-slate-500 dark:text-slate-400 print:text-slate-600">
+                  Ikeja Lagos, Nigeria. Pan-African Headquarters
                 </p>
               </div>
             </div>

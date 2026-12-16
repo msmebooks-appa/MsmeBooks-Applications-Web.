@@ -191,10 +191,10 @@ export const CtaAndFaqSection: React.FC<CtaAndFaqSectionProps> = ({
           <div className="mt-10 p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-center space-y-3 shadow-sm transition-colors duration-300">
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">Still have questions?</h4>
             <p className="text-xs text-slate-600 dark:text-slate-300">
-              Our partner ecosystem team is available on WhatsApp and phone at <strong>+2349158482622</strong>
+              Our partner ecosystem team is available on WhatsApp and phone at <strong>+2349052446787</strong>
             </p>
             <a
-              href="https://wa.me/2349158482622"
+              href="https://wa.me/2349052446787"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-lime-500 text-slate-950 font-bold text-xs rounded-xl hover:bg-lime-400 transition-all"

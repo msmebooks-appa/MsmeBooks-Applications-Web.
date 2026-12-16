@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { MarketplaceApp, WorkspaceProfile } from '../types/marketplace';
 import { DynamicIcon } from './DynamicIcon';
 import {
@@ -245,23 +245,54 @@ export const RecommendedAppsSection: React.FC<RecommendedAppsSectionProps> = ({
     );
   }, [recommendationMatches, selectedIndustryFilter, dynamicFilterPills]);
 
-  const carouselDotCount = Math.max(1, Math.min(6, Math.ceil(filteredRecommendations.length / 2)));
+  // Page through the carousel one full view at a time: the number of cards that
+  // fit in the track (based on its live width) decides how many cards each
+  // arrow click / dot moves by.
+  const [carouselPerView, setCarouselPerView] = useState<number>(1);
+
+  const getCarouselStep = (el: HTMLDivElement) => {
+    const first = el.firstElementChild as HTMLElement | null;
+    if (!first) return 0;
+    const gap = parseFloat(getComputedStyle(el).columnGap || '0') || 0;
+    return first.getBoundingClientRect().width + gap;
+  };
+
+  useEffect(() => {
+    if (viewMode !== 'carousel') return;
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const measure = () => {
+      const step = getCarouselStep(el);
+      if (!step) return;
+      const gap = parseFloat(getComputedStyle(el).columnGap || '0') || 0;
+      setCarouselPerView(Math.max(1, Math.floor((el.clientWidth + gap + 1) / step)));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [viewMode, filteredRecommendations.length]);
+
+  const carouselDotCount = Math.max(1, Math.ceil(filteredRecommendations.length / carouselPerView));
+
+  useEffect(() => {
+    setActiveCarouselDot(0);
+    scrollContainerRef.current?.scrollTo({ left: 0 });
+  }, [selectedIndustryFilter, carouselPerView]);
 
   const scrollToDot = (dotIndex: number) => {
     const el = scrollContainerRef.current;
     if (!el) return;
     const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
-    const ratio = carouselDotCount > 1 ? dotIndex / (carouselDotCount - 1) : 0;
+    const step = getCarouselStep(el);
     setActiveCarouselDot(dotIndex);
     el.scrollTo({
-      left: Math.round(maxScroll * ratio),
+      left: Math.min(maxScroll, Math.round(dotIndex * carouselPerView * step)),
       behavior: 'smooth',
     });
   };
 
   const scroll = (direction: 'left' | 'right') => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
     const nextDot =
       direction === 'left'
         ? activeCarouselDot <= 0
@@ -276,9 +307,14 @@ export const RecommendedAppsSection: React.FC<RecommendedAppsSectionProps> = ({
   const handleCarouselScroll = () => {
     const el = scrollContainerRef.current;
     if (!el || carouselDotCount <= 1) return;
-    const maxScroll = Math.max(1, el.scrollWidth - el.clientWidth);
-    const progress = Math.min(1, Math.max(0, el.scrollLeft / maxScroll));
-    setActiveCarouselDot(Math.round(progress * (carouselDotCount - 1)));
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    if (el.scrollLeft >= maxScroll - 2) {
+      setActiveCarouselDot(carouselDotCount - 1);
+      return;
+    }
+    const step = getCarouselStep(el);
+    if (!step) return;
+    setActiveCarouselDot(Math.min(carouselDotCount - 1, Math.round(el.scrollLeft / (step * carouselPerView))));
   };
 
   const handleConnectAction = (e: React.MouseEvent, app: MarketplaceApp) => {

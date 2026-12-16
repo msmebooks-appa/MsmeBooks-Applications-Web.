@@ -94,6 +94,13 @@ export const EXACT_PHRASES: Record<string, LangTuple> = {
   'load more': ['Charger plus', 'Carregar Mais', 'Cargar Más'],
   'show more': ['Afficher plus', 'Mostrar Mais', 'Mostrar Más'],
   'show less': ['Afficher moins', 'Mostrar Menos', 'Mostrar Menos'],
+  'load more courses': ['Charger plus de cours', 'Carregar Mais Cursos', 'Cargar Más Cursos'],
+  'show fewer courses': ['Afficher moins de cours', 'Mostrar Menos Cursos', 'Mostrar Menos Cursos'],
+  'msmebooks official whatsapp desk': [
+    'Service WhatsApp officiel MsmeBooks',
+    'Atendimento Oficial MsmeBooks no WhatsApp',
+    'Mesa Oficial de WhatsApp de MsmeBooks',
+  ],
   'view all': ['Voir tout', 'Ver Tudo', 'Ver Todo'],
   'see all': ['Voir tout', 'Ver Tudo', 'Ver Todo'],
   'start free trial': ['Démarrer l’essai gratuit', 'Iniciar Teste Grátis', 'Iniciar Prueba Gratuita'],
@@ -252,11 +259,72 @@ export const EXACT_PHRASES: Record<string, LangTuple> = {
     'Programa de Parceiros MPME Pan-Africano: até 40% de receita recorrente',
     'Programa de Socios MIPYME Panafricano: hasta 40% de ingresos recurrentes',
   ],
+  'pan-african msme partner program:': [
+    'Programme Partenaire PME Panafricain :',
+    'Programa de Parceiros MPME Pan-Africano:',
+    'Programa de Socios MIPYME Panafricano:',
+  ],
+  'earn up to 15% - 40% recurring revenue share': [
+    'Gagnez 15 % à 40 % de revenus récurrents partagés',
+    'Ganhe até 15% - 40% de receita recorrente',
+    'Gana entre 15% y 40% de ingresos recurrentes',
+  ],
   'pan-african business cloud': ['Cloud d’entreprise panafricain', 'Nuvem Empresarial Pan-Africana', 'Nube Empresarial Panafricana'],
   'all-in-one cloud saas for africa & global commerce': [
     'SaaS cloud tout-en-un pour l’Afrique et le commerce mondial',
     'SaaS em nuvem tudo-em-um para África e comércio global',
     'SaaS en la nube todo en uno para África y el comercio global',
+  ],
+  'accounting, pos, multi-branch, inventory & all-in-business apps across 20+ african markets.': [
+    'Comptabilité, PDV, multi-agences, inventaire et applications tout-en-un dans plus de 20 marchés africains.',
+    'Contabilidade, PDV, multi-filiais, inventário e apps empresariais completos em mais de 20 mercados africanos.',
+    'Contabilidad, TPV, multisucursal, inventario y apps empresariales integrales en más de 20 mercados africanos.',
+  ],
+  'accounting, pos, multi-branch, inventory & all-in-one cloud saas for africa & global commerce': [
+    'Comptabilité, PDV, multi-agences, inventaire et SaaS cloud tout-en-un pour l’Afrique et le commerce mondial',
+    'Contabilidade, PDV, multi-filiais, inventário e SaaS em nuvem tudo-em-um para África e comércio global',
+    'Contabilidad, TPV, multisucursal, inventario y SaaS en la nube todo en uno para África y el comercio global',
+  ],
+  'accounting, pos, multi-branch & inventory suites & all-in-business apps.': [
+    'Suites de comptabilité, PDV, multi-agences, inventaire et applications tout-en-un.',
+    'Suítes de contabilidade, PDV, multi-filiais, inventário e apps empresariais completos.',
+    'Suites de contabilidad, TPV, multisucursal, inventario y apps empresariales integrales.',
+  ],
+  'accounting, e-invoicing, pos, inventory, payroll & hr platform': [
+    'Plateforme de comptabilité, facturation électronique, PDV, inventaire, paie et RH',
+    'Plataforma de Contabilidade, Faturação Eletrónica, PDV, Inventário, Folha e RH',
+    'Plataforma de Contabilidad, Facturación Electrónica, TPV, Inventario, Nómina y RR.HH.',
+  ],
+  '400+ verified cloud add-ons, payment gateways & integrations': [
+    '400+ modules cloud vérifiés, passerelles de paiement et intégrations',
+    '400+ add-ons em nuvem verificados, gateways de pagamento e integrações',
+    '400+ complementos en la nube verificados, pasarelas de pago e integraciones',
+  ],
+  'payroll, human resources & all-in-one career & recruitment system for africa & global commerce': [
+    'Paie, ressources humaines et système tout-en-un de carrières et recrutement pour l’Afrique et le monde',
+    'Folha salarial, recursos humanos e sistema tudo-em-um de carreiras e recrutamento para África e o mundo',
+    'Nómina, recursos humanos y sistema integral de carreras y reclutamiento para África y el comercio global',
+  ],
+  'empowering african & global workforce': [
+    'Autonomiser la main-d’œuvre africaine et mondiale',
+    'Capacitando a força de trabalho africana e global',
+    'Impulsando la fuerza laboral africana y global',
+  ],
+  'direct whatsapp': ['WhatsApp Direct', 'WhatsApp Direto', 'WhatsApp Directo'],
+  'integrated with msmebooks accounting & pos, themes & templates ecosystem': [
+    'Intégré à l’écosystème MsmeBooks Comptabilité, PDV, Thèmes et Modèles',
+    'Integrado ao ecossistema MsmeBooks Contabilidade, PDV, Temas e Modelos',
+    'Integrado con el ecosistema MsmeBooks Contabilidad, TPV, Temas y Plantillas',
+  ],
+  'direct 1-click installation': [
+    'Installation directe en 1 clic',
+    'Instalação direta em 1 clique',
+    'Instalación directa en 1 clic',
+  ],
+  'verified ican, acca, cpa & saica practitioners': [
+    'Praticiens certifiés ICAN, ACCA, CPA et SAICA',
+    'Profissionais certificados ICAN, ACCA, CPA e SAICA',
+    'Profesionales certificados ICAN, ACCA, CPA y SAICA',
   ],
   'msmebooks universal payment terminal ecosystem': [
     'Écosystème universel de terminaux de paiement MsmeBooks',

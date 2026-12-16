@@ -379,7 +379,7 @@ export const LiveChatWidget: React.FC = () => {
                 </h4>
                 <div className="space-y-2">
                   <a
-                    href="https://wa.me/2348026763257?text=Hello%20MsmeBooks%20Partner%20Desk,%20I%20have%20an%20inquiry%20regarding%20partner%20onboarding."
+                    href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Partner%20Desk,%20I%20have%20an%20inquiry%20regarding%20partner%20onboarding."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors group"

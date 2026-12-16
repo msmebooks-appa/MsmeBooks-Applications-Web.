@@ -122,7 +122,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ t }) => {
     },
     {
       q: 'How can I schedule a professional onboarding demo?',
-      a: 'You can connect directly with our enterprise implementation team via WhatsApp (+234 915 848 2622) or by emailing support@msmebooks.org.'
+      a: 'You can connect directly with our enterprise implementation team via WhatsApp (+234 905 244 6787) or by emailing support@msmebooks.org.'
     }
   ];
 
@@ -373,7 +373,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ t }) => {
 
                 {/* WhatsApp Channel */}
                 <a
-                  href={`https://wa.me/2349158482622?text=Hello%20MsmeBooks%20Support,%20I%20have%20an%20inquiry%20regarding%20the%20Terms%20and%20Conditions%20and%20billing%20in%20${currency}.`}
+                  href={`https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Support,%20I%20have%20an%20inquiry%20regarding%20the%20Terms%20and%20Conditions%20and%20billing%20in%20${currency}.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3.5 bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 rounded-xl flex items-start gap-3 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/70 transition-colors group"

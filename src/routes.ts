@@ -151,8 +151,8 @@ export const ROUTES: RouteDef[] = [
   },
   {
     id: 'themes-marketplace',
-    path: '/themes-marketplace',
-    aliases: ['/themes', '/templates', '/storefronts'],
+    path: '/themes-&-Templates-marketplace',
+    aliases: ['/themes-marketplace', '/themes', '/templates', '/storefronts'],
     label: 'Themes & Templates Marketplace',
     group: 'Product',
     folder: 'themes-marketplace',
@@ -362,7 +362,13 @@ export const ROUTES: RouteDef[] = [
 export const GROUP_ORDER: PageGroup[] = ['Company', 'Product', 'Partners', 'Resources', 'Legal'];
 
 function normalise(pathname: string): string {
-  const p = pathname.replace(/\/+$/, '').toLowerCase();
+  let decoded = pathname;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    decoded = pathname;
+  }
+  const p = decoded.replace(/\/+$/, '').toLowerCase();
   return p === '' ? '/' : p;
 }
 
@@ -378,15 +384,15 @@ export function matchRoute(pathname: string): RouteMatch | null {
   const path = normalise(pathname);
 
   for (const route of ROUTES) {
-    if (route.aliases?.some((a) => path === a)) return { route, redirectTo: route.path };
+    if (route.aliases?.some((a) => path === normalise(a))) return { route, redirectTo: route.path };
   }
   for (const route of ROUTES) {
     if (route.path === '/') {
       if (path === '/') return { route };
       continue;
     }
-    if (startsWithSegment(path, route.path)) return { route };
-    if (route.ownedPrefixes?.some((p) => startsWithSegment(path, p))) return { route };
+    if (startsWithSegment(path, normalise(route.path))) return { route };
+    if (route.ownedPrefixes?.some((p) => startsWithSegment(path, normalise(p)))) return { route };
   }
   return null;
 }
@@ -409,7 +415,9 @@ export function internalPathForUrl(url: URL): string | null {
   }
   const match = matchRoute(path);
   if (!match) return null;
-  return (match.redirectTo ?? path) + url.search + url.hash;
+  const canonicalTarget =
+    match.redirectTo ?? (path === normalise(match.route.path) ? match.route.path : path);
+  return canonicalTarget + url.search + url.hash;
 }
 
 /* -------------------------------------------------------------------------- */

@@ -27,8 +27,6 @@ import { SolutionDetailModal, SolutionItem } from './components/modals/SolutionD
 import { StoryDetailModal, StoryItem } from './components/modals/StoryDetailModal';
 import { PromptBlueprintModal } from './components/modals/PromptBlueprintModal';
 import { LiveChatWidget } from './components/LiveChatWidget';
-import { LeftScrollNav } from './components/LeftScrollNav';
-import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { openBookDemoModal } from '../../../shell/demoModalBus';
 
 export default function App() {
@@ -166,11 +164,7 @@ export default function App() {
       {/* Floating Live Chat Support Widget */}
       <LiveChatWidget />
 
-      {/* Floating Left Side Up & Down Navigation Widget */}
-      <LeftScrollNav />
 
-      {/* Floating Scroll-to-Top Button */}
-      <ScrollToTopButton />
 
       <SolutionDetailModal
         solution={selectedSolution}

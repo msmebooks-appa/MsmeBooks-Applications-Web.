@@ -157,7 +157,7 @@ export const FAQSection: React.FC = () => {
             className="px-5 py-2.5 bg-[#B7E532] hover:bg-[#a6d628] text-[#102B4E] font-black text-xs rounded-xl shadow-xs transition-transform hover:scale-105 flex items-center gap-1.5 shrink-0"
           >
             <MessageCircle className="w-4 h-4 text-[#102B4E]" />
-            <span>Chat on WhatsApp (+234 915 848 2622)</span>
+            <span>Chat on WhatsApp (+234 905 244 6787)</span>
           </a>
         </div>
 

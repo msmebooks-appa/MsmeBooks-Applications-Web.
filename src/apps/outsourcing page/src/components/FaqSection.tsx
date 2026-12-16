@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, Search, HelpCircle, Sparkles } from 'lucide-react';
 import { FAQS } from '../data/mockData';
 import { useLanguage } from '../context/LanguageContext';
+import { buildOfficialWhatsAppUrl, OFFICIAL_WHATSAPP_DISPLAY } from '../../../../shell/contactConfig';
 
 export const FaqSection: React.FC = () => {
   const { t } = useLanguage();
@@ -107,7 +108,7 @@ export const FaqSection: React.FC = () => {
           </p>
           <div className="pt-1">
             <a
-              href="https://wa.me/2348000000000"
+              href={buildOfficialWhatsAppUrl('Hello MsmeBooks Outsourcing, I have a question about outsourcing my business operations.')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-md transition"

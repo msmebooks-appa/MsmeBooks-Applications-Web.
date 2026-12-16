@@ -15,7 +15,6 @@ import { AIAssistant } from './components/AIAssistant';
 import { LiveChat } from './components/LiveChat';
 import { AdminCMSModal } from './components/AdminCMSModal';
 import { Footer } from './components/Footer';
-import { ScrollControls } from './components/ScrollControls';
 
 export default function App() {
   const [articles, setArticles] = useState<Article[]>(mockArticles);
@@ -262,8 +261,6 @@ export default function App() {
         )}
       </div>
 
-      {/* Floating Left-Side Scroll Up / Down Controls */}
-      <ScrollControls />
 
       {/* Floating MsmeBooks AI Knowledge Bot */}
       <AIAssistant

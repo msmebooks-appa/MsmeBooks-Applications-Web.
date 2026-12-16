@@ -13,7 +13,11 @@ import {
   User,
   Globe,
 } from 'lucide-react';
-import { OPEN_SUPPORT_MODAL_EVENT, OpenSupportModalOptions } from './supportModalBus';
+import {
+  OPEN_SUPPORT_MODAL_EVENT,
+  OpenSupportModalOptions,
+  consumePendingSupportModal,
+} from './supportModalBus';
 
 const SUPPORT_ENQUIRY_TYPES = [
   'Technical & Software Support',
@@ -79,8 +83,7 @@ export const GlobalSupportModal: React.FC<GlobalSupportModalProps> = ({ onNaviga
   const [consent, setConsent] = useState(true);
 
   useEffect(() => {
-    const onOpen = (e: Event) => {
-      const detail = (e as CustomEvent<OpenSupportModalOptions>).detail || {};
+    const openWithDetail = (detail: OpenSupportModalOptions) => {
       if (detail.enquiryType && SUPPORT_ENQUIRY_TYPES.includes(detail.enquiryType)) {
         setEnquiryType(detail.enquiryType);
       } else {
@@ -89,11 +92,17 @@ export const GlobalSupportModal: React.FC<GlobalSupportModalProps> = ({ onNaviga
       setSubmitted(false);
       setIsOpen(true);
     };
+    const onOpen = (e: Event) => {
+      consumePendingSupportModal();
+      openWithDetail((e as CustomEvent<OpenSupportModalOptions>).detail || {});
+    };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsOpen(false);
     };
     window.addEventListener(OPEN_SUPPORT_MODAL_EVENT, onOpen);
     window.addEventListener('keydown', onKey);
+    const pending = consumePendingSupportModal();
+    if (pending) openWithDetail(pending);
     return () => {
       window.removeEventListener(OPEN_SUPPORT_MODAL_EVENT, onOpen);
       window.removeEventListener('keydown', onKey);
@@ -187,7 +196,7 @@ export const GlobalSupportModal: React.FC<GlobalSupportModalProps> = ({ onNaviga
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <a
-                  href={`https://wa.me/2349158482622?text=${whatsappText}`}
+                  href={`https://wa.me/2349052446787?text=${whatsappText}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-bold text-xs transition-colors"
@@ -403,7 +412,7 @@ export const GlobalSupportModal: React.FC<GlobalSupportModalProps> = ({ onNaviga
                   <span>Submit Support Request</span>
                 </button>
                 <a
-                  href={`https://wa.me/2349158482622?text=${whatsappText}`}
+                  href={`https://wa.me/2349052446787?text=${whatsappText}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold text-xs transition-colors"

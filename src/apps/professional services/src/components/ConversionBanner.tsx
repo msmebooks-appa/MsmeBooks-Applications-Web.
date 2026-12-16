@@ -82,7 +82,7 @@ export const ConversionBanner: React.FC<ConversionBannerProps> = ({
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#B7E532]" />
-                Official WhatsApp Desk: +234 915 848 2622
+                Official WhatsApp Desk: +234 905 244 6787
               </span>
             </div>
           </div>

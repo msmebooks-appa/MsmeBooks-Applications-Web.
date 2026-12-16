@@ -459,7 +459,7 @@ ${detected.length > 0 ? `â€¢ Modules requested: ${detected.join(', ')}\n` : ''}â
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <a
-                href={`https://wa.me/2349158482622?text=Hello%20MsmeBooks,%20I%20requested%20an%20enterprise%20quote%20(${quoteRef})%20for%20${encodeURIComponent(formData.businessName)}`}
+                href={`https://wa.me/2349052446787?text=Hello%20MsmeBooks,%20I%20requested%20an%20enterprise%20quote%20(${quoteRef})%20for%20${encodeURIComponent(formData.businessName)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full sm:w-auto px-6 py-3 rounded-xl bg-lime-400 hover:bg-lime-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"

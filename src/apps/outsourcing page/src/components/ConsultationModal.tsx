@@ -26,6 +26,7 @@ import {
   TrendingDown,
   Info
 } from 'lucide-react';
+import { InitialsAvatar } from './InitialsAvatar';
 import { CountryInfo, CurrencyCode, ProfessionalProfile } from '../types';
 import { VERIFIED_PROFESSIONALS, COUNTRIES } from '../data/mockData';
 import { formatPrice } from '../utils/currency';
@@ -309,10 +310,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               >
                 <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                   <div className="flex items-center gap-2.5">
-                    <img 
-                      src={selectedPro.avatarUrl} 
-                      alt={selectedPro.name} 
-                      className="w-10 h-10 rounded-xl object-cover border border-lime-400" 
+                    <InitialsAvatar
+                      name={selectedPro.name}
+                      className="w-10 h-10 rounded-xl text-sm border border-lime-400"
                     />
                     <div>
                       <div className="font-bold text-white text-sm">{selectedPro.name}</div>

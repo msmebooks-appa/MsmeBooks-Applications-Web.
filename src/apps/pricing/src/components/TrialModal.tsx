@@ -253,12 +253,12 @@ export const TrialModal: React.FC<TrialModalProps> = ({
               </button>
 
               <a
-                href="https://wa.me/2349158482622"
+                href="https://wa.me/2349052446787"
                 target="_blank"
                 rel="noreferrer"
                 className="block text-xs font-semibold text-[#0A4FD5] dark:text-blue-400 hover:underline pt-1"
               >
-                Connect with our onboarding team on WhatsApp (+234 915 848 2622)
+                Connect with our onboarding team on WhatsApp (+234 905 244 6787)
               </a>
             </div>
           </div>

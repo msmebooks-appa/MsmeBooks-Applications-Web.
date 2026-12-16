@@ -34,7 +34,6 @@ import { SupportSection } from './components/SupportSection';
 import { AdminRefundModal } from './components/AdminRefundModal';
 import { ClosingCta } from './components/ClosingCta';
 import { Footer } from './components/Footer';
-import { PageScrollNav } from './components/PageScrollNav';
 import { INITIAL_REFUND_REQUESTS, POLICY_METADATA } from './data/policyData';
 import { RefundRequest } from './types/policy';
 
@@ -245,8 +244,6 @@ function PolicyAppContent() {
         </div>
       </main>
 
-      {/* Left-Side Up & Down Page Scroll Navigation */}
-      <PageScrollNav sections={SECTIONS_LIST} />
 
       {/* Global Footer */}
       <Footer />

@@ -120,7 +120,7 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({
                 <div className="space-y-4">
                   {/* Plan Title & Tagline */}
                   <div>
-                    <h3 className="text-xl font-bold font-grotesk text-slate-900 dark:text-white">
+                    <h3 className="text-xl font-bold font-grotesk text-slate-900 dark:text-white lg:min-h-[3.5rem]">
                       {plan.name}
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 min-h-[32px]">
@@ -130,8 +130,8 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({
 
                   {/* Pricing Display */}
                   <div className="py-2 border-y border-slate-200 dark:border-slate-700/60">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-grotesk tracking-tight">
+                    <div className="flex flex-wrap items-baseline gap-x-1">
+                      <span className="whitespace-nowrap text-3xl lg:text-2xl xl:text-[1.75rem] 2xl:text-3xl font-extrabold text-slate-900 dark:text-white font-grotesk tracking-tight">
                         {formatPrice(price, selectedCurrency)}
                       </span>
                       <span className="text-xs text-slate-500 dark:text-slate-400">

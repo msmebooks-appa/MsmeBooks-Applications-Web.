@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { broadcastGlobalCurrency, broadcastGlobalLanguage } from './globalSync';
 import { openSupportModal } from './supportModalBus';
+import { buildOfficialWhatsAppUrl } from './contactConfig';
 import {
   Phone,
   Wifi,
@@ -207,11 +208,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-faq" role="region" aria-label="FAQ utility bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-dot msme-tb-dot-lime" />
             <span className="msme-tb-lime-bold">Pan-African Business Cloud</span>
-            <span className="msme-tb-sep">·</span>
-            <span>Accounting, POS, Multi-Branch &amp; Inventory &amp; All-in-One Cloud SaaS for Africa &amp; Global Commerce</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">·</span>
+            <span className="msme-tb-desc">Accounting, POS, Multi-Branch, Inventory &amp; All-in-One Cloud SaaS for Africa &amp; Global Commerce</span>
           </div>
 
           <div className="msme-tb-group msme-tb-controls msme-tb-right">
@@ -241,10 +242,10 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-contact" role="region" aria-label="Contact utility bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-lime-bold">Pan-African Business Cloud</span>
-            <span className="msme-tb-sep">·</span>
-            <span>Accounting, POS, Multi-Branch &amp; Inventory &amp; All-In-Business Apps, across 20+ African Markets.</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">·</span>
+            <span className="msme-tb-desc">Accounting, POS, Multi-Branch, Inventory &amp; All-In-Business Apps across 20+ African Markets.</span>
           </div>
 
           <div className="msme-tb-group msme-tb-controls msme-tb-right">
@@ -274,11 +275,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-default" role="region" aria-label="About Us utility bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-info">
             <ShieldCheck size={14} className="msme-tb-icon-lime" />
             <span className="msme-tb-lime-bold">MsmeBooks Pan-African Cloud Software</span>
-            <span className="msme-tb-sep">•</span>
-            <span>Accounting, POS, Multi-Branch &amp; Inventory Suites &amp; All-In-Business Apps.</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">•</span>
+            <span className="msme-tb-desc">Accounting, POS, Multi-Branch &amp; Inventory Suites &amp; All-In-Business Apps.</span>
           </div>
 
           <div className="msme-tb-group msme-tb-controls msme-tb-right">
@@ -308,11 +309,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-default" role="region" aria-label="News and Events utility bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-info">
             <ShieldCheck size={14} className="msme-tb-icon-lime" />
             <span className="msme-tb-lime-bold">MsmeBooks Pan-African Cloud Software</span>
-            <span className="msme-tb-sep">•</span>
-            <span>Accounting, POS, Multi-Branch &amp; Inventory &amp; All-In-Business Apps, across 20+ African Markets.</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">•</span>
+            <span className="msme-tb-desc">Accounting, POS, Multi-Branch, Inventory &amp; All-In-Business Apps across 20+ African Markets.</span>
           </div>
 
           <div className="msme-tb-group msme-tb-controls msme-tb-right">
@@ -342,11 +343,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-default" role="region" aria-label="Use cases utility bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-info">
             <ShieldCheck size={14} className="msme-tb-icon-lime" />
             <span className="msme-tb-lime-bold">MsmeBooks Pan-African Cloud Software</span>
-            <span className="msme-tb-sep">•</span>
-            <span>Accounting, POS, Multi-Branch &amp; Inventory &amp; All-In-Business Apps, Across 20+ African Markets.</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">•</span>
+            <span className="msme-tb-desc">Accounting, POS, Multi-Branch, Inventory &amp; All-In-Business Apps across 20+ African Markets.</span>
           </div>
 
           <div className="msme-tb-group msme-tb-controls msme-tb-right">
@@ -376,15 +377,17 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-partner" role="region" aria-label="Partner announcement bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-lime-bold">Pan-African MSME Partner Program:</span>
-            <span>Earn Up to 15% - 40% Recurring Revenue Share</span>
+            <span className="msme-tb-desc msme-tb-partner-offer">Earn Up to 15% - 40% Recurring Revenue Share</span>
           </div>
 
           <div className="msme-tb-group msme-tb-controls msme-tb-right">
-            <Globe size={13} className="msme-tb-icon-lime" />
-            <span className="msme-tb-muted-light">Nigeria • Kenya • Ghana • Rwanda • South Africa • Tanzania • USA</span>
-            <span className="msme-tb-sep">|</span>
+            <span className="msme-tb-partner-regions">
+              <Globe size={13} className="msme-tb-icon-lime" />
+              <span className="msme-tb-muted-light">Nigeria • Kenya • Ghana • Rwanda • South Africa • Tanzania • USA</span>
+              <span className="msme-tb-sep">|</span>
+            </span>
             <button
               type="button"
               onClick={() => openSupportModal({ source: 'partners', enquiryType: 'Partner & Reseller Support' })}
@@ -522,25 +525,13 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
   if (routeId === 'professional-services') {
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-prof" role="region" aria-label="Professional services utility bar">
-        <div className="msme-tb-stack">
-          <div className="msme-tb-row">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-dot msme-tb-dot-green" />
             <span className="msme-tb-strong">Pan-African Business Services &amp; Verified Accounting Ecosystem</span>
-            <span className="msme-tb-sep">|</span>
-            <span>
-              Official Website:{' '}
-              <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="msme-tb-underline">
-                www.msmebooks.org
-              </a>
-            </span>
-            <span className="msme-tb-badge-online-mint">
-              <span className="msme-tb-dot msme-tb-dot-emerald" />
-              {isOnline ? <Wifi size={12} /> : <WifiOff size={12} />}
-              <span>{isOnline ? 'Online' : 'Offline'}</span>
-            </span>
           </div>
 
-          <div className="msme-tb-row">
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('msme:open-prof-toolkit'))}
@@ -549,68 +540,18 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <FileText size={12} />
               <span>SME Toolkit</span>
             </button>
-
-            <label className="msme-tb-select-inline" data-no-translate="true" data-no-currency-convert="true">
-              <span className="msme-tb-code-muted">{selectedLang.country}</span>
-              <select
-                aria-label="Language"
-                value={language}
-                onChange={(e) => changeLanguage(e.target.value)}
-                className="msme-tb-select"
-              >
-                {LANGUAGES.map((l) => (
-                  <option key={l.code} value={l.code}>{l.code}</option>
-                ))}
-              </select>
-            </label>
-
-            <div className="msme-tb-currency-strip" data-no-currency-convert="true">
-              <Coins size={12} className="msme-tb-icon-lime" />
-              <span className="msme-tb-muted-light">Currency:</span>
-              {(['USD', 'NGN', 'KES', 'EUR', 'GBP'] as const).map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => changeCurrency(code)}
-                  className={`msme-tb-curr-chip ${currency === code ? 'is-active' : ''}`}
-                >
-                  {code}
-                </button>
-              ))}
-            </div>
-
             <a
-              href="https://wa.me/2349158482622"
+              href={buildOfficialWhatsAppUrl('Hello MsmeBooks Professional Services, I would like to speak with a verified accounting or advisory specialist.')}
               target="_blank"
               rel="noreferrer"
               className="msme-tb-link msme-tb-lime-bold"
             >
               <MessageCircle size={13} />
-              <span>Direct WhatsApp: +234 915 848 2622</span>
+              <span>Direct WhatsApp</span>
             </a>
-
             <span className="msme-tb-sep">|</span>
-
-            <div className="msme-tb-group-tight">
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent('msme:open-prof-provider'))}
-                className="msme-tb-link-btn"
-              >
-                <Building2 size={12} className="msme-tb-icon-lime" />
-                <span>Provider Portal</span>
-              </button>
-              <span className="msme-tb-sep">/</span>
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent('msme:open-prof-admin'))}
-                className="msme-tb-link-btn"
-              >
-                <ShieldCheck size={12} className="msme-tb-icon-sky" />
-                <span>Admin Portal</span>
-              </button>
-            </div>
-
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
             <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -625,88 +566,15 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
   if (routeId === 'outsourcing') {
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-outsourcing" role="region" aria-label="Outsourcing utility bar">
-        <div className="msme-tb-stack msme-tb-stack-left">
-          <div className="msme-tb-row msme-tb-row-left">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-dot msme-tb-dot-lime" />
             <span className="msme-tb-dark-bold">Pan-African &amp; Global Outsourcing Hub</span>
-            <span className="msme-tb-sep-dark">|</span>
-            <span className="msme-tb-badge-sync">
-              <span className="msme-tb-dot msme-tb-dot-emerald" />
-              {isOnline ? <Wifi size={12} /> : <WifiOff size={12} />}
-              <span>{isOnline ? 'Online · Cloud Sync Active' : 'Offline Mode'}</span>
-              <ChevronDown size={11} />
-            </span>
-            <span className="msme-tb-verified-text">
-              <ShieldCheck size={13} className="msme-tb-icon-blue" />
-              <span>Verified ICAN, ACCA, CPA &amp; SAICA Practitioners</span>
-            </span>
           </div>
 
-          <div className="msme-tb-row msme-tb-row-left">
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('msme:open-outsourcing-partner'))}
-              className="msme-tb-link-dark-btn"
-            >
-              <Users size={13} className="msme-tb-icon-green" />
-              <span>Partner Portal</span>
-            </button>
-            <span className="msme-tb-sep-dark">·</span>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('msme:open-outsourcing-ops'))}
-              className="msme-tb-link-dark-btn"
-            >
-              <LayoutGrid size={13} className="msme-tb-icon-blue" />
-              <span>Operations Hub</span>
-            </button>
-            <span className="msme-tb-sep-dark">·</span>
-
-            <label className="msme-tb-pill-light msme-tb-select-wrap" data-no-translate="true" data-no-currency-convert="true">
-              <Globe size={12} className="msme-tb-icon-blue" />
-              <span className="msme-tb-code-slate">{selectedLang.country}</span>
-              <select
-                aria-label="Language"
-                value={language}
-                onChange={(e) => changeLanguage(e.target.value)}
-                className="msme-tb-select-dark"
-              >
-                {LANGUAGES.map((l) => (
-                  <option key={l.code} value={l.code}>{l.name}</option>
-                ))}
-              </select>
-            </label>
-
-            <label className="msme-tb-pill-light msme-tb-select-wrap">
-              <select
-                aria-label="Country"
-                value={countryCode}
-                onChange={(e) => {
-                  setCountryCode(e.target.value);
-                  const found = COUNTRIES.find((c) => c.code === e.target.value);
-                  if (found) changeCurrency(found.currency);
-                }}
-                className="msme-tb-select-dark"
-              >
-                {COUNTRIES.map((c) => (
-                  <option key={c.code} value={c.code}>{c.code} {c.name}</option>
-                ))}
-              </select>
-              <span className="msme-tb-curr-pill-light">{selectedCountry.currency}</span>
-              <span className="msme-tb-dot msme-tb-dot-lime" />
-            </label>
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-              className="msme-tb-pill-light msme-tb-icon-btn"
-            >
-              {isDark ? <Sun size={13} /> : <Moon size={13} />}
-            </button>
-
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
             <a
-              href="https://wa.me/2349158482622"
+              href={buildOfficialWhatsAppUrl('Hello MsmeBooks Outsourcing Hub, I would like to discuss outsourced bookkeeping, accounting, and payroll services.')}
               target="_blank"
               rel="noreferrer"
               className="msme-tb-whatsapp-green"
@@ -714,6 +582,13 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
               <Phone size={13} />
               <span>WhatsApp Hotline</span>
             </a>
+            <span className="msme-tb-sep-dark">|</span>
+            {renderTopbarCurrencyLang(true)}
+            {renderOnlinePill(true)}
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill-light msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -725,22 +600,96 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-marketplace" role="region" aria-label="Marketplace utility bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-dot msme-tb-dot-lime" />
             <span className="msme-tb-lime-bold">MsmeBooks App Marketplace</span>
-            <span className="msme-tb-sep">•</span>
-            <span>100+ Verified Cloud Add-Ons, Payment Gateways &amp; Integrations</span>
-            <span className="msme-tb-sep">•</span>
-            <span className="msme-tb-badge-fx">
+            <span className="msme-tb-sep msme-tb-desc-sep">•</span>
+            <span className="msme-tb-desc">400+ Verified Cloud Add-Ons, Payment Gateways &amp; Integrations</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">•</span>
+            <span className="msme-tb-badge-fx msme-tb-desc-sep">
               <span className="msme-tb-dot msme-tb-dot-emerald" />
               1-Click Cloud Sync Active
             </span>
           </div>
 
-          <div className="msme-tb-group">
-            <a href="tel:+2349158482622" className="msme-tb-link">
-              <Phone size={13} className="msme-tb-icon-lime" />
-              <strong>+234 915 848 2622</strong>
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
+            <a
+              href={buildOfficialWhatsAppUrl('Hello MsmeBooks App Marketplace, I need help choosing verified add-ons and integrations.')}
+              target="_blank"
+              rel="noreferrer"
+              className="msme-tb-link msme-tb-lime-bold"
+            >
+              <MessageCircle size={13} />
+              <span>Direct WhatsApp</span>
+            </a>
+            <span className="msme-tb-sep">|</span>
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 9b. Careers & Recruitment */
+  if (routeId === 'careers') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-default" role="region" aria-label="Careers and recruitment utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group msme-tb-info">
+            <ShieldCheck size={14} className="msme-tb-icon-lime" />
+            <span className="msme-tb-lime-bold">MsmeBooks Pan-African Cloud Software</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">•</span>
+            <span className="msme-tb-desc">Payroll, Human Resources &amp; All-in-One Career &amp; Recruitment System for Africa &amp; Global Commerce</span>
+          </div>
+
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
+            <button
+              type="button"
+              onClick={() => openSupportModal({ source: 'careers', enquiryType: 'Careers & Recruitment Support' })}
+              className="msme-tb-link-btn"
+            >
+              <Headphones size={13} className="msme-tb-icon-lime" />
+              <span>Support</span>
+            </button>
+            <span className="msme-tb-sep">|</span>
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
+              {isDark ? <Sun size={12} /> : <Moon size={12} />}
+              <span>{isDark ? 'Light' : 'Dark'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* 9c. Training Academy */
+  if (routeId === 'training') {
+    return (
+      <div id="msme-page-topbar" className="msme-tb msme-tb-default" role="region" aria-label="Training academy utility bar">
+        <div className="msme-tb-inner">
+          <div className="msme-tb-group msme-tb-info">
+            <ShieldCheck size={14} className="msme-tb-icon-lime" />
+            <span className="msme-tb-lime-bold">MsmeBooks Pan-African Cloud Software</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">•</span>
+            <span className="msme-tb-desc">Empowering African &amp; Global Workforce</span>
+          </div>
+
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
+            <a
+              href={buildOfficialWhatsAppUrl('Hello MsmeBooks Training Academy, I would like information about courses and certification programs.')}
+              target="_blank"
+              rel="noreferrer"
+              className="msme-tb-link msme-tb-lime-bold"
+            >
+              <MessageCircle size={13} />
+              <span>Direct WhatsApp</span>
             </a>
             <span className="msme-tb-sep">|</span>
             {renderTopbarCurrencyLang(false)}
@@ -760,11 +709,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-bulk" role="region" aria-label="Special bulk offers utility bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-badge-new">SPECIAL BULK OFFER</span>
             <span className="msme-tb-lime-bold">Up to 40% Bundle Savings</span>
-            <span className="msme-tb-sep">•</span>
-            <span>Accounting, POS, Multi-Branch &amp; Inventory Suite &amp; All-In-Business Apps.</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">•</span>
+            <span className="msme-tb-desc">Accounting, POS, Multi-Branch &amp; Inventory Suite &amp; All-In-Business Apps.</span>
           </div>
 
           <div className="msme-tb-group msme-tb-controls msme-tb-right">
@@ -794,17 +743,14 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-themes" role="region" aria-label="Themes marketplace utility bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
-            <span className="msme-tb-badge-new">NEW</span>
-            <span className="msme-tb-strong">Integrated with MsmeBooks Accounting &amp; POS ecosystem • Direct 1-Click Installation</span>
+          <div className="msme-tb-group msme-tb-info">
+            <span className="msme-tb-strong">Integrated with MsmeBooks Accounting &amp; POS, Themes &amp; Templates ecosystem</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">•</span>
+            <span className="msme-tb-desc">Direct 1-Click Installation</span>
           </div>
 
-          <div className="msme-tb-group msme-tb-controls">
-            <span className="msme-tb-pill msme-tb-pill-blue">
-              <span className={`msme-tb-dot ${isOnline ? 'msme-tb-dot-emerald' : 'msme-tb-dot-amber'}`} />
-              {isOnline ? <Wifi size={12} /> : <WifiOff size={12} />}
-              <span>{isOnline ? 'Online' : 'Offline'}</span>
-            </span>
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
+            {renderOnlinePill(false)}
             <span className="msme-tb-sep">|</span>
             <button
               type="button"
@@ -813,23 +759,6 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
             >
               <Store size={13} className="msme-tb-icon-lime" />
               <span>Become a Vendor</span>
-            </button>
-            <span className="msme-tb-sep">|</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('/get-started?screen=signin')}
-              className="msme-tb-link-btn"
-            >
-              <span>Vendor Portal</span>
-            </button>
-            <span className="msme-tb-sep">|</span>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('msme:open-themes-admin'))}
-              className="msme-tb-link-btn"
-            >
-              <ShieldCheck size={13} className="msme-tb-icon-sky" />
-              <span>Admin</span>
             </button>
             <span className="msme-tb-sep">|</span>
             <button
@@ -922,10 +851,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
   return (
     <div id="msme-page-topbar" className="msme-tb msme-tb-default" role="region" aria-label="MsmeBooks utility topbar">
       <div className="msme-tb-inner">
-        <div className="msme-tb-group">
+        <div className="msme-tb-group msme-tb-info">
           <ShieldCheck size={14} className="msme-tb-icon-lime" />
-          <span className="msme-tb-lime-bold">MsmeBooks Pan-African Cloud Software.</span>
-          <span>Accounting, E-Invoicing, POS, Inventory, Payroll &amp; HR Platform</span>
+          <span className="msme-tb-lime-bold">MsmeBooks Pan-African Cloud Software</span>
+          <span className="msme-tb-sep msme-tb-desc-sep">•</span>
+          <span className="msme-tb-desc">Accounting, E-Invoicing, POS, Inventory, Payroll &amp; HR Platform</span>
         </div>
 
         <div className="msme-tb-group msme-tb-controls msme-tb-right">

@@ -186,7 +186,7 @@ export const FaqSection: React.FC = () => {
               <span>+234 915 848 2622</span>
             </a>
             <a
-              href="https://wa.me/2349158482622?text=Hello%20MsmeBooks%20team,%20I%20have%20a%20question%20about%20your%20pricing%20plans"
+              href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20team,%20I%20have%20a%20question%20about%20your%20pricing%20plans"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 bg-[#84CC16] hover:bg-[#65A30D] text-[#0B192C] font-bold text-xs px-4 py-2.5 rounded-xl transition-colors"

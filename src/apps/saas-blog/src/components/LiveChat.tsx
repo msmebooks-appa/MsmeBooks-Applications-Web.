@@ -302,7 +302,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
 
     if (lower.includes('phone') || lower.includes('call') || lower.includes('speak') || lower.includes('human') || lower.includes('agent')) {
       return {
-        text: "You can reach our live support line immediately at +2349158482622. Our agents are at the desk and ready to assist you right now!\n\nYou can also click the button below to dial directly or message us on WhatsApp.",
+        text: "You can reach our live support line immediately at +2349052446787. Our agents are at the desk and ready to assist you right now!\n\nYou can also click the button below to dial directly or message us on WhatsApp.",
         quickActions: [
           { label: 'Call +2349158482622', action: 'phone_call' },
           { label: 'Message on WhatsApp', action: 'whatsapp' }
@@ -330,7 +330,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
     } else if (action === 'agent_call' || action === 'phone_call') {
       window.location.href = 'tel:+2349158482622';
     } else if (action === 'whatsapp') {
-      window.open('https://wa.me/2349158482622?text=Hello%20MsmeBooks%20Support%2C%20I%20need%20help%20with%20my%20business', '_blank');
+      window.open('https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Support%2C%20I%20need%20help%20with%20my%20business', '_blank');
     } else if (action === 'callback') {
       setActiveTab('channels');
     } else if (action === 'ticket') {
@@ -720,7 +720,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
                     <span>Call Hotline Now</span>
                   </a>
                   <a
-                    href="https://wa.me/2349158482622?text=Hello%20MsmeBooks%20Support%2C%20I%20would%20like%20assistance%20with%20my%20business"
+                    href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Support%2C%20I%20would%20like%20assistance%20with%20my%20business"
                     target="_blank"
                     rel="noreferrer"
                     className="py-2 px-3 rounded-xl bg-lime-400 hover:bg-lime-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"

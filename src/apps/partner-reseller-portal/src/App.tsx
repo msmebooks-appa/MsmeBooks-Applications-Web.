@@ -16,7 +16,6 @@ import { PartnerFAQSection } from './components/PartnerFAQSection';
 import { FinalCTASection } from './components/FinalCTASection';
 import { Footer } from './components/Footer';
 import { LiveChatWidget } from './components/LiveChatWidget';
-import { ScrollNavigationWidget } from './components/ScrollNavigationWidget';
 import { CurrencyProvider } from './context/CurrencyContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
@@ -285,8 +284,6 @@ export default function App() {
         onClose={() => setIsContactModalOpen(false)}
       />
 
-      {/* Floating Scroll Up & Down Widget (Left-Side) */}
-      <ScrollNavigationWidget />
 
       {/* Floating Live Chat Help Desk Widget (Bottom-Right) */}
       <LiveChatWidget />

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { useGlobalThemeSync } from '../../../../shell/useGlobalThemeSync';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
@@ -37,6 +38,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     return 'system';
   });
+  useGlobalThemeSync((t) => setThemeState(t));
 
   // Listen to OS color-scheme changes in real time using matchMedia API
   useEffect(() => {

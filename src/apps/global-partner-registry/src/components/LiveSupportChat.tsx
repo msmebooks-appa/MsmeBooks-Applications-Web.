@@ -401,7 +401,7 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({
         onScrollToDirectory();
       }
     } else if (action === 'open_whatsapp') {
-      window.open('https://wa.me/2349158482622?text=Hello%20MsmeBooks%20Support%2C%20I%20need%20assistance%20with%20partner%20matching.', '_blank');
+      window.open('https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Support%2C%20I%20need%20assistance%20with%20partner%20matching.', '_blank');
     } else if (action === 'view_hotlines') {
       setActiveTab('contact');
     } else if (action === 'budget_under_500') {
@@ -1042,10 +1042,10 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({
                 <button
                   type="button"
                   id="btn-open-whatsapp-direct"
-                  onClick={() => window.open('https://wa.me/2349158482622?text=Hello%20MsmeBooks%2C%20I%20am%20looking%20for%20a%20certified%20partner%20or%20support.', '_blank')}
+                  onClick={() => window.open('https://wa.me/2349052446787?text=Hello%20MsmeBooks%2C%20I%20am%20looking%20for%20a%20certified%20partner%20or%20support.', '_blank')}
                   className="w-full py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-md"
                 >
-                  <span>Chat on WhatsApp (+234 915 848 2622)</span>
+                  <span>Chat on WhatsApp (+234 905 244 6787)</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </button>
               </div>

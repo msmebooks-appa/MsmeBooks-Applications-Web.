@@ -1,28 +1,10 @@
 import { CurrencyCode, TemplateItem } from '../types/marketplace';
 import { formatCurrency } from './currency';
+import { OFFICIAL_WHATSAPP_DIGITS } from '../../../../shell/contactConfig';
 
-const VENDOR_WHATSAPP_DESKS: Record<string, { number: string; office: string }> = {
-  'vnd-hyperion': { number: '2348031234567', office: 'Lagos Retail Desk' },
-  'vnd-couture': { number: '233244123456', office: 'Accra Design Studio' },
-  'vnd-hospitality': { number: '27105004120', office: 'Cape Town Hospitality Desk' },
-  'vnd-culinary': { number: '254712345678', office: 'Nairobi FoodTech Desk' },
-  'vnd-enterprise': { number: '2348094455120', office: 'Pan-African Enterprise Desk' },
-  'vnd-msmebooks-official': { number: '2348031234567', office: 'MsmeBooks Official Advisory' },
-};
-
-const CURRENCY_FALLBACK_DESKS: Partial<Record<CurrencyCode, string>> = {
-  NGN: '2348031234567',
-  GHS: '233244123456',
-  KES: '254712345678',
-  UGX: '256772123456',
-  TZS: '255754123456',
-  RWF: '250788123456',
-  ZAR: '27105004120',
-  EGP: '201001234567',
-  MAD: '212661123456',
-};
-
-const DEFAULT_WHATSAPP_NUMBER = '2348031234567';
+// All template consultations are handled by the official MsmeBooks WhatsApp desk,
+// which then routes the enquiry to the right vendor.
+const DEFAULT_WHATSAPP_NUMBER = OFFICIAL_WHATSAPP_DIGITS;
 
 const sanitizePhoneDigits = (raw?: string): string => {
   if (!raw) return '';
@@ -46,12 +28,7 @@ export function buildWhatsApptemplateUrl(
   selectedCurrency: CurrencyCode = 'USD',
   customNoteOrOptions?: string | WhatsAppTemplateUrlOptions
 ): string {
-  const vendorDigits = sanitizePhoneDigits(template.vendor.whatsappNumber);
-  const directoryDigits = sanitizePhoneDigits(VENDOR_WHATSAPP_DESKS[template.vendor.id]?.number);
-  const regionalDigits = sanitizePhoneDigits(CURRENCY_FALLBACK_DESKS[selectedCurrency]);
-
-  const phoneNumber =
-    vendorDigits || directoryDigits || regionalDigits || DEFAULT_WHATSAPP_NUMBER;
+  const phoneNumber = sanitizePhoneDigits(DEFAULT_WHATSAPP_NUMBER);
 
   const options: WhatsAppTemplateUrlOptions =
     typeof customNoteOrOptions === 'string'

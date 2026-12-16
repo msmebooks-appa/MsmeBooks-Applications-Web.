@@ -1,5 +1,7 @@
-export const OFFICIAL_WHATSAPP_NUMBER = '2349158482622';
-export const DISPLAY_WHATSAPP_NUMBER = '+234 915 848 2622';
+import { OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY } from '../../../../shell/contactConfig';
+
+export const OFFICIAL_WHATSAPP_NUMBER = OFFICIAL_WHATSAPP_DIGITS;
+export const DISPLAY_WHATSAPP_NUMBER = OFFICIAL_WHATSAPP_DISPLAY;
 
 export interface WhatsAppBookingParams {
   serviceName?: string;

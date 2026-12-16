@@ -444,7 +444,7 @@ export const LiveChatWidget: React.FC = () => {
                   Instant Messaging
                 </span>
                 <a
-                  href="https://wa.me/2348140000000?text=Hello%20MsmeBooks%20Support%2C%20I%20have%20an%20inquiry%20regarding%20your%20Privacy%20Policy."
+                  href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Support%2C%20I%20have%20an%20inquiry%20regarding%20your%20Privacy%20Policy."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-2 flex items-center justify-between p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100/70 transition-colors group"

@@ -4,8 +4,6 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { BillingToggle } from './components/BillingToggle';
 import { PricingCards } from './components/PricingCards';
-import { BackToTop } from './components/BackToTop';
-import { LeftScrollNavigation } from './components/LeftScrollNavigation';
 import { ConnectionProvider } from './context/ConnectionContext';
 import { CurrencyProvider } from './context/CurrencyContext';
 import { LanguageProvider } from './context/LanguageContext';
@@ -313,11 +311,7 @@ export default function App() {
               <Footer />
             </LazySection>
 
-            {/* Floating 'Back to Top' button (appears after scrolling past pricing cards) */}
-            <BackToTop />
 
-            {/* Left-side Up and Down page navigation buttons */}
-            <LeftScrollNavigation />
 
             {/* On-Demand Floating Assistants & Modals */}
             <Suspense fallback={null}>

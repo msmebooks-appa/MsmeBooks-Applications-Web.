@@ -447,7 +447,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
   if (!isOpen) return null;
 
-  const whatsappDirectUrl = `https://wa.me/2349158482622?text=${encodeURIComponent(
+  const whatsappDirectUrl = `https://wa.me/2349052446787?text=${encodeURIComponent(
     `Hello MsmeBooks Partnership Team, I am ${nameTitle || 'a prospective partner'}${telephone ? ` (${telephone})` : ''}${workEmail ? `, email: ${workEmail}` : ''}. ${supportNotes || 'I would like to discuss joining the MsmeBooks Partner Program.'}`
   )}`;
 

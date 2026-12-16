@@ -1,6 +1,6 @@
 import { CertifiedPartner } from '../types';
 
-const DEFAULT_FALLBACK_WHATSAPP_NUMBER = '2349158482622';
+const DEFAULT_FALLBACK_WHATSAPP_NUMBER = '2349052446787';
 
 /**
  * Sanitizes a phone string into digits suitable for wa.me links.

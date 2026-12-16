@@ -8,7 +8,6 @@ import { Footer } from './components/Footer';
 import { AcceptanceModal } from './components/AcceptanceModal';
 import { VersionHistoryModal } from './components/VersionHistoryModal';
 import { LegalChecklistDrawer } from './components/LegalChecklistDrawer';
-import { LeftNavigationButtons } from './components/LeftNavigationButtons';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { TERMS_SECTIONS, DOCUMENT_METADATA } from './data/termsContent';
 import { 
@@ -20,7 +19,8 @@ import {
 import { CurrencyProvider, useCurrency } from './context/CurrencyContext';
 import { ConnectionProvider } from './context/ConnectionContext';
 import { OfflineBanner } from './components/OfflineBanner';
-import { ArrowUp, Coins } from 'lucide-react';
+import { Coins } from 'lucide-react';
+import { useGlobalThemeSync } from '../../../shell/useGlobalThemeSync';
 
 function AppContent() {
   const { currency, currencyInfo, formatNgn } = useCurrency();
@@ -77,6 +77,7 @@ function AppContent() {
     }
     return 'light';
   });
+  useGlobalThemeSync((t) => setTheme(t));
 
   useEffect(() => {
     const root = document.documentElement;
@@ -315,25 +316,7 @@ function AppContent() {
         {/* Related Legal Documents Section */}
         <RelatedDocuments t={t} />
 
-        {/* Floating Quick Action: Back to Top (positioned above Live Chat) */}
-        <div className="fixed bottom-22 right-6 z-30 no-print hidden sm:block">
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="p-2.5 bg-white dark:bg-[#0A1A2C] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:text-[#0B3558] dark:hover:text-[#84CC16] hover:border-[#84CC16] shadow-md rounded-xl transition-all group focus-visible:outline-2 focus-visible:outline-[#84CC16]"
-            aria-label={t.toc.backToTop}
-            title={t.toc.backToTop}
-          >
-            <ArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
-          </button>
-        </div>
 
-        {/* Floating Up & Down Buttons at the Left Side of the Landing Page */}
-        <LeftNavigationButtons
-          sections={localizedSections}
-          activeSectionId={activeSectionId}
-          onSelectSection={handleSelectSection}
-          t={t}
-        />
 
         {/* Floating Live Chat at the Bottom-Right of the Screen */}
         <LiveChatWidget t={t} />

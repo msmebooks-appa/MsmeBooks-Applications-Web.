@@ -10,6 +10,7 @@ import {
   Sparkles,
   CheckCheck,
 } from 'lucide-react';
+import { OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY } from '../../../../shell/contactConfig';
 
 interface SupportMessage {
   id: string;
@@ -19,7 +20,7 @@ interface SupportMessage {
   showWhatsappEscalation?: boolean;
 }
 
-const WHATSAPP_SUPPORT_NUMBER = '2348006763266';
+const WHATSAPP_SUPPORT_NUMBER = OFFICIAL_WHATSAPP_DIGITS;
 
 const QUICK_TOPICS = [
   'Track my application & interview',
@@ -107,7 +108,7 @@ export const SupportChatWidget: React.FC = () => {
         {
           id: `agent-${Date.now()}`,
           sender: 'agent',
-          text: "I'm having trouble connecting right now, but our team is active on WhatsApp Support (+234 800 676 3266). Tap below to continue directly on WhatsApp.",
+          text: `I'm having trouble connecting right now, but our team is active on WhatsApp Support (${OFFICIAL_WHATSAPP_DISPLAY}). Tap below to continue directly on WhatsApp.`,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           showWhatsappEscalation: true,
         },

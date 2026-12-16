@@ -7,7 +7,6 @@ import { HeroSection } from './components/HeroSection';
 import { SpecialBulkOfferBanner } from './components/SpecialBulkOfferBanner';
 import { DynamicModuleSelectorBar } from './components/DynamicModuleSelectorBar';
 import { ConnectionStatusIndicator } from './components/ConnectionStatusIndicator';
-import { ScrollNavigationController } from './components/ScrollNavigationController';
 import { ThemeToggle } from './components/ThemeToggle';
 import { CompareDockBar } from './components/CompareDockBar';
 import { RewardToastManager } from './components/RewardToastManager';
@@ -134,7 +133,6 @@ export default function App() {
           <RewardToastManager />
           <CompareDockBar />
           <ThemeToggle variant="floating" />
-          <ScrollNavigationController />
         </div>
       </MsmeBooksProvider>
     </LanguageProvider>

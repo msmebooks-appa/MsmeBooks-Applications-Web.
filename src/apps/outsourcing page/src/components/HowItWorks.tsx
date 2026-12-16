@@ -9,6 +9,7 @@ import {
   ArrowRight,
   ShieldCheck
 } from 'lucide-react';
+import { CardSlider } from './CardSlider';
 
 interface HowItWorksProps {
   onStartStep1: () => void;
@@ -79,7 +80,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onStartStep1 }) => {
         </div>
 
         {/* 6 Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative">
+        <CardSlider ariaLabel="How it works" cardsPerView={3} controls="bottom">
           {steps.map((st, idx) => (
             <div
               key={idx}
@@ -110,7 +111,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onStartStep1 }) => {
               </div>
             </div>
           ))}
-        </div>
+        </CardSlider>
 
         {/* Bottom Banner */}
         <div className="mt-12 text-center">

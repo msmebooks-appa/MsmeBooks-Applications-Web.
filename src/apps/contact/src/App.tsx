@@ -25,7 +25,6 @@ import { FinalCtaSection } from './components/FinalCtaSection';
 import { Footer } from './components/Footer';
 import { DemoModal } from './components/DemoModal';
 import { LiveChatWidget } from './components/LiveChatWidget';
-import { PageScrollNav } from './components/PageScrollNav';
 import { EnquiryType } from './types';
 import { openBookDemoModal } from '../../../shell/demoModalBus';
 
@@ -148,8 +147,6 @@ export default function App() {
             onOpenDemo={handleOpenDemo}
           />
 
-          {/* Floating Left-Side Up & Down Navigation Widget */}
-          <PageScrollNav />
 
           {/* Floating Live Chat Widget */}
           <LiveChatWidget

@@ -19,6 +19,7 @@ import {
   DemoBookingPayload,
   OPEN_DEMO_MODAL_EVENT,
   OpenDemoModalOptions,
+  consumePendingDemoModal,
 } from './demoModalBus';
 
 const BASE_SECTORS = [
@@ -127,8 +128,7 @@ export const GlobalDemoModal: React.FC = () => {
   });
 
   useEffect(() => {
-    const onOpen = (event: Event) => {
-      const detail = (event as CustomEvent<OpenDemoModalOptions>).detail ?? {};
+    const openWithDetail = (detail: OpenDemoModalOptions) => {
       setSubmitted(false);
       setCopiedLink(false);
       setSourceTag(detail.source || window.location.pathname || 'website');
@@ -144,7 +144,14 @@ export const GlobalDemoModal: React.FC = () => {
       setIsOpen(true);
     };
 
+    const onOpen = (event: Event) => {
+      consumePendingDemoModal();
+      openWithDetail((event as CustomEvent<OpenDemoModalOptions>).detail ?? {});
+    };
+
     window.addEventListener(OPEN_DEMO_MODAL_EVENT, onOpen);
+    const pending = consumePendingDemoModal();
+    if (pending) openWithDetail(pending);
     return () => window.removeEventListener(OPEN_DEMO_MODAL_EVENT, onOpen);
   }, []);
 
@@ -223,13 +230,13 @@ export const GlobalDemoModal: React.FC = () => {
   const getGoogleCalendarUrl = () => {
     const title = encodeURIComponent(`MsmeBooks Executive Walkthrough (${formData.businessName})`);
     const details = encodeURIComponent(
-      `Personalized MsmeBooks Walkthrough\nBooking Ref: ${createdRef}\nAttendee: ${formData.fullName} (${formData.businessName})\nPlatform: ${formData.meetingPlatform}\nTime Slot: ${formData.preferredTimeSlot}\nModules: ${formData.selectedModules.join(', ')}\nHotline / WhatsApp: +234 915 848 2622`
+      `Personalized MsmeBooks Walkthrough\nBooking Ref: ${createdRef}\nAttendee: ${formData.fullName} (${formData.businessName})\nPlatform: ${formData.meetingPlatform}\nTime Slot: ${formData.preferredTimeSlot}\nModules: ${formData.selectedModules.join(', ')}\nWhatsApp: +234 905 244 6787`
     );
     const location = encodeURIComponent(formData.meetingPlatform);
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}`;
   };
 
-  const whatsappUrl = `https://wa.me/2349158482622?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/2349052446787?text=${encodeURIComponent(
     `Hello MsmeBooks Team! I have just booked an executive product walkthrough for ${formData.businessName}.\nBooking Ref: ${createdRef}\nPreferred Date: ${formData.preferredDate} at ${formData.preferredTimeSlot}\nLooking forward to meeting your solutions architect!`
   )}`;
 

@@ -470,6 +470,131 @@ export const VENDOR_PROFILES: Record<string, TemplateItem['vendor']> = {
   },
 };
 
+/* -------------------------------------------------------------------------- */
+/* StockySaaS online-store themes (live demos at john.stockysaas.xyz)         */
+/* -------------------------------------------------------------------------- */
+const STOCKY_STORE_DEMO_URL = 'https://john.stockysaas.xyz/demo/store';
+
+interface StorefrontThemeSeed {
+  key: string;
+  brand: string;
+  label: string;
+  industry: Industry;
+  image: string;
+  description: string;
+  features: [string, string, string];
+  brandColor: string;
+  priceUSD: number;
+  originalPriceUSD: number;
+  rating: number;
+  reviewsCount: number;
+  downloadsCount: number;
+}
+
+function buildStorefrontTheme(seed: StorefrontThemeSeed): TemplateItem {
+  const img = (w: number) => `${seed.image}?w=${w}&q=80&auto=format&fit=crop`;
+  return {
+    id: `tpl-store-${seed.key}`,
+    title: `${seed.brand} ${seed.label} Online Store`,
+    slug: `${seed.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${seed.key}-online-store`,
+    tagline: seed.description,
+    description: `${seed.label} online store theme for MsmeBooks Online Store: ${seed.features.join(', ').toLowerCase()}.`,
+    longDescription: `${seed.brand} is a ready-made ${seed.label.toLowerCase()} storefront. ${seed.description} It connects to MsmeBooks Inventory, POS and Accounting so products, stock and sales stay in sync. Open the live demo to explore the full store.`,
+    category: 'ecommerce-templates',
+    industry: seed.industry,
+    tags: ['E-Commerce', 'Responsive', 'Multi-Currency'],
+    isFree: false,
+    priceUSD: seed.priceUSD,
+    originalPriceUSD: seed.originalPriceUSD,
+    rating: seed.rating,
+    reviewsCount: seed.reviewsCount,
+    downloadsCount: seed.downloadsCount,
+    featured: true,
+    newArrival: true,
+    internalScore: 90,
+    version: '1.0.0',
+    lastUpdated: 'December 2026',
+    vendor: VENDOR_PROFILES['vnd-msmebooks-official'],
+    thumbnail: img(800),
+    previewImages: [img(1200)],
+    liveDemoUrl: STOCKY_STORE_DEMO_URL,
+    compatibleModules: ['MsmeBooks Online Store', 'MsmeBooks Inventory', 'MsmeBooks POS', 'MsmeBooks Accounting'],
+    features: [...seed.features, 'Mobile-first responsive layout', 'Synced stock & orders with MsmeBooks'],
+    techSpecs: {
+      framework: 'MsmeBooks Online Store',
+      responsive: true,
+      dragAndDrop: true,
+      seoOptimized: true,
+      multiCurrency: true,
+      darkLightMode: false,
+      licenseType: 'Single Store License',
+      filesIncluded: ['Storefront Theme', 'Homepage Sections', 'Product & Category Pages'],
+      documentation: 'Switch to this theme from your MsmeBooks Online Store settings in one click.',
+    },
+    demoPages: [{ id: 'home', name: 'Storefront Home', path: '/' }],
+    customizableOptions: {
+      defaultBrandColor: seed.brandColor,
+      accentColor: '#84CC16',
+      defaultHeadline: seed.brand,
+      defaultSubhead: seed.description,
+    },
+    faqs: [
+      {
+        question: 'Can I see the store before buying?',
+        answer: 'Yes. Click "Live Demo" to open the working demo store and switch between all six storefront themes.',
+      },
+    ],
+    reviews: [],
+  };
+}
+
+const STOREFRONT_THEME_SEEDS: StorefrontThemeSeed[] = [
+  {
+    key: 'electronics', brand: 'TechNova', label: 'Electronics & Gadgets', industry: 'Electronics & Gadgets',
+    image: 'https://images.unsplash.com/photo-1491933382434-500287f9b54b',
+    description: 'Laptops, audio, gaming and smart-home gear with a bold blue tech look.',
+    features: ['Hero slider', 'Deal banners', 'Brand grid'], brandColor: '#2563EB',
+    priceUSD: 49, originalPriceUSD: 85, rating: 4.9, reviewsCount: 64, downloadsCount: 1240,
+  },
+  {
+    key: 'toys', brand: 'LittleJoy', label: 'Toys & Baby', industry: 'Retail & Supermarket',
+    image: 'https://images.unsplash.com/photo-1602734846297-9299fc2d4703',
+    description: 'A playful, pastel store for toys, nursery and feeding essentials.',
+    features: ['Coupon bar', 'Category tiles', 'Gift ideas'], brandColor: '#7B6FD0',
+    priceUSD: 49, originalPriceUSD: 85, rating: 4.8, reviewsCount: 41, downloadsCount: 860,
+  },
+  {
+    key: 'grocery', brand: 'FreshMart', label: 'Grocery & Supermarket', industry: 'Retail & Supermarket',
+    image: 'https://images.unsplash.com/photo-1573246123716-6b1782bfc499',
+    description: 'Fresh produce, bakery and daily essentials with fast-delivery messaging.',
+    features: ['Delivery banner', 'Aisle tiles', 'Weekly deals'], brandColor: '#16A34A',
+    priceUSD: 49, originalPriceUSD: 85, rating: 4.9, reviewsCount: 77, downloadsCount: 1530,
+  },
+  {
+    key: 'real-estate', brand: 'HavenHomes', label: 'Real Estate Listings', industry: 'Real Estate',
+    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9',
+    description: 'Property listings with agents, search filters and an elegant editorial layout.',
+    features: ['Property search', 'Agent profiles', 'Map & filters'], brandColor: '#0F766E',
+    priceUSD: 59, originalPriceUSD: 99, rating: 4.8, reviewsCount: 38, downloadsCount: 720,
+  },
+  {
+    key: 'fashion', brand: 'Atelier', label: 'Fashion & Apparel', industry: 'Fashion & Apparel',
+    image: 'https://images.unsplash.com/photo-1604644401890-0bd678c83788',
+    description: 'Womenswear, menswear, shoes and accessories with sizes, colours and a lookbook.',
+    features: ['Size & colour variants', 'Lookbook', 'Category tiles'], brandColor: '#8A1C2B',
+    priceUSD: 49, originalPriceUSD: 85, rating: 4.9, reviewsCount: 52, downloadsCount: 1105,
+  },
+  {
+    key: 'cars', brand: 'DriveLine Motors', label: 'Car Dealership', industry: 'Retail & Supermarket',
+    image: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8',
+    description: 'New and approved used cars with specs, finance messaging and online reservation deposits.',
+    features: ['Inventory filters', 'Test-drive booking', 'Reservation deposit'], brandColor: '#DC2626',
+    priceUSD: 59, originalPriceUSD: 99, rating: 4.8, reviewsCount: 29, downloadsCount: 540,
+  },
+];
+
+const STOREFRONT_THEMES: TemplateItem[] = STOREFRONT_THEME_SEEDS.map(buildStorefrontTheme);
+
 export const TEMPLATES_DATA: TemplateItem[] = [
   // 1. Aura Mart Supermarket
   {
@@ -1966,6 +2091,9 @@ export const TEMPLATES_DATA: TemplateItem[] = [
       },
     ],
   },
+
+  // StockySaaS online-store themes (live demos)
+  ...STOREFRONT_THEMES,
 ];
 
 export const INITIAL_PURCHASES: PurchasedProduct[] = [

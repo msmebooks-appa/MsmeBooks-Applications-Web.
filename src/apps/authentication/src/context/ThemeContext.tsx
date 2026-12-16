@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, useMemo, useCallback } from 'react';
+import { useGlobalThemeSync } from '../../../../shell/useGlobalThemeSync';
 
 export type Theme = 'light' | 'dark' | 'system' | 'schedule';
 export type ResolvedTheme = 'light' | 'dark';
@@ -88,6 +89,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     }
     return defaultTheme;
   });
+  useGlobalThemeSync((t) => setThemeState(t));
 
   // Read stored Sunset-to-Sunrise schedule
   const [schedule, setScheduleState] = useState<AutoDarkSchedule>(() => {

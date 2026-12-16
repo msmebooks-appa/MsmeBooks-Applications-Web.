@@ -27,7 +27,6 @@ import type { NegotiationPrefillContext } from './components/AiCareerAdvisorModa
 import type { SalaryTrendDiscussionMetrics } from './components/IndustrySalaryTrendD3Chart';
 import { EcosystemPartnerSection } from './components/EcosystemPartnerSection';
 import { PricingSection } from './components/PricingSection';
-import { LeftScrollNavigator } from './components/LeftScrollNavigator';
 import { SupportChatWidget } from './components/SupportChatWidget';
 import { CompaniesDirectory } from './components/CompaniesDirectory';
 import { IndustriesDirectory } from './components/IndustriesDirectory';
@@ -3663,8 +3662,6 @@ export default function App() {
       {/* Floating Live Support Chat Agent + WhatsApp Support */}
       <SupportChatWidget />
 
-      {/* Floating Left Side Scroll Navigator (Scroll Up, Scroll Down, Top, Bottom, Progress & Section Jumps) */}
-      <LeftScrollNavigator />
     </div>
   );
 }

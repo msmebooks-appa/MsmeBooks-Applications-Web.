@@ -584,7 +584,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   // Variant 5: Floating Quick-Toggle Button with Popover
   // Fixed on bottom-left, never interfering with WhatsApp widget on bottom-right
   return (
-    <div className={`fixed bottom-5 left-5 z-40 group ${className}`} ref={popoverRef}>
+    <div className={`fixed bottom-20 left-4 sm:bottom-24 sm:left-5 z-40 group ${className}`} ref={popoverRef}>
       {isOpen && (
         <div className="absolute bottom-full left-0 mb-2.5 w-72 sm:w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-3.5 animate-in fade-in slide-in-from-bottom-2 duration-150">
           {renderSchedulePopoverBody()}

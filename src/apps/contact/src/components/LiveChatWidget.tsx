@@ -209,7 +209,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({
           {/* Quick Direct Channel Tabs Bar */}
           <div className="bg-slate-50 dark:bg-[#0B1120] px-3 py-2 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px]">
             <a
-              href="https://wa.me/2349158482622?text=Hello%20MsmeBooks%20Support%2C%20I%20am%20chatting%20from%20your%20website"
+              href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Support%2C%20I%20am%20chatting%20from%20your%20website"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1 font-semibold text-[#3d701a] dark:text-[#a1e670] hover:text-[#2b5212] transition-colors"

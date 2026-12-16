@@ -4,8 +4,6 @@ import { HeroSection } from './components/HeroSection';
 import { TrustBar } from './components/TrustBar';
 import { INITIAL_CATEGORY_GROUPS } from '../../partner-reseller-portal/src/data/categoriesData';
 import { openBookDemoModal } from '../../../shell/demoModalBus';
-import { BackToTopButton } from './components/BackToTopButton';
-import { LeftSideScrollControls } from './components/LeftSideScrollControls';
 import { ScrollFadeSection } from './components/ScrollFadeSection';
 import { LazySection } from '../../../shell/LazySection';
 
@@ -385,11 +383,7 @@ export default function App() {
         />
       </Suspense>
 
-      {/* Simple Left-Side Scroll Up & Down Controls */}
-      <LeftSideScrollControls />
 
-      {/* Floating Back to Top Button (appears past 600px scroll) */}
-      <BackToTopButton />
 
     </div>
   );

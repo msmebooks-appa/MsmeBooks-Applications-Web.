@@ -250,13 +250,28 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
     [catalogTemplates, purchasedProducts, selectedProfileIndustry]
   );
 
+  // Cards per slide follow the row layout: 3 from tablet up, 1 on phones.
+  const getRecPerView = () =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 1 : 3;
+  const [recPerView, setRecPerView] = useState<number>(getRecPerView);
+
+  useEffect(() => {
+    const onResize = () => setRecPerView(getRecPerView());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
+    setRecSlideIndex(0);
+  }, [recPerView]);
+
   const recommendedSlides = React.useMemo(() => {
     const chunks: (typeof recommendedEntries)[] = [];
-    for (let i = 0; i < recommendedEntries.length; i += 3) {
-      chunks.push(recommendedEntries.slice(i, i + 3));
+    for (let i = 0; i < recommendedEntries.length; i += recPerView) {
+      chunks.push(recommendedEntries.slice(i, i + recPerView));
     }
     return chunks;
-  }, [recommendedEntries]);
+  }, [recommendedEntries, recPerView]);
 
   const totalRecSlides = recommendedSlides.length;
   const safeRecSlideIndex = totalRecSlides > 0 ? recSlideIndex % totalRecSlides : 0;
@@ -279,14 +294,6 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
     setRecSlideIndex((prev) => (prev + 1) % totalRecSlides);
   }, [totalRecSlides]);
 
-  const recTranslateClass =
-    safeRecSlideIndex === 0
-      ? 'translate-x-0'
-      : safeRecSlideIndex === 1
-      ? '-translate-x-full'
-      : safeRecSlideIndex === 2
-      ? '-translate-x-[200%]'
-      : '-translate-x-[300%]';
 
   const getReasonLabel = (reasonType: RecommendationReasonType, matchedLabel: string) => {
     if (reasonType === 'industry') return `${t.hero.recommendedIndustryPrefix} ${matchedLabel}`;
@@ -964,29 +971,6 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
               </div>
 
               <div className="flex items-center gap-3 self-start sm:self-auto shrink-0">
-                {totalRecSlides > 1 && (
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400 mr-1">
-                      {safeRecSlideIndex + 1} / {totalRecSlides}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handlePrevRecSlide}
-                      aria-label="Previous recommended templates"
-                      className="w-9 h-9 rounded-full bg-white dark:bg-[#0F172A] hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleNextRecSlide}
-                      aria-label="Next recommended templates"
-                      className="w-9 h-9 rounded-full bg-white dark:bg-[#0F172A] hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
 
                 <button
                   type="button"
@@ -1050,10 +1034,11 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
               </div>
             )}
 
-            {/* Sliding 3-Card Track */}
+            {/* Sliding card track (3 per slide on tablet/desktop, 1 on phones) */}
             <div className="overflow-hidden">
               <div
-                className={`flex transition-transform duration-500 ease-out ${recTranslateClass}`}
+                className="flex transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${safeRecSlideIndex * 100}%)` }}
               >
                 {recommendedSlides.map((slideGroup, slideIdx) => (
                   <div
@@ -1273,25 +1258,44 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
               </div>
             </div>
 
-            {/* Slide Pagination Indicators */}
+            {/* Bottom slider controls: prev arrow, pagination dots, next arrow */}
             {totalRecSlides > 1 && (
-              <div className="mt-5 flex items-center justify-center gap-2">
-                {recommendedSlides.map((_, idx) => {
-                  const isActive = idx === safeRecSlideIndex;
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setRecSlideIndex(idx)}
-                      aria-label={`Show recommendations slide ${idx + 1}`}
-                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                        isActive
-                          ? 'w-8 bg-[#0F52BA] dark:bg-[#84CC16]'
-                          : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
-                      }`}
-                    />
-                  );
-                })}
+              <div className="mt-8 flex items-center justify-center gap-4">
+                <button
+                  type="button"
+                  onClick={handlePrevRecSlide}
+                  aria-label="Previous recommended templates"
+                  className="w-10 h-10 rounded-full bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700 text-[#0F52BA] dark:text-[#84CC16] hover:bg-[#0F52BA] hover:text-white dark:hover:bg-[#84CC16] dark:hover:text-slate-950 shadow-sm flex items-center justify-center transition-all cursor-pointer shrink-0"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <div className="flex items-center justify-center gap-2">
+                  {recommendedSlides.map((_, idx) => {
+                    const isActive = idx === safeRecSlideIndex;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setRecSlideIndex(idx)}
+                        aria-label={`Show recommendations slide ${idx + 1}`}
+                        aria-current={isActive ? 'true' : undefined}
+                        className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                          isActive
+                            ? 'w-8 bg-[#0F52BA] dark:bg-[#84CC16]'
+                            : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleNextRecSlide}
+                  aria-label="Next recommended templates"
+                  className="w-10 h-10 rounded-full bg-[#0F52BA] dark:bg-[#84CC16] text-white dark:text-slate-950 hover:bg-[#0B3F8F] dark:hover:bg-[#9AE61C] shadow-md flex items-center justify-center transition-all cursor-pointer shrink-0"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
               </div>
             )}
           </div>

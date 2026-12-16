@@ -1,6 +1,7 @@
 import React from 'react';
 
 export const MSME_LOGO_SRC = '/assets/MsmeBooks%20Logo.png';
+export const MSME_LOGO_DARK_SRC = '/assets/MsmeBooks%20Logo%20Dark.png';
 export const MSME_ICON_SRC = '/assets/MsmeBooks%20Icon.png';
 
 export type BrandSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
@@ -30,9 +31,7 @@ export interface MsmeIconProps {
 }
 
 /**
- * Official MsmeBooks square app icon (`/assets/MsmeBooks Icon.png`).
- * Uses a rounded-squircle clip with a slight cover scale so the source PNG's
- * tiny outer white corners never appear on dark or colored backgrounds.
+ * Official MsmeBooks square app icon (`/assets/MsmeBooks Icon.png`, transparent corners).
  */
 export const MsmeIcon: React.FC<MsmeIconProps> = ({
   size = 'md',
@@ -61,7 +60,7 @@ export const MsmeIcon: React.FC<MsmeIconProps> = ({
       <img
         src={MSME_ICON_SRC}
         alt={alt}
-        className="w-full h-full object-cover scale-[1.09] pointer-events-none"
+        className="w-full h-full object-contain pointer-events-none"
         draggable={false}
         decoding="async"
       />
@@ -79,11 +78,10 @@ export interface MsmeLogoProps {
 }
 
 /**
- * Official MsmeBooks horizontal brand logo (`/assets/MsmeBooks Logo.png`).
- * - `surface="light"`: blends seamlessly on white / light surfaces (`mix-blend-multiply`).
- * - `surface="dark"`: renders inside a crisp rounded white pill so the full-color
- *   mark, wordmark, and tagline stay vibrant and legible on dark footers/headers.
- * - `surface="auto"`: light blend in light mode, white pill automatically in dark mode.
+ * Official MsmeBooks horizontal brand logo (transparent background, no white pill).
+ * - `surface="light"`: transparent logo with dark-navy tagline for light surfaces.
+ * - `surface="dark"`: transparent logo with crisp light tagline for dark surfaces.
+ * - `surface="auto"`: light variant in light mode, dark variant in dark mode (`html.dark`).
  */
 export const MsmeLogo: React.FC<MsmeLogoProps> = ({
   size = 'md',
@@ -95,34 +93,42 @@ export const MsmeLogo: React.FC<MsmeLogoProps> = ({
 }) => {
   const hasExplicitImgHeight = /\bh-/.test(imgClassName);
   const heightClass = !height && !hasExplicitImgHeight ? LOGO_HEIGHT_CLASSES[size] : '';
-
-  const wrapperSurfaceClass =
-    surface === 'dark'
-      ? 'bg-white rounded-xl px-2.5 py-1 shadow-sm'
-      : surface === 'auto'
-        ? 'dark:bg-white dark:rounded-xl dark:px-2.5 dark:py-1 dark:shadow-sm'
-        : '';
-
-  const imgBlendClass =
-    surface === 'light'
-      ? 'mix-blend-multiply'
-      : surface === 'auto'
-        ? 'mix-blend-multiply dark:mix-blend-normal'
-        : '';
+  const baseImgClass = `w-auto max-w-full object-contain ${heightClass} ${imgClassName}`.trim();
 
   return (
     <span
-      className={`inline-flex items-center shrink-0 select-none ${wrapperSurfaceClass} ${className}`.trim()}
+      className={`inline-flex items-center shrink-0 select-none ${className}`.trim()}
       data-no-translate="true"
     >
-      <img
-        src={MSME_LOGO_SRC}
-        alt={alt}
-        className={`w-auto max-w-full object-contain block ${heightClass} ${imgBlendClass} ${imgClassName}`.trim()}
-        style={height ? { height } : undefined}
-        draggable={false}
-        decoding="async"
-      />
+      {surface === 'auto' ? (
+        <>
+          <img
+            src={MSME_LOGO_SRC}
+            alt={alt}
+            className={`${baseImgClass} block dark:hidden`.trim()}
+            style={height ? { height } : undefined}
+            draggable={false}
+            decoding="async"
+          />
+          <img
+            src={MSME_LOGO_DARK_SRC}
+            alt={alt}
+            className={`${baseImgClass} hidden dark:block`.trim()}
+            style={height ? { height } : undefined}
+            draggable={false}
+            decoding="async"
+          />
+        </>
+      ) : (
+        <img
+          src={surface === 'dark' ? MSME_LOGO_DARK_SRC : MSME_LOGO_SRC}
+          alt={alt}
+          className={`${baseImgClass} block`.trim()}
+          style={height ? { height } : undefined}
+          draggable={false}
+          decoding="async"
+        />
+      )}
     </span>
   );
 };

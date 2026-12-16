@@ -272,6 +272,8 @@ body {
 }
 
 #msme-global-header {
+  /* Pinned to the top while scrolling on every screen size (web & mobile). */
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   left: 0;
@@ -330,9 +332,8 @@ html.dark #msme-global-header,
 #msme-global-header .msme-gh-logo-wrap {
   display: inline-flex;
   align-items: center;
-  border-radius: 10px;
+  background: transparent;
   padding: 0;
-  transition: background-color 0.2s ease, padding 0.2s ease;
 }
 
 #msme-global-header .msme-gh-logo-img {
@@ -341,21 +342,21 @@ html.dark #msme-global-header,
   width: auto;
   max-width: 148px;
   object-fit: contain;
-  mix-blend-mode: multiply;
   user-select: none;
 }
 
-html.dark #msme-global-header .msme-gh-logo-wrap,
-#msme-global-header.msme-gh-dark .msme-gh-logo-wrap {
-  background: #ffffff;
-  padding: 3px 9px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+#msme-global-header .msme-gh-logo-img-dark {
+  display: none;
 }
 
-html.dark #msme-global-header .msme-gh-logo-img,
-#msme-global-header.msme-gh-dark .msme-gh-logo-img {
-  height: 38px;
-  mix-blend-mode: normal;
+html.dark #msme-global-header .msme-gh-logo-img-light,
+#msme-global-header.msme-gh-dark .msme-gh-logo-img-light {
+  display: none;
+}
+
+html.dark #msme-global-header .msme-gh-logo-img-dark,
+#msme-global-header.msme-gh-dark .msme-gh-logo-img-dark {
+  display: block;
 }
 
 /* Desktop Navigation */
@@ -1677,6 +1678,50 @@ html.dark #msme-tax-modal-backdrop .msme-tax-modal-foot {
   border-bottom: 1px solid #e2e8f0;
 }
 
+html.dark #msme-page-topbar.msme-tb-outsourcing,
+html.dark #msme-page-topbar.msme-tb-light {
+  background: #060e1c;
+  color: #e2e8f0;
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-dark-bold,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-dark-bold {
+  color: #f8fafc;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-verified-text,
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-sep-dark {
+  color: #cbd5e1;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-pill-light,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-pill-light {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #f1f5f9;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-select-dark,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-select-dark {
+  color: #f1f5f9;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-select-dark option,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-select-dark option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-code-slate,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-code-slate {
+  color: #94a3b8;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-whatsapp-green {
+  color: #4ade80;
+}
+
 #msme-page-topbar.msme-tb-marketplace {
   background: #071933;
   color: #e2e8f0;
@@ -1700,6 +1745,12 @@ html.dark #msme-tax-modal-backdrop .msme-tax-modal-foot {
 #msme-page-topbar.msme-tb-default {
   background: #0b192c;
   color: #e2e8f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.dark #msme-page-topbar.msme-tb-default {
+  background: #060e1c;
+  border-bottom-color: rgba(148, 163, 184, 0.14);
 }
 
 #msme-page-topbar .msme-tb-inner {
@@ -3045,6 +3096,109 @@ body {
   margin-left: auto;
 }
 
+/* Single-line info group: keeps title + description vertically centered on one
+   row beside the right controls instead of wrapping into a floating two-line block. */
+#msme-page-topbar .msme-tb-inner:has(> .msme-tb-info) {
+  min-height: 40px;
+}
+
+#msme-page-topbar .msme-tb-info {
+  align-items: center;
+  gap: 7px;
+  line-height: 1.3;
+}
+
+#msme-page-topbar .msme-tb-info > .msme-tb-desc {
+  color: rgba(226, 232, 240, 0.9);
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  #msme-page-topbar .msme-tb-inner:has(> .msme-tb-info) {
+    flex-wrap: nowrap;
+    gap: 12px 16px;
+  }
+
+  #msme-page-topbar .msme-tb-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  #msme-page-topbar .msme-tb-info > * {
+    flex-shrink: 0;
+  }
+
+  #msme-page-topbar .msme-tb-info > .msme-tb-desc {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #msme-page-topbar .msme-tb-info ~ .msme-tb-controls {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Tablet & compact laptops (768px–1239px): keep title + controls on one crisp
+   untruncated line without awkward mid-word ellipsis or a floating second row. */
+@media (min-width: 768px) and (max-width: 1239px) {
+  #msme-page-topbar .msme-tb-info > .msme-tb-desc,
+  #msme-page-topbar .msme-tb-info > .msme-tb-desc-sep {
+    display: none;
+  }
+}
+
+/* Mobile (<= 767px): hide long secondary description so controls remain easy to
+   reach in a clean single-row utility rail. */
+@media (max-width: 767px) {
+  #msme-page-topbar .msme-tb-inner:has(> .msme-tb-info) {
+    min-height: 36px;
+  }
+
+  #msme-page-topbar .msme-tb-info > .msme-tb-desc,
+  #msme-page-topbar .msme-tb-info > .msme-tb-desc-sep {
+    display: none;
+  }
+}
+
+/* Partner Ecosystem topbar: keep announcement, revenue share & controls on one crisp row */
+#msme-page-topbar.msme-tb-partner {
+  font-size: 11.5px;
+}
+
+#msme-page-topbar.msme-tb-partner .msme-tb-partner-regions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1360px) {
+  #msme-page-topbar.msme-tb-partner .msme-tb-inner {
+    max-width: 1400px;
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 8px 10px;
+  }
+}
+
+@media (max-width: 1359px) {
+  #msme-page-topbar.msme-tb-partner .msme-tb-partner-regions {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1239px) {
+  #msme-page-topbar.msme-tb-partner .msme-tb-info > .msme-tb-partner-offer {
+    display: inline;
+  }
+}
+
 #msme-global-header .msme-gh-tax-btn {
   position: relative;
   gap: 6px;
@@ -3509,4 +3663,111 @@ html.dark #msme-tax-modal-backdrop .msme-gh-outline-btn {
   background: #131e35;
   border-color: #334155;
   color: #f1f5f9;
+}
+
+
+/* ========================================================================== */
+/* Site-wide "Back to top" arrow (#msme-scroll-top)                            */
+/* Bottom-left corner, clear of the chat widgets pages put on the right.      */
+/* widgets. Fades in after the visitor scrolls down.                           */
+/* ========================================================================== */
+#msme-scroll-top {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 8990;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b5cff;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(11, 92, 255, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.9);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#msme-scroll-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+#msme-scroll-top:hover {
+  background: #0848c7;
+  transform: translateY(-2px) scale(1.04);
+}
+#msme-scroll-top:focus-visible {
+  outline: 3px solid #84cc16;
+  outline-offset: 3px;
+}
+#msme-scroll-top .msme-scroll-top-icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.6;
+}
+#msme-scroll-top .msme-scroll-top-ring {
+  position: absolute;
+  inset: 1px;
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+#msme-scroll-top .msme-scroll-top-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 2.5;
+}
+#msme-scroll-top .msme-scroll-top-progress {
+  fill: none;
+  stroke: #b7f000;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+html.dark #msme-scroll-top {
+  background: #84cc16;
+  color: #0b1120;
+  box-shadow: 0 10px 26px rgba(132, 204, 22, 0.28);
+}
+html.dark #msme-scroll-top:hover {
+  background: #a3e635;
+}
+html.dark #msme-scroll-top .msme-scroll-top-track {
+  stroke: rgba(11, 17, 32, 0.25);
+}
+html.dark #msme-scroll-top .msme-scroll-top-progress {
+  stroke: #0b5cff;
+}
+@media (max-width: 767px) {
+  #msme-scroll-top {
+    left: 14px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+  #msme-scroll-top .msme-scroll-top-ring {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #msme-scroll-top,
+  #msme-scroll-top .msme-scroll-top-progress {
+    transition: none;
+  }
+}
+@media print {
+  #msme-scroll-top {
+    display: none !important;
+  }
 }

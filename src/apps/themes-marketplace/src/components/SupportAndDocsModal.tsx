@@ -15,6 +15,7 @@ import {
   Mail,
   MessageCircle,
 } from 'lucide-react';
+import { OFFICIAL_WHATSAPP_DIGITS } from '../../../../shell/contactConfig';
 
 interface SupportAndDocsModalProps {
   isOpen: boolean;
@@ -197,7 +198,7 @@ npm install && npm run build && npm run start`}
                   </div>
                   <p className="text-slate-600">Instant mobile assistance for store setup &amp; billing:</p>
                   <a
-                    href={`https://wa.me/2348031234567?text=${encodeURIComponent(
+                    href={`https://wa.me/${OFFICIAL_WHATSAPP_DIGITS}?text=${encodeURIComponent(
                       'Hello MsmeBooks Support, I need assistance with a marketplace template.'
                     )}`}
                     target="_blank"

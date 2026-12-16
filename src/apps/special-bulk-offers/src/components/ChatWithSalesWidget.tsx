@@ -247,7 +247,7 @@ export const ChatWithSalesWidget: React.FC = () => {
   const whatsappMessage = encodeURIComponent(
     `Hello MsmeBooks Sales! I need product & add-on advice for a ${activeSizeConfig.label} business in ${selectedIndustry}.`
   );
-  const whatsappUrl = `https://wa.me/2349158482622?text=${whatsappMessage}`;
+  const whatsappUrl = `https://wa.me/2349052446787?text=${whatsappMessage}`;
 
   return (
     <>

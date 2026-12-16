@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { PREFERENCE_STORAGE_KEYS, readStorage, writeStorage } from '../utils/storage';
+import { useGlobalThemeSync } from '../../../../shell/useGlobalThemeSync';
 
 type Theme = 'light' | 'dark';
 
@@ -33,6 +34,7 @@ const getInitialTheme = (): Theme => {
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(getInitialTheme);
+  useGlobalThemeSync((t) => setThemeState(t));
 
   useEffect(() => {
     const root = document.documentElement;

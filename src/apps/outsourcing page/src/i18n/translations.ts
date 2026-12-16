@@ -36,6 +36,7 @@ export const TRANSLATIONS = {
     hero: {
       panAfricanLaunch: "Pan-African & Global Launch",
       completeOutsourcingFor: "Complete Outsourcing for",
+      africaAndGlobally: ", Africa & Globally.",
       headlineTag: "Your Business. Our Expertise. One Powerful Platform.",
       headlineLine1: "Outsource Smarter.",
       headlineHighlight: "Operate Better.",
@@ -266,6 +267,7 @@ export const TRANSLATIONS = {
     hero: {
       panAfricanLaunch: "Lancement Panafricain & International",
       completeOutsourcingFor: "Externalisation Complète pour",
+      africaAndGlobally: ", en Afrique et à l'international.",
       headlineTag: "Votre Entreprise. Notre Expertise. Une Plateforme Unique.",
       headlineLine1: "Externalisez Mieux.",
       headlineHighlight: "Gérez Plus Vite.",

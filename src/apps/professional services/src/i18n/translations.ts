@@ -219,7 +219,7 @@ export const translations: TranslationDictionary = {
     'chat.send': 'Send',
     'chat.requestCallback': 'Request a Callback within 15 Minutes',
     'chat.callbackSuccess': 'Callback request received! An advisor will phone you shortly.',
-    'chat.whatsappHelp': 'Chat on Official WhatsApp (+234 915 848 2622)',
+    'chat.whatsappHelp': 'Chat on Official WhatsApp (+234 905 244 6787)',
 
     // Industry Solutions
     'industry.badge': 'Industry-Specific Solutions',
@@ -442,7 +442,7 @@ export const translations: TranslationDictionary = {
     'chat.send': 'Envoyer',
     'chat.requestCallback': 'Demander un Rappel sous 15 Minutes',
     'chat.callbackSuccess': 'Demande de rappel enregistrée ! Un conseiller va vous joindre.',
-    'chat.whatsappHelp': 'Écrire sur WhatsApp (+234 915 848 2622)',
+    'chat.whatsappHelp': 'Écrire sur WhatsApp (+234 905 244 6787)',
 
     // Industry Solutions
     'industry.badge': 'Solutions Spécifiques par Métier',
@@ -665,7 +665,7 @@ export const translations: TranslationDictionary = {
     'chat.send': 'Enviar',
     'chat.requestCallback': 'Solicitar Chamada Telefónica em 15 Minutos',
     'chat.callbackSuccess': 'Pedido de chamada recebido! Um consultor entrará em contacto brevemente.',
-    'chat.whatsappHelp': 'Falar no WhatsApp (+234 915 848 2622)',
+    'chat.whatsappHelp': 'Falar no WhatsApp (+234 905 244 6787)',
 
     // Industry Solutions
     'industry.badge': 'Soluções Especializadas por Ramo',
@@ -888,7 +888,7 @@ export const translations: TranslationDictionary = {
     'chat.send': 'Enviar',
     'chat.requestCallback': 'Solicitar Llamada en 15 Minutos',
     'chat.callbackSuccess': '¡Solicitud registrada! Un asesor le llamará a la brevedad.',
-    'chat.whatsappHelp': 'Escribir por WhatsApp (+234 915 848 2622)',
+    'chat.whatsappHelp': 'Escribir por WhatsApp (+234 905 244 6787)',
 
     // Industry Solutions
     'industry.badge': 'Soluciones por Sector de Actividad',

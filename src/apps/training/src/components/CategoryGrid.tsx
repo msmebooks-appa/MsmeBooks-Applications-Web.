@@ -35,7 +35,7 @@ import {
 } from 'lucide-react';
 import { CATEGORIES_LIST } from '../data/mockData';
 import { BusinessSector } from '../types';
-import { SliderArrows, SliderDots } from './SliderControls';
+import { SliderDots } from './SliderControls';
 
 const CATEGORIES_PER_SLIDE = 8;
 
@@ -153,7 +153,6 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
                 Reset active course filter ({selectedCategory})
               </button>
             )}
-            <SliderArrows page={page} pageCount={pageCount} onChange={setPage} />
           </div>
         </div>
 

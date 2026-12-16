@@ -7,7 +7,7 @@ export interface WhatsAppBookingOptions {
   customMessage?: string;
 }
 
-const DEFAULT_WHATSAPP_FALLBACK_NUMBER = '2349158482622';
+const DEFAULT_WHATSAPP_FALLBACK_NUMBER = '2349052446787';
 
 /**
  * Normalizes a partner's phone number into digits-only format required by wa.me links.

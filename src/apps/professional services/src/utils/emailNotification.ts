@@ -70,7 +70,7 @@ export const INITIAL_EMAILS: ClientEmailRecord[] = [
             <tr><td style="padding: 12px 0; font-size: 15px; font-weight: 800; color: #102B4E;">Total Amount:</td><td style="padding: 12px 0; font-size: 16px; font-weight: 800; text-align: right; color: #102B4E;">₦95,000</td></tr>
           </table>
           <p style="font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 16px; margin-top: 24px;">
-            This email is an electronic transaction confirmation issued under Nigeria Data Protection Act (NDPA) regulations. For urgent changes, contact MsmeBooks Concierge on WhatsApp (+234 915 848 2622).
+            This email is an electronic transaction confirmation issued under Nigeria Data Protection Act (NDPA) regulations. For urgent changes, contact MsmeBooks Concierge on WhatsApp (+234 905 244 6787).
           </p>
         </div>
       </div>
@@ -217,8 +217,8 @@ export const sendBookingConfirmationEmail = (
         </div>
 
         <div style="text-align: center; margin: 28px 0 16px;">
-          <a href="https://wa.me/2349158482622?text=Hello%20MsmeBooks%2C%20following%20up%20on%20my%20booking%20${encodeURIComponent(booking.reference)}" style="display: inline-block; background-color: #B7E532; color: #102B4E; font-weight: 800; font-size: 13px; padding: 12px 24px; border-radius: 10px; text-decoration: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-            Connect on WhatsApp Concierge (+234 915 848 2622)
+          <a href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%2C%20following%20up%20on%20my%20booking%20${encodeURIComponent(booking.reference)}" style="display: inline-block; background-color: #B7E532; color: #102B4E; font-weight: 800; font-size: 13px; padding: 12px 24px; border-radius: 10px; text-decoration: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            Connect on WhatsApp Concierge (+234 905 244 6787)
           </a>
         </div>
 

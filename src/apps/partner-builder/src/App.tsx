@@ -8,7 +8,6 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { PartnerConsoleShowcase } from './components/PartnerConsoleShowcase';
 import { PartnerActivityTicker } from './components/PartnerActivityTicker';
-import { LeftScrollControls } from './components/LeftScrollControls';
 import { StickyBottomCtaBar } from './components/StickyBottomCtaBar';
 import { SEOHead } from './components/SEOHead';
 import { LazySection } from '../../../shell/LazySection';
@@ -361,7 +360,6 @@ export default function App() {
         </Suspense>
       )}
 
-      <LeftScrollControls />
 
       <Suspense fallback={null}>
         <PartnerAIAssistant

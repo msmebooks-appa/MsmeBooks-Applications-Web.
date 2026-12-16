@@ -19,11 +19,11 @@ import { AdminControlModal } from './components/AdminControlModal';
 import { PartnerAgreementModal } from './components/PartnerAgreementModal';
 import { PartnerLeaderboard } from './components/PartnerLeaderboard';
 import { LiveChatWidget } from './components/LiveChatWidget';
-import { SideScrollButtons } from './components/SideScrollButtons';
 import { PartnerOnboardingTour } from './components/PartnerOnboardingTour';
 import { Footer } from './components/Footer';
 import { PartnerTierId, PartnerCategory, PartnerApplication } from './types/partner';
 import { ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
+import { useGlobalThemeSync } from '../../../shell/useGlobalThemeSync';
 
 export default function App() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -55,6 +55,7 @@ export default function App() {
     }
     return false;
   });
+  useGlobalThemeSync((t) => setIsDark(t === 'dark'));
 
   useEffect(() => {
     if (isDark) {
@@ -472,8 +473,6 @@ export default function App() {
       {/* Floating Partner Support Live Chat Widget */}
       <LiveChatWidget />
 
-      {/* Floating Left Side Up & Down Navigation Controls */}
-      <SideScrollButtons />
 
       {/* Step-by-Step Onboarding Tour Overlay */}
       <PartnerOnboardingTour

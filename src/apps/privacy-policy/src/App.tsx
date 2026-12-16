@@ -15,7 +15,6 @@ import { Footer } from './components/Footer';
 import { PrivacyRightsModal } from './components/PrivacyRightsModal';
 import { CookiePreferencesModal } from './components/CookiePreferencesModal';
 import { PromptInspectorModal } from './components/PromptInspectorModal';
-import { FloatingScrollControls } from './components/FloatingScrollControls';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
@@ -173,8 +172,6 @@ export default function App() {
               onOpenPromptModal={() => setPromptModalOpen(true)}
             />
 
-            {/* Floating Left Side Scroll Controls */}
-            <FloatingScrollControls />
 
             {/* Floating Right Side Live Chat Widget */}
             <LiveChatWidget />

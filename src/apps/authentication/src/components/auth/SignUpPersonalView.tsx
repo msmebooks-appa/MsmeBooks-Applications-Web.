@@ -79,10 +79,10 @@ export const SignUpPersonalView: React.FC<SignUpPersonalViewProps> = ({
         <div className="flex justify-center mb-1">
           <MsmeBooksLogo size="sm" showTagline={false} />
         </div>
-        <h2 className="text-2xl font-extrabold text-[#072644] tracking-tight">
+        <h2 className="text-2xl font-extrabold text-[#072644] dark:text-white tracking-tight">
           Create Your MsmeBooks Account
         </h2>
-        <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+        <p className="text-xs text-slate-500 dark:text-slate-300 max-w-sm mx-auto leading-relaxed">
           Start managing your accounting, sales, inventory and business operations from one powerful platform.
         </p>
       </div>
@@ -200,7 +200,7 @@ export const SignUpPersonalView: React.FC<SignUpPersonalViewProps> = ({
         />
 
         {/* Terms notice */}
-        <p className="text-[11px] text-slate-500 text-left pt-1 leading-normal">
+        <p className="text-[11px] text-slate-500 dark:text-slate-400 text-left pt-1 leading-normal">
           By continuing, you agree to MsmeBooks{' '}
           <a
             href="/terms-and-conditions"

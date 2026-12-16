@@ -7,7 +7,6 @@ import { Navbar } from './components/Navbar';
 import { OfflineGlobalBanner } from './components/ConnectionStatusIndicator';
 import { Hero } from './components/Hero';
 import { TrustBar } from './components/TrustBar';
-import { FloatingScrollNav } from './components/FloatingScrollNav';
 import { openBookDemoModal } from '../../../shell/demoModalBus';
 import { LazySection } from '../../../shell/LazySection';
 
@@ -220,8 +219,6 @@ function AppContent() {
         <LiveChatWidget />
       </Suspense>
 
-      {/* Floating Left Side Scroll Up/Down & Landmark Navigation */}
-      <FloatingScrollNav />
 
       {/* User Profile & Alert Notification Settings Modal (Only mounted when opened) */}
       {isProfileOpen && (

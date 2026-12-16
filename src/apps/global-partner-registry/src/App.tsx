@@ -4,7 +4,6 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { TrustStats } from './components/TrustStats';
 import { INITIAL_CATEGORY_GROUPS } from '../../partner-reseller-portal/src/data/categoriesData';
-import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { PARTNERS_DATA } from './data/partnersData';
 import { ThemeProvider } from './context/ThemeContext';
 import { CurrencyProvider } from './context/CurrencyContext';
@@ -13,7 +12,6 @@ import { LiveSchedulingProvider } from './context/LiveSchedulingContext';
 import { OfflineStatusIndicator } from './components/OfflineStatusIndicator';
 import { recordPartnerInteraction, recordCategoryFilter } from './utils/browsingHistory';
 import type { AnnouncementLogEntry } from './components/AccessibilityDevTreeSidebar';
-import { LeftScrollNavigator } from './components/LeftScrollNavigator';
 import { filterAndSortPartners } from './utils/partnerFiltering';
 import { LazySection } from '../../../shell/LazySection';
 
@@ -608,11 +606,7 @@ function DirectoryApp() {
         />
       </Suspense>
 
-      {/* Floating Scroll to Top Button (Appears past Hero section) */}
-      <ScrollToTopButton heroElementId="hero" targetElementId="navbar" />
 
-      {/* Floating Left-Side Up & Down Navigation Controller */}
-      <LeftScrollNavigator />
 
       {/* Offline Status Connectivity Banner */}
       <OfflineStatusIndicator />

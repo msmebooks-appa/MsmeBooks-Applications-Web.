@@ -174,13 +174,14 @@ export const BecomeProviderSection: React.FC<BecomeProviderSectionProps> = ({ on
 
         {/* Register CTA Banner */}
         <div className="mt-12 text-center flex flex-wrap items-center justify-center gap-4">
-          <button
-            onClick={onRegisterClick}
+          {/* Opens the official MsmeBooks Partner & Reseller onboarding form */}
+          <a
+            href="/partner-reseller-portal?apply=true"
             className="px-8 py-3.5 bg-[#B7E532] hover:bg-[#a6d628] text-[#102B4E] font-black text-sm rounded-xl shadow-lg shadow-lime-500/20 transition-all hover:scale-105 cursor-pointer flex items-center gap-2"
           >
             <span>Register Your Firm Today</span>
             <ArrowRight className="w-4 h-4 text-[#102B4E]" />
-          </button>
+          </a>
 
           <a
             href={`https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello MsmeBooks, I would like to inquire about becoming a verified service provider / partner firm.")}`}

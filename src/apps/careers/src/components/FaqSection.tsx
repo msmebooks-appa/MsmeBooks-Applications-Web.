@@ -730,15 +730,14 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                {onOpenPartnerModal && (
-                  <button
-                    onClick={() => onOpenPartnerModal('employer')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#B5E61D] text-[#14243A] hover:bg-[#a3d415] text-xs font-bold transition shadow-xs cursor-pointer"
-                  >
-                    <span>{ui.partnerWithUs}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                )}
+                {/* Takes employers & recruiters to the MsmeBooks sign-up page */}
+                <a
+                  href="/get-started?screen=signup-personal"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#B5E61D] text-[#14243A] hover:bg-[#a3d415] text-xs font-bold transition shadow-xs cursor-pointer"
+                >
+                  <span>{ui.partnerWithUs}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
                 {onOpenPostJob && (
                   <button
                     onClick={onOpenPostJob}

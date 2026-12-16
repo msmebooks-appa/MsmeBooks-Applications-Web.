@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MSME_LOGO_SRC } from './BrandAssets';
+import { MSME_LOGO_DARK_SRC, MSME_LOGO_SRC } from './BrandAssets';
 import { broadcastGlobalCurrency, broadcastGlobalLanguage } from './globalSync';
 import { prefetchRoute } from '../routes';
 import {
@@ -68,7 +68,7 @@ const COMPANY_GROUPS = [
       { label: 'Prof. Service Marketplace', path: '/professional-services' },
       { label: 'Training Academy', path: '/training' },
       { label: 'App. Marketplace', path: '/apps-marketplace' },
-      { label: 'Themes & Templates Marketplace', path: '/themes-marketplace' },
+      { label: 'Themes & Templates Marketplace', path: '/themes-&-Templates-marketplace' },
       { label: 'Special Bulk Offers', path: '/special-bulk-offers' },
       { label: 'Partner Registry', path: '/partner-registry' },
       { label: 'Year End Service', path: '/year-end-service' },
@@ -622,8 +622,16 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
               <img
                 src={MSME_LOGO_SRC}
                 alt="MsmeBooks"
-                className="msme-gh-logo-img"
+                className="msme-gh-logo-img msme-gh-logo-img-light"
                 draggable={false}
+                decoding="async"
+              />
+              <img
+                src={MSME_LOGO_DARK_SRC}
+                alt="MsmeBooks"
+                className="msme-gh-logo-img msme-gh-logo-img-dark"
+                draggable={false}
+                decoding="async"
               />
             </span>
           </a>

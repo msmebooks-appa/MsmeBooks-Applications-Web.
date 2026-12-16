@@ -160,7 +160,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="hidden sm:flex items-center gap-1.5 font-semibold text-[#B7E532] hover:text-white transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" />
-              <span>{t('banner.directWhatsapp')}: +234 915 848 2622</span>
+              <span>{t('banner.directWhatsapp')}: +234 905 244 6787</span>
             </a>
             
             <div className="hidden sm:flex items-center gap-2 border-l border-slate-700 pl-3">
@@ -786,7 +786,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="w-full flex items-center justify-center gap-2 py-2.5 bg-[#B7E532] text-[#102B4E] font-bold text-sm rounded-lg shadow-sm cursor-pointer"
             >
               <MessageCircle className="w-4 h-4" />
-              Direct WhatsApp Booking (+234 915 848 2622)
+              Direct WhatsApp Booking (+234 905 244 6787)
             </a>
             <div className="grid grid-cols-2 gap-2">
               <button

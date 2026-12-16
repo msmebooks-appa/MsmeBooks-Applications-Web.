@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { LEARNING_PATHS, COURSES } from '../data/mockData';
 import { LearningPath, Course } from '../types';
-import { SliderArrows, SliderDots } from './SliderControls';
+import { SliderDots } from './SliderControls';
 
 interface LearningPathsProps {
   onSelectPath: (path: LearningPath) => void;
@@ -49,9 +49,6 @@ export const LearningPaths: React.FC<LearningPathsProps> = ({
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
               Multi-course career tracks designed around genuine accounting, retail, and SME operational workflows. Earn verifiable credentials that boost your business credibility.
             </p>
-          </div>
-          <div className="self-center md:self-end">
-            <SliderArrows page={page} pageCount={pageCount} onChange={setPage} />
           </div>
         </div>
 

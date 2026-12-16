@@ -53,7 +53,6 @@ import { CustomizationStudio } from './components/CustomizationStudio';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { BundleBuilderModal } from './components/BundleBuilderModal';
-import { ScrollControls } from './components/ScrollControls';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { CatalogPagination } from './components/CatalogPagination';
 import { CustomerDashboard } from './components/CustomerDashboard';
@@ -79,6 +78,7 @@ import {
   detectBrowserLanguage,
   SUPPORTED_LANGUAGES,
 } from './i18n/translations';
+import { useGlobalThemeSync } from '../../../shell/useGlobalThemeSync';
 
 interface ToastItem {
   id: string;
@@ -135,6 +135,7 @@ export default function App() {
     }
     return 'light';
   });
+  useGlobalThemeSync((t) => setTheme(t));
 
   // Network Connectivity State (monitors browser online/offline + preview toggle)
   const [browserOnline, setBrowserOnline] = useState<boolean>(
@@ -442,7 +443,16 @@ export default function App() {
 
   // Modals & Interactive Overlays
   const [detailsTemplate, setDetailsTemplate] = useState<TemplateItem | null>(null);
-  const [demoTemplate, setDemoTemplate] = useState<TemplateItem | null>(null);
+  const [demoTemplate, setDemoTemplateState] = useState<TemplateItem | null>(null);
+  // Themes with an external live store (e.g. the StockySaaS storefronts) open that
+  // store in a new tab; every other template uses the built-in demo viewer.
+  const setDemoTemplate = useCallback((tpl: TemplateItem | null) => {
+    if (tpl?.liveDemoUrl) {
+      window.open(tpl.liveDemoUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setDemoTemplateState(tpl);
+  }, []);
   const [installTemplate, setInstallTemplate] = useState<TemplateItem | null>(null);
   const [priceAlertTemplate, setPriceAlertTemplate] = useState<TemplateItem | null>(null);
 
@@ -1342,25 +1352,31 @@ export default function App() {
   const freeOfficialTemplates = useMemo(() => templates.filter((item) => item.isFree), [templates]);
   const [freeSlideIndex, setFreeSlideIndex] = useState<number>(0);
 
+  // Cards per slide follow the row layout: 2 from tablet up, 1 on phones.
+  const getFreePerView = () =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 1 : 2;
+  const [freePerView, setFreePerView] = useState<number>(getFreePerView);
+
+  useEffect(() => {
+    const onResize = () => setFreePerView(getFreePerView());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
+    setFreeSlideIndex(0);
+  }, [freePerView]);
+
   const freeSlides = useMemo(() => {
     const chunks: TemplateItem[][] = [];
-    for (let i = 0; i < freeOfficialTemplates.length; i += 2) {
-      chunks.push(freeOfficialTemplates.slice(i, i + 2));
+    for (let i = 0; i < freeOfficialTemplates.length; i += freePerView) {
+      chunks.push(freeOfficialTemplates.slice(i, i + freePerView));
     }
     return chunks;
-  }, [freeOfficialTemplates]);
+  }, [freeOfficialTemplates, freePerView]);
 
   const totalFreeSlides = freeSlides.length;
   const safeFreeSlideIndex = totalFreeSlides > 0 ? freeSlideIndex % totalFreeSlides : 0;
-  const FREE_SLIDE_TRANSLATE_CLASSES = [
-    'translate-x-0',
-    '-translate-x-full',
-    '-translate-x-[200%]',
-    '-translate-x-[300%]',
-    '-translate-x-[400%]',
-  ];
-  const freeSlideTranslateClass =
-    FREE_SLIDE_TRANSLATE_CLASSES[safeFreeSlideIndex] || 'translate-x-0';
 
   // Catalog Pagination, View More & Auto-Load State
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -1541,11 +1557,6 @@ export default function App() {
       {/* Top-of-Viewport Scroll Progress Indicator Bar */}
       <ScrollProgressBar />
 
-      {/* Left-Side Simple Scroll Up & Down Controls */}
-      <ScrollControls
-        scrollUpLabel={t.scroll.scrollUp}
-        scrollDownLabel={t.scroll.scrollDown}
-      />
 
       {/* In-app Toast Notification Stack */}
       {toasts.length > 0 && (
@@ -1936,7 +1947,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Free Official Templates Highlights Sliding Showcase (4 Slides = 1 + 3 more slides) */}
+        {/* Free Official Templates Highlights Sliding Showcase (2 per slide on tablet/desktop, 1 on phones) */}
         {freeOfficialTemplates.length > 0 && priceFilter !== 'free' && (
           <section className="py-14 bg-gradient-to-r from-emerald-950 via-slate-900 to-blue-950 text-white border-y border-slate-800">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1954,35 +1965,6 @@ export default function App() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
-                  {totalFreeSlides > 1 && (
-                    <div className="flex items-center gap-1.5 bg-white/10 border border-white/20 rounded-xl px-2 py-1">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setFreeSlideIndex(
-                            (prev) => (prev - 1 + totalFreeSlides) % totalFreeSlides
-                          )
-                        }
-                        aria-label="Previous free templates slide"
-                        className="p-1 rounded-lg hover:bg-white/20 text-white transition-colors cursor-pointer"
-                      >
-                        <ChevronLeft className="w-4 h-4" />
-                      </button>
-                      <span className="text-[11px] font-bold text-slate-200 px-1.5 tabular-nums">
-                        Slide {safeFreeSlideIndex + 1} / {totalFreeSlides}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setFreeSlideIndex((prev) => (prev + 1) % totalFreeSlides)
-                        }
-                        aria-label="Next free templates slide"
-                        className="p-1 rounded-lg hover:bg-white/20 text-white transition-colors cursor-pointer"
-                      >
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  )}
 
                   <button
                     onClick={handleFreeOnlyToggle}
@@ -1997,7 +1979,8 @@ export default function App() {
               {/* Sliding Carousel Viewport */}
               <div className="overflow-hidden">
                 <div
-                  className={`flex transition-transform duration-500 ease-out ${freeSlideTranslateClass}`}
+                  className="flex transition-transform duration-500 ease-out"
+                  style={{ transform: `translateX(-${safeFreeSlideIndex * 100}%)` }}
                 >
                   {freeSlides.map((slidePair, slideIdx) => (
                     <div
@@ -2111,25 +2094,44 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Slide Pagination Dots */}
+              {/* Bottom slider controls: prev arrow, pagination dots, next arrow */}
               {totalFreeSlides > 1 && (
-                <div className="mt-6 flex items-center justify-center gap-2">
-                  {freeSlides.map((_, idx) => {
-                    const isActive = idx === safeFreeSlideIndex;
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setFreeSlideIndex(idx)}
-                        aria-label={`Show free themes slide ${idx + 1}`}
-                        className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                          isActive
-                            ? 'w-9 bg-[#84CC16]'
-                            : 'w-2.5 bg-white/30 hover:bg-white/50'
-                        }`}
-                      />
-                    );
-                  })}
+                <div className="mt-8 flex items-center justify-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFreeSlideIndex((prev) => (prev - 1 + totalFreeSlides) % totalFreeSlides)
+                    }
+                    aria-label="Previous free templates slide"
+                    className="w-10 h-10 rounded-full bg-white/10 border border-white/25 text-white hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <div className="flex items-center justify-center gap-2">
+                    {freeSlides.map((_, idx) => {
+                      const isActive = idx === safeFreeSlideIndex;
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setFreeSlideIndex(idx)}
+                          aria-label={`Show free themes slide ${idx + 1}`}
+                          aria-current={isActive ? 'true' : undefined}
+                          className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                            isActive ? 'w-8 bg-[#84CC16]' : 'w-2.5 bg-white/30 hover:bg-white/50'
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setFreeSlideIndex((prev) => (prev + 1) % totalFreeSlides)}
+                    aria-label="Next free templates slide"
+                    className="w-10 h-10 rounded-full bg-[#84CC16] text-[#0A3D91] hover:bg-lime-400 shadow-md flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
                 </div>
               )}
             </div>

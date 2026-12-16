@@ -34,6 +34,7 @@ import { MarketplaceAiAssistant } from './components/MarketplaceAiAssistant';
 import { NotifyMeModal } from './components/NotifyMeModal';
 import { PaymentGatewayModal } from './components/PaymentGatewayModal';
 import { useCurrency } from './context/CurrencyContext';
+import { useGlobalThemeSync } from '../../../shell/useGlobalThemeSync';
 
 export default function App() {
   const { currency, currencyInfo } = useCurrency();
@@ -46,6 +47,7 @@ export default function App() {
     } catch {}
     return 'light';
   });
+  useGlobalThemeSync((t) => setTheme(t));
 
   useEffect(() => {
     const root = document.documentElement;
@@ -561,7 +563,7 @@ export default function App() {
         {/* Partner & Developer Recruitment with API Webhook Preview */}
         <PartnerDeveloperSection
           onOpenPartnerOnboardingModal={() => setIsPartnerOnboardingOpen(true)}
-          onOpenAppSubmitModal={() => setIsPartnerOnboardingOpen(true)}
+          onOpenAppSubmitModal={() => setIsPartnerModalOpen(true)}
         />
 
         {/* Comprehensive 15-Question FAQ Accordion */}
@@ -679,6 +681,7 @@ export default function App() {
       />
 
       {/* Floating Live Chat Support Desk (Left) */}
+
       <LiveChatWidget workspace={workspace} />
 
       {/* Floating AI Chat Assistant (Right) - Business Needs, Budget & Location */}

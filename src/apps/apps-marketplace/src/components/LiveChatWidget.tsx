@@ -15,6 +15,7 @@ import {
   Phone,
   MessageCircle,
 } from 'lucide-react';
+import { buildOfficialWhatsAppUrl } from '../../../../shell/contactConfig';
 import { WorkspaceProfile } from '../types/marketplace';
 
 interface LiveChatMessage {
@@ -116,7 +117,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ workspace }) => 
     <>
       {/* Floating Action Launcher Button */}
       {/* Floating Action Launcher Button (Human Support Desk) */}
-      <div className="fixed bottom-20 right-4 sm:bottom-6 sm:left-6 sm:right-auto z-40">
+      <div className="fixed bottom-20 right-4 sm:bottom-24 sm:left-5 sm:right-auto z-40">
         {!isOpen ? (
           <button
             onClick={() => setIsOpen(true)}
@@ -267,7 +268,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ workspace }) => 
                     Chat directly with dedicated onboarding engineers on WhatsApp for instant screen-share assistance.
                   </p>
                   <a
-                    href="https://wa.me/2348006763266"
+                    href={buildOfficialWhatsAppUrl('Hello MsmeBooks App Marketplace, I need help with apps and integrations.')}
                     target="_blank"
                     rel="noreferrer"
                     className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#0A58CA] dark:text-[#84CC16] hover:underline"

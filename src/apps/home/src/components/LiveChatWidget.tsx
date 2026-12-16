@@ -414,7 +414,7 @@ export const LiveChatWidget: React.FC = () => {
 
               {/* WhatsApp Direct */}
               <a
-                href="https://wa.me/2348031234567?text=Hello%20MsmeBooks%20Support,%20I%20would%20like%20assistance%20with%20my%20business%20setup"
+                href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Support,%20I%20would%20like%20assistance%20with%20my%20business%20setup"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 flex items-center justify-between hover:scale-[1.01] transition-all group"

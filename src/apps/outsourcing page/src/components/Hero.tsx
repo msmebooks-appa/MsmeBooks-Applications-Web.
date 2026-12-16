@@ -58,7 +58,7 @@ export const Hero: React.FC<HeroProps> = ({
             </span>
             <span className="text-slate-300 dark:text-slate-500 hidden sm:inline">|</span>
             <span className="hidden sm:inline text-slate-600 dark:text-slate-300">
-              {t.hero.completeOutsourcingFor} {selectedCountry.name} ({selectedCurrency})
+              {t.hero.completeOutsourcingFor} {selectedCountry.name} ({selectedCurrency}){t.hero.africaAndGlobally}
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
           </div>

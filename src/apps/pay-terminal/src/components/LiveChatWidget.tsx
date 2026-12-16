@@ -372,13 +372,13 @@ export function LiveChatWidget() {
                   </div>
                 </div>
                 <a
-                  href="https://wa.me/2349158482622?text=Hello%20MsmeBooks%20Support%2C%20I%20need%20assistance%20with%20my%20POS%20terminal."
+                  href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Support%2C%20I%20need%20assistance%20with%20my%20POS%20terminal."
                   target="_blank"
                   rel="noreferrer"
                   className="w-full py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center space-x-1.5 transition-colors shadow-xs"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
-                  <span>Chat on WhatsApp (+2349158482622)</span>
+                  <span>Chat on WhatsApp (+2349052446787)</span>
                   <ExternalLink className="w-3 h-3 ml-1" />
                 </a>
               </div>

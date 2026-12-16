@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { SmartServiceMatcher } from './components/SmartServiceMatcher';
-import { LeftScrollControls } from './components/LeftScrollControls';
 import { AskExpertFAB } from './components/AskExpertFAB';
 import { autoDetectUserCountry } from './utils/geolocation';
 import {
@@ -482,8 +481,6 @@ export default function App() {
       {/* Persistent 'Ask an Expert' Floating Action Button (FAB) */}
       <AskExpertFAB onClick={() => setIsAskExpertOpen(true)} />
 
-      {/* Floating Left Side Scroll Up & Down Controls */}
-      <LeftScrollControls />
 
       {/* On-Demand Modals & Floating Assistants */}
       <Suspense fallback={null}>
