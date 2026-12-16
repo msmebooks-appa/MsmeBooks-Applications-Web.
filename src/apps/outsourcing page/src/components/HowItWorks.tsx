@@ -91,7 +91,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onStartStep1 }) => {
                   <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center">
                     {st.icon}
                   </div>
-                  <span className="text-3xl font-extrabold text-slate-200 dark:text-slate-700 group-hover:text-slate-400 dark:group-hover:text-slate-500 transition font-grotesk">
+                  <span className="text-3xl font-extrabold text-slate-200 dark:text-slate-500 group-hover:text-slate-400 dark:group-hover:text-slate-500 transition font-grotesk">
                     {st.step}
                   </span>
                 </div>

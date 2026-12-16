@@ -435,7 +435,7 @@ export const CommissionCalculator: React.FC<CommissionCalculatorProps> = ({ onAp
                       </div>
                       <div className="text-right font-mono tabular-nums">
                         <span>{formatMoney(tc.monthly)}/mo</span>
-                        <span className="text-[10px] text-slate-400 block">
+                        <span className={`text-[10px] block ${selectedTierId === tc.id ? 'text-blue-100' : 'text-slate-400'}`}>
                           {formatMoney(tc.annual)}/yr
                         </span>
                       </div>

@@ -1722,6 +1722,19 @@ html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-whatsapp-green {
   color: #4ade80;
 }
 
+/* Light utility bars (e.g. partner registry) in dark mode: slate text and
+   dark links would sit on the near-black bar, so lift them. */
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-text-slate,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-link-dark,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-link-dark-btn {
+  color: #cbd5e1;
+}
+
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-link-dark:hover,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-link-dark-btn:hover {
+  color: #b7f000;
+}
+
 #msme-page-topbar.msme-tb-marketplace {
   background: #071933;
   color: #e2e8f0;

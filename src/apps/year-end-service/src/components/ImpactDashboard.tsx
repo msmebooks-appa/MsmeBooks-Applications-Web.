@@ -378,6 +378,7 @@ export const ImpactDashboard: React.FC<ImpactDashboardProps> = ({
                   />
                   <Legend
                     wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }}
+                    formatter={(value) => <span style={{ color: axisTickColor }}>{value}</span>}
                   />
                   <Bar
                     dataKey="manualHours"
@@ -467,6 +468,7 @@ export const ImpactDashboard: React.FC<ImpactDashboardProps> = ({
                   />
                   <Legend
                     wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }}
+                    formatter={(value) => <span style={{ color: axisTickColor }}>{value}</span>}
                   />
                   <Area
                     type="monotone"

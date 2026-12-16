@@ -65,7 +65,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenGetStarted }) => {
                     <div className="w-14 h-14 rounded-2xl bg-[#0866FF] dark:bg-blue-950/80 border border-transparent dark:border-blue-800 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
                       {iconMap[step.icon]}
                     </div>
-                    <span className="text-3xl font-extrabold text-slate-300 dark:text-slate-700 group-hover:text-[#0866FF] dark:group-hover:text-[#84cc16] font-display transition-colors">
+                    <span className="text-3xl font-extrabold text-slate-300 dark:text-slate-500 group-hover:text-[#0866FF] dark:group-hover:text-[#84cc16] font-display transition-colors">
                       {step.step}
                     </span>
                   </div>
