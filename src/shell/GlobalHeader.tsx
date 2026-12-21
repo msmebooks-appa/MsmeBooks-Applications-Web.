@@ -21,6 +21,81 @@ import {
   Briefcase,
   Scale,
   CheckCircle2,
+  PlayCircle,
+  Award,
+  Bot,
+  Boxes,
+  Building,
+  CakeSlice,
+  CalendarCheck,
+  CalendarClock,
+  Camera,
+  Car,
+  Cctv,
+  ChartLine,
+  Clapperboard,
+  ClipboardCheck,
+  Coffee,
+  Cog,
+  Dumbbell,
+  Earth,
+  Feather,
+  FileSignature,
+  FileText,
+  Flame,
+  FlaskConical,
+  Gem,
+  Glasses,
+  GraduationCap,
+  Hammer,
+  HandHeart,
+  Handshake,
+  HardHat,
+  HeartHandshake,
+  Hospital,
+  Hotel,
+  Info,
+  Laptop,
+  LayoutGrid,
+  LayoutTemplate,
+  LibraryBig,
+  Lock,
+  Milk,
+  Music,
+  Newspaper,
+  PackageCheck,
+  Palette,
+  PawPrint,
+  PenLine,
+  Percent,
+  Phone,
+  Printer,
+  ReceiptText,
+  Recycle,
+  Salad,
+  Scissors,
+  ShieldCheck,
+  ShieldHalf,
+  Ship,
+  Shirt,
+  ShoppingCart,
+  Smartphone,
+  Soup,
+  SquareParking,
+  Store,
+  Sun,
+  Tag,
+  Tractor,
+  Trees,
+  Trophy,
+  Truck,
+  Umbrella,
+  Users,
+  UtensilsCrossed,
+  Warehouse,
+  WashingMachine,
+  Waves,
+  Wrench,
 } from 'lucide-react';
 
 interface GlobalHeaderProps {
@@ -28,66 +103,125 @@ interface GlobalHeaderProps {
   onNavigate: (to: string) => void;
 }
 
-const INDUSTRIES_LIST = [
-  { label: 'Hotel & Apartment', path: '/use-cases-success-stories' },
-  { label: 'Restaurant & Bar', path: '/use-cases-success-stories' },
-  { label: 'Super Market & Retailers', path: '/use-cases-success-stories' },
-  { label: 'Logistics & Fleet', path: '/use-cases-success-stories' },
-  { label: 'Beauty, Salon & Cosmetics', path: '/use-cases-success-stories' },
-  { label: 'Electronics & Mobile Store', path: '/use-cases-success-stories' },
-  { label: 'Fashion, Boutique & Tailoring', path: '/use-cases-success-stories' },
-  { label: 'Hardware & Building Materials', path: '/use-cases-success-stories' },
-  { label: 'Hospital & Clinics', path: '/use-cases-success-stories' },
-  { label: 'Legal Firm & Case', path: '/use-cases-success-stories' },
-  { label: 'Pharmacy & Grocery', path: '/use-cases-success-stories' },
-  { label: 'Real-Estate & Property', path: '/use-cases-success-stories' },
-  { label: 'Salon, Hair & Barber Studio', path: '/use-cases-success-stories' },
-  { label: 'School, Colleges & Institutions', path: '/use-cases-success-stories' },
-  { label: 'Wholesale & Distribution', path: '/use-cases-success-stories' },
-  { label: 'Yards, Warehouse & Ecommerce', path: '/use-cases-success-stories' },
+type MenuIcon = React.ComponentType<{ className?: string }>;
+
+/* Industries mega-menu: four columns, in the order given by the business team. */
+const INDUSTRY_COLUMNS: { label: string; icon: MenuIcon }[][] = [
+  [
+    { label: 'Hotel & Apartment', icon: Hotel },
+    { label: 'Logistics & Fleet', icon: Truck },
+    { label: 'Legal Firm & Cases', icon: Scale },
+    { label: 'Fashion, Boutique & Tailoring', icon: Shirt },
+    { label: 'Yards, Warehouse & Ecommerce', icon: Warehouse },
+    { label: 'Gym & Fitness, Yoga Classes', icon: Dumbbell },
+    { label: 'Agriculture & Animal Farm', icon: Tractor },
+    { label: 'Bakery & Confectionaries', icon: CakeSlice },
+    { label: 'Sport Club & Academy', icon: Trophy },
+    { label: 'Security Guards', icon: ShieldCheck },
+    { label: 'Garden & Environment', icon: Trees },
+    { label: 'Booking & Rental', icon: CalendarCheck },
+    { label: 'Water Park & Entertainment', icon: Waves },
+    { label: 'DJ & Orchestra', icon: Music },
+    { label: 'Tiffin Service', icon: Soup },
+  ],
+  [
+    { label: 'Restaurant & Bar', icon: UtensilsCrossed },
+    { label: 'Beauty, Salon & Barber Studio', icon: Scissors },
+    { label: 'Hardware & Building Materials', icon: Hammer },
+    { label: 'School, Colleges & Institutes', icon: GraduationCap },
+    { label: 'Cruise, Tour & Travel', icon: Ship },
+    { label: 'Constructions & Heavy Equipment', icon: HardHat },
+    { label: 'Laundry & Car Wash', icon: WashingMachine },
+    { label: 'Food, Cafeteria & Canteens', icon: Coffee },
+    { label: 'Newspaper Print & Distribution', icon: Newspaper },
+    { label: 'Child & Elderly Care', icon: HeartHandshake },
+    { label: 'Fire Safety', icon: Flame },
+    { label: 'Coworking Space', icon: Laptop },
+    { label: 'Library & E-books', icon: LibraryBig },
+    { label: 'Visitors & Queue', icon: Users },
+    { label: 'Garage/Workshop Store', icon: Wrench },
+  ],
+  [
+    { label: 'Supermarkets & Retailers', icon: ShoppingCart },
+    { label: 'Electronics & Mobile Store', icon: Smartphone },
+    { label: 'Hospital & Clinics', icon: Hospital },
+    { label: 'Medical Laboratory', icon: FlaskConical },
+    { label: 'Real Estate & Properties', icon: Building },
+    { label: 'Wholesale & Distribution', icon: Boxes },
+    { label: 'Courier & Freight Forwarders', icon: PackageCheck },
+    { label: 'Movie Show & Cinema Centers', icon: Clapperboard },
+    { label: 'Optical & Eye Care Centers', icon: Glasses },
+    { label: 'NGO, Grant & Donation', icon: HandHeart },
+    { label: 'Art Showcase & Gallery', icon: Palette },
+    { label: 'Insurance & Brokers', icon: Umbrella },
+    { label: 'Investment & Consultancy', icon: ChartLine },
+    { label: 'Dairy & Cattle Farm', icon: Milk },
+    { label: 'Waste & PSP', icon: Recycle },
+  ],
+  [
+    { label: 'Jewelry & Necklace Store', icon: Gem },
+    { label: 'Car Trade & Dealership', icon: Car },
+    { label: 'Solar Hub & Energy', icon: Sun },
+    { label: 'Diet & Nutrition Consultant', icon: Salad },
+    { label: 'CCTV & Security Store', icon: Cctv },
+    { label: 'Pet & Animal Care', icon: PawPrint },
+    { label: 'Printing Press Store', icon: Printer },
+    { label: 'Locker & Safe Deposit', icon: Lock },
+    { label: 'Photo & Studio', icon: Camera },
+    { label: 'Freelancer Platform', icon: Briefcase },
+    { label: 'Tattoo Studio', icon: PenLine },
+    { label: 'Audit & Inspection', icon: ClipboardCheck },
+    { label: 'Machine & Equipment Repair', icon: Cog },
+    { label: 'Parking', icon: SquareParking },
+    { label: 'Bloggers & Articles', icon: Feather },
+  ],
 ];
 
-const COMPANY_GROUPS = [
+const INDUSTRIES_PATH = '/use-cases-success-stories';
+const INDUSTRIES_LIST = INDUSTRY_COLUMNS.flat();
+
+const COMPANY_GROUPS: { title: string; icon: MenuIcon; items: { label: string; path: string; icon: MenuIcon }[] }[] = [
   {
     title: 'Who Are We',
     icon: Building2,
     items: [
-      { label: 'About Us', path: '/about-us' },
-      { label: 'Contact Us', path: '/contact-us' },
-      { label: 'Success Stories', path: '/use-cases-success-stories' },
-      { label: 'News & Events', path: '/news-and-events' },
-      { label: 'AI Powered FAQ', path: '/faq' },
-      { label: 'Career & Recruitment', path: '/careers' },
+      { label: 'About Us', path: '/about-us', icon: Info },
+      { label: 'Contact Us', path: '/contact-us', icon: Phone },
+      { label: 'Success Stories', path: '/use-cases-success-stories', icon: Award },
+      { label: 'News & Events', path: '/news-and-events', icon: Newspaper },
+      { label: 'AI Powered FAQ', path: '/faq', icon: Bot },
+      { label: 'Career & Recruitment', path: '/careers', icon: Users },
+      { label: 'Partner Global Registry', path: '/partner-registry', icon: Earth },
     ],
   },
   {
     title: 'What We Do',
     icon: Briefcase,
     items: [
-      { label: 'Outsourcing Service', path: '/outsourcing' },
-      { label: 'Prof. Service Marketplace', path: '/professional-services' },
-      { label: 'Training Academy', path: '/training' },
-      { label: 'App. Marketplace', path: '/apps-marketplace' },
-      { label: 'Themes & Templates Marketplace', path: '/themes-&-Templates-marketplace' },
-      { label: 'Special Bulk Offers', path: '/special-bulk-offers' },
-      { label: 'Partner Registry', path: '/partner-registry' },
-      { label: 'Year End Service', path: '/year-end-service' },
+      { label: 'Outsourcing Service', path: '/outsourcing', icon: Handshake },
+      { label: 'Prof. Service Marketplace', path: '/professional-services', icon: Store },
+      { label: 'Training Academy', path: '/training', icon: GraduationCap },
+      { label: 'App. Marketplace', path: '/apps-marketplace', icon: LayoutGrid },
+      { label: 'Themes & Templates Marketplace', path: '/themes-&-Templates-marketplace', icon: LayoutTemplate },
+      { label: 'Special Bulk Offers', path: '/special-bulk-offers', icon: Tag },
+      { label: 'Partner Registry', path: '/partner-registry', icon: Globe },
+      { label: 'Year End Service', path: '/year-end-service', icon: CalendarClock },
     ],
   },
   {
     title: 'Legal Matters',
     icon: Scale,
     items: [
-      { label: 'Terms & Conditions', path: '/terms-and-conditions' },
-      { label: 'Partner & Reseller Agreement', path: '/partner-reseller-portal' },
-      { label: 'Partners Commission Policy', path: '/partner-commission' },
-      { label: 'Privacy Policy', path: '/privacy-policy' },
-      { label: 'Refunds & Cancellation Policy', path: '/refund-policy' },
+      { label: 'Terms & Conditions', path: '/terms-and-conditions', icon: FileText },
+      { label: 'Partner & Reseller Agreement', path: '/partner-reseller-portal', icon: FileSignature },
+      { label: 'Partners Commission Policy', path: '/partner-commission', icon: Percent },
+      { label: 'Privacy Policy', path: '/privacy-policy', icon: ShieldHalf },
+      { label: 'Refunds & Cancellation Policy', path: '/refund-policy', icon: ReceiptText },
     ],
   },
 ];
 
-const CURRENCY_OPTIONS = [
+export const CURRENCY_OPTIONS = [
   { code: 'USD', country: 'US', symbol: '$', label: 'USD ($)' },
   { code: 'NGN', country: 'NG', symbol: '₦', label: 'NGN (₦)' },
   { code: 'KES', country: 'KE', symbol: 'KSh', label: 'KES (KSh)' },
@@ -95,9 +229,9 @@ const CURRENCY_OPTIONS = [
   { code: 'GBP', country: 'GB', symbol: '£', label: 'GBP (£)' },
 ];
 
-type LanguageBadgeTone = 'amber' | 'green' | 'rose';
+export type LanguageBadgeTone = 'amber' | 'green' | 'rose';
 
-interface LanguageOption {
+export interface LanguageOption {
   code: string;
   country: string;
   label: string;
@@ -106,7 +240,7 @@ interface LanguageOption {
   badgeTone?: LanguageBadgeTone;
 }
 
-const LANGUAGE_OPTIONS: LanguageOption[] = [
+export const LANGUAGE_OPTIONS: LanguageOption[] = [
   {
     code: 'EN',
     country: 'GB',
@@ -712,7 +846,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
               {openMenu === 'industries' && (
                 <div className="msme-gh-mega msme-gh-mega-industries" role="menu">
                   <div className="msme-gh-mega-head">
-                    <span className="msme-gh-mega-eyebrow">16 Tailored Industry Blueprints</span>
+                    <span className="msme-gh-mega-eyebrow">{INDUSTRIES_LIST.length} Tailored Industry Blueprints</span>
                     <button
                       type="button"
                       className="msme-gh-mega-cta"
@@ -722,19 +856,26 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
                     </button>
                   </div>
                   <div className="msme-gh-industries-grid">
-                    {INDUSTRIES_LIST.map((ind) => (
-                      <a
-                        key={ind.label}
-                        href={ind.path}
-                        className="msme-gh-mega-item"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          go(ind.path);
-                        }}
-                      >
-                        <span className="msme-gh-item-dot" />
-                        <span>{ind.label}</span>
-                      </a>
+                    {INDUSTRY_COLUMNS.map((column, colIdx) => (
+                      <div key={colIdx} className="msme-gh-industries-col">
+                        {column.map((ind) => {
+                          const IndIcon = ind.icon;
+                          return (
+                            <a
+                              key={ind.label}
+                              href={INDUSTRIES_PATH}
+                              className="msme-gh-mega-item"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                go(INDUSTRIES_PATH);
+                              }}
+                            >
+                              <IndIcon className="msme-gh-item-ico" />
+                              <span>{ind.label}</span>
+                            </a>
+                          );
+                        })}
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -765,20 +906,24 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
                             <span>{group.title}</span>
                           </div>
                           <ul className="msme-gh-company-list">
-                            {group.items.map((item) => (
-                              <li key={item.label}>
-                                <a
-                                  href={item.path}
-                                  className="msme-gh-mega-item"
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    go(item.path);
-                                  }}
-                                >
-                                  <span>{item.label}</span>
-                                </a>
-                              </li>
-                            ))}
+                            {group.items.map((item) => {
+                              const ItemIcon = item.icon;
+                              return (
+                                <li key={item.label}>
+                                  <a
+                                    href={item.path}
+                                    className="msme-gh-mega-item"
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      go(item.path);
+                                    }}
+                                  >
+                                    <ItemIcon className="msme-gh-item-ico" />
+                                    <span>{item.label}</span>
+                                  </a>
+                                </li>
+                              );
+                            })}
                           </ul>
                         </div>
                       );
@@ -791,6 +936,18 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
 
           {/* Right Action Bar (Utility pills moved to top bar; live Tax Calendar notification + Get Started) */}
           <div className="msme-gh-actions">
+            {/* Explore Demo: opens the demo company picker */}
+            <button
+              type="button"
+              className="msme-gh-demo-btn"
+              onMouseEnter={() => prefetchRoute('/get-started')}
+              onFocus={() => prefetchRoute('/get-started')}
+              onClick={() => go('/get-started?screen=select-company')}
+            >
+              <PlayCircle className="msme-gh-ico-sm" />
+              <span>Explore Demo</span>
+            </button>
+
             {/* Dynamic Tax Calendar Notification Button */}
             <button
               type="button"
@@ -868,24 +1025,28 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
                   className="msme-gh-drawer-accordion"
                   onClick={() => setMobileAccordion(mobileAccordion === 'industries' ? null : 'industries')}
                 >
-                  <span>Industries (16)</span>
+                  <span>Industries ({INDUSTRIES_LIST.length})</span>
                   <ChevronDown className={`msme-gh-chevron ${mobileAccordion === 'industries' ? 'is-rotated' : ''}`} />
                 </button>
                 {mobileAccordion === 'industries' && (
                   <div className="msme-gh-drawer-subgrid">
-                    {INDUSTRIES_LIST.map((ind) => (
-                      <a
-                        key={ind.label}
-                        href={ind.path}
-                        className="msme-gh-drawer-sublink"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          go(ind.path);
-                        }}
-                      >
-                        {ind.label}
-                      </a>
-                    ))}
+                    {INDUSTRIES_LIST.map((ind) => {
+                      const IndIcon = ind.icon;
+                      return (
+                        <a
+                          key={ind.label}
+                          href={INDUSTRIES_PATH}
+                          className="msme-gh-drawer-sublink"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            go(INDUSTRIES_PATH);
+                          }}
+                        >
+                          <IndIcon className="msme-gh-item-ico" />
+                          <span>{ind.label}</span>
+                        </a>
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -905,19 +1066,23 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
                     {COMPANY_GROUPS.map((group) => (
                       <div key={group.title} className="msme-gh-drawer-section">
                         <div className="msme-gh-drawer-sec-title">{group.title}</div>
-                        {group.items.map((item) => (
-                          <a
-                            key={item.label}
-                            href={item.path}
-                            className="msme-gh-drawer-sublink"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              go(item.path);
-                            }}
-                          >
-                            {item.label}
-                          </a>
-                        ))}
+                        {group.items.map((item) => {
+                          const ItemIcon = item.icon;
+                          return (
+                            <a
+                              key={item.label}
+                              href={item.path}
+                              className="msme-gh-drawer-sublink"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                go(item.path);
+                              }}
+                            >
+                              <ItemIcon className="msme-gh-item-ico" />
+                              <span>{item.label}</span>
+                            </a>
+                          );
+                        })}
                       </div>
                     ))}
                   </div>
@@ -962,10 +1127,11 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
               <div className="msme-gh-drawer-row">
                 <button
                   type="button"
-                  className="msme-gh-outline-btn msme-gh-full"
+                  className="msme-gh-demo-btn msme-gh-full"
                   onClick={() => go('/get-started?screen=select-company')}
                 >
-                  Explore Demo
+                  <PlayCircle className="msme-gh-ico-sm" />
+                  <span>Explore Demo</span>
                 </button>
                 <button
                   type="button"

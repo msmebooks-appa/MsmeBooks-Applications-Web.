@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Globe, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Check, Globe, Sparkles, ChevronLeft, ChevronRight, Play, ExternalLink } from 'lucide-react';
 import { MsmeBooksLogo } from '../common/MsmeBooksLogo';
 import { ThemeToggle } from '../common/ThemeToggle';
 import { SecurityTrustSection } from '../common/SecurityTrustSection';
@@ -106,6 +106,12 @@ const VISUAL_PRESETS: Record<
     copy: string;
     benefits: string[];
     startQuoteIndex: number;
+    /** Short line under the headline */
+    tagline?: string;
+    /** Titled checklists shown instead of the plain benefit list */
+    sections?: { title: string; items: string[] }[];
+    /** Video card shown instead of testimonials; opens the video in a new tab */
+    video?: { url: string; poster: string; title: string; caption: string };
   }
 > = {
   supermarket: {
@@ -127,17 +133,48 @@ const VISUAL_PRESETS: Record<
     startQuoteIndex: 1,
   },
   pharmacy: {
-    image: 'https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1600&q=80',
+    image: '/assets/pharmacy-counter-pos.jpg',
     badge: "#1 African Business Management Tools for Msme's.",
-    headline: 'Compliant Healthcare & Pharmacy Operations.',
-    highlightPhrase: 'Pharmacy Operations.',
-    copy: 'Batch expiry tracking, prescription POS, supplier invoices, and audit-ready financial statements across every outlet.',
-    benefits: [
-      'Smart Accounting & Financial Management',
-      'Powerful POS & Inventory Control',
-      'Multi-Branch Business Management',
-      'Dedicated Domain, Subdomain and Database',
+    headline: 'Complete Compliant Hospital & Pharmacy Management System for Healthcare Facilities',
+    highlightPhrase: 'Hospital & Pharmacy Management System',
+    tagline: 'Connected. Everything simplified.',
+    copy: "Running a hospital shouldn't mean logging into five different tools to check a bed, bill a patient, or update a lab result. MsmeBooks hospital software connects every department - patient management, pharmacy & inventory, doctors, appointments, laboratory, radiology, blood bank, insurance, and billing - into one seamless workflow.",
+    benefits: [],
+    sections: [
+      {
+        title: 'Why Hospitals Choose MsmeBooks',
+        items: [
+          'Complete ecosystem with 18+ modules',
+          'NAFDAC, PCN & Regional Regulatory Compliance',
+          'First-Expired, First-Out (FEFO) Batch Enforcement',
+          'Blind Shift Balancing & Cashier Anti-Theft Governance',
+          'All modules work together seamlessly',
+          'Designed for hospitals, not just software',
+          'Easy to use for non-technical users',
+          'Improve efficiency and patient satisfaction',
+        ],
+      },
+      {
+        title: 'Hospital Challenges We Solve',
+        items: [
+          'Managing multiple disconnected systems',
+          'Manual paperwork and human errors',
+          'Central Warehouse & Intra-Branch Transfer',
+          'Integrated Clinic Doctor EMR & Instant Rx Routing',
+          'Long waiting times and queue management',
+          'Complex billing and insurance processes',
+          'Poor communication and follow-ups',
+          'Data scattered across departments',
+          'High operational costs and inefficiencies',
+        ],
+      },
     ],
+    video: {
+      url: 'https://workdo.io/wp-content/themes/storefront-child/assets/images/industrial-solutions/hospital-management/hospital-connect.mp4',
+      poster: '/assets/pharmacy-counter-pos.jpg',
+      title: 'See how every hospital department connects',
+      caption: 'Watch the video (opens in a new tab)',
+    },
     startQuoteIndex: 2,
   },
   distribution: {
@@ -277,12 +314,40 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
             {renderStyledHeadline()}
           </h1>
 
+          {preset.tagline && !heroHeadline && (
+            <p className="text-base xl:text-lg font-extrabold tracking-tight text-[#B7F000]">
+              {preset.tagline}
+            </p>
+          )}
+
           {/* Subtitle */}
           <p className="text-sm xl:text-[15px] text-slate-200 leading-relaxed font-normal">
             {finalCopy}
           </p>
 
+          {/* Titled checklists (hospital & pharmacy preset) */}
+          {preset.sections && !benefits && (
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-x-6 gap-y-4 pt-1">
+              {preset.sections.map((section) => (
+                <div key={section.title} className="space-y-2">
+                  <h2 className="text-sm xl:text-[15px] font-extrabold text-white">{section.title}</h2>
+                  <ul className="space-y-1.5">
+                    {section.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="w-4 h-4 mt-0.5 rounded-full bg-[#B7F000]/20 border border-[#B7F000] flex items-center justify-center flex-shrink-0">
+                          <Check className="w-2.5 h-2.5 text-[#B7F000] stroke-[3]" />
+                        </span>
+                        <span className="text-xs xl:text-[12.5px] font-semibold text-slate-100 leading-snug">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Feature Checklist (NextSoftHr-inspired crisp card/grid) */}
+          {finalBenefits.length > 0 && (
           <div
             className={`pt-1 ${
               isCompactChecklist
@@ -305,8 +370,37 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
               </div>
             ))}
           </div>
+          )}
 
-          {/* Sliding Testimonials Card (Centered, Auto-Advancing with Manual Dots/Arrows) */}
+          {preset.video && !activeQuote ? (
+            <a
+              href={preset.video.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative block mt-3 overflow-hidden rounded-2xl border border-white/15 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B7F000]"
+            >
+              <img
+                src={preset.video.poster}
+                alt="Pharmacist using MsmeBooks POS at a pharmacy counter"
+                className="w-full h-40 xl:h-48 object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-[#051B38]/90 via-[#051B38]/35 to-transparent" />
+              <span className="absolute inset-0 flex items-center justify-center">
+                <span className="w-14 h-14 rounded-full bg-[#B7F000] text-[#051B38] flex items-center justify-center shadow-xl ring-4 ring-white/25 transition-transform group-hover:scale-110">
+                  <Play className="w-6 h-6 ml-0.5 fill-current" />
+                </span>
+              </span>
+              <span className="absolute bottom-0 left-0 right-0 p-3.5 flex items-end justify-between gap-3">
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold text-white truncate">{preset.video.title}</span>
+                  <span className="block text-[11px] text-slate-200">{preset.video.caption}</span>
+                </span>
+                <ExternalLink className="w-4 h-4 text-[#B7F000] shrink-0" />
+              </span>
+            </a>
+          ) : (
+          /* Sliding Testimonials Card (Centered, Auto-Advancing with Manual Dots/Arrows) */
           <div className="pt-3">
             <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 xl:p-5 shadow-lg space-y-3 transition-all">
               <div className="min-h-[54px] flex items-center">
@@ -366,6 +460,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
               </div>
             </div>
           </div>
+          )}
         </div>
 
         {/* Bottom Trust Strip */}

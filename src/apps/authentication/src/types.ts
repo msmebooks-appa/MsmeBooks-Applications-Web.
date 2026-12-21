@@ -77,6 +77,8 @@ export interface Company {
   taxNumber?: string;
   financialYearStart?: string;
   branches: Branch[];
+  /** Live demo workspace URL (Explore Demo companies only) */
+  demoUrl?: string;
 }
 
 export interface UserProfile {

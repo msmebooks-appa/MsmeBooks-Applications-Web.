@@ -9,10 +9,10 @@ import {
   ArrowRight,
   Building2,
   Mail,
-  Phone,
   User,
   Globe,
 } from 'lucide-react';
+import { CountrySearchSelect, PhoneWithCountryCode } from './forms/CountryFields';
 import {
   OPEN_SUPPORT_MODAL_EVENT,
   OpenSupportModalOptions,
@@ -28,25 +28,8 @@ const SUPPORT_ENQUIRY_TYPES = [
   'General Enquiry',
   'Enterprise & Multi-Branch',
   'Billing & Invoicing',
-];
-
-const SUPPORT_COUNTRIES = [
-  { name: 'Nigeria', dial: '+234' },
-  { name: 'Kenya', dial: '+254' },
-  { name: 'Ghana', dial: '+233' },
-  { name: 'South Africa', dial: '+27' },
-  { name: 'Rwanda', dial: '+250' },
-  { name: 'Tanzania', dial: '+255' },
-  { name: 'Uganda', dial: '+256' },
-  { name: 'Zambia', dial: '+260' },
-  { name: 'Egypt', dial: '+20' },
-  { name: "Côte d'Ivoire", dial: '+225' },
-  { name: 'Senegal', dial: '+221' },
-  { name: 'Cameroon', dial: '+237' },
-  { name: 'United States', dial: '+1' },
-  { name: 'United Kingdom', dial: '+44' },
-  { name: 'Canada', dial: '+1' },
-  { name: 'Other / Global', dial: '+' },
+  'Data Privacy & Security',
+  'Year-End Closing & Audit',
 ];
 
 const SUPPORT_INDUSTRIES = [
@@ -74,7 +57,7 @@ export const GlobalSupportModal: React.FC<GlobalSupportModalProps> = ({ onNaviga
   const [companyName, setCompanyName] = useState('');
   const [email, setEmail] = useState('');
   const [country, setCountry] = useState('Nigeria');
-  const [dialCode, setDialCode] = useState('+234');
+  const [phoneCountry, setPhoneCountry] = useState('Nigeria');
   const [phone, setPhone] = useState('');
   const [industry, setIndustry] = useState(SUPPORT_INDUSTRIES[0]);
   const [enquiryType, setEnquiryType] = useState(SUPPORT_ENQUIRY_TYPES[0]);
@@ -113,8 +96,8 @@ export const GlobalSupportModal: React.FC<GlobalSupportModalProps> = ({ onNaviga
 
   const handleCountryChange = (name: string) => {
     setCountry(name);
-    const match = SUPPORT_COUNTRIES.find((c) => c.name === name);
-    if (match) setDialCode(match.dial);
+    // The phone code follows the country until the visitor picks their own.
+    setPhoneCountry(name);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -273,20 +256,12 @@ export const GlobalSupportModal: React.FC<GlobalSupportModalProps> = ({ onNaviga
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Country / Region *
                   </label>
-                  <div className="relative">
-                    <Globe className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <select
-                      value={country}
-                      onChange={(e) => handleCountryChange(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0866FF]"
-                    >
-                      {SUPPORT_COUNTRIES.map((c) => (
-                        <option key={c.name} value={c.name}>
-                          {c.name} ({c.dial})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  <CountrySearchSelect
+                    value={country}
+                    onChange={handleCountryChange}
+                    required
+                    icon={<Globe className="w-4 h-4" />}
+                  />
                 </div>
               </div>
 
@@ -296,22 +271,13 @@ export const GlobalSupportModal: React.FC<GlobalSupportModalProps> = ({ onNaviga
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Telephone / WhatsApp Number *
                   </label>
-                  <div className="flex gap-1.5">
-                    <span className="inline-flex items-center px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs font-bold shrink-0">
-                      {dialCode}
-                    </span>
-                    <div className="relative flex-1">
-                      <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                      <input
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="803 000 0000"
-                        className="w-full pl-8 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0866FF]"
-                      />
-                    </div>
-                  </div>
+                  <PhoneWithCountryCode
+                    countryName={phoneCountry}
+                    onCountryChange={setPhoneCountry}
+                    value={phone}
+                    onChange={setPhone}
+                    required
+                  />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">

@@ -12,6 +12,7 @@ import type { PageProps } from './shell/definePage';
 import { applyDocumentMeta } from './shell/definePage';
 import { GlobalHeader } from './shell/GlobalHeader';
 import { PageTopBar } from './shell/PageTopBar';
+import { YearEndPromoBar } from './shell/YearEndPromoBar';
 import { GlobalOfflineBanner } from './shell/GlobalOfflineBanner';
 import { ScrollToTopButton } from './shell/ScrollToTopButton';
 import { MobileFloatingManager } from './shell/MobileFloatingManager';
@@ -40,6 +41,40 @@ function currentPath() {
 /* -------------------------------------------------------------------------- */
 /* Error boundary - one broken page must not take the whole site down          */
 /* -------------------------------------------------------------------------- */
+const STALE_RELOAD_KEY = 'msme-stale-bundle-reload';
+
+function isStaleBundleError(error: unknown) {
+  const msg = String((error as Error)?.message || error || '');
+  return /dynamically imported module|Importing a module script failed|error loading dynamically imported|ChunkLoadError|Loading chunk [\w-]+ failed|Unable to preload CSS/i.test(msg);
+}
+
+function staleReloadAlreadyTried() {
+  try {
+    const at = Number(sessionStorage.getItem(STALE_RELOAD_KEY) || 0);
+    return Date.now() - at < 60_000;
+  } catch {
+    return true;
+  }
+}
+
+/** Reloads the page once per minute at most; returns false if a reload was just tried. */
+function reloadOnceForStaleBundle() {
+  if (staleReloadAlreadyTried()) return false;
+  try {
+    sessionStorage.setItem(STALE_RELOAD_KEY, String(Date.now()));
+  } catch {
+    return false;
+  }
+  window.location.reload();
+  return true;
+}
+
+if (typeof window !== 'undefined') {
+  // Vite fires this when a preloaded chunk of a lazily loaded page fails to load.
+  window.addEventListener('vite:preloadError', (event) => {
+    if (reloadOnceForStaleBundle()) event.preventDefault();
+  });
+}
 class PageErrorBoundary extends Component<{ label: string; children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };
 
@@ -49,17 +84,32 @@ class PageErrorBoundary extends Component<{ label: string; children: ReactNode }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error(`[MsmeBooks] The "${this.props.label}" page crashed:`, error, info.componentStack);
+    // After a new deploy, an open tab can ask for a page bundle that no longer
+    // exists. Reload once to pick up the new version instead of showing an error.
+    if (isStaleBundleError(error) && reloadOnceForStaleBundle()) return;
   }
+
+  private retry = () => {
+    this.setState({ error: null });
+  };
 
   render() {
     if (this.state.error) {
+      if (isStaleBundleError(this.state.error) && !staleReloadAlreadyTried()) {
+        return <PageLoader />;
+      }
       return (
         <div id="msme-shell-message">
           <h1>Something went wrong on “{this.props.label}”.</h1>
-          <p>Please refresh the page or pick another page from the menu.</p>
-          <button type="button" onClick={() => window.location.reload()}>
-            Reload page
-          </button>
+          <p>Please try again, refresh the page or pick another page from the menu.</p>
+          <div className="msme-shell-message-actions">
+            <button type="button" onClick={this.retry}>
+              Try again
+            </button>
+            <button type="button" onClick={() => window.location.reload()}>
+              Reload page
+            </button>
+          </div>
         </div>
       );
     }
@@ -299,6 +349,7 @@ export default function App() {
 
   return (
     <>
+      <YearEndPromoBar routeId={route?.id ?? null} onNavigate={navigate} />
       <PageTopBar routeId={route?.id ?? null} onNavigate={navigate} />
       <GlobalHeader currentPath={path} onNavigate={navigate} />
       <GlobalCurrencyMismatchBanner routeId={route?.id ?? null} />

@@ -1,6 +1,6 @@
 import React from 'react';
 import { DOCUMENT_METADATA } from '../data/termsContent';
-import { Download, Printer, History, ShieldAlert, Sparkles, Coins } from 'lucide-react';
+import { Download, Printer, History, ShieldAlert, ShieldCheck, Sparkles, Coins } from 'lucide-react';
 import { TranslationDictionary } from '../data/translations';
 import { useCurrency } from '../context/CurrencyContext';
 
@@ -57,8 +57,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </ol>
         </nav>
 
-        {/* Hero Title & Subtitle */}
-        <div className="max-w-3xl">
+        {/* Hero Title & Subtitle, with an image on the right from laptop width up */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-7 max-w-3xl">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="h-2 w-2 rounded-full bg-[#84CC16]" aria-hidden="true" />
             <span className="text-xs font-semibold tracking-wider uppercase text-[#0B3558] dark:text-[#84CC16]">
@@ -77,6 +78,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <blockquote className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl border-l-2 border-[#84CC16] pl-4 italic">
             "{t.hero.quote}"
           </blockquote>
+        </div>
+
+        <div className="hidden lg:block lg:col-span-5">
+          <div className="relative">
+            <div
+              className="absolute -inset-3 rounded-[28px] bg-gradient-to-br from-[#84CC16]/25 via-transparent to-[#0B3558]/20 dark:from-[#84CC16]/15 dark:to-blue-500/10 blur-xl"
+              aria-hidden="true"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1000&q=80&auto=format&fit=crop"
+              alt="Business owner reviewing and signing an agreement"
+              className="relative w-full h-[340px] object-cover rounded-3xl border border-white/70 dark:border-slate-700 shadow-2xl"
+              loading="eager"
+              decoding="async"
+            />
+            <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-2xl bg-white/95 dark:bg-[#0B1E32]/95 border border-slate-200 dark:border-slate-700 px-4 py-3 shadow-lg backdrop-blur">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#84CC16]/15">
+                <ShieldCheck className="w-5 h-5 text-[#4d7c0f] dark:text-[#A3E635]" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-bold text-[#0B3558] dark:text-white truncate">Transparent &amp; fair terms</span>
+                <span className="block text-xs text-slate-500 dark:text-slate-400 truncate">Written for African businesses and global partners</span>
+              </span>
+            </div>
+          </div>
+        </div>
         </div>
 
         {/* Clean Metadata Strip (No pill badges, clean typography) */}

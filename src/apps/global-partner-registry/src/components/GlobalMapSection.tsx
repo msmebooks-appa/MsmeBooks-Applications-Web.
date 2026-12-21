@@ -1941,12 +1941,14 @@ export const GlobalMapSection: React.FC<GlobalMapSectionProps> = ({
         </div>
         <div className="bg-white/90 dark:bg-[#0c223f]/90 border border-slate-200 dark:border-slate-700/80 rounded-3xl p-4 sm:p-7 shadow-xl dark:shadow-2xl backdrop-blur-md transition-colors duration-300">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Fixed-height row on desktop: the map keeps a sensible size and the
+              right-hand panel scrolls on its own instead of stretching the map. */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch lg:h-[620px]">
             
             {/* Left: Interactive Vector Map Canvas */}
             <div 
               ref={mapContainerRef}
-              className={`lg:col-span-8 relative rounded-2xl p-2 sm:p-4 overflow-hidden min-h-[420px] h-full flex items-center justify-center select-none transition-all ${
+              className={`lg:col-span-8 relative rounded-2xl p-2 sm:p-4 overflow-hidden min-h-[420px] lg:min-h-0 h-full flex items-center justify-center select-none transition-all ${
                 highContrastMode
                   ? 'bg-black border-2 border-yellow-400 shadow-2xl shadow-yellow-400/10'
                   : 'bg-[#061426] border border-slate-800'
@@ -4030,7 +4032,9 @@ export const GlobalMapSection: React.FC<GlobalMapSectionProps> = ({
             </div>
 
             {/* Right: Partner Spotlight or Country Highlight Card & Quick Actions */}
-            <div className="lg:col-span-4 flex flex-col justify-between space-y-4">
+            <div
+              className="lg:col-span-4 flex flex-col space-y-4 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-2 [scrollbar-width:thin] [scrollbar-color:#84cc16_transparent]"
+            >
               
               {selectedPartnerMarker ? (
                 /* Partner Spotlight Card (Shown when partner marker is clicked) */

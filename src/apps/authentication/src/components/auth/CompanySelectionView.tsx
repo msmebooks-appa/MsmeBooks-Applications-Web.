@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Plus, ArrowRight, Search, X, LogOut } from 'lucide-react';
+import { Plus, ArrowRight, Search, X, LogOut, LogIn, ExternalLink } from 'lucide-react';
 import { CompanyCard } from './SelectionCards';
 import { PrimaryButton } from '../common/Buttons';
 import { MsmeBooksLogo } from '../common/MsmeBooksLogo';
@@ -14,6 +14,8 @@ interface CompanySelectionViewProps {
   onSelectCompany: (company: Company) => void;
   onRegisterNewBusiness: () => void;
   onSignOut: () => void;
+  /** Explore Demo mode: cards open live demo workspaces in a new tab */
+  demoMode?: boolean;
 }
 
 export const CompanySelectionView: React.FC<CompanySelectionViewProps> = ({
@@ -23,6 +25,7 @@ export const CompanySelectionView: React.FC<CompanySelectionViewProps> = ({
   onSelectCompany,
   onRegisterNewBusiness,
   onSignOut,
+  demoMode = false,
 }) => {
   const [selectedId, setSelectedId] = useState<string>(selectedCompanyId);
   const [searchQuery, setSearchQuery] = useState('');
@@ -75,8 +78,8 @@ export const CompanySelectionView: React.FC<CompanySelectionViewProps> = ({
             onClick={onSignOut}
             className="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
+            {demoMode ? <LogIn className="w-3.5 h-3.5" /> : <LogOut className="w-3.5 h-3.5" />}
+            <span>{demoMode ? 'Sign In' : 'Sign Out'}</span>
           </button>
         </div>
       </div>
@@ -85,15 +88,29 @@ export const CompanySelectionView: React.FC<CompanySelectionViewProps> = ({
       <div className="p-3 sm:p-6 md:p-8 space-y-3 sm:space-y-5 text-left">
         {/* Step Header */}
         <div className="space-y-1">
-          <p className="text-xs font-bold text-[#0866FF] dark:text-[#9AE61C]">
-            Step 1 of 2 · Organization Context
-          </p>
-          <h2 className="text-xl sm:text-3xl font-extrabold text-[#072644] dark:text-white tracking-tight">
-            Select Business
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-snug sm:leading-relaxed">
-            Welcome, <strong className="text-[#072644] dark:text-white">{userName}</strong>. Choose the registered company entity or workspace you want to manage in this session.
-          </p>
+          {demoMode ? (
+            <>
+              <p className="text-xs font-bold text-[#0866FF] dark:text-[#9AE61C]">Explore Demo · Live Workspaces</p>
+              <h2 className="text-xl sm:text-3xl font-extrabold text-[#072644] dark:text-white tracking-tight">
+                Choose a Demo Company
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-snug sm:leading-relaxed">
+                Pick the business closest to yours. Its live MsmeBooks workspace opens in a new tab.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="text-xs font-bold text-[#0866FF] dark:text-[#9AE61C]">
+                Step 1 of 2 · Organization Context
+              </p>
+              <h2 className="text-xl sm:text-3xl font-extrabold text-[#072644] dark:text-white tracking-tight">
+                Select Business
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-snug sm:leading-relaxed">
+                Welcome, <strong className="text-[#072644] dark:text-white">{userName}</strong>. Choose the registered company entity or workspace you want to manage in this session.
+              </p>
+            </>
+          )}
         </div>
 
         {/* Full-Width Register New Business Button (Mobile Ergonomic 44px+) */}
@@ -137,8 +154,8 @@ export const CompanySelectionView: React.FC<CompanySelectionViewProps> = ({
 
           <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
             Showing <strong className="text-[#072644] dark:text-white">{filteredCompanies.length}</strong> of{' '}
-            <strong className="text-[#072644] dark:text-white">{companies.length}</strong> authorized{' '}
-            {companies.length === 1 ? 'business' : 'businesses'}
+            <strong className="text-[#072644] dark:text-white">{companies.length}</strong>{' '}
+            {demoMode ? 'demo companies' : companies.length === 1 ? 'authorized business' : 'authorized businesses'}
           </p>
         </div>
 
@@ -178,9 +195,9 @@ export const CompanySelectionView: React.FC<CompanySelectionViewProps> = ({
           <PrimaryButton
             onClick={handleContinue}
             className="min-h-[48px]"
-            rightIcon={<ArrowRight className="w-4 h-4" />}
+            rightIcon={demoMode ? <ExternalLink className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
           >
-            Continue to Branch Selection
+            {demoMode ? 'Open Selected Demo' : 'Continue to Branch Selection'}
           </PrimaryButton>
         </div>
       </div>

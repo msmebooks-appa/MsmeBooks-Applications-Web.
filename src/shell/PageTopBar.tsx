@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { broadcastGlobalCurrency, broadcastGlobalLanguage } from './globalSync';
 import { openSupportModal } from './supportModalBus';
 import { buildOfficialWhatsAppUrl } from './contactConfig';
+import { TopbarCurrencyPicker, TopbarLanguagePicker } from './TopbarLocalePickers';
 import {
   Phone,
   Wifi,
@@ -11,7 +12,6 @@ import {
   Sun,
   Settings,
   ShieldCheck,
-  ExternalLink,
   FileText,
   MessageCircle,
   Building2,
@@ -151,43 +151,8 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
 
   const renderTopbarCurrencyLang = (light = false) => (
     <>
-      <label
-        className={`${light ? 'msme-tb-pill-light' : 'msme-tb-pill msme-tb-pill-blue'} msme-tb-select-wrap`}
-        data-no-translate="true"
-        data-no-currency-convert="true"
-        title="Select Currency"
-      >
-        <span className={light ? 'msme-tb-code-slate' : 'msme-tb-code-muted'}>{selectedCurr.country}</span>
-        <select
-          aria-label="Currency"
-          value={currency}
-          onChange={(e) => changeCurrency(e.target.value)}
-          className={light ? 'msme-tb-select-dark' : 'msme-tb-select'}
-        >
-          {CURRENCIES.map((c) => (
-            <option key={c.code} value={c.code}>{c.code}</option>
-          ))}
-        </select>
-      </label>
-
-      <label
-        className={`${light ? 'msme-tb-pill-light' : 'msme-tb-pill msme-tb-pill-blue'} msme-tb-select-wrap`}
-        data-no-translate="true"
-        data-no-currency-convert="true"
-        title="Select Language"
-      >
-        <span className={light ? 'msme-tb-code-slate' : 'msme-tb-code-muted'}>{selectedLang.country}</span>
-        <select
-          aria-label="Language"
-          value={language}
-          onChange={(e) => changeLanguage(e.target.value)}
-          className={light ? 'msme-tb-select-dark' : 'msme-tb-select'}
-        >
-          {LANGUAGES.map((l) => (
-            <option key={l.code} value={l.code}>{l.code}</option>
-          ))}
-        </select>
-      </label>
+      <TopbarCurrencyPicker value={currency} onChange={changeCurrency} light={light} />
+      <TopbarLanguagePicker value={language} onChange={changeLanguage} light={light} />
     </>
   );
 
@@ -414,26 +379,25 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-light" role="region" aria-label="Partner registry utility bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-badge-registry">
               <span className="msme-tb-dot msme-tb-dot-lime" />
-              Global Registry 2026
+              Global Registry
             </span>
-            <span className="msme-tb-text-slate">
-              Official MsmeBooks Certified Ecosystem for Accounting, POS &amp; Multi-Branch Business Technology
+            <span className="msme-tb-text-slate msme-tb-desc">
+              Official MsmeBooks Certified Partner Ecosystem for Finance &amp; Tax, Technology &amp; POS, Advisory &amp; Consulting
             </span>
           </div>
 
-          <div className="msme-tb-group">
-            <a href="tel:+2349158482622" className="msme-tb-link-dark">
-              <Phone size={13} className="msme-tb-icon-green" />
-              <span>+234 915 848 2622</span>
-            </a>
-            <span className="msme-tb-sep-dark">|</span>
-            <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="msme-tb-link-dark">
-              <span>www.msmebooks.org</span>
-              <ExternalLink size={12} />
-            </a>
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
+            <button
+              type="button"
+              onClick={() => openSupportModal({ source: 'partner-registry', enquiryType: 'Partner & Reseller Support' })}
+              className="msme-tb-link-dark-btn"
+            >
+              <Headphones size={13} className="msme-tb-icon-green" />
+              <span>Partner Support</span>
+            </button>
             <span className="msme-tb-sep-dark">|</span>
             {renderTopbarCurrencyLang(true)}
             {renderOnlinePill(true)}
@@ -452,23 +416,22 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-privacy" role="region" aria-label="Privacy utility bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-dot msme-tb-dot-lime" />
             <span className="msme-tb-strong">Official Pan-African &amp; Global SaaS Data Privacy Governance &amp; Trust Center</span>
-            <span className="msme-tb-sep">·</span>
-            <span className="msme-tb-muted-light">Nigeria Data Protection Act (NDPA 2023) Aligned</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">·</span>
+            <span className="msme-tb-muted-light msme-tb-desc">Nigeria Data Protection Act (NDPA 2023) Aligned</span>
           </div>
 
-          <div className="msme-tb-group">
-            <a href="tel:+2349158482622" className="msme-tb-link">
-              <Phone size={13} className="msme-tb-icon-lime" />
-              <span>+2349158482622</span>
-            </a>
-            <span className="msme-tb-sep">·</span>
-            <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="msme-tb-link">
-              <span>www.msmebooks.org</span>
-              <ExternalLink size={12} />
-            </a>
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
+            <button
+              type="button"
+              onClick={() => openSupportModal({ source: 'privacy-policy', enquiryType: 'Data Privacy & Security' })}
+              className="msme-tb-link-btn"
+            >
+              <Headphones size={13} className="msme-tb-icon-lime" />
+              <span>Privacy Support</span>
+            </button>
             <span className="msme-tb-sep">|</span>
             {renderTopbarCurrencyLang(false)}
             {renderOnlinePill(false)}
@@ -785,18 +748,22 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
     return (
       <div id="msme-page-topbar" className="msme-tb msme-tb-yearend" role="region" aria-label="Year-end service utility bar">
         <div className="msme-tb-inner">
-          <div className="msme-tb-group">
+          <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-dot msme-tb-dot-lime" />
             <span className="msme-tb-lime-bold">Year-End Account Closure &amp; Tax Preparation</span>
-            <span className="msme-tb-sep">•</span>
-            <span>Guided 5-Step Closing Pipeline &amp; Statutory Compliance</span>
+            <span className="msme-tb-sep msme-tb-desc-sep">•</span>
+            <span className="msme-tb-desc">Guided 5-Step Closing Pipeline &amp; Statutory Compliance</span>
           </div>
 
-          <div className="msme-tb-group">
-            <a href="tel:+2349158482622" className="msme-tb-link">
-              <Phone size={13} className="msme-tb-icon-lime" />
-              <strong>Audit Desk: +234 915 848 2622</strong>
-            </a>
+          <div className="msme-tb-group msme-tb-controls msme-tb-right">
+            <button
+              type="button"
+              onClick={() => openSupportModal({ source: 'year-end-service', enquiryType: 'Year-End Closing & Audit' })}
+              className="msme-tb-link-btn"
+            >
+              <Headphones size={13} className="msme-tb-icon-lime" />
+              <span>Audit Desk Support</span>
+            </button>
             <span className="msme-tb-sep">|</span>
             {renderTopbarCurrencyLang(false)}
             {renderOnlinePill(false)}

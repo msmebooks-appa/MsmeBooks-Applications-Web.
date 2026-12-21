@@ -1,8 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { PARTNER_CATEGORIES, PARTNER_TIERS } from '../data/partnersData';
 import { PartnerTierId } from '../types';
-import { ALL_WORLD_COUNTRIES, getStatesForCountry, findCountry } from '../data/worldCountriesAndStates';
-import { CheckCircle2, ArrowRight, ArrowLeft, Shield, FileText, Check, AlertCircle, Globe, MapPin, Search } from 'lucide-react';
+import { getStatesForCountry } from '../data/worldCountriesAndStates';
+import { CheckCircle2, ArrowRight, Check, Globe, MapPin, Search, ShieldCheck } from 'lucide-react';
+import { CountrySearchSelect, StateSearchSelect, PhoneWithCountryCode, statesFor, dialCodeFor } from '../../../../shell/forms/CountryFields';
+import {
+  ClassificationGuarantee,
+  EXTRA_PARTNER_CATEGORIES,
+  PARTNER_SCOPE_OPTIONS,
+  PolicyAgreementChecklist,
+  SignaturePad,
+  allPoliciesAccepted,
+} from '../../../../shell/forms/PartnerFormShared';
+
+/** Partner page categories plus the extra tracks offered on the About Us partner form. */
+const FORM_CATEGORIES = [
+  ...PARTNER_CATEGORIES.map((c) => ({ id: c.id, title: c.title, shortDesc: c.shortDesc, group: c.group as string })),
+  ...EXTRA_PARTNER_CATEGORIES.filter((x) => !PARTNER_CATEGORIES.some((c) => c.title === x.title)),
+];
+
+const TOTAL_STEPS = 7;
 
 interface ApplicationModalProps {
   isOpen: boolean;
@@ -38,14 +55,17 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
     contactName: '',
     contactEmail: '',
     contactPhone: '',
+    phoneCountry: 'Nigeria',
     yearsInBusiness: '3-5 years',
     clientBaseCount: TIER_TO_CLIENT_BASE[initialTier] || 'Gold 🥇 51–150 Clients',
     softwareExperience: '',
     interests: ['Referral sales & commission earning', 'Client staff onboarding & ongoing training'],
     agreePartnerTerms: false,
     agreeCommissionPolicy: false,
-    agreePrivacyPolicy: false
+    agreePrivacyPolicy: false,
+    signatoryName: ''
   });
+  const [isSigned, setIsSigned] = useState(false);
 
   // Sync incoming category/tier props whenever the modal is opened
   useEffect(() => {
@@ -66,10 +86,11 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
   }, [formData.country]);
 
   const handleCountryChange = (newCountry: string) => {
-    const states = getStatesForCountry(newCountry);
+    const states = statesFor(newCountry);
     setFormData((prev) => ({
       ...prev,
       country: newCountry,
+      phoneCountry: newCountry,
       state: states.length > 0 ? states[0] : ''
     }));
   };
@@ -94,9 +115,10 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
   const handleNext = (e: React.FormEvent) => {
     e.preventDefault();
-    if (currentStep < 5) {
+    if (currentStep < 6) {
       setCurrentStep(currentStep + 1);
-    } else if (currentStep === 5) {
+    } else if (currentStep === 6) {
+      if (!formData.signatoryName.trim() || !isSigned) return;
       // Generate unique application tracking reference & persist to localStorage
       const randomNum = Math.floor(1000 + Math.random() * 9000);
       const trackingCode = `APP-MSME-2026-${randomNum}`;
@@ -105,14 +127,15 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
         existing.unshift({
           ref: trackingCode,
           submittedAt: new Date().toISOString(),
-          ...formData
+          ...formData,
+          contactPhone: `${dialCodeFor(formData.phoneCountry)} ${formData.contactPhone}`.trim()
         });
         localStorage.setItem('msmebooks_partner_applications', JSON.stringify(existing));
       } catch {
         // Ignore storage quota / sandbox restrictions
       }
       setSubmittedRef(trackingCode);
-      setCurrentStep(6);
+      setCurrentStep(7);
     }
   };
 
@@ -136,20 +159,21 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
         {/* Multi-Step Progress Indicator */}
         <div className="mb-8 transition-colors duration-300 ease-in-out">
           <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
-            <span>Step {currentStep} of 6</span>
+            <span>Step {currentStep} of {TOTAL_STEPS}</span>
             <span className="text-[#0A3981] dark:text-[#8CE600]">
               {currentStep === 1 && 'Partner Type'}
               {currentStep === 2 && 'Business Information'}
               {currentStep === 3 && 'Experience & Capacity'}
               {currentStep === 4 && 'Partnership Interests'}
               {currentStep === 5 && 'Agreements & Policies'}
-              {currentStep === 6 && 'Submission Confirmation'}
+              {currentStep === 6 && 'E-Sign'}
+              {currentStep === 7 && 'Submission Confirmation'}
             </span>
           </div>
           <div className="w-full bg-slate-100 dark:bg-[#061F4A] h-2 rounded-full overflow-hidden transition-colors duration-300">
             <div
               className="bg-gradient-to-r from-[#0A3981] to-[#8CE600] h-full transition-all duration-300"
-              style={{ width: `${(currentStep / 6) * 100}%` }}
+              style={{ width: `${(currentStep / TOTAL_STEPS) * 100}%` }}
             />
           </div>
         </div>
@@ -215,7 +239,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Primary Partner Category ({PARTNER_CATEGORIES.length} Tracks) *
+                Primary Partner Category ({FORM_CATEGORIES.length} Tracks) *
               </label>
               <div className="relative w-full sm:w-60">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -229,7 +253,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
               </div>
             </div>
             <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1 mb-6">
-              {PARTNER_CATEGORIES.filter((cat) => {
+              {FORM_CATEGORIES.filter((cat) => {
                 const q = categorySearch.trim().toLowerCase();
                 if (!q) return true;
                 return (
@@ -259,6 +283,10 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                   </div>
                 </label>
               ))}
+            </div>
+
+            <div className="mb-6">
+              <ClassificationGuarantee />
             </div>
 
             <div className="flex justify-end pt-4 border-t border-slate-100 dark:border-blue-900/60 transition-colors duration-300 ease-in-out">
@@ -317,65 +345,21 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                     <Globe className="w-3.5 h-3.5 text-[#0A3981] dark:text-[#8CE600]" />
                     <span>Country (Worldwide) *</span>
                   </label>
-                  <select
-                    value={formData.country}
-                    onChange={(e) => handleCountryChange(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#061F4A] border border-slate-300 dark:border-blue-800 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0A3981] dark:focus:ring-[#8CE600] focus:outline-none cursor-pointer"
-                  >
-                    <optgroup label="🌍 Pan-African Hubs">
-                      {ALL_WORLD_COUNTRIES.filter((c) => c.region === 'Pan-Africa').map((c) => (
-                        <option key={c.code} value={c.name}>
-                          {c.flag} {c.name} ({c.states.length} states/regions)
-                        </option>
-                      ))}
-                    </optgroup>
-
-                    <optgroup label="🌐 Global Anchor Markets">
-                      {ALL_WORLD_COUNTRIES.filter((c) => c.region !== 'Pan-Africa' && ['US', 'GB', 'IN', 'AE', 'CA', 'AU', 'DE', 'FR', 'SG', 'SA'].includes(c.code)).map((c) => (
-                        <option key={c.code} value={c.name}>
-                          {c.flag} {c.name} ({c.states.length} states/provinces)
-                        </option>
-                      ))}
-                    </optgroup>
-
-                    <optgroup label="🌐 All Countries of the World (A to Z)">
-                      {ALL_WORLD_COUNTRIES.map((c) => (
-                        <option key={c.code} value={c.name}>
-                          {c.flag} {c.name}
-                        </option>
-                      ))}
-                    </optgroup>
-                  </select>
+                  <CountrySearchSelect value={formData.country} onChange={handleCountryChange} required />
                 </div>
 
                 {/* 2. Dynamic State / Province Selector */}
                 <div>
                   <label className="block font-medium text-slate-700 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-[#0A3981] dark:text-[#8CE600]" />
-                    <span>State / Province / Region in {formData.country} *</span>
+                    <span>State / Province / Region *</span>
                   </label>
-                  {availableStates.length > 0 ? (
-                    <select
-                      value={formData.state}
-                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#061F4A] border border-slate-300 dark:border-blue-800 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0A3981] dark:focus:ring-[#8CE600] focus:outline-none cursor-pointer"
-                    >
-                      {availableStates.map((st) => (
-                        <option key={st} value={st}>
-                          {st}
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <input
-                      type="text"
-                      required
-                      value={formData.state}
-                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      placeholder="e.g. State or Region"
-                      className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#061F4A] border border-slate-300 dark:border-blue-800 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-[#0A3981] dark:focus:ring-[#8CE600] focus:outline-none"
-                    />
-                  )}
+                  <StateSearchSelect
+                    country={formData.country}
+                    value={formData.state}
+                    onChange={(state) => setFormData((prev) => ({ ...prev, state }))}
+                    required
+                  />
                 </div>
               </div>
 
@@ -404,7 +388,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block font-medium text-slate-700 dark:text-slate-200 mb-1">Contact Lead Person *</label>
                   <input
@@ -427,15 +411,15 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                     className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#061F4A] border border-slate-300 dark:border-blue-800 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-[#0A3981] dark:focus:ring-[#8CE600] focus:outline-none"
                   />
                 </div>
-                <div>
+                <div className="sm:col-span-2">
                   <label className="block font-medium text-slate-700 dark:text-slate-200 mb-1">Phone / WhatsApp *</label>
-                  <input
-                    type="tel"
-                    required
+                  <PhoneWithCountryCode
+                    countryName={formData.phoneCountry}
+                    onCountryChange={(name) => setFormData((prev) => ({ ...prev, phoneCountry: name }))}
                     value={formData.contactPhone}
-                    onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                    placeholder="+234 800 000 0000"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#061F4A] border border-slate-300 dark:border-blue-800 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-[#0A3981] dark:focus:ring-[#8CE600] focus:outline-none"
+                    onChange={(contactPhone) => setFormData((prev) => ({ ...prev, contactPhone }))}
+                    required
+                    placeholder="800 000 0000"
                   />
                 </div>
               </div>
@@ -546,17 +530,8 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-              {[
-                'Referral sales & commission earning',
-                'Software resale & direct customer invoicing',
-                'POS hardware sales & bundle installation',
-                'Data migration from legacy accounting systems',
-                'Client staff onboarding & ongoing training',
-                'Outsourced monthly bookkeeping retainers',
-                'Tax filing & statutory audit advisory',
-                'Regional distribution & sub-agent management'
-              ].map((interest, idx) => {
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 max-h-[46vh] overflow-y-auto pr-1">
+              {PARTNER_SCOPE_OPTIONS.map((interest, idx) => {
                 const isChecked = formData.interests.includes(interest);
                 return (
                   <label
@@ -610,45 +585,22 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
               </p>
             </div>
 
-            <div className="space-y-4 mb-8 bg-slate-50 dark:bg-[#061F4A] p-5 rounded-2xl border border-slate-200 dark:border-blue-800 text-xs sm:text-sm">
-              <label className="flex items-start gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  required
-                  checked={formData.agreePartnerTerms}
-                  onChange={(e) => setFormData({ ...formData, agreePartnerTerms: e.target.checked })}
-                  className="mt-1 rounded text-[#0A3981] dark:text-[#8CE600] focus:ring-[#0A3981] dark:focus:ring-[#8CE600]"
-                />
-                <span className="text-slate-700 dark:text-slate-300">
-                  I accept the <strong className="text-slate-900 dark:text-white">MsmeBooks Master Partner Agreement</strong>, confirming that our organization will represent MsmeBooks software ethically, adhere to brand guidelines, and preserve customer confidentiality.
-                </span>
-              </label>
-
-              <label className="flex items-start gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  required
-                  checked={formData.agreeCommissionPolicy}
-                  onChange={(e) => setFormData({ ...formData, agreeCommissionPolicy: e.target.checked })}
-                  className="mt-1 rounded text-[#0A3981] dark:text-[#8CE600] focus:ring-[#0A3981] dark:focus:ring-[#8CE600]"
-                />
-                <span className="text-slate-700 dark:text-slate-300">
-                  I understand the <strong className="text-slate-900 dark:text-white">Commission & Payout Policy</strong>, recognizing that commissions (15%–40%) are paid on qualifying collected subscription payments and subject to applicable partner agreement terms.
-                </span>
-              </label>
-
-              <label className="flex items-start gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  required
-                  checked={formData.agreePrivacyPolicy}
-                  onChange={(e) => setFormData({ ...formData, agreePrivacyPolicy: e.target.checked })}
-                  className="mt-1 rounded text-[#0A3981] dark:text-[#8CE600] focus:ring-[#0A3981] dark:focus:ring-[#8CE600]"
-                />
-                <span className="text-slate-700 dark:text-slate-300">
-                  I consent to the <strong className="text-slate-900 dark:text-white">Data Privacy & Security Policy</strong> governing partner directory publishing, lead routing, and customer communication.
-                </span>
-              </label>
+            <div className="mb-8">
+              <PolicyAgreementChecklist
+                value={{
+                  partnerAgreement: formData.agreePartnerTerms,
+                  commissionPolicy: formData.agreeCommissionPolicy,
+                  privacyPolicy: formData.agreePrivacyPolicy
+                }}
+                onChange={(v) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    agreePartnerTerms: v.partnerAgreement,
+                    agreeCommissionPolicy: v.commissionPolicy,
+                    agreePrivacyPolicy: v.privacyPolicy
+                  }))
+                }
+              />
             </div>
 
             <div className="flex justify-between items-center pt-4 border-t border-slate-100 dark:border-blue-900/60 transition-colors duration-300 ease-in-out">
@@ -661,18 +613,73 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
               </button>
               <button
                 type="submit"
-                disabled={!formData.agreePartnerTerms || !formData.agreeCommissionPolicy || !formData.agreePrivacyPolicy}
+                disabled={!allPoliciesAccepted({ partnerAgreement: formData.agreePartnerTerms, commissionPolicy: formData.agreeCommissionPolicy, privacyPolicy: formData.agreePrivacyPolicy })}
                 className="inline-flex items-center gap-2 py-3.5 px-7 text-sm font-bold text-white dark:text-[#061F4A] bg-[#0A3981] dark:bg-[#8CE600] hover:bg-[#072c66] dark:hover:bg-[#9be81c] disabled:opacity-50 disabled:cursor-not-allowed rounded-xl shadow-lg transition-colors cursor-pointer"
               >
-                Submit Official Partner Application
-                <Check className="w-4 h-4 text-[#8CE600] dark:text-[#061F4A]" />
+                Continue to E-Sign
+                <ArrowRight className="w-4 h-4 text-[#8CE600] dark:text-[#061F4A]" />
               </button>
             </div>
           </form>
         )}
 
-        {/* Step 6: Submission & Review Confirmation */}
+        {/* Step 6: Electronic Signature */}
         {currentStep === 6 && (
+          <form onSubmit={handleNext}>
+            <div className="mb-6">
+              <h3 className="text-xl sm:text-2xl font-black text-[#0A3981] dark:text-white">
+                Electronic Signature &amp; Execution
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                Provide your electronic signature and affirm legal authority to execute this contract.
+              </p>
+            </div>
+
+            <div className="space-y-4 mb-8 text-xs sm:text-sm">
+              <div>
+                <label className="block font-medium text-slate-700 dark:text-slate-200 mb-1">
+                  Type Full Legal Signatory Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formData.signatoryName}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, signatoryName: e.target.value }))}
+                  placeholder="e.g. Olufemi Babatunde"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-[#061F4A] border border-slate-300 dark:border-blue-800 rounded-xl text-slate-900 dark:text-white font-bold placeholder:text-slate-400 focus:ring-2 focus:ring-[#0A3981] dark:focus:ring-[#8CE600] focus:outline-none"
+                />
+              </div>
+
+              <SignaturePad signerName={formData.signatoryName} onSignedChange={setIsSigned} />
+
+              <div className="p-3 bg-slate-100 dark:bg-[#061F4A] rounded-xl text-[11px] text-slate-500 dark:text-slate-400 font-mono space-y-0.5">
+                <p>Acceptance Timestamp: {new Date().toUTCString()}</p>
+                <p>Legal Evidence: Cryptographic SHA-256 Signature Stamp &amp; Verified IP Logging</p>
+              </div>
+            </div>
+
+            <div className="flex justify-between items-center pt-4 border-t border-slate-100 dark:border-blue-900/60 transition-colors duration-300 ease-in-out">
+              <button
+                type="button"
+                onClick={handleBack}
+                className="py-3 px-5 text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white cursor-pointer"
+              >
+                Back
+              </button>
+              <button
+                type="submit"
+                disabled={!formData.signatoryName.trim() || !isSigned}
+                className="inline-flex items-center gap-2 py-3.5 px-7 text-sm font-bold text-slate-900 bg-[#84CC16] hover:bg-[#74C011] disabled:opacity-50 disabled:cursor-not-allowed rounded-xl shadow-lg transition-colors cursor-pointer"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Sign Agreement &amp; Submit
+              </button>
+            </div>
+          </form>
+        )}
+
+        {/* Step 7: Submission & Review Confirmation */}
+        {currentStep === 7 && (
           <div className="text-center py-6">
             <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-[#8CE600] flex items-center justify-center mx-auto mb-4 border border-transparent dark:border-emerald-800">
               <CheckCircle2 className="w-8 h-8" />

@@ -15,6 +15,8 @@ export interface DemoBookingPayload {
   country: string;
   industry: string;
   interestedModules: string[];
+  /** Subscription plan chosen in the demo form */
+  plan?: string;
   preferredDate: string;
   preferredTimeSlot: string;
   meetingPlatform: 'Google Meet' | 'Zoom' | 'WhatsApp Video' | 'In-Person (HQ)';

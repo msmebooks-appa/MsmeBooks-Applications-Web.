@@ -44,7 +44,6 @@ const PartnerQRScannerModal = lazy(() => import('./components/PartnerQRScannerMo
 const PartnerQRBadgeModal = lazy(() => import('./components/PartnerQRBadgeModal').then((m) => ({ default: m.PartnerQRBadgeModal })));
 const FloatingAiChatAssistant = lazy(() => import('./components/FloatingAiChatAssistant').then((m) => ({ default: m.FloatingAiChatAssistant })));
 const LiveSupportChat = lazy(() => import('./components/LiveSupportChat').then((m) => ({ default: m.LiveSupportChat })));
-const AccessibilityDevTreeSidebar = lazy(() => import('./components/AccessibilityDevTreeSidebar').then((m) => ({ default: m.AccessibilityDevTreeSidebar })));
 
 function DirectoryApp() {
   // Global filter state for partner discovery
@@ -592,18 +591,6 @@ function DirectoryApp() {
           onScrollToDirectory={scrollToDirectory}
         />
 
-        {/* Internal Development Debugging Tool: Accessible Navigation Tree & Sequence Inspector */}
-        <AccessibilityDevTreeSidebar
-          onFocusMarker={(partnerId) => {
-            setFocusedMarkerId(partnerId);
-            scrollToSection('map-section');
-          }}
-          onSelectPartner={handleSelectPartnerForProfile}
-          announcementLogs={announcementLogs}
-          onClearLogs={() => setAnnouncementLogs([])}
-          currentFocusedMarkerId={focusedMarkerId}
-          filteredPartners={activeFilteredPartners}
-        />
       </Suspense>
 
 
