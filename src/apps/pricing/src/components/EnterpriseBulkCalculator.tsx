@@ -151,7 +151,7 @@ export const EnterpriseBulkCalculator: React.FC<EnterpriseBulkCalculatorProps> =
         businessName: 'Enterprise Client (Bulk Calculation)',
         contactName: 'Executive Procurement Lead',
         email: 'procurement@enterprise.com',
-        phone: '+234 915 848 2622',
+        phone: '+234 905 244 6787',
         address: 'Enterprise Headquarters',
         country: 'Nigeria',
         taxId: 'TIN-PENDING',

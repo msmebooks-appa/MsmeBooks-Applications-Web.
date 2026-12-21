@@ -206,7 +206,7 @@ export const fr: TranslationDictionary = {
     subtitle: 'Réponse habituelle en moins de 5 minutes • Bureau Support Afrique & International',
     agentOnline: 'Équipe d\'Assistance en Ligne',
     callDirect: 'Ligne Téléphonique Directe',
-    callNow: 'Appeler le +2349158482622',
+    callNow: 'Appeler le +2349052446787',
     faqsTab: 'Foire Aux Questions',
     chatTab: 'Discussion en Direct',
     placeholder: 'Posez votre question comptable ou technique...',

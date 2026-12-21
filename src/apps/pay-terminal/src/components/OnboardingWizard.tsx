@@ -34,7 +34,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
   const [formData, setFormData] = useState({
     fullName: 'Adewale Johnson',
     email: 'adewale@msmestore.ng',
-    phone: '+2349158482622',
+    phone: '+2349052446787',
     companyName: 'Lekki Superstores & Mart Ltd',
     industry: 'Retail & Supermarket',
     country: 'Nigeria',

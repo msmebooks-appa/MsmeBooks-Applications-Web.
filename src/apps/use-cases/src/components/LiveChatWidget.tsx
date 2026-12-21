@@ -471,7 +471,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ onOpenDemo, onNa
                   </a>
 
                   <a
-                    href="tel:+2348006763266"
+                    href="tel:+2349052446787"
                     className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-[#112A42] hover:bg-slate-100 dark:hover:bg-[#163554] border border-slate-100 dark:border-white/5 transition-colors"
                   >
                     <div className="flex items-center gap-2">

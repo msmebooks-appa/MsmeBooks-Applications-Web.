@@ -49,10 +49,10 @@ export const StillNeedHelp: React.FC<StillNeedHelpProps> = ({ onOpenAiAssistant,
 
             <div className="space-y-3">
               <a
-                href="tel:+2349158482622"
+                href="tel:+2349052446787"
                 className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#1254B5] hover:bg-[#0A3D87] transition shadow-sm"
               >
-                <span>Call Sales: +234 915 848 2622</span>
+                <span>Call Sales: +234 905 244 6787</span>
               </a>
               <div className="text-center text-[11px] text-slate-400 flex items-center justify-center gap-1">
                 <Clock className="w-3 h-3" /> Mon – Sat: 8:00 AM – 6:00 PM (WAT)
@@ -137,7 +137,7 @@ export const StillNeedHelp: React.FC<StillNeedHelpProps> = ({ onOpenAiAssistant,
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#B7E522]" />
             <span>
-              Official MsmeBooks Support Hotline: <strong>+2349158482622</strong> | Web: <strong>www.msmebooks.org</strong>
+              Official MsmeBooks Support Hotline: <strong>+2349052446787</strong> | Web: <strong>www.msmebooks.org</strong>
             </span>
           </div>
           <div className="text-slate-400">

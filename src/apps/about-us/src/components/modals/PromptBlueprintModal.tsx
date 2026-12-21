@@ -54,7 +54,7 @@ Section 15: Final Conversion CTA (Get Started, Book Demo, Explore)
 
 5. CONTACT & VERIFICATION
 Website: www.msmebooks.org
-Phone: +2349158482622
+Phone: +2349052446787
 Closing Brand Statement: "MsmeBooks — Empowering Businesses. Simplifying Growth."`;
 
 export const PromptBlueprintModal: React.FC<PromptBlueprintModalProps> = ({ isOpen, onClose }) => {

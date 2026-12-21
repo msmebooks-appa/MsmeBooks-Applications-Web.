@@ -5,7 +5,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'faq-1',
     question: 'How can I contact the MsmeBooks sales team?',
     answer:
-      'You can reach our sales team directly via phone at +234 915 848 2622, via official email at sales@msmebooks.org, or through our WhatsApp Business channel. Alternatively, submit the contact form on this page selecting "Sales & Pricing", and a regional business solutions consultant will respond promptly to understand your operational needs.',
+      'You can reach our sales team directly via phone at +234 905 244 6787, via official email at sales@msmebooks.org, or through our WhatsApp Business channel. Alternatively, submit the contact form on this page selecting "Sales & Pricing", and a regional business solutions consultant will respond promptly to understand your operational needs.',
     category: 'sales',
     actionLabel: 'Contact Sales',
     actionEnquiryType: 'Sales & Pricing',
@@ -32,7 +32,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'faq-4',
     question: 'How do I get technical support for my account?',
     answer:
-      'Active users can access technical support through their MsmeBooks dashboard ticket portal, via email at support@msmebooks.org, or through our direct phone line at +234 915 848 2622 during business hours (Monday to Friday, 8:00 AM – 6:00 PM WAT). You may also attach system screenshots or diagnostic reports through the contact form on this page by choosing "Technical Support".',
+      'Active users can access technical support through their MsmeBooks dashboard ticket portal, via email at support@msmebooks.org, or through our direct phone line at +234 905 244 6787 during business hours (Monday to Friday, 8:00 AM – 6:00 PM WAT). You may also attach system screenshots or diagnostic reports through the contact form on this page by choosing "Technical Support".',
     category: 'support',
     actionLabel: 'Submit Support Ticket',
     actionEnquiryType: 'Technical Support',

@@ -882,7 +882,7 @@ export const EN_TRANSLATIONS: Translations = {
   chat_q2: 'Can MsmeBooks handle multi-branch inventory?',
   chat_q3: 'How do I activate the 14-day Free Trial?',
   chat_simulated_reply:
-    'Thank you for reaching out! A specialist has received your message. You can also reach our desk at support@msmebooks.org or +234 915 848 2622 for immediate assistance.',
+    'Thank you for reaching out! A specialist has received your message. You can also reach our desk at support@msmebooks.org or +234 905 244 6787 for immediate assistance.',
 
   conn_online: 'Online',
   conn_offline: 'Offline Mode',

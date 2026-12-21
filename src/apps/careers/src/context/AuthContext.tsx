@@ -274,12 +274,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Firebase Auth State Listener
   useEffect(() => {
+    if (!auth || !db) {
+      setAuthReady(true);
+      return;
+    }
+    const firestore = db;
     const unsubscribeAuth = onAuthStateChanged(auth, async (fbUser) => {
       setFirebaseUser(fbUser);
 
       if (fbUser) {
         try {
-          const userDocRef = doc(db, 'users', fbUser.uid);
+          const userDocRef = doc(firestore, 'users', fbUser.uid);
           const userSnapshot = await getDoc(userDocRef);
 
           if (userSnapshot.exists()) {
@@ -459,6 +464,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       // Real Firebase Authentication
+      if (!auth || !db) {
+        setIsLoading(false);
+        return { success: false, error: 'Live authentication is not configured in this preview. Use one of the quick demo accounts below.' };
+      }
       const cred = await signInWithEmailAndPassword(auth, normalizedEmail, password);
       const uid = cred.user.uid;
 
@@ -519,6 +528,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const normalizedEmail = data.email.trim().toLowerCase();
 
       // 1. Create user in Firebase Auth
+      if (!auth || !db) {
+        setIsLoading(false);
+        return { success: false, error: 'Live registration is not configured in this preview. Use one of the quick demo accounts below.' };
+      }
       const cred = await createUserWithEmailAndPassword(auth, normalizedEmail, password);
       const uid = cred.user.uid;
 
@@ -579,6 +592,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const targetRole = role || 'candidate';
 
       if (provider === 'google') {
+        if (!auth || !db) {
+          setIsLoading(false);
+          return { success: false, isNewUser: false, error: 'Google sign-in is not configured in this preview.' };
+        }
         const googleProvider = new GoogleAuthProvider();
         googleProvider.addScope('profile');
         googleProvider.addScope('email');
@@ -687,7 +704,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Sign Out
   const signOut = async () => {
     try {
-      await fbSignOut(auth);
+      if (auth) await fbSignOut(auth);
     } catch (e) {
       console.warn('Firebase signout warning:', e);
     }

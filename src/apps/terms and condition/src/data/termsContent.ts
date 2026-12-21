@@ -9,7 +9,7 @@ export const DOCUMENT_METADATA = {
   totalSections: 33,
   estimatedReadTime: "24 min read",
   brandWebsite: "www.msmebooks.org",
-  supportPhone: "+2349158482622",
+  supportPhone: "+2349052446787",
   supportEmail: "support@msmebooks.org",
   legalEmail: "legal@msmebooks.org",
   companyPlaceholder: "[MsmeBooks Technologies Ltd / Insert Registered Legal Entity]",
@@ -737,7 +737,7 @@ export const TERMS_SECTIONS: SectionItem[] = [
         paragraphs: [
           "Platform Brand: MsmeBooks",
           "Website: www.msmebooks.org",
-          "Official Telephone: +2349158482622",
+          "Official Telephone: +2349052446787",
           "Legal & Compliance Email: legal@msmebooks.org",
           "General Customer Support: support@msmebooks.org",
           "Registered Corporate Entity: [MsmeBooks Technologies Ltd / Insert Verified Legal Entity]",

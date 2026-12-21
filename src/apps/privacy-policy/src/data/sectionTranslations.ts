@@ -328,7 +328,7 @@ export const SECTION_TRANSLATIONS: Partial<Record<SupportedLanguage, Record<numb
       subsections: [
         {
           title: "25.1 Coordonnées Officielles du DPO",
-          body: "Courriel : dpo@msmebooks.org | Téléphone : +2349158482622 | Adresse : Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigéria."
+          body: "Courriel : dpo@msmebooks.org | Téléphone : +2349052446787 | Adresse : Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigéria."
         }
       ]
     }
@@ -646,7 +646,7 @@ export const SECTION_TRANSLATIONS: Partial<Record<SupportedLanguage, Record<numb
       subsections: [
         {
           title: "25.1 Canais Oficiais de Atendimento",
-          body: "E-mail: dpo@msmebooks.org | Telefone: +2349158482622 | Endereço: Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigéria."
+          body: "E-mail: dpo@msmebooks.org | Telefone: +2349052446787 | Endereço: Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigéria."
         }
       ]
     }
@@ -964,7 +964,7 @@ export const SECTION_TRANSLATIONS: Partial<Record<SupportedLanguage, Record<numb
       subsections: [
         {
           title: "25.1 Canales Oficiales",
-          body: "Correo electrónico: dpo@msmebooks.org | Teléfono: +2349158482622 | Dirección: Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigeria."
+          body: "Correo electrónico: dpo@msmebooks.org | Teléfono: +2349052446787 | Dirección: Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigeria."
         }
       ]
     }

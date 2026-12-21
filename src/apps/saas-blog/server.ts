@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // [NETLIFY DEPLOYMENT NOTICE]
 // This Express backend dev server file is not intended to be executed on Netlify.
 // Netlify is a static SPA hosting platform that serves client-side builds.
@@ -129,7 +129,7 @@
 // 
 //     if (aiClient) {
 //       try {
-//         const systemInstruction = `You are the MsmeBooks Business Assistant, an expert AI advisor for MsmeBooks (www.msmebooks.org, phone: +2349158482622), an all-in-one Accounting, POS, Inventory and Business Management platform built specifically for micro, small and medium enterprises (MSMEs) in Africa and worldwide.
+//         const systemInstruction = `You are the MsmeBooks Business Assistant, an expert AI advisor for MsmeBooks (www.msmebooks.org, phone: +2349052446787), an all-in-one Accounting, POS, Inventory and Business Management platform built specifically for micro, small and medium enterprises (MSMEs) in Africa and worldwide.
 // Your tone is professional, warm, encouraging, authoritative, and practical.
 // You specialize in:
 // - Small business accounting and bookkeeping (double-entry, bank reconciliation, financial statements)

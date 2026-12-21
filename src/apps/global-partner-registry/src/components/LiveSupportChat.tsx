@@ -1142,14 +1142,14 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({
                 
                 <div className="space-y-1.5">
                   <a
-                    href="tel:+2349158482622"
+                    href="tel:+2349052446787"
                     className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white transition-colors"
                   >
                     <span className="font-semibold flex items-center gap-1.5">
                       <span>🇳🇬</span>
                       <span>Nigeria Commercial Desk:</span>
                     </span>
-                    <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">+234 915 848 2622</span>
+                    <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">+234 905 244 6787</span>
                   </a>
 
                   <a

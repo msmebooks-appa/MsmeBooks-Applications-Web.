@@ -121,11 +121,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <div className="flex items-center gap-4 text-[12px]">
             <a 
-              href="tel:+2349158482622" 
+              href="tel:+2349052446787" 
               className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-lime-600 dark:hover:text-lime-400 transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-lime-600 dark:text-lime-400" />
-              <span>+234 915 848 2622</span>
+              <span>+234 905 244 6787</span>
             </a>
             <span className="text-slate-400 dark:text-slate-600 hidden md:inline">|</span>
             <a 
@@ -545,7 +545,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
               <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-3 py-1">
                 <span>Support Line:</span>
-                <span className="text-lime-600 dark:text-lime-400 font-semibold">+234 915 848 2622</span>
+                <span className="text-lime-600 dark:text-lime-400 font-semibold">+234 905 244 6787</span>
               </div>
               <button 
                 onClick={() => { onOpenBecomePartner(); setMobileMenuOpen(false); }}

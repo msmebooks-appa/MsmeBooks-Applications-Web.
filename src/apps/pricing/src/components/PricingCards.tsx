@@ -1189,10 +1189,10 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
             </a>
             <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">|</span>
             <a
-              href="tel:+2349158482622"
+              href="tel:+2349052446787"
               className="font-bold text-[#0A4FD5] dark:text-blue-400 hover:underline"
             >
-              Call +234 915 848 2622
+              Call +234 905 244 6787
             </a>
             <span className="text-slate-300 dark:text-slate-700">|</span>
             <a

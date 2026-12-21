@@ -251,7 +251,7 @@ export const TermsContent: React.FC<TermsContentProps> = ({
                       </div>
                       <div className="p-3 bg-white dark:bg-[#0A1A2C] rounded-lg border border-slate-200/60 dark:border-slate-800 space-y-1">
                         <span className="text-slate-400 dark:text-slate-500 font-medium">{t.sectionControls.commLabel}</span>
-                        <p className="text-slate-700 dark:text-slate-300">{t.sectionControls.telephoneLabel} <span className="font-semibold text-[#0B3558] dark:text-[#84CC16]">+234 915 848 2622</span></p>
+                        <p className="text-slate-700 dark:text-slate-300">{t.sectionControls.telephoneLabel} <span className="font-semibold text-[#0B3558] dark:text-[#84CC16]">+234 905 244 6787</span></p>
                         <p className="text-slate-700 dark:text-slate-300">{t.sectionControls.legalDeskLabel} <a href="mailto:legal@msmebooks.org" className="text-[#0B3558] dark:text-[#38BDF8] font-semibold underline">legal@msmebooks.org</a></p>
                         <p className="text-slate-700 dark:text-slate-300">{t.sectionControls.websiteLabel} <a href="https://www.msmebooks.org" target="_blank" rel="noopener noreferrer" className="text-[#0B3558] dark:text-[#38BDF8] font-semibold underline">www.msmebooks.org</a></p>
                       </div>

@@ -22,7 +22,7 @@ export const POLICY_METADATA = {
   companyName: "MsmeBooks",
   website: "www.msmebooks.org",
   supportUrl: "https://www.msmebooks.org",
-  phone: "+2349158482622",
+  phone: "+2349052446787",
   dpoEmail: "dpo@msmebooks.org",
   privacyEmail: "privacy@msmebooks.org",
   legalEntity: "MsmeBooks Technologies Limited (RC / Registered Entity [Legal Review Pending])",
@@ -619,7 +619,7 @@ export const POLICY_SECTIONS: PolicySection[] = [
     subsections: [
       {
         title: "25.1 Official Privacy Contact Channels",
-        body: "• Platform: MsmeBooks (www.msmebooks.org)\n• Telephone: +2349158482622\n• Data Protection Officer (DPO): dpo@msmebooks.org\n• General Privacy Inquiries: privacy@msmebooks.org\n• Legal Entity: MsmeBooks Technologies Limited (RC / Registered Entity [Legal Review Pending])\n• Corporate Address: Plot 14, Commercial Avenue, Victoria Island / CBD, Lagos, Nigeria [Registered Address Pending Confirmation]"
+        body: "• Platform: MsmeBooks (www.msmebooks.org)\n• Telephone: +2349052446787\n• Data Protection Officer (DPO): dpo@msmebooks.org\n• General Privacy Inquiries: privacy@msmebooks.org\n• Legal Entity: MsmeBooks Technologies Limited (RC / Registered Entity [Legal Review Pending])\n• Corporate Address: Plot 14, Commercial Avenue, Victoria Island / CBD, Lagos, Nigeria [Registered Address Pending Confirmation]"
       },
       {
         title: "25.2 Escalation to Supervisory Authority",
@@ -680,7 +680,7 @@ export const PRIVACY_FAQS = [
   },
   {
     q: "How do I report a privacy concern or security issue?",
-    a: "You can report privacy concerns directly to our Data Protection Officer at dpo@msmebooks.org, submit a ticket via our interactive Rights Centre, or call our direct line at +2349158482622. We triage and respond to all privacy escalations promptly."
+    a: "You can report privacy concerns directly to our Data Protection Officer at dpo@msmebooks.org, submit a ticket via our interactive Rights Centre, or call our direct line at +2349052446787. We triage and respond to all privacy escalations promptly."
   },
   {
     q: "What privacy laws apply to MsmeBooks?",
@@ -688,7 +688,7 @@ export const PRIVACY_FAQS = [
   },
   {
     q: "How can I contact the privacy team?",
-    a: "You can reach the MsmeBooks Privacy Office via email at dpo@msmebooks.org or privacy@msmebooks.org, via phone at +2349158482622, or by visiting our website at www.msmebooks.org."
+    a: "You can reach the MsmeBooks Privacy Office via email at dpo@msmebooks.org or privacy@msmebooks.org, via phone at +2349052446787, or by visiting our website at www.msmebooks.org."
   }
 ];
 

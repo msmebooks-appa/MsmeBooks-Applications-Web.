@@ -17,8 +17,20 @@ export const SCOPES = [
 ];
 
 const APP_NAME = 'msmebooks-prof-services';
-const app = getApps().find((a) => a.name === APP_NAME) || initializeApp(firebaseConfig, APP_NAME);
-const auth = getAuth(app);
+const hasFirebaseApiKey = Boolean(
+  typeof firebaseConfig.apiKey === 'string' && firebaseConfig.apiKey.trim().length > 0
+);
+
+let auth: ReturnType<typeof getAuth> | null = null;
+if (hasFirebaseApiKey) {
+  try {
+    const app = getApps().find((a) => a.name === APP_NAME) || initializeApp(firebaseConfig, APP_NAME);
+    auth = getAuth(app);
+  } catch (err) {
+    console.warn('[Professional Services] Firebase Calendar auth disabled:', err);
+    auth = null;
+  }
+}
 
 const provider = new GoogleAuthProvider();
 SCOPES.forEach((scope) => provider.addScope(scope));
@@ -31,6 +43,11 @@ export const initCalendarAuth = (
   onAuthSuccess?: (user: User, token: string) => void,
   onAuthFailure?: (user: User | null) => void
 ) => {
+  if (!auth) {
+    cachedAccessToken = null;
+    if (onAuthFailure) onAuthFailure(null);
+    return () => {};
+  }
   return onAuthStateChanged(auth, (user: User | null) => {
     if (user) {
       if (cachedAccessToken) {
@@ -50,6 +67,9 @@ export const googleSignInForCalendar = async (): Promise<{
   user: User;
   accessToken: string;
 }> => {
+  if (!auth) {
+    throw new Error('Google Calendar live sync is not configured in this environment. You can still download the .ics invite.');
+  }
   try {
     isSigningIn = true;
     provider.setCustomParameters({ prompt: 'consent' });
@@ -76,7 +96,9 @@ export const clearCalendarAccessToken = (): void => {
 
 export const googleCalendarSignOut = async (): Promise<void> => {
   cachedAccessToken = null;
-  await auth.signOut();
+  if (auth) {
+    await auth.signOut();
+  }
 };
 
 /**
@@ -168,7 +190,7 @@ export async function pushBookingToGoogleCalendar(
     `Payment Status: ${booking.paymentStatus}${booking.paymentTransactionRef ? ` • Ref: ${booking.paymentTransactionRef}` : ''}`,
     booking.requirements ? `Requirements: ${booking.requirements}` : '',
     '',
-    'Support Desk: +234 915 848 2622 | https://www.msmebooks.org',
+    'Support Desk: +234 905 244 6787 | https://www.msmebooks.org',
   ]
     .filter(Boolean)
     .join('\n');

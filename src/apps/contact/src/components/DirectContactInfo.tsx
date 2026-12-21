@@ -25,8 +25,8 @@ export const DirectContactInfo: React.FC = () => {
     {
       id: 'phone',
       title: tDict.direct.phoneTitle,
-      value: '+234 915 848 2622',
-      href: 'tel:+2349158482622',
+      value: '+234 905 244 6787',
+      href: 'tel:+2349052446787',
       actionLabel: 'Call Now',
       icon: Phone,
       allowCopy: true,
@@ -35,7 +35,7 @@ export const DirectContactInfo: React.FC = () => {
     {
       id: 'whatsapp',
       title: tDict.direct.whatsappTitle,
-      value: '+234 915 848 2622',
+      value: '+234 905 244 6787',
       href: 'https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20software',
       actionLabel: 'Chat on WhatsApp',
       icon: MessageCircle,

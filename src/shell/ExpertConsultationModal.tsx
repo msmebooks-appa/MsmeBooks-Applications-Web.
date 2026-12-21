@@ -261,7 +261,7 @@ export const ExpertConsultationModal: React.FC<ExpertConsultationModalProps> = (
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+234 915 848 2622"
+                      placeholder="+234 905 244 6787"
                       className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0866FF]"
                     />
                   </div>

@@ -243,7 +243,7 @@ export const GetTerminalModal: React.FC<GetTerminalModalProps> = ({
               <p className="text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
                 Thank you, <strong>{contactName || 'Merchant'}</strong>. Our operations team serving{' '}
                 <strong>{deliveryDestination}</strong> will contact you at{' '}
-                <strong>{validPhones.length > 0 ? validPhones.join(', ') : '+2349158482622'}</strong>{' '}
+                <strong>{validPhones.length > 0 ? validPhones.join(', ') : '+2349052446787'}</strong>{' '}
                 to finalize SIM provisioning and express delivery for your{' '}
                 <strong>{HARDWARE_VARIANTS[selectedVariant].name}</strong>.
               </p>
@@ -498,8 +498,8 @@ export const GetTerminalModal: React.FC<GetTerminalModalProps> = ({
 
               <div className="text-center text-[10px] text-slate-400">
                 Or call sales directly:{' '}
-                <a href="tel:+2349158482622" className="text-[#0F4C81] dark:text-blue-400 font-bold">
-                  +2349158482622
+                <a href="tel:+2349052446787" className="text-[#0F4C81] dark:text-blue-400 font-bold">
+                  +2349052446787
                 </a>{' '}
                 •{' '}
                 <a href="https://www.msmebooks.org" target="_blank" rel="noreferrer" className="underline">

@@ -366,7 +366,7 @@ ${detected.length > 0 ? `â€¢ Modules requested: ${detected.join(', ')}\n` : ''}â
   };
 
   const handleUseSampleVoice = () => {
-    const sample = `We are Horizon Supermarkets in Lagos with 5 branches, 22 cashier users, and 2 central warehouses. We need multi-branch POS, inventory stock tracking, and payroll. My name is Chief Adeleke, contact email is adeleke@horizon.ng and phone is +234 915 848 2622.`;
+    const sample = `We are Horizon Supermarkets in Lagos with 5 branches, 22 cashier users, and 2 central warehouses. We need multi-branch POS, inventory stock tracking, and payroll. My name is Chief Adeleke, contact email is adeleke@horizon.ng and phone is +234 905 244 6787.`;
     setTranscript(sample);
     processTranscriptWithAI(sample);
   };
@@ -704,7 +704,7 @@ ${detected.length > 0 ? `â€¢ Modules requested: ${detected.join(', ')}\n` : ''}â
                   <input
                     type="tel"
                     required
-                    placeholder="+234 915 848 2622"
+                    placeholder="+234 905 244 6787"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className={`w-full px-3 py-2 rounded-xl border text-xs dark:bg-slate-800 dark:text-white transition-all ${

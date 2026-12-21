@@ -164,7 +164,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5 text-slate-400">
               <Phone className="w-3.5 h-3.5 text-lime-400" />
-              {t('nav.directSupport')}: <a href="tel:+2349158482622" className="text-slate-200 hover:text-white font-medium">+2349158482622</a>
+              {t('nav.directSupport')}: <a href="tel:+2349052446787" className="text-slate-200 hover:text-white font-medium">+2349052446787</a>
             </span>
             <span className="text-slate-400">
               {t('nav.trustedBy')}
@@ -474,7 +474,7 @@ export const Header: React.FC<HeaderProps> = ({
               {t('nav.startFree')}
             </a>
             <div className="text-center text-xs text-slate-500 dark:text-slate-400 pt-1">
-              {t('nav.directSupport')}: +2349158482622
+              {t('nav.directSupport')}: +2349052446787
             </div>
           </div>
         </div>

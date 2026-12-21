@@ -65,7 +65,7 @@ export const FAQ_TRANSLATIONS: Record<SupportedLanguage, TranslatedFaq[]> = {
     },
     {
       q: "How can I contact the MsmeBooks Data Protection Officer (DPO)?",
-      a: "You can reach our DPO team via email at dpo@msmebooks.org, call our Lagos compliance hotline at +2349158482622, or address postal correspondence to Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigeria."
+      a: "You can reach our DPO team via email at dpo@msmebooks.org, call our Lagos compliance hotline at +2349052446787, or address postal correspondence to Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigeria."
     }
   ],
   fr: [
@@ -127,7 +127,7 @@ export const FAQ_TRANSLATIONS: Record<SupportedLanguage, TranslatedFaq[]> = {
     },
     {
       q: "Comment puis-je joindre le Délégué à la Protection des Données (DPO) ?",
-      a: "Vous pouvez joindre notre équipe DPO par e-mail à dpo@msmebooks.org, par téléphone à Lagos au +2349158482622, ou par voie postale : Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigéria."
+      a: "Vous pouvez joindre notre équipe DPO par e-mail à dpo@msmebooks.org, par téléphone à Lagos au +2349052446787, ou par voie postale : Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigéria."
     }
   ],
   pt: [
@@ -189,7 +189,7 @@ export const FAQ_TRANSLATIONS: Record<SupportedLanguage, TranslatedFaq[]> = {
     },
     {
       q: "Como entrar em contato com o Encarregado de Proteção de Dados (DPO)?",
-      a: "Você pode falar com nossa equipe pelo e-mail dpo@msmebooks.org, pelo telefone em Lagos +2349158482622 ou por correspondência para: Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigéria."
+      a: "Você pode falar com nossa equipe pelo e-mail dpo@msmebooks.org, pelo telefone em Lagos +2349052446787 ou por correspondência para: Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigéria."
     }
   ],
   es: [
@@ -251,7 +251,7 @@ export const FAQ_TRANSLATIONS: Record<SupportedLanguage, TranslatedFaq[]> = {
     },
     {
       q: "¿Cómo puedo contactar al Delegado de Protección de Datos (DPO)?",
-      a: "Puede comunicarse con nuestro equipo de privacidad al correo dpo@msmebooks.org, por teléfono en Lagos al +2349158482622 o mediante correspondencia a: Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigeria."
+      a: "Puede comunicarse con nuestro equipo de privacidad al correo dpo@msmebooks.org, por teléfono en Lagos al +2349052446787 o mediante correspondencia a: Plot 14 Commercial Avenue, Victoria Island, Lagos, Nigeria."
     }
   ]
 };

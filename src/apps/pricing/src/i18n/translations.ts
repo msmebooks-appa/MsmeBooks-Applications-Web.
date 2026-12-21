@@ -685,7 +685,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       inputPlaceholder: 'Type your question here...',
       sendButton: 'Send',
       botResponsePrefix: 'MsmeBooks Specialist:',
-      phoneContact: 'Call: +234 915 848 2622',
+      phoneContact: 'Call: +234 905 244 6787',
       emailContact: 'support@msmebooks.org',
     },
     trialModal: {
@@ -1074,7 +1074,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       inputPlaceholder: 'Posez votre question ici...',
       sendButton: 'Envoyer',
       botResponsePrefix: 'Conseiller MsmeBooks :',
-      phoneContact: 'Tél : +234 915 848 2622',
+      phoneContact: 'Tél : +234 905 244 6787',
       emailContact: 'support@msmebooks.org',
     },
     trialModal: {
@@ -1463,7 +1463,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       inputPlaceholder: 'Escreva a sua mensagem aqui...',
       sendButton: 'Enviar',
       botResponsePrefix: 'Consultor MsmeBooks:',
-      phoneContact: 'Tel: +234 915 848 2622',
+      phoneContact: 'Tel: +234 905 244 6787',
       emailContact: 'support@msmebooks.org',
     },
     trialModal: {
@@ -1852,7 +1852,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       inputPlaceholder: 'Escriba su mensaje aquí...',
       sendButton: 'Enviar',
       botResponsePrefix: 'Asesor MsmeBooks:',
-      phoneContact: 'Tel: +234 915 848 2622',
+      phoneContact: 'Tel: +234 905 244 6787',
       emailContact: 'support@msmebooks.org',
     },
     trialModal: {

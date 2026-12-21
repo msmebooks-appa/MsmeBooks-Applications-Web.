@@ -133,11 +133,11 @@ export const Navbar: React.FC = () => {
             <span className="text-slate-700">•</span>
 
             <a
-              href="tel:+2349158482622"
+              href="tel:+2349052446787"
               className="flex items-center gap-1.5 hover:text-lime-300 transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-lime-400" />
-              <span className="font-medium">+234 915 848 2622</span>
+              <span className="font-medium">+234 905 244 6787</span>
             </a>
             <span className="hidden md:inline text-slate-600">•</span>
             <a

@@ -113,7 +113,7 @@ export const EnterpriseQuoteModal: React.FC<EnterpriseQuoteModalProps> = ({
         businessName: businessName || 'Enterprise Corporate Client',
         contactName: contactName ? `${contactName} (${jobTitle || 'Executive'})` : 'Procurement Director',
         email: email || 'procurement@enterprise.com',
-        phone: phone || '+234 915 848 2622',
+        phone: phone || '+234 905 244 6787',
         address: `${industry} Division`,
         country: country || 'Nigeria',
         taxId: taxId || 'FIRS-TIN-PENDING',

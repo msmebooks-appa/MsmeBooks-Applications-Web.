@@ -206,7 +206,7 @@ export const en: TranslationDictionary = {
     subtitle: 'Usually replies in under 5 minutes • Lagos & Global Support Desk',
     agentOnline: 'Support Team Online',
     callDirect: 'Direct Telephone Line',
-    callNow: 'Call +2349158482622',
+    callNow: 'Call +2349052446787',
     faqsTab: 'Help Center FAQs',
     chatTab: 'Live Agent Chat',
     placeholder: 'Type your message or accounting question...',

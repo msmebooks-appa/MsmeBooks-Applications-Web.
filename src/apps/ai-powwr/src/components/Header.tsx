@@ -73,11 +73,11 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
             <span className="hidden md:inline text-blue-200 dark:text-blue-300">|</span>
             <a
-              href="tel:+2349158482622"
+              href="tel:+2349052446787"
               className="hidden sm:inline-flex items-center gap-1 text-white hover:text-[#B7E522] transition-colors font-medium"
             >
               <PhoneCall className="w-3.5 h-3.5 text-[#B7E522]" />
-              {t('nav.directSupport', 'Direct Support')}: +234 915 848 2622
+              {t('nav.directSupport', 'Direct Support')}: +234 905 244 6787
             </a>
           </div>
 

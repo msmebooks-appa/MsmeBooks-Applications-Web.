@@ -380,9 +380,9 @@ export const ChatWithSalesWidget: React.FC = () => {
                 <MessageSquare className="w-4 h-4" />
               </a>
               <a
-                href="tel:+2349158482622"
+                href="tel:+2349052446787"
                 className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-blue-800/80 transition-colors"
-                title="Call +234 915 848 2622"
+                title="Call +234 905 244 6787"
                 aria-label="Call sales hotline"
               >
                 <Phone className="w-4 h-4" />

@@ -64,7 +64,7 @@ export function generateICSContent(booking: BookingRecord): string {
     `Engagement Mode: ${booking.consultationMode}`,
     `Client: ${booking.customerName} (${booking.businessName})`,
     `Payment Status: ${booking.paymentStatus}`,
-    `Support Hotline: +234 915 848 2622 | www.msmebooks.org`,
+    `Support Hotline: +234 905 244 6787 | www.msmebooks.org`,
   ].join('\\n');
 
   const location = booking.consultationMode === 'Online Consultation'

@@ -50,7 +50,7 @@ export const InvoiceReceiptModal: React.FC = () => {
 ==================================================================
 Entity Name: Next Software & Technology Ltd.
 Address: Ikeja Lagos, Nigeria. Pan-African Headquarters
-Phone: +234 915 848 2622 | Email: billing@msmebooks.org
+Phone: +234 905 244 6787 | Email: billing@msmebooks.org
 Web: https://www.msmebooks.org
 
 ${docType === 'receipt' ? 'RECEIPT NUMBER' : 'INVOICE NUMBER'}: ${
@@ -527,7 +527,7 @@ Thank you for choosing MsmeBooks - Powering African SMEs!
               Thank you for trusting MsmeBooks as your African business partner!
             </p>
             <p>
-              For enterprise queries, support, or billing adjustments, contact billing@msmebooks.org or call +234 915 848 2622.
+              For enterprise queries, support, or billing adjustments, contact billing@msmebooks.org or call +234 905 244 6787.
             </p>
           </div>
 

@@ -819,7 +819,7 @@ export const YearEndSubscriptionModal: React.FC<YearEndSubscriptionModalProps> =
                       type="tel"
                       value={billing.phone}
                       onChange={(e) => setBilling({ ...billing, phone: e.target.value })}
-                      placeholder="+234 915 848 2622"
+                      placeholder="+234 905 244 6787"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#081224] border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#0866FF]"
                     />
                   </div>

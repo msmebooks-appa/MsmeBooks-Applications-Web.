@@ -44,6 +44,11 @@ export const initCalendarAuthListener = (
   onConnected?: (user: FirebaseUser, token: string) => void,
   onDisconnected?: () => void
 ) => {
+  if (!auth) {
+    clearCalendarAccessToken();
+    onDisconnected?.();
+    return () => {};
+  }
   return onAuthStateChanged(auth, (fbUser) => {
     if (fbUser && cachedCalendarAccessToken) {
       onConnected?.(fbUser, cachedCalendarAccessToken);
@@ -60,6 +65,9 @@ export const connectGoogleCalendar = async (): Promise<{
   user: FirebaseUser;
   accessToken: string;
 }> => {
+  if (!auth) {
+    throw new Error('Google Calendar live sync is not configured in this environment.');
+  }
   const provider = new GoogleAuthProvider();
   SCOPES.forEach((scope) => provider.addScope(scope));
   provider.setCustomParameters({ prompt: 'consent' });

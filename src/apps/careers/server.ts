@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // [NETLIFY DEPLOYMENT NOTICE]
 // This Express backend dev server file is not intended to be executed on Netlify.
 // Netlify is a static SPA hosting platform that serves client-side builds.
@@ -2727,7 +2727,7 @@
 // Help candidates, employers, staffing agencies, and partners concisely (2â€“4 sentences max) with:
 // - Job applications, LinkedIn URL / PDF resume parsing, interview scheduling, and application tracking (in Profile -> My Interviews & Applications).
 // - Posting jobs, pricing plans, multi-currency payments (USD, NGN, KES, RWF, ZAR, GHS), and AI Magic Assist job drafting.
-// - Escalating urgent account or recruiter queries directly to MsmeBooks WhatsApp Support (+234 800 676 3266) whenever helpful.
+// - Escalating urgent account or recruiter queries directly to MsmeBooks WhatsApp Support (+234 905 244 6787) whenever helpful.
 // Keep tone warm, practical, and action-oriented.`,
 //           },
 //         });

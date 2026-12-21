@@ -99,7 +99,7 @@ export function LiveChatWidget() {
 
       if (lower.includes('offline') || lower.includes('network') || lower.includes('wifi') || lower.includes('connect')) {
         replyText =
-          'For offline terminals, please check the SIM network signal in the top status bar or toggle WiFi. You can also press "Fleet Audit" in your Merchant Dashboard to run edge diagnostics or call our field support hotline at +2349158482622.';
+          'For offline terminals, please check the SIM network signal in the top status bar or toggle WiFi. You can also press "Fleet Audit" in your Merchant Dashboard to run edge diagnostics or call our field support hotline at +2349052446787.';
       } else if (lower.includes('settle') || lower.includes('payout') || lower.includes('bank') || lower.includes('money')) {
         replyText =
           'MsmeBooks operates real-time instant settlement directly to your nominated commercial bank via NIBSS and Interswitch routes. Payouts occur automatically within 60-120 seconds of card approval. You can view real-time settlement logs in your Merchant Dashboard!';
@@ -108,15 +108,15 @@ export function LiveChatWidget() {
           'Thermal paper roll replenishment (standard 57mm x 40mm) is available with 24h delivery. We have logged your supply request, and our dispatch team will confirm your delivery address via WhatsApp or call.';
       } else if (lower.includes('pin') || lower.includes('lock') || lower.includes('supervisor')) {
         replyText =
-          'To unlock your terminal or reset the supervisor security PIN, please provide your registered Terminal Serial Number (e.g., POS-NG-0091) or call our verification line (+2349158482622) for instant remote unlock over-the-air.';
+          'To unlock your terminal or reset the supervisor security PIN, please provide your registered Terminal Serial Number (e.g., POS-NG-0091) or call our verification line (+2349052446787) for instant remote unlock over-the-air.';
       } else if (lower.includes('human') || lower.includes('agent') || lower.includes('speak') || lower.includes('call') || lower.includes('specialist')) {
         replyText =
-          'Agent Babatunde and Agent Chioma are both active on our Tier-2 Merchant Desk. You can reach our dedicated line right now at +2349158482622, or tap the WhatsApp button in the "Direct Channels" tab to message an agent directly with zero wait time.';
+          'Agent Babatunde and Agent Chioma are both active on our Tier-2 Merchant Desk. You can reach our dedicated line right now at +2349052446787, or tap the WhatsApp button in the "Direct Channels" tab to message an agent directly with zero wait time.';
       } else {
         replyText =
           'Thank you for contacting MsmeBooks Support. I have logged ticket #MB-' +
           Math.floor(100000 + Math.random() * 900000) +
-          ' for your request. Our support team is actively reviewing your terminal records. You can also reach us directly 24/7 on +2349158482622.';
+          ' for your request. Our support team is actively reviewing your terminal records. You can also reach us directly 24/7 on +2349052446787.';
       }
 
       setIsTyping(false);
@@ -394,11 +394,11 @@ export function LiveChatWidget() {
                   </div>
                 </div>
                 <a
-                  href="tel:+2349158482622"
+                  href="tel:+2349052446787"
                   className="w-full py-2 px-3 rounded-lg bg-[#0F4C81] hover:bg-[#0c3c66] text-white font-bold text-xs flex items-center justify-center space-x-1.5 transition-colors shadow-xs"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#84CC16]" />
-                  <span>Call +234 915 848 2622</span>
+                  <span>Call +234 905 244 6787</span>
                 </a>
               </div>
 

@@ -387,7 +387,7 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ t }) => {
                       <ExternalLink className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform" />
                     </div>
                     <span className="font-mono text-emerald-800 dark:text-emerald-300 font-semibold block mt-0.5">
-                      +234 915 848 2622
+                      +234 905 244 6787
                     </span>
                     <p className="text-[11px] text-emerald-700 dark:text-emerald-300/80 mt-1">
                       {t.chat.whatsappDesc}

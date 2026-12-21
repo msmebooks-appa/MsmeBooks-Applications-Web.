@@ -923,11 +923,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </ul>
               </div>
               <a
-                href="tel:+2349158482622"
+                href="tel:+2349052446787"
                 className="mt-6 w-full py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs transition-colors flex items-center justify-center space-x-2"
               >
                 <PhoneCall className="w-3.5 h-3.5 text-[#84CC16]" />
-                <span>Talk to Sales (+2349158482622)</span>
+                <span>Talk to Sales (+2349052446787)</span>
               </a>
             </div>
           </div>
@@ -981,11 +981,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <span>Book a Live Interactive Demo</span>
             </button>
             <a
-              href="tel:+2349158482622"
+              href="tel:+2349052446787"
               className="w-full sm:w-auto px-6 py-4 rounded-xl text-slate-200 hover:text-white font-medium text-sm flex items-center justify-center space-x-2"
             >
               <PhoneCall className="w-4 h-4 text-[#84CC16]" />
-              <span>Contact Sales: +2349158482622</span>
+              <span>Contact Sales: +2349052446787</span>
             </a>
           </div>
         </div>
