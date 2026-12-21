@@ -3044,7 +3044,7 @@ export const GlobalMapSection: React.FC<GlobalMapSectionProps> = ({
                               strokeWidth="1.5"
                             />
 
-                            {/* Fallback Initials under image */}
+                            {/* Initials Avatar */}
                             <text
                               x={-halfW + 32}
                               y="4.5"
@@ -3056,19 +3056,6 @@ export const GlobalMapSection: React.FC<GlobalMapSectionProps> = ({
                             >
                               {initials}
                             </text>
-
-                            {/* Partner Thumbnail Photo */}
-                            {partner.logo && (
-                              <image
-                                href={partner.logo}
-                                x={-halfW + 12}
-                                y="-20"
-                                width="40"
-                                height="40"
-                                clipPath={`url(#avatar-clip-${partner.id})`}
-                                preserveAspectRatio="xMidYMid slice"
-                              />
-                            )}
 
                             {/* Status Dot */}
                             <circle

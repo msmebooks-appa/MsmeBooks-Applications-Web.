@@ -29,6 +29,8 @@ export const YearEndPromoBar: React.FC<{ onNavigate: (to: string) => void; route
   // One copy of the scrolling message (repeated below for a seamless loop).
   const message = (copy: number) => (
     <span className="msme-ye-group" aria-hidden={copy > 0 ? 'true' : undefined}>
+      {/* On phones the fixed label is hidden and the tag scrolls with the message instead */}
+      <span className="msme-ye-tag msme-ye-tag-inline">Year-End Promo</span>
       <span className="msme-ye-text">Close your books, file your taxes and save on MsmeBooks plans.</span>
       <Sparkles className="msme-ye-sep" aria-hidden="true" />
       <span className="msme-ye-ends">Offer ends 31 Jan 2027</span>

@@ -76,18 +76,52 @@ const POPULAR_MODULE_OPTIONS = [
   { id: 'mod-ai-reports', label: 'AI Business Analyst & Reports' },
 ];
 
-/** Subscription plans shown at the top of the demo form (monthly, NGN). */
-const DEMO_PLAN_OPTIONS = [
-  { id: 'starter', name: 'Starter', price: '₦4,500/mo' },
-  { id: 'growth', name: 'Growth', price: '₦9,000/mo' },
-  { id: 'business', name: 'Business', price: '₦15,000/mo' },
-  { id: 'premium', name: 'Premium', price: '₦50,000/mo' },
-  { id: 'enterprise', name: 'Enterprise', price: '₦150,000/mo' },
-  { id: 'superior', name: 'Superior', price: '₦300,000/mo' },
-  { id: 'ultimate', name: 'Ultimate', price: '₦500,000/mo' },
-  { id: 'ultimate-prime', name: 'Ultimate-Prime', price: '₦800,000/mo' },
-  { id: 'custom', name: 'Custom', price: 'Custom Enterprise Pricing' },
+/** Subscription plans shown at the top of the demo form (base monthly NGN, dynamically converted to active currency). */
+const DEMO_PLAN_OPTIONS: { id: string; name: string; ngn: number | null }[] = [
+  { id: 'starter', name: 'Starter', ngn: 4500 },
+  { id: 'growth', name: 'Growth', ngn: 9000 },
+  { id: 'business', name: 'Business', ngn: 15000 },
+  { id: 'premium', name: 'Premium', ngn: 50000 },
+  { id: 'enterprise', name: 'Enterprise', ngn: 150000 },
+  { id: 'superior', name: 'Superior', ngn: 300000 },
+  { id: 'ultimate', name: 'Ultimate', ngn: 500000 },
+  { id: 'ultimate-prime', name: 'Ultimate-Prime', ngn: 800000 },
+  { id: 'custom', name: 'Custom', ngn: null },
 ];
+
+const DEMO_CURRENCY_META: Record<string, { symbol: string; perNgn: number }> = {
+  NGN: { symbol: '₦', perNgn: 1 },
+  USD: { symbol: '$', perNgn: 1 / 1500 },
+  KES: { symbol: 'KSh', perNgn: 130 / 1500 },
+  EUR: { symbol: '€', perNgn: 0.92 / 1500 },
+  GBP: { symbol: '£', perNgn: 0.79 / 1500 },
+};
+
+function readActiveCurrencyCode(): string {
+  try {
+    const saved = localStorage.getItem('msmebooks-currency')?.toUpperCase();
+    if (saved && DEMO_CURRENCY_META[saved]) return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return 'NGN';
+}
+
+function formatDemoPlanPrice(ngn: number | null, currencyCode: string): string {
+  if (ngn === null) return 'Custom Enterprise Pricing';
+  const meta = DEMO_CURRENCY_META[currencyCode] || DEMO_CURRENCY_META.NGN;
+  const converted = ngn * meta.perNgn;
+  if (currencyCode === 'NGN') {
+    const k = ngn / 1000;
+    const label = Number.isInteger(k) ? `${k}k` : `${k.toFixed(1)}k`;
+    return `₦${label}/mo`;
+  }
+  if (converted >= 1000) {
+    const k = converted / 1000;
+    return `${meta.symbol}${k >= 10 ? Math.round(k) : k.toFixed(1)}k/mo`;
+  }
+  return `${meta.symbol}${Math.max(1, Math.round(converted)).toLocaleString()}/mo`;
+}
 
 const CUSTOM_MODULE_PREFIX = 'custom:';
 const moduleLabel = (id: string) =>
@@ -151,6 +185,16 @@ export const GlobalDemoModal: React.FC = () => {
   const [createdRef, setCreatedRef] = useState('');
   const [sourceTag, setSourceTag] = useState<string>('website');
   const [customModule, setCustomModule] = useState('');
+  const [activeCurrency, setActiveCurrency] = useState<string>(readActiveCurrencyCode);
+
+  useEffect(() => {
+    const onCurrency = (e: Event) => {
+      const code = String((e as CustomEvent<string>).detail || '').toUpperCase();
+      if (DEMO_CURRENCY_META[code]) setActiveCurrency(code);
+    };
+    window.addEventListener('msme:currency', onCurrency);
+    return () => window.removeEventListener('msme:currency', onCurrency);
+  }, []);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -449,18 +493,83 @@ Hotline: +234 905 244 6787`;
                         className={`msme-dm-plan ${active ? 'is-selected' : ''}`}
                       >
                         <span className="msme-dm-plan-name">{plan.name}</span>
-                        <span className="msme-dm-plan-price">{plan.price}</span>
+                        <span
+                          className="msme-dm-plan-price"
+                          data-no-currency-convert={plan.ngn !== null ? 'true' : undefined}
+                        >
+                          {formatDemoPlanPrice(plan.ngn, activeCurrency)}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* 1. Business Owner & Contact Details */}
+              {/* 1. Modules You Want to See in the Walkthrough */}
+              <div className="msme-dm-section">
+                <div className="msme-dm-sec-row">
+                  <h3 className="msme-dm-sec-heading">
+                    <Layers className="msme-dm-ico-sm" />
+                    <span>1. Modules You Want to See in the Walkthrough</span>
+                  </h3>
+                  <span className="msme-dm-count">{formData.selectedModules.length} selected</span>
+                </div>
+
+                <div className="msme-dm-modules-grid">
+                  {POPULAR_MODULE_OPTIONS.map((mod) => {
+                    const isSelected = formData.selectedModules.includes(mod.id);
+                    return (
+                      <button
+                        type="button"
+                        key={mod.id}
+                        onClick={() => handleModuleToggle(mod.id)}
+                        className={`msme-dm-module-chip ${isSelected ? 'is-selected' : ''}`}
+                      >
+                        <span className="msme-dm-truncate">{mod.label}</span>
+                        {isSelected && <CheckCircle2 className="msme-dm-chip-check" />}
+                      </button>
+                    );
+                  })}
+                  {customModules.map((id) => (
+                    <button
+                      type="button"
+                      key={id}
+                      onClick={() => handleModuleToggle(id)}
+                      className="msme-dm-module-chip is-selected"
+                      title="Remove this module"
+                    >
+                      <span className="msme-dm-truncate">{moduleLabel(id)}</span>
+                      <X className="msme-dm-chip-check" />
+                    </button>
+                  ))}
+                </div>
+
+                <div className="msme-dm-custom-module">
+                  <input
+                    type="text"
+                    value={customModule}
+                    onChange={(e) => setCustomModule(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        addCustomModule();
+                      }
+                    }}
+                    placeholder="Need something else? Type your preferred module"
+                    aria-label="Add your preferred module"
+                  />
+                  <button type="button" onClick={addCustomModule} disabled={!customModule.trim()}>
+                    <Plus className="msme-dm-ico-sm" />
+                    <span>Add Module</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* 2. Business Owner & Contact Details */}
               <div className="msme-dm-section">
                 <h3 className="msme-dm-sec-heading">
                   <User className="msme-dm-ico-sm" />
-                  <span>1. Business Owner &amp; Contact Details</span>
+                  <span>2. Business Owner &amp; Contact Details</span>
                 </h3>
 
                 <div className="msme-dm-grid-2">
@@ -553,66 +662,6 @@ Hotline: +234 905 244 6787`;
                       <option value="16+ Outlets">16+ Outlets / Regional Network</option>
                     </select>
                   </div>
-                </div>
-              </div>
-
-              {/* 2. Modules You Want to See in the Walkthrough */}
-              <div className="msme-dm-section">
-                <div className="msme-dm-sec-row">
-                  <h3 className="msme-dm-sec-heading">
-                    <Layers className="msme-dm-ico-sm" />
-                    <span>2. Modules You Want to See in the Walkthrough</span>
-                  </h3>
-                  <span className="msme-dm-count">{formData.selectedModules.length} selected</span>
-                </div>
-
-                <div className="msme-dm-modules-grid">
-                  {POPULAR_MODULE_OPTIONS.map((mod) => {
-                    const isSelected = formData.selectedModules.includes(mod.id);
-                    return (
-                      <button
-                        type="button"
-                        key={mod.id}
-                        onClick={() => handleModuleToggle(mod.id)}
-                        className={`msme-dm-module-chip ${isSelected ? 'is-selected' : ''}`}
-                      >
-                        <span className="msme-dm-truncate">{mod.label}</span>
-                        {isSelected && <CheckCircle2 className="msme-dm-chip-check" />}
-                      </button>
-                    );
-                  })}
-                  {customModules.map((id) => (
-                    <button
-                      type="button"
-                      key={id}
-                      onClick={() => handleModuleToggle(id)}
-                      className="msme-dm-module-chip is-selected"
-                      title="Remove this module"
-                    >
-                      <span className="msme-dm-truncate">{moduleLabel(id)}</span>
-                      <X className="msme-dm-chip-check" />
-                    </button>
-                  ))}
-                </div>
-
-                <div className="msme-dm-custom-module">
-                  <input
-                    type="text"
-                    value={customModule}
-                    onChange={(e) => setCustomModule(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        addCustomModule();
-                      }
-                    }}
-                    placeholder="Need something else? Type your preferred module"
-                    aria-label="Add your preferred module"
-                  />
-                  <button type="button" onClick={addCustomModule} disabled={!customModule.trim()}>
-                    <Plus className="msme-dm-ico-sm" />
-                    <span>Add Module</span>
-                  </button>
                 </div>
               </div>
 

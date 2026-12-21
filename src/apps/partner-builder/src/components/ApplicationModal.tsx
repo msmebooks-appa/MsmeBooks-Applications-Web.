@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PARTNER_CATEGORIES, PARTNER_TIERS } from '../data/partnersData';
 import { PartnerTierId } from '../types';
 import { getStatesForCountry } from '../data/worldCountriesAndStates';
-import { CheckCircle2, ArrowRight, Check, Globe, MapPin, Search, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Check, Globe, MapPin, Search, ShieldCheck, Download } from 'lucide-react';
 import { CountrySearchSelect, StateSearchSelect, PhoneWithCountryCode, statesFor, dialCodeFor } from '../../../../shell/forms/CountryFields';
 import {
   ClassificationGuarantee,
@@ -45,6 +45,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
   const [categorySearch, setCategorySearch] = useState('');
   const [formData, setFormData] = useState({
     partnerType: initialCategory || PARTNER_CATEGORIES[0].title,
+    secondaryCategory: '',
     preferredTier: initialTier,
     companyName: '',
     regNumber: '',
@@ -283,6 +284,24 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                   </div>
                 </label>
               ))}
+            </div>
+
+            <div className="mb-5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                Optional Secondary Category Specialization
+              </label>
+              <select
+                value={formData.secondaryCategory}
+                onChange={(e) => setFormData({ ...formData, secondaryCategory: e.target.value })}
+                className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-[#061F4A] border border-slate-300 dark:border-blue-800 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0A3981] dark:focus:ring-[#8CE600] focus:outline-none"
+              >
+                <option value="">None / Solo Focus</option>
+                {FORM_CATEGORIES.filter((c) => c.title !== formData.partnerType).map((cat) => (
+                  <option key={`sec-${cat.id}`} value={cat.title}>
+                    {cat.title}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="mb-6">
@@ -720,7 +739,10 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 </div>
                 <div className="col-span-2">
                   <span className="text-slate-400 block text-[10px] uppercase font-bold">Partner Category</span>
-                  <span className="font-semibold text-slate-700 dark:text-slate-200">{formData.partnerType}</span>
+                  <span className="font-semibold text-slate-700 dark:text-slate-200">
+                    {formData.partnerType}
+                    {formData.secondaryCategory ? ` · ${formData.secondaryCategory}` : ''}
+                  </span>
                 </div>
               </div>
 
@@ -737,12 +759,23 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
               <div>3. Your dedicated Partner Success Manager connects with you on WhatsApp / email.</div>
             </div>
 
-            <button
-              onClick={onClose}
-              className="py-3 px-8 text-sm font-bold text-white dark:text-[#061F4A] bg-[#0A3981] dark:bg-[#8CE600] hover:bg-[#072c66] dark:hover:bg-[#9be81c] rounded-xl shadow cursor-pointer"
-            >
-              Return to Partner Hub
-            </button>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-6 text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-[#0A2552] hover:bg-slate-200 dark:hover:bg-[#103066] border border-slate-200 dark:border-blue-800 rounded-xl transition-colors cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download Signed Agreement</span>
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full sm:w-auto py-3 px-8 text-sm font-bold text-white dark:text-[#061F4A] bg-[#0A3981] dark:bg-[#8CE600] hover:bg-[#072c66] dark:hover:bg-[#9be81c] rounded-xl shadow cursor-pointer"
+              >
+                Return to Partner Hub
+              </button>
+            </div>
           </div>
         )}
       </div>

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { CountrySearchSelect, StateSearchSelect, PhoneWithCountryCode, statesFor, dialCodeFor } from '../../../../shell/forms/CountryFields';
 import {
+  ClassificationGuarantee,
   PARTNER_SCOPE_OPTIONS,
   PARTNER_TIER_OPTIONS,
   PartnerTierPicker,
@@ -93,8 +94,6 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
 
   // Step 6: Electronic Acceptance
   const [legalNameConsent, setLegalNameConsent] = useState<string>('');
-  const [hasAgreedTerms, setHasAgreedTerms] = useState<boolean>(false);
-  const [hasAgreedSchedules, setHasAgreedSchedules] = useState<boolean>(false);
   const [signatureMode, setSignatureMode] = useState<'draw' | 'type'>('draw');
   const [typedSignature, setTypedSignature] = useState<string>('');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -185,16 +184,12 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
     }
   };
 
-  const handleFinalSubmit = () => {
-    if (!hasAgreedTerms || !hasAgreedSchedules) {
-      alert('Please check both mandatory confirmation boxes indicating acceptance of all 30 Articles and Schedules A-G.');
-      return;
-    }
+  const isSignatureReady =
+    Boolean(legalNameConsent.trim()) &&
+    (signatureMode === 'draw' ? hasDrawn : typedSignature.trim().length > 1);
 
-    if (!legalNameConsent.trim()) {
-      alert('Please confirm your official legal name as signatory.');
-      return;
-    }
+  const handleFinalSubmit = () => {
+    if (!isSignatureReady) return;
 
     const randomNum = Math.floor(1000 + Math.random() * 9000);
     const newRecord: SignedAgreementRecord = {
@@ -202,7 +197,7 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
       partnerName: legalNameConsent || partnerName || 'MsmeBooks Channel Partner',
       businessName: businessName || 'Professional Consulting Practice',
       email: email || 'partner@advisory.org',
-      phone: phone ? `${dialCodeFor(phoneCountry)} ${phone}` : '+234 803 000 0000',
+      phone: phone ? `${dialCodeFor(phoneCountry)} ${phone}` : '+234 905 244 6787',
       country: stateRegion ? `${country} (${stateRegion})` : country,
       city: city || 'Lagos',
       website: website || '',
@@ -355,12 +350,7 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
                   </select>
                 </div>
 
-                <div className="bg-blue-50/80 dark:bg-blue-950/60 p-4 rounded-xl border border-blue-200 dark:border-blue-900/60 text-xs text-slate-700 dark:text-slate-300 space-y-1">
-                  <p className="font-bold text-[#0046B8] dark:text-blue-400">Classification Guarantee:</p>
-                  <p>
-                    Your category assignment establishes your authorized promotional scope under Schedule A of the Master Agreement. Certified practitioners may bill clients directly for migration and setup services.
-                  </p>
-                </div>
+                <ClassificationGuarantee />
               </div>
             </div>
           )}
@@ -797,34 +787,13 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
                   )}
                 </div>
 
-                {/* Acceptance Checkboxes */}
-                <div className="space-y-3 pt-2">
-                  <label className="flex items-start gap-2.5 cursor-pointer text-xs text-slate-700 dark:text-slate-300">
-                    <input
-                      type="checkbox"
-                      checked={hasAgreedTerms}
-                      onChange={e => setHasAgreedTerms(e.target.checked)}
-                      className="mt-0.5 rounded text-[#0046B8] focus:ring-[#0046B8] w-4 h-4"
-                      required
-                    />
-                    <span>
-                      I hereby explicitly accept and agree to all 30 Articles of the MsmeBooks Master Partner, Reseller & Affiliate Agreement (Version {AGREEMENT_META.version}).
-                    </span>
-                  </label>
-
-                  <label className="flex items-start gap-2.5 cursor-pointer text-xs text-slate-700 dark:text-slate-300">
-                    <input
-                      type="checkbox"
-                      checked={hasAgreedSchedules}
-                      onChange={e => setHasAgreedSchedules(e.target.checked)}
-                      className="mt-0.5 rounded text-[#0046B8] focus:ring-[#0046B8] w-4 h-4"
-                      required
-                    />
-                    <span>
-                      I agree to the commission schedules, code of conduct, brand guidelines, and territory conditions detailed in Schedules A through G.
-                    </span>
-                  </label>
-                </div>
+                {/* Signature Ready Hint */}
+                {!isSignatureReady && (
+                  <div className="flex items-center gap-2 text-xs text-amber-700 dark:text-amber-400">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>Enter your full legal signatory name and provide a drawn or typed signature to submit.</span>
+                  </div>
+                )}
 
                 {/* Audit Stamp Metadata */}
                 <div className="p-3 bg-slate-100 dark:bg-slate-950/80 rounded-xl text-[11px] text-slate-500 dark:text-slate-400 font-mono space-y-0.5 border border-transparent dark:border-slate-800">
@@ -934,7 +903,8 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
               <button
                 type="button"
                 onClick={handleFinalSubmit}
-                className="inline-flex items-center gap-2 px-7 py-3 text-xs font-bold text-slate-900 bg-[#84CC16] hover:bg-[#74C011] rounded-xl shadow-md transition-all active:scale-[0.98] cursor-pointer"
+                disabled={!isSignatureReady}
+                className="inline-flex items-center gap-2 px-7 py-3 text-xs font-bold text-slate-900 bg-[#84CC16] hover:bg-[#74C011] disabled:opacity-50 disabled:cursor-not-allowed rounded-xl shadow-md transition-all active:scale-[0.98] cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4 text-slate-900" />
                 <span>Sign Agreement & Submit</span>

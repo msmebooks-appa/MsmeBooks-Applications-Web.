@@ -13,19 +13,20 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
-    // Check localStorage first
     if (typeof window !== 'undefined') {
+      const shellTheme = localStorage.getItem('msmebooks-theme') as Theme | null;
+      if (shellTheme === 'light' || shellTheme === 'dark') {
+        return shellTheme;
+      }
+      if (document.documentElement.classList.contains('dark')) {
+        return 'dark';
+      }
       const savedTheme = localStorage.getItem('msmebooks_theme') as Theme | null;
       if (savedTheme === 'light' || savedTheme === 'dark') {
         return savedTheme;
       }
-      // Check system preference
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        return 'light';
-      }
     }
-    // Default to dark as per primary brand aesthetics, but with immediate toggle capability
-    return 'dark';
+    return 'light';
   });
   useGlobalThemeSync((t) => setThemeState(t));
 
@@ -38,6 +39,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.classList.remove('dark');
       root.classList.add('light');
     }
+    localStorage.setItem('msmebooks-theme', theme);
     localStorage.setItem('msmebooks_theme', theme);
   }, [theme]);
 

@@ -60,6 +60,11 @@ export const EXACT_PHRASES: Record<string, LangTuple> = {
   'app. marketplace': ['Boutique d’applications', 'Marketplace de Aplicativos', 'Mercado de Aplicaciones'],
   'themes & templates marketplace': ['Marché des thèmes et modèles', 'Marketplace de Temas e Modelos', 'Mercado de Temas y Plantillas'],
   'partner registry': ['Registre des partenaires', 'Registro de Parceiros', 'Registro de Socios'],
+  'demo credentials': ['Identifiants de démo', 'Credenciais de Demonstração', 'Credenciales de Demo'],
+  'open live demo': ['Ouvrir la démo en direct', 'Abrir Demo ao Vivo', 'Abrir Demo en Vivo'],
+  'open selected demo': ['Ouvrir la démo sélectionnée', 'Abrir Demo Selecionada', 'Abrir Demo Seleccionada'],
+  'choose a demo company': ['Choisir une entreprise de démo', 'Escolha uma Empresa de Demonstração', 'Elige una Empresa de Demo'],
+  'download signed agreement': ['Télécharger l’accord signé', 'Baixar Contrato Assinado', 'Descargar Acuerdo Firmado'],
   'year end service': ['Service de clôture annuelle', 'Serviço de Fechamento Anual', 'Servicio de Cierre Anual'],
   'terms & conditions': ['Conditions générales', 'Termos e Condições', 'Términos y Condiciones'],
   'partner & reseller agreement': ['Accord partenaire et revendeur', 'Contrato de Parceiro e Revendedor', 'Acuerdo de Socio y Revendedor'],
@@ -438,6 +443,22 @@ export const EXACT_PHRASES: Record<string, LangTuple> = {
   // Corrections (Dec 2026): header menus, promo strip, top bars, forms
 
   // Corrections (Dec 2026): header menus, promo strip, top bars, forms
+  // Corrections (Dec 2026): header menus, promo strip, top bars, forms
+  '1. modules you want to see in the walkthrough': ['1. Modules à voir pendant la démonstration', '1. Módulos que deseja ver na demonstração', '1. Módulos que desea ver en la demostración'],
+  '2. business owner & contact details': ['2. Responsable et coordonnées', '2. Responsável e dados de contato', '2. Responsable y datos de contacto'],
+  '3. preferred date, time & format': ['3. Date, heure et format souhaités', '3. Data, horário e formato preferidos', '3. Fecha, hora y formato preferidos'],
+  // Corrections (Dec 2026): header menus, promo strip, top bars, forms
+
+  // Corrections (Dec 2026): header menus, promo strip, top bars, forms
+
+  // Corrections (Dec 2026): header menus, promo strip, top bars, forms
+
+  // Corrections (Dec 2026): header menus, promo strip, top bars, forms
+
+  // Corrections (Dec 2026): header menus, promo strip, top bars, forms
+
+  // Corrections (Dec 2026): header menus, promo strip, top bars, forms
+
 };
 
 /**

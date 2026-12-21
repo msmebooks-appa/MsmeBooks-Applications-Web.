@@ -377,14 +377,14 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
   /* 4. Partner Registry */
   if (routeId === 'partner-registry') {
     return (
-      <div id="msme-page-topbar" className="msme-tb msme-tb-light" role="region" aria-label="Partner registry utility bar">
+      <div id="msme-page-topbar" className="msme-tb msme-tb-partner" role="region" aria-label="Partner registry utility bar">
         <div className="msme-tb-inner">
           <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-badge-registry">
               <span className="msme-tb-dot msme-tb-dot-lime" />
               Global Registry
             </span>
-            <span className="msme-tb-text-slate msme-tb-desc">
+            <span className="msme-tb-muted-light msme-tb-desc">
               Official MsmeBooks Certified Partner Ecosystem for Finance &amp; Tax, Technology &amp; POS, Advisory &amp; Consulting
             </span>
           </div>
@@ -393,15 +393,15 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
             <button
               type="button"
               onClick={() => openSupportModal({ source: 'partner-registry', enquiryType: 'Partner & Reseller Support' })}
-              className="msme-tb-link-dark-btn"
+              className="msme-tb-link-btn"
             >
-              <Headphones size={13} className="msme-tb-icon-green" />
+              <Headphones size={13} className="msme-tb-icon-lime" />
               <span>Partner Support</span>
             </button>
-            <span className="msme-tb-sep-dark">|</span>
-            {renderTopbarCurrencyLang(true)}
-            {renderOnlinePill(true)}
-            <button type="button" onClick={toggleTheme} className="msme-tb-pill-light msme-tb-btn">
+            <span className="msme-tb-sep">|</span>
+            {renderTopbarCurrencyLang(false)}
+            {renderOnlinePill(false)}
+            <button type="button" onClick={toggleTheme} className="msme-tb-pill msme-tb-pill-blue msme-tb-btn">
               {isDark ? <Sun size={12} /> : <Moon size={12} />}
               <span>{isDark ? 'Light' : 'Dark'}</span>
             </button>
@@ -418,9 +418,11 @@ export const PageTopBar: React.FC<PageTopBarProps> = ({ routeId, onNavigate }) =
         <div className="msme-tb-inner">
           <div className="msme-tb-group msme-tb-info">
             <span className="msme-tb-dot msme-tb-dot-lime" />
-            <span className="msme-tb-strong">Official Pan-African &amp; Global SaaS Data Privacy Governance &amp; Trust Center</span>
+            <span className="msme-tb-lime-bold">Global Registry</span>
             <span className="msme-tb-sep msme-tb-desc-sep">·</span>
-            <span className="msme-tb-muted-light msme-tb-desc">Nigeria Data Protection Act (NDPA 2023) Aligned</span>
+            <span className="msme-tb-desc">
+              Official MsmeBooks Certified Partner Ecosystem for Finance &amp; Tax, Technology &amp; POS, Advisory &amp; Consulting
+            </span>
           </div>
 
           <div className="msme-tb-group msme-tb-controls msme-tb-right">

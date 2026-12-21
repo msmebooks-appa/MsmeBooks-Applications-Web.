@@ -17,7 +17,6 @@ import {
   X,
 } from 'lucide-react';
 import { COUNTRIES_LIST, INDUSTRIES_LIST, getCitiesForCountry } from '../data/partnersData';
-import trustedPartnerHeroImg from '../assets/images/trusted_partner_hero_1793726182714.jpg';
 import { useGeolocationFilter } from '../hooks/useGeolocationFilter';
 
 interface HeroSectionProps {
@@ -139,112 +138,36 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Hero Headline & Partner Showcase Presentation */}
-        <div className="max-w-6xl mx-auto mb-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            
-            {/* Left Column: Eyebrow, Headline & Value Proposition */}
-            <div className="lg:col-span-7 text-center lg:text-left space-y-4 sm:space-y-5">
-              {/* Top Eyebrow Tag */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/90 dark:bg-blue-900/60 border border-blue-200 dark:border-blue-500/30 text-blue-900 dark:text-blue-200 text-xs font-semibold backdrop-blur-sm shadow-inner">
-                <span className="w-2 h-2 rounded-full bg-lime-500 dark:bg-lime-400"></span>
-                <span>Official MsmeBooks Global Partner Registry</span>
-                <span className="text-slate-400">•</span>
-                <span className="text-lime-600 dark:text-lime-400 font-bold">500+ Verified Firms</span>
-              </div>
+        {/* Hero Headline Presentation */}
+        <div className="max-w-4xl mx-auto mb-10 text-center space-y-4 sm:space-y-5">
+          {/* Top Eyebrow Tag */}
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/90 dark:bg-blue-900/60 border border-blue-200 dark:border-blue-500/30 text-blue-900 dark:text-blue-200 text-xs font-semibold backdrop-blur-sm shadow-inner">
+            <span className="w-2 h-2 rounded-full bg-lime-500 dark:bg-lime-400"></span>
+            <span>Official MsmeBooks Global Partner Registry</span>
+            <span className="text-slate-400">•</span>
+            <span className="text-lime-600 dark:text-lime-400 font-bold">500+ Verified Firms</span>
+          </div>
 
-              {/* Main Headline */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-                Find a Trusted <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-slate-800 to-lime-600 dark:from-blue-300 dark:via-white dark:to-lime-300">MsmeBooks Partner</span> Near You
-              </h1>
+          {/* Main Headline */}
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+            Find a Trusted <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-slate-800 to-lime-600 dark:from-blue-300 dark:via-white dark:to-lime-300">MsmeBooks Partner</span> Near You
+          </h1>
 
-              {/* Subheading / Value Copy */}
-              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl font-normal leading-relaxed">
-                Connect with verified accountants, consultants, technology companies, POS agents, implementation specialists and business advisors who can help you get the most from MsmeBooks.
-              </p>
+          {/* Subheading / Value Copy */}
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
+            Connect with verified accountants, consultants, technology companies, POS agents, implementation specialists and business advisors who can help you get the most from MsmeBooks.
+          </p>
 
-              {/* Key Highlights Pill & Badges */}
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 pt-1">
-                <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-lime-700 dark:text-lime-400 bg-lime-100/80 dark:bg-lime-950/40 px-3 py-1.5 rounded-xl border border-lime-300/80 dark:border-lime-500/20">
-                  <ShieldCheck className="w-4 h-4 text-lime-600 dark:text-lime-400 shrink-0" />
-                  <span>100% Verified Credentials</span>
-                </div>
-                <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                  <Star className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
-                  <span>4.95/5 Client Satisfaction</span>
-                </div>
-              </div>
+          {/* Key Highlights Pill & Badges */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-lime-700 dark:text-lime-400 bg-lime-100/80 dark:bg-lime-950/40 px-3 py-1.5 rounded-xl border border-lime-300/80 dark:border-lime-500/20">
+              <ShieldCheck className="w-4 h-4 text-lime-600 dark:text-lime-400 shrink-0" />
+              <span>100% Verified Credentials</span>
             </div>
-
-            {/* Right Column: Professional Partner Image Showcase beside the Headline */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div 
-                id="hero-partner-image-card" 
-                data-testid="hero-partner-image-card"
-                className="relative w-full max-w-sm sm:max-w-md lg:max-w-none group"
-              >
-                {/* Decorative background glow & gradient ring */}
-                <div className="absolute -inset-1.5 bg-gradient-to-tr from-lime-500/30 via-sky-500/25 to-blue-600/30 rounded-3xl blur-md opacity-75 group-hover:opacity-100 transition duration-500"></div>
-
-                {/* Main Card Container */}
-                <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border-2 border-slate-200/80 dark:border-slate-700/80 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1">
-                  {/* Partner Portrait Image */}
-                  <img
-                    src={trustedPartnerHeroImg}
-                    alt="Certified MsmeBooks Trusted Business Partner"
-                    className="w-full h-72 sm:h-80 lg:h-88 object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    loading="eager"
-                  />
-
-                  {/* Gradient shadow overlay for badge readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
-
-                  {/* Floating Top Badge: Verified Certified Advisor */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 dark:bg-[#07162b]/95 backdrop-blur-md border border-lime-400/50 text-white text-xs font-bold shadow-lg">
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-lime-500"></span>
-                      </span>
-                      <span className="text-lime-400">Verified Partner</span>
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/90 backdrop-blur-md border border-slate-700 text-amber-300 text-xs font-black shadow-lg">
-                      <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                      <span>4.98</span>
-                    </div>
-                  </div>
-
-                  {/* Bottom Partner Detail Card */}
-                  <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-slate-900/90 dark:bg-[#07192f]/95 backdrop-blur-md border border-slate-700/80 text-white shadow-xl">
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <h3 className="text-sm font-extrabold text-white">Elena Vance, CPA</h3>
-                          <ShieldCheck className="w-4 h-4 text-lime-400 shrink-0" />
-                        </div>
-                        <p className="text-[11px] text-slate-300 font-medium">Senior ERP & Cloud Accounting Advisor</p>
-                      </div>
-                      <span className="px-2 py-0.5 rounded-md bg-lime-500/20 text-lime-300 border border-lime-500/30 text-[10px] font-black tracking-wider uppercase shrink-0">
-                        Platinum
-                      </span>
-                    </div>
-
-                    <div className="mt-2 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-300">
-                      <div className="flex items-center gap-1 text-slate-400">
-                        <MapPin className="w-3 h-3 text-sky-400" />
-                        <span>Ready in your region</span>
-                      </div>
-                      <span className="text-emerald-400 font-semibold flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        Available Now
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <Star className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
+              <span>4.95/5 Client Satisfaction</span>
             </div>
-
           </div>
         </div>
 

@@ -204,7 +204,6 @@ const COMPANY_GROUPS: { title: string; icon: MenuIcon; items: { label: string; p
       { label: 'App. Marketplace', path: '/apps-marketplace', icon: LayoutGrid },
       { label: 'Themes & Templates Marketplace', path: '/themes-&-Templates-marketplace', icon: LayoutTemplate },
       { label: 'Special Bulk Offers', path: '/special-bulk-offers', icon: Tag },
-      { label: 'Partner Registry', path: '/partner-registry', icon: Globe },
       { label: 'Year End Service', path: '/year-end-service', icon: CalendarClock },
     ],
   },

@@ -329,7 +329,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     const currentUid = firebaseUser?.uid;
 
-    if (!currentUid) {
+    if (!currentUid || !db) {
       // Load from local storage for demo account
       try {
         const localApps = localStorage.getItem('msmebooks_applications');
@@ -734,7 +734,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const updated = { ...user, ...updatedData };
     setUser(updated);
 
-    if (firebaseUser) {
+    if (firebaseUser && db) {
       try {
         const userDocRef = doc(db, 'users', firebaseUser.uid);
         await setDoc(userDocRef, updated, { merge: true });
@@ -751,7 +751,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUserSavedJobIds(updated);
       localStorage.setItem('msmebooks_saved_jobs', JSON.stringify(updated));
 
-      if (firebaseUser) {
+      if (firebaseUser && db) {
         try {
           const docRef = doc(db, 'users', firebaseUser.uid, 'savedJobs', jobId);
           await setDoc(docRef, {
@@ -773,7 +773,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUserSavedJobIds(updated);
     localStorage.setItem('msmebooks_saved_jobs', JSON.stringify(updated));
 
-    if (firebaseUser) {
+    if (firebaseUser && db) {
       try {
         const docRef = doc(db, 'users', firebaseUser.uid, 'savedJobs', jobId);
         await deleteDoc(docRef);
@@ -789,7 +789,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUserApplications(updated);
     localStorage.setItem('msmebooks_applications', JSON.stringify(updated));
 
-    if (firebaseUser) {
+    if (firebaseUser && db) {
       try {
         const docRef = doc(db, 'users', firebaseUser.uid, 'applications', app.id);
         await setDoc(docRef, {
@@ -808,7 +808,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUserJobAlerts(updated);
     localStorage.setItem('msmebooks_job_alerts', JSON.stringify(updated));
 
-    if (firebaseUser) {
+    if (firebaseUser && db) {
       try {
         const docRef = doc(db, 'users', firebaseUser.uid, 'jobAlerts', alert.id);
         await setDoc(docRef, {
@@ -827,7 +827,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUserJobAlerts(updated);
     localStorage.setItem('msmebooks_job_alerts', JSON.stringify(updated));
 
-    if (firebaseUser) {
+    if (firebaseUser && db) {
       try {
         const docRef = doc(db, 'users', firebaseUser.uid, 'jobAlerts', alertId);
         await deleteDoc(docRef);
@@ -846,7 +846,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUserInterviewReminders(updated);
     saveStoredReminderQueue(updated);
 
-    if (firebaseUser) {
+    if (firebaseUser && db) {
       try {
         const payload = buildFirestoreReminderPayload(reminder, firebaseUser.uid);
         const docId = String(payload.id);
@@ -867,7 +867,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUserInterviewReminders(reminders);
     saveStoredReminderQueue(reminders);
 
-    if (firebaseUser) {
+    if (firebaseUser && db) {
       for (const rem of reminders) {
         try {
           const payload = buildFirestoreReminderPayload(rem, firebaseUser.uid);

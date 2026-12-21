@@ -80,7 +80,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </blockquote>
         </div>
 
-        <div className="hidden lg:block lg:col-span-5">
+        <div className="block lg:col-span-5">
           <div className="relative">
             <div
               className="absolute -inset-3 rounded-[28px] bg-gradient-to-br from-[#84CC16]/25 via-transparent to-[#0B3558]/20 dark:from-[#84CC16]/15 dark:to-blue-500/10 blur-xl"
@@ -88,8 +88,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             />
             <img
               src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1000&q=80&auto=format&fit=crop"
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (!img.dataset.fallbackApplied) {
+                  img.dataset.fallbackApplied = '1';
+                  img.src = '/assets/seamlesshr_meeting.jpg';
+                }
+              }}
               alt="Business owner reviewing and signing an agreement"
-              className="relative w-full h-[340px] object-cover rounded-3xl border border-white/70 dark:border-slate-700 shadow-2xl"
+              className="relative w-full h-56 sm:h-64 lg:h-[340px] object-cover rounded-3xl border border-white/70 dark:border-slate-700 shadow-2xl"
               loading="eager"
               decoding="async"
             />
