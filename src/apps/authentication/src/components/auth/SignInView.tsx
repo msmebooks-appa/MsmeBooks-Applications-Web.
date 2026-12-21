@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Lock, ShieldCheck, ArrowRight, UserCheck, AlertCircle, ShieldAlert, Loader2, Check, QrCode, Smartphone, Fingerprint, ScanFace, Sparkles } from 'lucide-react';
+import { Mail, Lock, ShieldCheck, ArrowRight, UserCheck, UserPlus, UserRound, Store, AlertCircle, ShieldAlert, Loader2, Check, QrCode, Smartphone, Fingerprint, ScanFace, Sparkles } from 'lucide-react';
 import { InputField, PasswordField } from '../common/FormInputs';
 import { PrimaryButton, SecondaryButton } from '../common/Buttons';
 import { SecurityNotice } from '../common/Alerts';
@@ -551,20 +551,38 @@ export const SignInView: React.FC<SignInViewProps> = ({
           </button>
         </div>
 
-        {/* Secondary: Create Account */}
-        <div className="pt-2 text-center text-xs text-slate-600 dark:text-slate-400">
-          <span>Don't have a MsmeBooks account? </span>
+        {/* Create Account (boxed like the social sign-in buttons) + Online Store / Customer Portal */}
+        <div className="pt-1 space-y-2.5">
           <button
             type="button"
             id="create-account-link"
             onClick={onNavigateToSignUp}
-            className="group inline-flex items-center gap-1 font-bold text-[#0866FF] dark:text-[#9AE61C] hover:text-[#0A365C] dark:hover:text-[#84CC16] transition-all duration-200 ease-out hover:translate-x-0.5 cursor-pointer"
+            className="group w-full h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 hover:border-[#0866FF] dark:hover:border-[#84CC16] hover:bg-slate-50 dark:hover:bg-slate-700/60 text-sm font-bold text-[#072644] dark:text-white flex items-center justify-center gap-2 transition-all duration-200 ease-out shadow-2xs hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
           >
-            <span className="underline decoration-[#0866FF]/40 dark:decoration-[#9AE61C]/40 group-hover:decoration-current transition-colors">
-              Create an account
+            <UserPlus className="w-4 h-4 text-[#0866FF] dark:text-[#84CC16]" />
+            <span>
+              <span className="hidden sm:inline font-medium text-slate-500 dark:text-slate-400">Don't have an account?</span>{' '}
+              <span className="text-[#0866FF] dark:text-[#9AE61C]">Create an Account</span>
             </span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1" />
+            <ArrowRight className="w-4 h-4 text-[#0866FF] dark:text-[#9AE61C] transition-transform duration-200 group-hover:translate-x-1" />
           </button>
+
+          <div className="grid grid-cols-2 gap-2.5">
+            <a
+              href="/themes-&-Templates-marketplace"
+              className="group h-11 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white text-xs sm:text-sm font-bold whitespace-nowrap flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <Store className="w-4 h-4" />
+              <span>Online Store</span>
+            </a>
+            <a
+              href="/get-started?screen=select-company"
+              className="group h-11 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-xs sm:text-sm font-bold whitespace-nowrap flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <UserRound className="w-4 h-4" />
+              <span>Customer Portal</span>
+            </a>
+          </div>
         </div>
 
         {/* Security Message */}
@@ -573,53 +591,6 @@ export const SignInView: React.FC<SignInViewProps> = ({
         </div>
       </form>
 
-      {/* Quick Demo Role Picker for Rapid Evaluation */}
-      <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-left">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-            <UserCheck className="w-3.5 h-3.5 text-[#84CC16]" /> Instant Demo Sign-In
-          </span>
-          <span className="text-[10px] text-slate-400">Select any role to test</span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-1.5">
-          <button
-            type="button"
-            onClick={() => handleQuickDemo('business_owner', 'kemi.adeyemi@abcsupermarket.ng')}
-            className="group text-left px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-[#84CC16]/10 hover:border-[#84CC16]/40 dark:hover:border-[#84CC16]/50 border border-slate-200 dark:border-slate-700 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 ease-out text-[11px] cursor-pointer"
-          >
-            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0866FF] dark:group-hover:text-[#9AE61C] transition-colors">Business Owner</div>
-            <div className="text-[10px] text-slate-500 dark:text-slate-400">Executive Access</div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleQuickDemo('finance_manager', 'ibrahim.danladi@xyzdist.ng')}
-            className="group text-left px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-[#84CC16]/10 hover:border-[#84CC16]/40 dark:hover:border-[#84CC16]/50 border border-slate-200 dark:border-slate-700 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 ease-out text-[11px] cursor-pointer"
-          >
-            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0866FF] dark:group-hover:text-[#9AE61C] transition-colors">Finance Manager</div>
-            <div className="text-[10px] text-slate-500 dark:text-slate-400">Accounting & Tax</div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleQuickDemo('store_manager', 'nneka.eze@primehealth.ng')}
-            className="group text-left px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-[#84CC16]/10 hover:border-[#84CC16]/40 dark:hover:border-[#84CC16]/50 border border-slate-200 dark:border-slate-700 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 ease-out text-[11px] cursor-pointer"
-          >
-            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0866FF] dark:group-hover:text-[#9AE61C] transition-colors">Store Manager</div>
-            <div className="text-[10px] text-slate-500 dark:text-slate-400">Inventory & Branch</div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleQuickDemo('pos_operator', 'cashier.chinedu@abcsupermarket.ng')}
-            className="group text-left px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-[#84CC16]/10 hover:border-[#84CC16]/40 dark:hover:border-[#84CC16]/50 border border-slate-200 dark:border-slate-700 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 ease-out text-[11px] cursor-pointer"
-          >
-            <div className="font-bold text-[#072644] dark:text-white group-hover:text-[#0866FF] dark:group-hover:text-[#9AE61C] transition-colors">POS Cashier</div>
-            <div className="text-[10px] text-slate-500 dark:text-slate-400">Checkout Only</div>
-          </button>
-        </div>
-      </div>
       </>
       )}
 

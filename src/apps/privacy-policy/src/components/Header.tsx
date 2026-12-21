@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Shield,
   Menu,
@@ -10,15 +10,15 @@ import {
   Search,
   Sun,
   Moon,
-  WifiOff
-} from 'lucide-react';
-import { POLICY_METADATA } from '../data/privacyPolicyData';
-import { useTheme } from '../context/ThemeContext';
-import { useLanguage } from '../context/LanguageContext';
-import { useCurrency } from '../context/CurrencyContext';
-import { LanguageSelector } from './LanguageSelector';
-import { ConnectionStatus } from './ConnectionStatus';
-import { CurrencySelector } from './CurrencySelector';
+  WifiOff,
+} from "lucide-react";
+import { POLICY_METADATA } from "../data/privacyPolicyData";
+import { useTheme } from "../context/ThemeContext";
+import { useLanguage } from "../context/LanguageContext";
+import { useCurrency } from "../context/CurrencyContext";
+import { LanguageSelector } from "./LanguageSelector";
+import { ConnectionStatus } from "./ConnectionStatus";
+import { CurrencySelector } from "./CurrencySelector";
 
 interface HeaderProps {
   onOpenPromptModal: () => void;
@@ -39,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isOnline, setIsOnline] = useState<boolean>(() => {
-    return typeof navigator !== 'undefined' ? navigator.onLine : true;
+    return typeof navigator !== "undefined" ? navigator.onLine : true;
   });
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
@@ -47,15 +47,18 @@ export const Header: React.FC<HeaderProps> = ({
 
   useEffect(() => {
     const handleScroll = () => {
-      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const winScroll =
+        document.documentElement.scrollTop || document.body.scrollTop;
+      const height =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
       const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
       setScrollProgress(Math.min(100, Math.max(0, scrolled)));
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
@@ -80,10 +83,16 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="bg-[#172B4D] dark:bg-[#09101d] text-white py-1.5 px-4 text-xs font-normal border-b border-[#1455C0]/30 hidden sm:block">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#B8E62E]" aria-hidden="true" />
-              <span>{t('header.banner', 'Official Pan-African & Global SaaS Data Privacy Governance & Trust Center')}</span>
-              <span className="text-slate-400">·</span>
-              <span className="text-slate-300">{t('header.complianceNotice', 'Nigeria Data Protection Act (NDPA 2023) Aligned')}</span>
+              <span
+                className="inline-block w-2 h-2 rounded-full bg-[#B8E62E]"
+                aria-hidden="true"
+              />
+              <span>
+                {t(
+                  "header.banner",
+                  "Global Registry - Official MsmeBooks Certified Partner Ecosystem for Finance & Tax, Technology & POS, Advisory & Consulting",
+                )}
+              </span>
             </div>
             <div className="flex items-center gap-4 text-slate-300">
               <a
@@ -119,8 +128,8 @@ export const Header: React.FC<HeaderProps> = ({
                 <WifiOff className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>
                   {t(
-                    'connection.offlineBanner',
-                    'Operating in Offline Mode — All 25 policy sections, rights forms, and legal schedules are locally cached and fully accessible.'
+                    "connection.offlineBanner",
+                    "Operating in Offline Mode — All 25 policy sections, rights forms, and legal schedules are locally cached and fully accessible.",
                   )}
                 </span>
               </div>
@@ -134,14 +143,19 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Main Top Bar adhering to 3-zone contract */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Brand wordmark / single element */}
-          <a href="#hero" className="flex items-center gap-2.5 text-slate-900 dark:text-white group shrink-0">
+          <a
+            href="#hero"
+            className="flex items-center gap-2.5 text-slate-900 dark:text-white group shrink-0"
+          >
             <div className="w-9 h-9 rounded-lg bg-[#1455C0] flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
               <Shield className="w-5 h-5 text-white" />
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1 text-xl font-bold tracking-tight text-[#172B4D] dark:text-white">
                 <span>Msme</span>
-                <span className="text-[#1455C0] dark:text-[#5B95FF]">Books</span>
+                <span className="text-[#1455C0] dark:text-[#5B95FF]">
+                  Books
+                </span>
                 <span className="w-2 h-2 rounded-full bg-[#B8E62E] inline-block mb-1" />
               </div>
             </div>
@@ -153,31 +167,31 @@ export const Header: React.FC<HeaderProps> = ({
               href="#policy-content"
               className="hover:text-[#1455C0] dark:hover:text-[#5B95FF] transition-colors whitespace-nowrap"
             >
-              {t('header.navPolicy', 'Privacy Policy')}
+              {t("header.navPolicy", "Privacy Policy")}
             </a>
             <a
               href="#rights-center"
               className="hover:text-[#1455C0] dark:hover:text-[#5B95FF] transition-colors whitespace-nowrap"
             >
-              {t('header.navRights', 'Rights Centre')}
+              {t("header.navRights", "Rights Centre")}
             </a>
             <a
               href="#security-pillars"
               className="hover:text-[#1455C0] dark:hover:text-[#5B95FF] transition-colors whitespace-nowrap"
             >
-              {t('header.navTrust', 'Trust & Security')}
+              {t("header.navTrust", "Trust & Security")}
             </a>
             <a
               href="#legal-resources"
               className="hover:text-[#1455C0] dark:hover:text-[#5B95FF] transition-colors whitespace-nowrap"
             >
-              {t('header.navLegal', 'Legal Hub')}
+              {t("header.navLegal", "Legal Hub")}
             </a>
             <a
               href="#faq"
               className="hover:text-[#1455C0] dark:hover:text-[#5B95FF] transition-colors whitespace-nowrap"
             >
-              {t('header.navFaq', 'FAQ')}
+              {t("header.navFaq", "FAQ")}
             </a>
           </nav>
 
@@ -189,7 +203,9 @@ export const Header: React.FC<HeaderProps> = ({
                 title="Reading progress through the policy"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#1455C0] dark:bg-[#5B95FF]" />
-                <span>{Math.round(scrollProgress)}% {t('header.read', 'read')}</span>
+                <span>
+                  {Math.round(scrollProgress)}% {t("header.read", "read")}
+                </span>
               </span>
             )}
 
@@ -205,8 +221,8 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onOpenSearchFocus}
               className="p-2 text-slate-500 dark:text-slate-400 hover:text-[#1455C0] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
-              title={t('header.searchPolicy', 'Search Policy Sections')}
-              aria-label={t('header.searchPolicy', 'Search Policy Sections')}
+              title={t("header.searchPolicy", "Search Policy Sections")}
+              aria-label={t("header.searchPolicy", "Search Policy Sections")}
             >
               <Search className="w-4 h-4" />
             </button>
@@ -215,10 +231,10 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={toggleTheme}
               className="p-2 text-slate-500 dark:text-slate-300 hover:text-[#1455C0] dark:hover:text-[#B8E62E] hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent dark:border-slate-700/60 rounded-lg transition-colors"
-              title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-              aria-label={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
+              title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
+              aria-label={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
             >
-              {theme === 'dark' ? (
+              {theme === "dark" ? (
                 <Sun className="w-4 h-4 text-[#B8E62E]" />
               ) : (
                 <Moon className="w-4 h-4 text-slate-600" />
@@ -230,7 +246,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="px-3 py-2 text-xs font-semibold text-white bg-[#1455C0] hover:bg-[#0f449e] dark:bg-[#155de0] dark:hover:bg-[#114ebc] rounded-lg shadow-sm transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5"
             >
               <Shield className="w-3.5 h-3.5" />
-              <span>{t('header.privacyRequest', 'Privacy Request')}</span>
+              <span>{t("header.privacyRequest", "Privacy Request")}</span>
             </button>
 
             <button
@@ -239,7 +255,7 @@ export const Header: React.FC<HeaderProps> = ({
               title="Inspect & Copy the Master Prompt used for this system"
             >
               <FileText className="w-3.5 h-3.5 text-[#1455C0] dark:text-[#B8E62E]" />
-              <span>{t('header.masterPrompt', 'Master Prompt')}</span>
+              <span>{t("header.masterPrompt", "Master Prompt")}</span>
             </button>
           </div>
 
@@ -251,7 +267,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="p-1.5 text-slate-600 dark:text-slate-300 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
               aria-label="Toggle Theme"
             >
-              {theme === 'dark' ? (
+              {theme === "dark" ? (
                 <Sun className="w-4 h-4 text-[#B8E62E]" />
               ) : (
                 <Moon className="w-4 h-4" />
@@ -261,14 +277,18 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => onOpenRightsModal()}
               className="px-2.5 py-1.5 text-xs font-semibold text-white bg-[#1455C0] rounded-lg"
             >
-              {t('header.privacyRequest', 'Rights')}
+              {t("header.privacyRequest", "Rights")}
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
               aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </button>
           </div>
         </div>
@@ -289,35 +309,35 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#1455C0] dark:hover:text-[#5B95FF]"
               >
-                {t('header.navPolicy', 'Privacy Policy (25 Sections)')}
+                {t("header.navPolicy", "Privacy Policy (25 Sections)")}
               </a>
               <a
                 href="#rights-center"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#1455C0] dark:hover:text-[#5B95FF]"
               >
-                {t('header.navRights', 'Privacy & Data Rights Centre')}
+                {t("header.navRights", "Privacy & Data Rights Centre")}
               </a>
               <a
                 href="#security-pillars"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#1455C0] dark:hover:text-[#5B95FF]"
               >
-                {t('header.navTrust', 'Trust & Security Pillars')}
+                {t("header.navTrust", "Trust & Security Pillars")}
               </a>
               <a
                 href="#legal-resources"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#1455C0] dark:hover:text-[#5B95FF]"
               >
-                {t('header.navLegal', 'Related Legal Documents')}
+                {t("header.navLegal", "Related Legal Documents")}
               </a>
               <a
                 href="#faq"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#1455C0] dark:hover:text-[#5B95FF]"
               >
-                {t('header.navFaq', 'Privacy FAQ')}
+                {t("header.navFaq", "Privacy FAQ")}
               </a>
             </div>
 
@@ -329,7 +349,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className="w-full py-2.5 px-4 text-xs font-semibold text-center text-white bg-[#1455C0] rounded-lg"
               >
-                {t('rights.title', 'Submit Data Rights Request')}
+                {t("rights.title", "Submit Data Rights Request")}
               </button>
               <button
                 onClick={() => {
@@ -339,7 +359,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-full py-2 px-4 text-xs font-medium text-center text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center gap-2"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5 text-[#1455C0] dark:text-[#B8E62E]" />
-                {t('policy.cookieBtn', 'Manage Cookie Preferences')}
+                {t("policy.cookieBtn", "Manage Cookie Preferences")}
               </button>
               <button
                 onClick={() => {
@@ -349,7 +369,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-full py-2 px-4 text-xs font-medium text-center text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center gap-2"
               >
                 <FileText className="w-3.5 h-3.5 text-[#1455C0] dark:text-[#B8E62E]" />
-                {t('header.masterPrompt', 'View Master Developer Prompt')}
+                {t("header.masterPrompt", "View Master Developer Prompt")}
               </button>
             </div>
           </div>

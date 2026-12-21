@@ -18,7 +18,7 @@ import { recordBranchVisit } from './utils/branchActivityTracker';
 import { DEMO_COMPANIES, openDemoWorkspace } from './data/demoCompanies';
 
 // Layout & Common
-import { AuthLayout } from './components/layout/AuthLayout';
+import { AuthLayout, SIGNUP_STEP3_SECURITY_BENEFITS } from './components/layout/AuthLayout';
 import { LogoutModal } from './components/auth/LogoutModal';
 
 // Auth Views
@@ -239,6 +239,11 @@ export default function App() {
 
   // --- HANDLERS FOR COMPANY & BRANCH SELECTION ---
   const handleSelectCompany = (company: Company) => {
+    // Live demo workspaces open in a new tab instead of the local branch flow.
+    if (company.demoUrl) {
+      openDemoWorkspace(company);
+      return;
+    }
     setSelectedCompany(company);
     setCurrentRole(company.userRole);
     toast.info('Entity Selected', `Switched organization profile to ${company.name}.`);
@@ -341,7 +346,7 @@ export default function App() {
 
         {/* --- REGISTRATION STEP 2: BUSINESS --- */}
         {currentScreen === 'signup-business' && (
-          <AuthLayout visualType="distribution">
+          <AuthLayout visualType="realestate">
             <SignUpBusinessView
               initialData={{
                 businessName: registrationData.businessName,
@@ -359,7 +364,7 @@ export default function App() {
 
         {/* --- REGISTRATION STEP 3: EMAIL VERIFICATION --- */}
         {currentScreen === 'signup-verify' && (
-          <AuthLayout visualType="security">
+          <AuthLayout visualType="security" benefits={SIGNUP_STEP3_SECURITY_BENEFITS}>
             <EmailVerificationView
               email={registrationData.workEmail}
               onVerified={handleVerificationComplete}
@@ -370,7 +375,7 @@ export default function App() {
 
         {/* --- REGISTRATION STEP 4: BUSINESS SETUP --- */}
         {currentScreen === 'signup-setup' && (
-          <AuthLayout visualType="agriculture">
+          <AuthLayout visualType="hospitality">
             <BusinessSetupView
               initialData={{
                 businessAddress: registrationData.businessAddress,
@@ -403,7 +408,7 @@ export default function App() {
 
         {/* --- FORGOT PASSWORD --- */}
         {currentScreen === 'forgot-password' && (
-          <AuthLayout visualType="security">
+          <AuthLayout visualType="security" benefits={SIGNUP_STEP3_SECURITY_BENEFITS}>
             <ForgotPasswordView
               onBackToSignIn={() => setCurrentScreen('signin')}
               onProceedToReset={handleProceedToReset}
@@ -422,7 +427,7 @@ export default function App() {
 
         {/* --- COMPANY / WORKSPACE SELECTION --- */}
         {currentScreen === 'select-company' && (
-          <div className="flex-1 flex items-start sm:items-center justify-center p-2 sm:p-6 md:p-8 bg-gradient-to-b from-slate-50 to-slate-100 dark:from-[#071626] dark:to-[#040D17] transition-colors">
+          <div className="flex-1 flex items-start justify-center px-2 pt-2 pb-6 sm:px-6 sm:pt-3 sm:pb-8 md:px-8 bg-gradient-to-b from-slate-50 to-slate-100 dark:from-[#071626] dark:to-[#040D17] transition-colors">
             {isDemoExplorer ? (
               <CompanySelectionView
                 demoMode
@@ -441,7 +446,7 @@ export default function App() {
               />
             ) : (
               <CompanySelectionView
-                companies={companies}
+                companies={[...companies, ...DEMO_COMPANIES]}
                 selectedCompanyId={selectedCompany.id}
                 userName={userProfile.firstName}
                 onSelectCompany={handleSelectCompany}

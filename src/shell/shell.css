@@ -419,16 +419,16 @@ html.dark #msme-global-header .msme-gh-link.is-open,
 
 /* Mega Dropdowns */
 #msme-global-header .msme-gh-dropdown-wrap {
-  position: relative;
+  position: static;
 }
 
 #msme-global-header .msme-gh-mega {
-  position: fixed;
-  top: 72px;
+  position: absolute;
+  top: calc(100% + 4px);
   left: 50%;
   transform: translateX(-50%);
   width: min(820px, calc(100vw - 32px));
-  max-height: calc(100vh - 96px);
+  max-height: min(76vh, calc(100vh - 140px));
   overflow-y: auto;
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -2050,6 +2050,13 @@ html.dark #msme-page-topbar.msme-tb-default {
   color: #4d7c0f;
   background: #ecfccb;
   border: 1px solid #bef264;
+  flex-shrink: 0;
+}
+
+#msme-page-topbar.msme-tb-partner .msme-tb-badge-registry {
+  color: #bef264;
+  background: rgba(132, 204, 22, 0.16);
+  border: 1px solid rgba(132, 204, 22, 0.45);
 }
 
 #msme-page-topbar .msme-tb-badge-fx {
@@ -4083,12 +4090,16 @@ html.dark #msme-yearend-promo {
   background: linear-gradient(90deg, #020617 0%, #0b3a8f 55%, #020617 100%);
   border-bottom: 1px solid #1e293b;
 }
-@media (max-width: 1023px) {
-  #msme-yearend-promo .msme-ye-text {
-    display: none;
-  }
+#msme-yearend-promo .msme-ye-tag-inline {
+  display: none;
 }
 @media (max-width: 639px) {
+  #msme-yearend-promo .msme-ye-label {
+    display: none;
+  }
+  #msme-yearend-promo .msme-ye-tag-inline {
+    display: inline;
+  }
   #msme-yearend-promo {
     gap: 8px;
     padding: 0 8px;
@@ -4100,8 +4111,7 @@ html.dark #msme-yearend-promo {
     gap: 6px;
     padding: 4px 28px 4px 2px;
   }
-  #msme-yearend-promo .msme-ye-ico,
-  #msme-yearend-promo .msme-ye-ends {
+  #msme-yearend-promo .msme-ye-ico {
     display: none;
   }
   #msme-yearend-promo .msme-ye-tag {
@@ -4688,4 +4698,21 @@ html.dark #msme-tb-picker .msme-gh-lang-globe {
 }
 #msme-page-topbar .msme-tb-picker-chev.is-open {
   transform: rotate(180deg);
+}
+
+/* Company menu: keep every item on one line (e.g. "Themes & Templates Marketplace") */
+#msme-global-header .msme-gh-mega-company {
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+#msme-global-header .msme-gh-mega-company .msme-gh-company-grid {
+  grid-template-columns: repeat(3, minmax(0, max-content));
+  column-gap: 28px;
+}
+#msme-global-header .msme-gh-mega-company .msme-gh-mega-item {
+  white-space: nowrap;
+}
+#msme-global-header .msme-gh-mega-company .msme-gh-mega-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

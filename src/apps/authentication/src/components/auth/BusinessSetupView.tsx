@@ -464,9 +464,6 @@ export const BusinessSetupView: React.FC<BusinessSetupViewProps> = ({
           <PrimaryButton type="submit" rightIcon={<ArrowRight className="w-4 h-4" />}>
             Complete Setup
           </PrimaryButton>
-          <SecondaryButton type="button" onClick={onSkip} fullWidth size="sm">
-            Skip for now
-          </SecondaryButton>
         </div>
       </form>
     </AuthCard>

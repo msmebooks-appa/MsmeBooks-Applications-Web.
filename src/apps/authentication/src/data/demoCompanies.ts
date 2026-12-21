@@ -3,7 +3,8 @@ import { Company } from '../types';
 /**
  * Live demo workspaces opened from "Explore Demo" (header button).
  * Each card opens the company's real MsmeBooks demo workspace in a new tab.
- * Login details are handed out by the sales team, not published here.
+ * Login details are NOT stored here: anything in this file ships to every
+ * visitor's browser. The sales team shares demo logins on request.
  */
 const demo = (
   id: string,

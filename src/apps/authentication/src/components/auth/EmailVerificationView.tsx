@@ -155,6 +155,7 @@ export const EmailVerificationView: React.FC<EmailVerificationViewProps> = ({
               onClick={() => handleVerify()}
               isLoading={isVerifying}
               disabled={otp.length !== 6}
+              className="disabled:!opacity-100"
               rightIcon={<ArrowRight className="w-4 h-4" />}
             >
               Verify & Continue

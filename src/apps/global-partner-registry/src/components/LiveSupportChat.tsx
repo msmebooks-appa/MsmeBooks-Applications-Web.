@@ -498,12 +498,13 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({
             onClick={handleOpenChat}
             className="hidden md:flex mb-3 cursor-pointer bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 px-3.5 py-2.5 rounded-2xl shadow-2xl border border-emerald-500/40 text-xs sm:text-[13px] max-w-xs animate-bounce items-start gap-2.5 hover:border-emerald-400 transition-all backdrop-blur-md"
           >
-            <div className="relative">
-              <img
-                src={SUPPORT_AGENTS[0].avatar}
-                alt="Amina"
-                className="w-8 h-8 rounded-full object-cover border-2 border-emerald-400 shrink-0"
-              />
+            <div className="relative shrink-0">
+              <div
+                aria-hidden="true"
+                className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0866FF] to-emerald-600 text-white text-xs font-extrabold flex items-center justify-center border-2 border-emerald-400 shadow-xs"
+              >
+                AO
+              </div>
               <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"></span>
             </div>
             <div className="flex-1 min-w-0">
@@ -1146,32 +1147,23 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({
                     className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white transition-colors"
                   >
                     <span className="font-semibold flex items-center gap-1.5">
-                      <span>🇳🇬</span>
-                      <span>Nigeria Commercial Desk:</span>
+                      <span>🌍</span>
+                      <span>Pan-African Commercial &amp; Partner Desk:</span>
                     </span>
                     <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">+234 905 244 6787</span>
                   </a>
 
                   <a
-                    href="tel:+254207654321"
+                    href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Partner%20Registry%2C%20I%20need%20help%20finding%20a%20verified%20partner."
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white transition-colors"
                   >
                     <span className="font-semibold flex items-center gap-1.5">
-                      <span>🇰🇪</span>
-                      <span>Kenya & East Africa:</span>
+                      <span>💬</span>
+                      <span>Direct WhatsApp Desk:</span>
                     </span>
-                    <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">+254 20 765 4321</span>
-                  </a>
-
-                  <a
-                    href="tel:+233302987654"
-                    className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white transition-colors"
-                  >
-                    <span className="font-semibold flex items-center gap-1.5">
-                      <span>🇬🇭</span>
-                      <span>Ghana & Francophone:</span>
-                    </span>
-                    <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">+233 30 298 7654</span>
+                    <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">+234 905 244 6787</span>
                   </a>
                 </div>
 

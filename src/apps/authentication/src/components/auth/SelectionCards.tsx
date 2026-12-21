@@ -1,5 +1,5 @@
-import React from 'react';
-import { Building2, MapPin, Check, ArrowRight, ExternalLink } from 'lucide-react';
+import React, { useState } from 'react';
+import { Building2, MapPin, Check, ArrowRight, ExternalLink, Copy } from 'lucide-react';
 import { Company, Branch } from '../../types';
 
 interface CompanyCardProps {
@@ -117,6 +117,12 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
               {company.currency} ({company.currencySymbol}) · {company.userRole.replace('_', ' ')}
             </span>
           </div>
+
+          {company.demoUrl && (
+            <p className="mt-2 pt-2 border-t border-dashed border-slate-200 dark:border-slate-700/80 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+              Demo login details are shared by our sales team on request.
+            </p>
+          )}
         </div>
       </div>
 

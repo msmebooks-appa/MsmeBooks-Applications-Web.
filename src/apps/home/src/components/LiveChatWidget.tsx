@@ -444,49 +444,27 @@ export const LiveChatWidget: React.FC = () => {
                 <div className="p-3 rounded-xl bg-white dark:bg-[#0E172A] border border-slate-200/80 dark:border-slate-800 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-800 dark:text-slate-200">
-                      🇳🇬 Nigeria (Lagos &amp; Abuja)
+                      🇳🇬 Pan-African &amp; Global Desk (Lagos HQ)
                     </span>
                     <a
-                      href="tel:+23418882400"
+                      href="tel:+2349052446787"
                       className="font-mono font-bold text-[#0866FF] hover:underline"
                     >
-                      +234 1 888 2400
+                      +234 905 244 6787
                     </a>
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
                     <span className="font-bold text-slate-800 dark:text-slate-200">
-                      🇰🇪 Kenya (Nairobi)
+                      💬 Direct WhatsApp Hotline
                     </span>
                     <a
-                      href="tel:+254207651900"
-                      className="font-mono font-bold text-[#0866FF] hover:underline"
+                      href="https://wa.me/2349052446787"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
                     >
-                      +254 20 765 1900
-                    </a>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-                    <span className="font-bold text-slate-800 dark:text-slate-200">
-                      🇬🇭 Ghana (Accra)
-                    </span>
-                    <a
-                      href="tel:+233302998200"
-                      className="font-mono font-bold text-[#0866FF] hover:underline"
-                    >
-                      +233 30 299 8200
-                    </a>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-                    <span className="font-bold text-slate-800 dark:text-slate-200">
-                      🇿🇦 South Africa (Sandton)
-                    </span>
-                    <a
-                      href="tel:+27115504300"
-                      className="font-mono font-bold text-[#0866FF] hover:underline"
-                    >
-                      +27 11 550 4300
+                      +234 905 244 6787
                     </a>
                   </div>
                 </div>
