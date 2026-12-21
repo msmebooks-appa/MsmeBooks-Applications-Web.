@@ -437,6 +437,7 @@ export const EXACT_PHRASES: Record<string, LangTuple> = {
   'not listed - keep typing to use your own': ['Absent de la liste – continuez à saisir', 'Não está na lista – continue digitando', 'No figura – siga escribiendo'],
   // Corrections (Dec 2026): header menus, promo strip, top bars, forms
 
+  // Corrections (Dec 2026): header menus, promo strip, top bars, forms
 };
 
 /**

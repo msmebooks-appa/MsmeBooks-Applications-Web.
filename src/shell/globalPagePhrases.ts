@@ -2069,4 +2069,5 @@ export const PAGE_PHRASES: Record<string, LangTuple> = {
   'demo companies': ['entreprises de démonstration', 'empresas de demonstração', 'empresas de demostración'],
   'authorized businesses': ['entreprises autorisées', 'empresas autorizadas', 'empresas autorizadas'],
   'authorized business': ['entreprise autorisée', 'empresa autorizada', 'empresa autorizada'],
+
 };

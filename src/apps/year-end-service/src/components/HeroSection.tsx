@@ -34,7 +34,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section 
       id="hero-section"
-      className="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-gradient-to-b from-[#f8fafc] via-white to-[#f1f5f9]/60 dark:from-[#060c18] dark:via-[#091122] dark:to-[#060c18] transition-colors duration-200"
+      className="relative pt-8 pb-16 lg:pt-12 lg:pb-24 overflow-hidden bg-gradient-to-b from-[#f8fafc] via-white to-[#f1f5f9]/60 dark:from-[#060c18] dark:via-[#091122] dark:to-[#060c18] transition-colors duration-200"
     >
       {/* Subtle background ambient mesh */}
       <div className="absolute top-0 inset-x-0 h-96 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-100/40 dark:from-blue-900/20 via-transparent to-transparent pointer-events-none" />
