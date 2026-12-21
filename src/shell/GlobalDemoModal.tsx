@@ -305,7 +305,7 @@ Business: ${formData.businessName}
 Contact: ${formData.fullName} (${formData.phone})
 Date: ${formData.preferredDate} (${formData.preferredTimeSlot})
 Platform: ${formData.meetingPlatform}
-Hotline: +234 915 848 2622`;
+Hotline: +234 905 244 6787`;
     navigator.clipboard?.writeText(summary).catch(() => {});
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2500);

@@ -17,8 +17,20 @@ export const GOOGLE_CALENDAR_SCOPES = [
 ];
 
 const APP_NAME = 'msmebooks-year-end';
-const app = getApps().find((a) => a.name === APP_NAME) || initializeApp(firebaseConfig, APP_NAME);
-const auth = getAuth(app);
+const hasFirebaseApiKey = Boolean(
+  typeof firebaseConfig.apiKey === 'string' && firebaseConfig.apiKey.trim().length > 0
+);
+
+let auth: ReturnType<typeof getAuth> | null = null;
+if (hasFirebaseApiKey) {
+  try {
+    const app = getApps().find((a) => a.name === APP_NAME) || initializeApp(firebaseConfig, APP_NAME);
+    auth = getAuth(app);
+  } catch (err) {
+    console.warn('[Year-End Service] Firebase Calendar auth disabled:', err);
+    auth = null;
+  }
+}
 
 const provider = new GoogleAuthProvider();
 for (const scope of GOOGLE_CALENDAR_SCOPES) {
@@ -33,6 +45,11 @@ export const initCalendarAuth = (
   onAuthSuccess?: (user: User, token: string) => void,
   onAuthMissing?: (user: User | null) => void
 ) => {
+  if (!auth) {
+    cachedAccessToken = null;
+    onAuthMissing?.(null);
+    return () => {};
+  }
   return onAuthStateChanged(auth, (user) => {
     if (user) {
       if (cachedAccessToken) {
@@ -52,6 +69,11 @@ export const signInWithGoogleCalendar = async (): Promise<{
   user: User;
   accessToken: string;
 }> => {
+  if (!auth) {
+    throw new Error(
+      'Google Calendar live sync is not configured in this environment. You can still download .ics calendar reminders directly.'
+    );
+  }
   try {
     isSigningIn = true;
     const result = await signInWithPopup(auth, provider);
@@ -69,7 +91,9 @@ export const signInWithGoogleCalendar = async (): Promise<{
 };
 
 export const signOutGoogleCalendar = async (): Promise<void> => {
-  await auth.signOut();
+  if (auth) {
+    await auth.signOut();
+  }
   cachedAccessToken = null;
 };
 

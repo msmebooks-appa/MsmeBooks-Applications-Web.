@@ -882,7 +882,7 @@ export const SW_TRANSLATIONS: Translations = {
   chat_q2: 'Je, MsmeBooks inaweza kusimamia stoo ya matawi mengi?',
   chat_q3: 'Je, ninaanzaje Jaribio la Bure la siku 14?',
   chat_simulated_reply:
-    'Asante kwa kuwasiliana nasi! Mtaalamu amepokea ujumbe wako. Unaweza pia kutufikia kupitia support@msmebooks.org au +234 915 848 2622.',
+    'Asante kwa kuwasiliana nasi! Mtaalamu amepokea ujumbe wako. Unaweza pia kutufikia kupitia support@msmebooks.org au +234 905 244 6787.',
 
   conn_online: 'Mtandaoni',
   conn_offline: 'Hali ya Nje ya Mtandao',

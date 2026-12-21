@@ -1109,11 +1109,11 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
                   <span>WhatsApp Chat</span>
                 </a>
                 <a
-                  href="tel:+2349158482622"
+                  href="tel:+2349052446787"
                   className="p-3 bg-white dark:bg-[#131E35] hover:bg-[#f0f6ff] dark:hover:bg-[#1A2846] border border-slate-200 dark:border-slate-700 hover:border-[#0B3B82] dark:hover:border-blue-500 rounded-lg transition-all flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white"
                 >
                   <Phone className="w-4 h-4 text-[#0B3B82] dark:text-[#93C5FD]" />
-                  <span>+234 915 848 2622</span>
+                  <span>+234 905 244 6787</span>
                 </a>
               </div>
             </div>

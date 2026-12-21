@@ -206,7 +206,7 @@ export const pt: TranslationDictionary = {
     subtitle: 'Resposta média em menos de 5 minutos • Linha Direta África e Global',
     agentOnline: 'Equipa de Suporte Online',
     callDirect: 'Linha Telefónica Direta',
-    callNow: 'Ligue para +2349158482622',
+    callNow: 'Ligue para +2349052446787',
     faqsTab: 'Perguntas Frequentes (FAQ)',
     chatTab: 'Chat com Operador',
     placeholder: 'Escreva a sua dúvida de contabilidade ou do sistema...',

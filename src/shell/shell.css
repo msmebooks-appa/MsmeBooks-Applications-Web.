@@ -3941,6 +3941,49 @@ html.dark #msme-global-header .msme-gh-item-ico,
   z-index: 40;
   overflow: hidden;
 }
+#msme-yearend-promo .msme-ye-inner {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px 28px 5px 8px;
+}
+#msme-yearend-promo .msme-ye-text {
+  color: rgba(248, 250, 252, 0.94);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#msme-yearend-promo .msme-ye-close {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+#msme-yearend-promo .msme-ye-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+#msme-yearend-promo .msme-ye-close-ico {
+  width: 14px;
+  height: 14px;
+}
 #msme-yearend-promo .msme-ye-label {
   display: inline-flex;
   align-items: center;

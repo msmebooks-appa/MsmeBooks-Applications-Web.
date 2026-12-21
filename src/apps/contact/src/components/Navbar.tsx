@@ -51,11 +51,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo, onScrollToForm }) =>
           </div>
           <div className="flex items-center gap-4 shrink-0 text-slate-200">
             <a
-              href="tel:+2349158482622"
+              href="tel:+2349052446787"
               className="flex items-center gap-1.5 hover:text-white transition-colors"
             >
               <PhoneCall className="w-3.5 h-3.5 text-[#70C038]" />
-              <span className="font-medium">+234 915 848 2622</span>
+              <span className="font-medium">+234 905 244 6787</span>
             </a>
             <span className="hidden md:inline text-slate-400">·</span>
             <a

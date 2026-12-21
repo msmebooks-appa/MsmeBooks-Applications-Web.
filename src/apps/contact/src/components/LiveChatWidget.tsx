@@ -219,11 +219,11 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({
             </a>
             <span className="text-slate-300 dark:text-slate-700">|</span>
             <a
-              href="tel:+2349158482622"
+              href="tel:+2349052446787"
               className="flex items-center gap-1 font-semibold text-[#0B3B82] dark:text-[#93C5FD] hover:text-[#082d64] dark:hover:text-white transition-colors"
             >
               <Phone className="w-3.5 h-3.5" />
-              <span>+234 915 848 2622</span>
+              <span>+234 905 244 6787</span>
             </a>
             <span className="text-slate-300 dark:text-slate-700">|</span>
             <button

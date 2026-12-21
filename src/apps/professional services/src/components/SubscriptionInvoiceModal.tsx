@@ -76,7 +76,7 @@ Channel:         ${invoice.payment.channelUsed}
 Cleared At:      ${new Date(invoice.paidAt).toLocaleTimeString()}
 ------------------------------------------------------------
 Directory Profile Activated: https://www.msmebooks.org/directory
-Partner Support: partners@msmebooks.org | +234 915 848 2622
+Partner Support: partners@msmebooks.org | +234 905 244 6787
 ============================================================
     `.trim();
 

@@ -519,13 +519,13 @@ export const LiveChatWidget: React.FC<LiveChatWidgetProps> = ({ onNavigateToServ
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
                     <div className="text-[10px] font-bold text-slate-400">Nigeria (HQ)</div>
-                    <a href="tel:+2349158482622" className="font-bold text-[#1464C8] dark:text-[#B7E532] hover:underline">
-                      +234 915 848 2622
+                    <a href="tel:+2349052446787" className="font-bold text-[#1464C8] dark:text-[#B7E532] hover:underline">
+                      +234 905 244 6787
                     </a>
                   </div>
                   <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
                     <div className="text-[10px] font-bold text-slate-400">Ghana & West Africa</div>
-                    <a href="tel:+2349158482622" className="font-bold text-[#1464C8] dark:text-[#B7E532] hover:underline">
+                    <a href="tel:+2349052446787" className="font-bold text-[#1464C8] dark:text-[#B7E532] hover:underline">
                       +233 24 555 0192
                     </a>
                   </div>

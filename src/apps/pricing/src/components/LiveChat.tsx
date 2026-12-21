@@ -84,7 +84,7 @@ export const LiveChat: React.FC = () => {
     setTimeout(() => {
       setIsTyping(false);
       let reply =
-        "Thank you for reaching out! Our team is available 24/7. You can also start your risk-free trial on any plan with our free usage model, or call our Lagos support line directly at +234 915 848 2622.";
+        "Thank you for reaching out! Our team is available 24/7. You can also start your risk-free trial on any plan with our free usage model, or call our Lagos support line directly at +234 905 244 6787.";
 
       const lower = userMsg.text.toLowerCase();
       if (lower.includes('offline') || lower.includes('internet')) {
@@ -175,11 +175,11 @@ export const LiveChat: React.FC = () => {
           {/* Quick Contact Bar */}
           <div className="bg-blue-50/80 dark:bg-[#071324] px-3.5 py-2 border-b border-blue-100 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 flex items-center justify-between">
             <a
-              href="tel:+2349158482622"
+              href="tel:+2349052446787"
               className="flex items-center gap-1 hover:text-[#0A4FD5] dark:hover:text-blue-400 font-semibold transition-colors"
             >
               <Phone className="w-3 h-3 text-[#0A4FD5] dark:text-blue-400" />
-              <span>+234 915 848 2622</span>
+              <span>+234 905 244 6787</span>
             </a>
             <span className="text-slate-300 dark:text-slate-700">•</span>
             <a

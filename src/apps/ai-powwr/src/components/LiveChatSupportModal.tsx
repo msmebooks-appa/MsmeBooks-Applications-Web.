@@ -162,7 +162,7 @@ export const LiveChatSupportModal: React.FC<LiveChatSupportModalProps> = ({
           {
             id: `sys-${Date.now()}`,
             sender: 'system',
-            text: '📡 [Offline Mode]: Your message is securely cached in local storage. Our support team will receive it immediately once your internet connection is restored. For urgent needs, call our direct support line: +234 915 848 2622.',
+            text: '📡 [Offline Mode]: Your message is securely cached in local storage. Our support team will receive it immediately once your internet connection is restored. For urgent needs, call our direct support line: +234 905 244 6787.',
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
           }
         ]);
@@ -188,7 +188,7 @@ export const LiveChatSupportModal: React.FC<LiveChatSupportModalProps> = ({
       replyText = `Hi! Chioma here. We provide free assisted migration from QuickBooks, Sage 50, and Excel. You can upload your Chart of Accounts and Customer list using our standard CSV migration template, or our technical team can migrate your ledger history for you within 24 hours. Would you like me to send you the template format?`;
     } else if (lower.includes('call') || lower.includes('phone') || lower.includes('human') || lower.includes('speak') || lower.includes('talk')) {
       assignedAgent = SUPPORT_AGENTS[0]; // Chioma
-      replyText = `Certainly! You can speak directly with an agent right now by calling our support line at +234 915 848 2622, or switch to the "Direct Channels" tab right here in this dialog to request an immediate callback. One of our engineers will call your phone within 15 minutes.`;
+      replyText = `Certainly! You can speak directly with an agent right now by calling our support line at +234 905 244 6787, or switch to the "Direct Channels" tab right here in this dialog to request an immediate callback. One of our engineers will call your phone within 15 minutes.`;
     } else {
       assignedAgent = SUPPORT_AGENTS[0]; // Chioma
       replyText = `Thank you for reaching out! I've logged your request: "${content}". Our support team is reviewing your account details. In the meantime, you can explore the FAQ hub, or reach us directly on WhatsApp (+234 905 244 6787). Is there any specific error code or workflow step you'd like us to check?`;
@@ -541,7 +541,7 @@ export const LiveChatSupportModal: React.FC<LiveChatSupportModalProps> = ({
               </a>
 
               <a
-                href="tel:+2349158482622"
+                href="tel:+2349052446787"
                 className="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-left hover:shadow-md transition group"
               >
                 <div className="flex items-center justify-between">
@@ -554,7 +554,7 @@ export const LiveChatSupportModal: React.FC<LiveChatSupportModalProps> = ({
                   Direct Phone Call
                 </h4>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                  +234 915 848 2622
+                  +234 905 244 6787
                 </p>
                 <span className="inline-block mt-2 text-[11px] font-bold text-[#1254B5] dark:text-[#B7E522]">
                   Call Hotline Now &rarr;

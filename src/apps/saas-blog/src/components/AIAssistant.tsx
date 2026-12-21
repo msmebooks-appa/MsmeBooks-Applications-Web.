@@ -119,7 +119,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({
         }),
       });
       const data = await res.json();
-      const replyText = data.reply || "I'm having trouble processing that right now. Please explore our articles or reach out to MsmeBooks support at +2349158482622.";
+      const replyText = data.reply || "I'm having trouble processing that right now. Please explore our articles or reach out to MsmeBooks support at +2349052446787.";
 
       const assistantMsg: ChatMessage = {
         id: `asst-${Date.now()}`,

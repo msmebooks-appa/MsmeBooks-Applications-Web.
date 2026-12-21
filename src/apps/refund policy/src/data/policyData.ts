@@ -367,7 +367,7 @@ export const POLICY_FAQS: FaqItem[] = [
     id: 'faq-23',
     category: 'Payment & Disputes',
     question: 'Can I dispute an unauthorized payment or fraudulent debit?',
-    answer: 'If you notice an unrecognized charge from MsmeBooks, contact our security desk immediately at billing@msmebooks.org or +234 915 848 2622. We will immediately trace the transaction reference, freeze unauthorized account access, and cooperate fully with your financial institution.'
+    answer: 'If you notice an unrecognized charge from MsmeBooks, contact our security desk immediately at billing@msmebooks.org or +234 905 244 6787. We will immediately trace the transaction reference, freeze unauthorized account access, and cooperate fully with your financial institution.'
   },
   {
     id: 'faq-24',

@@ -393,7 +393,7 @@ export const LiveChatWidget: React.FC = () => {
                           WhatsApp Partner Desk
                         </div>
                         <div className="text-[11px] text-emerald-700 dark:text-emerald-400">
-                          +234 802 676 3257 · Instant reply
+                          +234 905 244 6787 · Instant reply
                         </div>
                       </div>
                     </div>

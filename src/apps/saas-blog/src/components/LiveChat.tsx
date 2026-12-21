@@ -102,7 +102,7 @@ const INITIAL_FAQS = [
     question: 'What are the official customer support hours for phone and live chat?',
     category: 'General',
     answer:
-      'Our live agent chat and phone hotline (+2349158482622) operate Monday through Saturday from 8:00 AM to 7:00 PM West Africa Time (WAT). For urgent POS or payment escalations, our emergency team provides extended coverage.'
+      'Our live agent chat and phone hotline (+2349052446787) operate Monday through Saturday from 8:00 AM to 7:00 PM West Africa Time (WAT). For urgent POS or payment escalations, our emergency team provides extended coverage.'
   }
 ];
 
@@ -265,7 +265,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
       return {
         text: "Our POS specialists can configure MsmeBooks to integrate seamlessly with your thermal receipt printers, barcode scanners, and cash drawers. It also supports offline checkout mode.\n\nWould you like our hardware engineer Tunde to assist you directly, or should we send the hardware compatibility checklist?",
         quickActions: [
-          { label: 'Call Support (+2349158482622)', action: 'phone_call' },
+          { label: 'Call Support (+2349052446787)', action: 'phone_call' },
           { label: 'Chat on WhatsApp', action: 'whatsapp' },
           { label: 'View POS FAQs', action: 'view_pos_faq' }
         ]
@@ -277,7 +277,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
         text: "MsmeBooks is built specifically around African SME tax compliance (including Nigeria FIRS VAT and WHT schedules). The system calculates correct deductions on invoices and expenses automatically.\n\nI can help you review your tax settings or schedule a free 15-minute tax setup walk-through with our accounting team.",
         quickActions: [
           { label: 'Schedule Tax Setup Walk-through', action: 'callback' },
-          { label: 'Call +2349158482622', action: 'phone_call' }
+          { label: 'Call +2349052446787', action: 'phone_call' }
         ]
       };
     }
@@ -306,16 +306,16 @@ export const LiveChat: React.FC<LiveChatProps> = ({
       return {
         text: "You can reach our live support line immediately at +2349052446787. Our agents are at the desk and ready to assist you right now!\n\nYou can also click the button below to dial directly or message us on WhatsApp.",
         quickActions: [
-          { label: 'Call +2349158482622', action: 'phone_call' },
+          { label: 'Call +2349052446787', action: 'phone_call' },
           { label: 'Message on WhatsApp', action: 'whatsapp' }
         ]
       };
     }
 
     return {
-      text: `Thank you for sharing that! I have logged this with our support team. An MsmeBooks specialist is reviewing your inquiry right now.\n\nIn the meantime, feel free to give us a direct call at +2349158482622 or message our priority WhatsApp desk if you need immediate resolution.`,
+      text: `Thank you for sharing that! I have logged this with our support team. An MsmeBooks specialist is reviewing your inquiry right now.\n\nIn the meantime, feel free to give us a direct call at +2349052446787 or message our priority WhatsApp desk if you need immediate resolution.`,
       quickActions: [
-        { label: 'Call +2349158482622', action: 'phone_call' },
+        { label: 'Call +2349052446787', action: 'phone_call' },
         { label: 'WhatsApp Priority Support', action: 'whatsapp' },
         { label: 'View Knowledge Base', action: 'view_faq' }
       ]
@@ -330,7 +330,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
     } else if (action === 'tax_help') {
       handleSendMessage('How does MsmeBooks generate FIRS VAT and Withholding Tax schedules?');
     } else if (action === 'agent_call' || action === 'phone_call') {
-      window.location.href = 'tel:+2349158482622';
+      window.location.href = 'tel:+2349052446787';
     } else if (action === 'whatsapp') {
       window.open('https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Support%2C%20I%20need%20help%20with%20my%20business', '_blank');
     } else if (action === 'callback') {
@@ -568,7 +568,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
                   {isOnline ? 'Connected to MsmeBooks Lagos Helpdesk' : 'Offline Mode • Local Cache Active'}
                 </span>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 shrink-0">
-                  Hotline: +2349158482622
+                  Hotline: +2349052446787
                 </span>
               </div>
 
@@ -705,7 +705,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
                       Official Phone Hotline
                     </span>
                     <h4 className="text-base font-black text-slate-900 dark:text-white">
-                      +234 915 848 2622
+                      +234 905 244 6787
                     </h4>
                     <p className="text-[11px] text-slate-600 dark:text-slate-300">
                       Mon – Sat: 8:00 AM – 7:00 PM WAT
@@ -715,7 +715,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
 
                 <div className="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-800 flex gap-2">
                   <a
-                    href="tel:+2349158482622"
+                    href="tel:+2349052446787"
                     className="flex-1 py-2 px-3 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <Phone className="w-3.5 h-3.5" />

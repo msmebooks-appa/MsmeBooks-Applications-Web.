@@ -179,11 +179,11 @@ export const FaqSection: React.FC = () => {
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="tel:+2349158482622"
+              href="tel:+2349052446787"
               className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#0A4FD5] dark:text-blue-400" />
-              <span>+234 915 848 2622</span>
+              <span>+234 905 244 6787</span>
             </a>
             <a
               href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20team,%20I%20have%20a%20question%20about%20your%20pricing%20plans"

@@ -33,7 +33,7 @@ export const REGIONS_DATA: RegionInfo[] = [
     currency: 'NGN',
     currencySymbol: '₦',
     popularGateways: ['Paystack', 'Flutterwave', 'Transactpay', 'Direct Bank Transfer / NIBSS'],
-    localSupportNumber: '+234 915 848 2622',
+    localSupportNumber: '+234 905 244 6787',
     taxLabel: 'VAT (7.5%) & WHT',
     taxRateNote: 'Supports FIRS e-tax breakdowns, state tax classifications, and automated VAT invoices.'
   },
@@ -88,7 +88,7 @@ export const REGIONS_DATA: RegionInfo[] = [
     currency: 'USD',
     currencySymbol: '$',
     popularGateways: ['Stripe', 'PayPal', 'Wire Transfer', 'Multi-Currency Gateway'],
-    localSupportNumber: '+234 915 848 2622',
+    localSupportNumber: '+234 905 244 6787',
     taxLabel: 'Custom Tax / Sales Tax / Zero-Rated',
     taxRateNote: 'Fully customizable sales tax, GST, or zero-rated tax configuration for any jurisdiction.'
   }

@@ -84,7 +84,7 @@ Detailed, clear, professionally written policy sections covering:
 - Section 22: Business Partners and Resellers
 - Section 23: Data Breaches and Security Incidents
 - Section 24: Changes to the Privacy Policy
-- Section 25: Contact and Privacy Requests (MsmeBooks, www.msmebooks.org, +2349158482622)
+- Section 25: Contact and Privacy Requests (MsmeBooks, www.msmebooks.org, +2349052446787)
 
 6. Interactive Privacy Rights Centre
 Below the policy, create a professional Privacy & Data Rights Centre.

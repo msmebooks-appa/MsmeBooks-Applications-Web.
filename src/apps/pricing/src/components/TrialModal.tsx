@@ -169,7 +169,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+234 915 848 2622"
+                      placeholder="+234 905 244 6787"
                       className="w-full pl-9 pr-3 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0A4FD5]/20 focus:border-[#0A4FD5] dark:focus:border-blue-500"
                     />
                   </div>
@@ -235,7 +235,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500 dark:text-slate-400">Contact Registered:</span>
-                <span className="font-bold text-slate-900 dark:text-white">{phone || '+234 915 848 2622'}</span>
+                <span className="font-bold text-slate-900 dark:text-white">{phone || '+234 905 244 6787'}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500 dark:text-slate-400">Trial Model:</span>

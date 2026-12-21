@@ -167,7 +167,7 @@ export const LiveChatWidget: React.FC = () => {
                 </span>
                 <div className="space-y-2.5">
                   <a
-                    href="tel:+2349158482622"
+                    href="tel:+2349052446787"
                     className="p-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 hover:border-[#0B4EA2] bg-slate-50 dark:bg-zinc-900 hover:bg-blue-50/50 dark:hover:bg-zinc-800 flex items-center justify-between transition-colors group"
                   >
                     <div className="flex items-center gap-3">
@@ -176,7 +176,7 @@ export const LiveChatWidget: React.FC = () => {
                       </div>
                       <div>
                         <div className="font-semibold text-slate-900 dark:text-white group-hover:text-[#0B4EA2] dark:group-hover:text-[#38BDF8]">{t.chat_phone_label}</div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400">+234 915 848 2622</div>
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400">+234 905 244 6787</div>
                       </div>
                     </div>
                     <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#0B4EA2]" />

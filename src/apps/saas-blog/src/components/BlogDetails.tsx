@@ -716,7 +716,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({
                   </a>
                 </div>
                 <div className="mt-4 text-xs text-slate-400">
-                  Official Website: www.msmebooks.org · Support: +2349158482622
+                  Official Website: www.msmebooks.org · Support: +2349052446787
                 </div>
               </div>
             </div>

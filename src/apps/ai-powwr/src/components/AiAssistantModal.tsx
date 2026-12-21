@@ -234,10 +234,10 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                       Direct Human Support
                     </div>
                     <p>
-                      Speak directly with our team at <strong>+2349158482622</strong> or schedule a product walkthrough.
+                      Speak directly with our team at <strong>+2349052446787</strong> or schedule a product walkthrough.
                     </p>
                     <a
-                      href="tel:+2349158482622"
+                      href="tel:+2349052446787"
                       className="inline-block px-3 py-1 bg-[#1254B5] hover:bg-[#0A3D87] text-white rounded-md font-bold text-xs"
                     >
                       Call Support

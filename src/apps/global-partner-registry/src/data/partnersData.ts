@@ -83,7 +83,7 @@ const RAW_PARTNERS_DATA: Omit<Partner, 'availabilityStatus'>[] = [
     countryFlag: '🇳🇬',
     city: 'Lagos',
     address: 'Plot 14, Victoria Island Commercial Corridor, Lagos, Nigeria',
-    phone: '+234 915 848 2622',
+    phone: '+234 905 244 6787',
     email: 'partners@msmebooks-solutions.ng',
     website: 'https://msmebooks.org/partners/lagos',
     rating: 4.95,

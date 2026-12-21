@@ -206,7 +206,7 @@ export const es: TranslationDictionary = {
     subtitle: 'Respuesta habitual en menos de 5 minutos • Mesa de Ayuda Pan-Africana e Internacional',
     agentOnline: 'Equipo de Soporte Conectado',
     callDirect: 'Línea Telefónica Directa',
-    callNow: 'Llamar al +2349158482622',
+    callNow: 'Llamar al +2349052446787',
     faqsTab: 'Preguntas Frecuentes',
     chatTab: 'Chat en Directo',
     placeholder: 'Escribe tu consulta contable o técnica...',

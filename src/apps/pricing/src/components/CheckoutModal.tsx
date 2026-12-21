@@ -67,7 +67,7 @@ export const CheckoutModal: React.FC = () => {
     fullName: 'Amina Yusuf',
     businessName: 'Zaria Fabrics & Retail Ltd',
     email: 'amina@zariafabrics.com',
-    phone: '+234 915 848 2622',
+    phone: '+234 905 244 6787',
     country: 'Nigeria',
     city: 'Lagos',
     billingAddress: '14 Admiralty Way, Lekki Phase 1',
@@ -406,7 +406,7 @@ export const CheckoutModal: React.FC = () => {
                       required
                       value={customer.phone}
                       onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
-                      placeholder="+234 915 848 2622"
+                      placeholder="+234 905 244 6787"
                       className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0A4FD5]"
                     />
                   </div>

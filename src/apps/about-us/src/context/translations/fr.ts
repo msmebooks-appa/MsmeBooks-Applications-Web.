@@ -882,7 +882,7 @@ export const FR_TRANSLATIONS: Translations = {
   chat_q2: 'MsmeBooks gère-t-il les stocks multi-succursales ?',
   chat_q3: 'Comment activer l’essai gratuit de 14 jours ?',
   chat_simulated_reply:
-    'Merci de nous avoir contactés ! Un spécialiste a bien reçu votre demande. Vous pouvez aussi nous joindre à support@msmebooks.org ou au +234 915 848 2622.',
+    'Merci de nous avoir contactés ! Un spécialiste a bien reçu votre demande. Vous pouvez aussi nous joindre à support@msmebooks.org ou au +234 905 244 6787.',
 
   conn_online: 'En ligne',
   conn_offline: 'Mode Hors-ligne',

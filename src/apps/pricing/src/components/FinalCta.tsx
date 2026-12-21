@@ -82,11 +82,11 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onOpenTrial, onOpenDemo }) =
               <span className="hidden sm:inline text-white/30">|</span>
 
               <a
-                href="tel:+2349158482622"
+                href="tel:+2349052446787"
                 className="inline-flex items-center gap-2 hover:text-white font-semibold transition-colors"
               >
                 <Phone className="w-4 h-4 text-lime-400" />
-                <span>+234 915 848 2622</span>
+                <span>+234 905 244 6787</span>
               </a>
             </div>
 
