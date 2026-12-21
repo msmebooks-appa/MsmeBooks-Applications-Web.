@@ -4083,6 +4083,11 @@ html.dark #msme-yearend-promo {
   background: linear-gradient(90deg, #020617 0%, #0b3a8f 55%, #020617 100%);
   border-bottom: 1px solid #1e293b;
 }
+@media (max-width: 1023px) {
+  #msme-yearend-promo .msme-ye-text {
+    display: none;
+  }
+}
 @media (max-width: 639px) {
   #msme-yearend-promo {
     gap: 8px;
@@ -4090,7 +4095,13 @@ html.dark #msme-yearend-promo {
     font-size: 12px;
     min-height: 36px;
   }
-  #msme-yearend-promo .msme-ye-ico {
+  #msme-yearend-promo .msme-ye-inner {
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 4px 28px 4px 2px;
+  }
+  #msme-yearend-promo .msme-ye-ico,
+  #msme-yearend-promo .msme-ye-ends {
     display: none;
   }
   #msme-yearend-promo .msme-ye-tag {
