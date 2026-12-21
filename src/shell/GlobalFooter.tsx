@@ -24,6 +24,11 @@ import {
   GlobalCurrencyCode,
 } from './globalSync';
 import { ExpertConsultationModal } from './ExpertConsultationModal';
+import {
+  OFFICIAL_WHATSAPP_DISPLAY,
+  OFFICIAL_WHATSAPP_DIGITS,
+  buildOfficialWhatsAppUrl,
+} from './contactConfig';
 
 // Lazy-load the full Outsourcing Consultation Modal + its ToastProvider only when opened
 const LazyOutsourcingConsultationBundle = lazy(async () => {
@@ -63,8 +68,9 @@ const LazyOutsourcingConsultationBundle = lazy(async () => {
   return { default: Wrapped };
 });
 
-const WHATSAPP_URL =
-  'https://wa.me/2349158482622?text=Hello%20MsmeBooks%2C%20I%20would%20like%20to%20book%20a%20WhatsApp%20consultation%20for%20Bookkeeping%2C%20Accounting%20%26%20Payroll%20services.';
+const WHATSAPP_URL = buildOfficialWhatsAppUrl(
+  'Hello MsmeBooks, I would like to book a WhatsApp consultation for Bookkeeping, Accounting & Payroll services.'
+);
 
 const PRODUCTS_LINKS = [
   { label: 'Financial Accounting', href: '/' },
@@ -109,7 +115,7 @@ const BUSINESS_TOOLS_LINKS = [
 const COMPANY_LINKS = [
   { label: 'About Us', href: '/about-us' },
   { label: 'Contact Us', href: '/contact-us' },
-  { label: 'News & Events', href: '/blog' },
+  { label: 'News & Events', href: '/news-and-events' },
   { label: 'AI Powered FAQ', href: '/faq' },
   { label: 'Use Cases & Stories', href: '/use-cases-success-stories' },
   { label: 'Career & Recruitment', href: '/careers' },
@@ -121,7 +127,7 @@ const COMPANY_LINKS = [
   { label: 'Outsourcing Service', href: '/outsourcing' },
   { label: 'Training Academy', href: '/training' },
   { label: 'App Marketplace', href: '/apps-marketplace' },
-  { label: 'Themes & Templates', href: '/themes-marketplace' },
+  { label: 'Themes & Templates', href: '/themes-&-Templates-marketplace' },
   { label: 'Year End Services', href: '/year-end-service' },
   { label: 'Services Marketplace', href: '/professional-services' },
 ];
@@ -311,8 +317,8 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ onSelectCurrency }) 
 
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#84CC16] shrink-0" />
-                <a href="tel:+2349158482622" className="hover:text-white transition-colors">
-                  +2349158482622
+                <a href={`tel:+${OFFICIAL_WHATSAPP_DIGITS}`} className="hover:text-white transition-colors">
+                  {OFFICIAL_WHATSAPP_DISPLAY}
                 </a>
               </div>
 

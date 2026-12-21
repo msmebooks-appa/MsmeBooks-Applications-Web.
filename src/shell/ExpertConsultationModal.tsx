@@ -21,7 +21,7 @@ interface ExpertConsultationModalProps {
   initialTab?: ExpertTabId;
 }
 
-const WHATSAPP_NUMBER = '2349158482622';
+const WHATSAPP_NUMBER = '2349052446787';
 
 export const ExpertConsultationModal: React.FC<ExpertConsultationModalProps> = ({
   isOpen,

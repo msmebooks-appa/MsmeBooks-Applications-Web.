@@ -253,7 +253,7 @@ export const LiveChatWidget: React.FC = () => {
             <span className="font-semibold">Direct Escalation:</span>
             <div className="flex items-center gap-3">
               <a
-                href="https://wa.me/2348035550192?text=Hello%20MsmeBooks%20Partner%20Team"
+                href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Partner%20Team"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 text-[#0046B8] dark:text-lime-400 hover:underline font-semibold"

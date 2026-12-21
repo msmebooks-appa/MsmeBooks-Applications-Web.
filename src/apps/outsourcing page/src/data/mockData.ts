@@ -46,6 +46,12 @@ export const EXCHANGE_RATES: Record<CurrencyCode, number> = {
   ZWL: 25.8,
 };
 
+/**
+ * Outsourcing plan prices are set in Naira by MsmeBooks (the anchor market) and
+ * stored in USD so the global currency switcher can convert them.
+ */
+const ngnToUSD = (ngn: number) => ngn / EXCHANGE_RATES.NGN;
+
 export const PAYMENT_GATEWAYS: PaymentGatewayOption[] = [
   {
     id: 'paystack',
@@ -183,10 +189,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     description: 'Keep your financial records spotless with dedicated certified bookkeepers and core reconciliation.',
     targetAudience: '0-5 Employees • Up to 250 Monthly Transactions',
     basePriceUSD: {
-      monthly: 120,
-      quarterly: 114, // 5% discount
-      'bi-yearly': 105, // 12.5% discount
-      annual: 96,     // 20% discount
+      monthly: ngnToUSD(200_000),
+      quarterly: ngnToUSD(190_000), // 5% discount
+      'bi-yearly': ngnToUSD(176_000), // 12% discount
+      annual: ngnToUSD(160_000), // 20% discount
     },
     limits: {
       maxEmployees: 5,
@@ -220,10 +226,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     badge: 'Most Popular Across Africa',
     isPopular: true,
     basePriceUSD: {
-      monthly: 290,
-      quarterly: 275,
-      'bi-yearly': 255, // 12% discount
-      annual: 232,
+      monthly: ngnToUSD(500_000),
+      quarterly: ngnToUSD(475_000), // 5% discount
+      'bi-yearly': ngnToUSD(440_000), // 12% discount
+      annual: ngnToUSD(400_000), // 20% discount
     },
     limits: {
       maxEmployees: 25,
@@ -257,10 +263,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     targetAudience: '26-80 Employees • Up to 2,000 Monthly Transactions',
     badge: 'Complete Peace of Mind',
     basePriceUSD: {
-      monthly: 590,
-      quarterly: 560,
-      'bi-yearly': 519, // 12% discount
-      annual: 472,
+      monthly: ngnToUSD(1_000_000),
+      quarterly: ngnToUSD(950_000), // 5% discount
+      'bi-yearly': ngnToUSD(880_000), // 12% discount
+      annual: ngnToUSD(800_000), // 20% discount
     },
     limits: {
       maxEmployees: 80,
@@ -291,10 +297,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     description: 'Bespoke financial outsourcing, cross-border multi-entity payroll, virtual CFO, and regulatory defense.',
     targetAudience: '80+ Employees • High Volume & Multi-Jurisdiction',
     basePriceUSD: {
-      monthly: 1250,
-      quarterly: 1185,
-      'bi-yearly': 1100, // 12% discount
-      annual: 1000,
+      monthly: ngnToUSD(2_000_000),
+      quarterly: ngnToUSD(1_900_000), // 5% discount
+      'bi-yearly': ngnToUSD(1_760_000), // 12% discount
+      annual: ngnToUSD(1_600_000), // 20% discount
     },
     limits: {
       maxEmployees: 500,

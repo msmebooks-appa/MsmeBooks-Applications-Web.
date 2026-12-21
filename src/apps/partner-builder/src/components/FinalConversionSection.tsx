@@ -12,8 +12,8 @@ export const FinalConversionSection: React.FC<FinalConversionSectionProps> = ({
   onOpenVerify
 }) => {
   const { t } = useLanguage();
-  const whatsappNumber = '+2349158482622';
-  const whatsappUrl = `https://wa.me/2349158482622?text=Hello%20MsmeBooks%20Partnership%20Team,%20I%20am%20interested%20in%20becoming%20an%20official%20partner.`;
+  const whatsappNumber = '+2349052446787';
+  const whatsappUrl = `https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Partnership%20Team,%20I%20am%20interested%20in%20becoming%20an%20official%20partner.`;
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-[#061F4A] via-[#0A3981] to-[#041430] dark:from-[#031129] dark:via-[#061F4A] dark:to-[#020b1a] text-white py-20 lg:py-28 transition-colors">

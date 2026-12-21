@@ -32,7 +32,7 @@ export const AfricanStorytelling: React.FC = () => {
       founder: 'Wangari Kimani',
       company: 'Savannah Silk & Home Studio',
       devices: 'Laptops & Mobile Money POS',
-      image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80',
+      image: '/assets/fashion_business_nairobi.jpg',
       description:
         'Blending physical showroom sales in Nairobi CBD with digital orders across East Africa and diaspora buyers in the UK. M-Pesa automatic reconciliation and WhatsApp payment links have transformed their cash flow.',
       metric: 'Zero Payment Reconcile Delays',

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import JSZip from 'jszip';
 import { Download, FileText, Image as ImageIcon, Shield, Check, Lock, ExternalLink, Archive, Sparkles, FolderArchive, FileCode, CheckCircle2, Loader2 } from 'lucide-react';
 import { downloadBadgeSvg } from './OfficialPartnerBadge';
 import { ReferAPeer } from './ReferAPeer';
@@ -21,6 +20,7 @@ export const ResourcesSection: React.FC<ResourcesSectionProps> = ({ onOpenApply 
   const handleDownloadAssetsZip = async () => {
     try {
       setIsZipping(true);
+      const { default: JSZip } = await import('jszip');
       const zip = new JSZip();
 
       // 1. Email Templates Folder

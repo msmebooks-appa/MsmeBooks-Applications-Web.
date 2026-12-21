@@ -16,6 +16,23 @@ import {
   Download,
   AlertCircle
 } from 'lucide-react';
+import { CountrySearchSelect, StateSearchSelect, PhoneWithCountryCode, statesFor, dialCodeFor } from '../../../../shell/forms/CountryFields';
+import {
+  PARTNER_SCOPE_OPTIONS,
+  PARTNER_TIER_OPTIONS,
+  PartnerTierPicker,
+  PolicyAgreementChecklist,
+  allPoliciesAccepted,
+  type PartnerTierKey,
+  type PolicyConsent,
+} from '../../../../shell/forms/PartnerFormShared';
+
+const TIER_NAMES: Record<PartnerTierKey, PartnerLevelType> = {
+  bronze: 'Bronze',
+  silver: 'Silver',
+  gold: 'Gold',
+  platinum: 'Platinum',
+};
 
 interface PartnerOnboardingModalProps {
   isOpen: boolean;
@@ -39,6 +56,7 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
   // Form State
   const [primaryCategory, setPrimaryCategory] = useState<string>(prefilledCategory || 'Professional Accountants');
   const [secondaryCategory, setSecondaryCategory] = useState<string>('Tax Consultants');
+  const [desiredTier, setDesiredTier] = useState<PartnerTierKey>('bronze');
   
   // Step 2: Business Info
   const [partnerName, setPartnerName] = useState<string>('');
@@ -46,6 +64,8 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
   const [email, setEmail] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
   const [country, setCountry] = useState<string>('Nigeria');
+  const [stateRegion, setStateRegion] = useState<string>('Lagos State');
+  const [phoneCountry, setPhoneCountry] = useState<string>('Nigeria');
   const [city, setCity] = useState<string>('Lagos');
   const [website, setWebsite] = useState<string>('');
 
@@ -59,6 +79,17 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
   const [targetAcquisition, setTargetAcquisition] = useState<string>('10 - 25 clients / year');
   const [servicesOffered, setServicesOffered] = useState<string>('Accounting, Bookkeeping, Tax Advisory');
   const [operatingCountries, setOperatingCountries] = useState<string>('Nigeria, Ghana, Kenya');
+  const [scopes, setScopes] = useState<string[]>([
+    'Referral sales & commission earning',
+    'Client staff onboarding & ongoing training',
+  ]);
+
+  // Step 5: Programme agreements
+  const [policies, setPolicies] = useState<PolicyConsent>({
+    partnerAgreement: false,
+    commissionPolicy: false,
+    privacyPolicy: false,
+  });
 
   // Step 6: Electronic Acceptance
   const [legalNameConsent, setLegalNameConsent] = useState<string>('');
@@ -171,12 +202,12 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
       partnerName: legalNameConsent || partnerName || 'MsmeBooks Channel Partner',
       businessName: businessName || 'Professional Consulting Practice',
       email: email || 'partner@advisory.org',
-      phone: phone || '+234 803 000 0000',
-      country: country,
+      phone: phone ? `${dialCodeFor(phoneCountry)} ${phone}` : '+234 803 000 0000',
+      country: stateRegion ? `${country} (${stateRegion})` : country,
       city: city || 'Lagos',
       website: website || '',
       primaryCategory: primaryCategory,
-      assignedTier: 'Bronze',
+      assignedTier: TIER_NAMES[desiredTier],
       agreementVersion: AGREEMENT_META.version,
       signedAt: new Date().toISOString().replace('T', ' ').substring(0, 19) + ' UTC',
       ipAddress: '197.210.226.85 (Lagos, NG)',
@@ -274,6 +305,13 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
               </div>
 
               <div className="space-y-4">
+                <div>
+                  <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Desired Partner Tier <span className="text-rose-500">*</span>
+                  </span>
+                  <PartnerTierPicker value={desiredTier} onChange={setDesiredTier} />
+                </div>
+
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Primary Partnership Category <span className="text-rose-500">*</span>
@@ -384,13 +422,13 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Direct Phone Number / WhatsApp <span className="text-rose-500">*</span>
                   </label>
-                  <input
-                    type="tel"
-                    placeholder="e.g. +234 803 123 4567"
+                  <PhoneWithCountryCode
+                    countryName={phoneCountry}
+                    onCountryChange={setPhoneCountry}
                     value={phone}
-                    onChange={e => setPhone(e.target.value)}
-                    className="w-full text-xs sm:text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl p-2.5"
+                    onChange={setPhone}
                     required
+                    placeholder="803 123 4567"
                   />
                 </div>
 
@@ -398,22 +436,22 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Country of Incorporation / Domicile <span className="text-rose-500">*</span>
                   </label>
-                  <select
+                  <CountrySearchSelect
                     value={country}
-                    onChange={e => setCountry(e.target.value)}
-                    className="w-full text-xs sm:text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl p-2.5"
-                  >
-                    <option value="Nigeria">Nigeria</option>
-                    <option value="Kenya">Kenya</option>
-                    <option value="Ghana">Ghana</option>
-                    <option value="South Africa">South Africa</option>
-                    <option value="Rwanda">Rwanda</option>
-                    <option value="Uganda">Uganda</option>
-                    <option value="United Kingdom">United Kingdom</option>
-                    <option value="United States">United States</option>
-                    <option value="United Arab Emirates">United Arab Emirates</option>
-                    <option value="Other International">Other International Jurisdiction</option>
-                  </select>
+                    onChange={(name) => {
+                      setCountry(name);
+                      setPhoneCountry(name);
+                      setStateRegion(statesFor(name)[0] || '');
+                    }}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    State / Province / Region <span className="text-rose-500">*</span>
+                  </label>
+                  <StateSearchSelect country={country} value={stateRegion} onChange={setStateRegion} required />
                 </div>
 
                 <div>
@@ -582,6 +620,37 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
                     className="w-full text-xs sm:text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white"
                   />
                 </div>
+
+                <div>
+                  <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Partnership Scope &amp; Business Models
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {PARTNER_SCOPE_OPTIONS.map((scope) => {
+                      const checked = scopes.includes(scope);
+                      return (
+                        <label
+                          key={scope}
+                          className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer text-xs transition-all ${
+                            checked
+                              ? 'border-[#0046B8] dark:border-lime-500 bg-blue-50/70 dark:bg-slate-800 text-[#0046B8] dark:text-lime-400 font-bold'
+                              : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              setScopes((prev) => (checked ? prev.filter((x) => x !== scope) : [...prev, scope]))
+                            }
+                            className="mt-0.5 rounded text-[#0046B8] focus:ring-[#0046B8]"
+                          />
+                          <span>{scope}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
           )}
@@ -590,43 +659,34 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
           {currentStep === 5 && (
             <div className="space-y-5 animate-in fade-in duration-150">
               <div className="space-y-1">
-                <h4 className="text-lg font-bold text-slate-900 dark:text-white">Step 5 — Review Master Legal Terms</h4>
+                <h4 className="text-lg font-bold text-slate-900 dark:text-white">Step 5 — Programme Agreements &amp; Legal Governance</h4>
                 <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Carefully review the binding terms of the MsmeBooks Partner Agreement before electronic execution.
+                  Please review and accept our standard SaaS partnership policies. Each policy opens in a new tab.
                 </p>
               </div>
 
-              <div className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-4 max-h-60 overflow-y-auto text-xs text-slate-700 dark:text-slate-300 space-y-3 font-sans">
-                <div className="font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">
-                  MSMEBOOKS MASTER PARTNER, RESELLER & AFFILIATE AGREEMENT (v2026.4)
+              <PolicyAgreementChecklist value={policies} onChange={setPolicies} />
+
+              <details className="group bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300">
+                <summary className="cursor-pointer select-none px-4 py-3 font-bold text-slate-900 dark:text-white">
+                  Summary of key articles ({AGREEMENT_META.version})
+                </summary>
+                <div className="px-4 pb-4 space-y-2.5">
+                  <p>· <strong>Article 1 &amp; 2:</strong> Contracting parties and non-exclusive commercial appointment.</p>
+                  <p>· <strong>Article 6:</strong> Partnership Level performance standards (Bronze 15%, Silver 20%, Gold 30%, Platinum 40%). Initial baseline commences at approved qualifying tier.</p>
+                  <p>· <strong>Article 9 &amp; 10:</strong> 90-day referral attribution window. Net subscription revenue calculations. Commissions recur for active paid subscription lifespans.</p>
+                  <p>· <strong>Article 11:</strong> Monthly settlement cycle disbursed by the 25th with $50 minimum threshold.</p>
+                  <p>· <strong>Article 13, 14, 17:</strong> Trademark rules (no bidding on trademarked search terms), NDPR/POPIA/GDPR data privacy, and strict anti-bribery standards.</p>
+                  <p>· <strong>Schedule A–G:</strong> Full legal schedules incorporated by reference.</p>
                 </div>
-                <p>
-                  <strong>Summary of Key Articles:</strong>
-                </p>
-                <p>
-                  · <strong>Article 1 & 2:</strong> Contracting parties and non-exclusive commercial appointment.
-                </p>
-                <p>
-                  · <strong>Article 6:</strong> Partnership Level performance standards (Bronze 15%, Silver 20%, Gold 30%, Platinum 40%). Initial baseline commences at approved qualifying tier.
-                </p>
-                <p>
-                  · <strong>Article 9 & 10:</strong> 90-day referral attribution window. Net subscription revenue calculations. Commissions recur for active paid subscription lifespans.
-                </p>
-                <p>
-                  · <strong>Article 11:</strong> Monthly settlement cycle disbursed by the 25th with $50 minimum threshold.
-                </p>
-                <p>
-                  · <strong>Article 13, 14, 17:</strong> Trademark rules (no bidding on trademarked search terms), NDPR/POPIA/GDPR data privacy, and strict anti-bribery standards.
-                </p>
-                <p>
-                  · <strong>Schedule A–G:</strong> Full legal schedules incorporated by reference.
-                </p>
-              </div>
+              </details>
 
-              <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>You have reviewed all 30 articles and schedules. Proceed to electronic signature.</span>
-              </div>
+              {!allPoliciesAccepted(policies) && (
+                <div className="flex items-center gap-2 text-xs text-amber-700 dark:text-amber-400">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>Tick all three policies to continue to electronic signature.</span>
+                </div>
+              )}
             </div>
           )}
 
@@ -811,7 +871,9 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
                 </div>
                 <div className="flex justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
                   <span className="text-slate-500 dark:text-slate-400">Assigned Initial Tier:</span>
-                  <span className="font-bold text-lime-700 dark:text-lime-400">{submittedRecord.assignedTier} (15% Recurring)</span>
+                  <span className="font-bold text-lime-700 dark:text-lime-400">
+                    {submittedRecord.assignedTier} ({PARTNER_TIER_OPTIONS.find((t) => TIER_NAMES[t.id] === submittedRecord.assignedTier)?.rate || '15%'} Recurring)
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500 dark:text-slate-400">Agreement Version:</span>
@@ -862,7 +924,8 @@ export const PartnerOnboardingModal: React.FC<PartnerOnboardingModalProps> = ({
               <button
                 type="button"
                 onClick={() => setCurrentStep(prev => prev + 1)}
-                className="inline-flex items-center gap-1.5 px-6 py-2.5 text-xs font-bold text-white bg-[#0046B8] hover:bg-[#003893] dark:bg-blue-600 dark:hover:bg-blue-500 rounded-xl shadow-xs transition-colors cursor-pointer"
+                disabled={currentStep === 5 && !allPoliciesAccepted(policies)}
+                className="inline-flex items-center gap-1.5 px-6 py-2.5 text-xs font-bold text-white bg-[#0046B8] hover:bg-[#003893] dark:bg-blue-600 dark:hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl shadow-xs transition-colors cursor-pointer"
               >
                 <span>Continue</span>
                 <ArrowRight className="w-4 h-4 text-lime-300" />

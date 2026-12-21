@@ -214,7 +214,7 @@ export const SocialProofToast: React.FC<SocialProofToastProps> = ({
     <div
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="fixed bottom-6 left-6 z-40 max-w-sm sm:max-w-md w-full animate-in fade-in slide-in-from-bottom duration-300 pointer-events-auto"
+      className="hidden sm:block fixed bottom-6 left-6 z-40 max-w-sm sm:max-w-md w-full animate-in fade-in slide-in-from-bottom duration-300 pointer-events-auto"
     >
       <div className="bg-white/95 dark:bg-[#0A1727]/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-slate-200/90 dark:border-slate-800 hover:border-[#1464C8]/50 dark:hover:border-[#1464C8] transition-all group relative overflow-hidden">
         

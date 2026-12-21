@@ -179,7 +179,7 @@ export const LiveChatSupportModal: React.FC<LiveChatSupportModalProps> = ({
 
     if (lower.includes('printer') || lower.includes('pos') || lower.includes('barcode') || lower.includes('hardware') || lower.includes('receipt')) {
       assignedAgent = SUPPORT_AGENTS[1]; // Kwame
-      replyText = `Hi there! Kwame here. For POS printers, MsmeBooks supports standard 58mm/80mm ESC/POS thermal printers via USB, Bluetooth, or LAN IP. You can connect it under Settings > Hardware > Thermal Printers, or we can assist you over WhatsApp (+234 915 848 2622) or a remote session right now. Does your printer connect via USB or Bluetooth?`;
+      replyText = `Hi there! Kwame here. For POS printers, MsmeBooks supports standard 58mm/80mm ESC/POS thermal printers via USB, Bluetooth, or LAN IP. You can connect it under Settings > Hardware > Thermal Printers, or we can assist you over WhatsApp (+234 905 244 6787) or a remote session right now. Does your printer connect via USB or Bluetooth?`;
     } else if (lower.includes('tax') || lower.includes('vat') || lower.includes('wht') || lower.includes('currency') || lower.includes('hotel') || lower.includes('dollar')) {
       assignedAgent = SUPPORT_AGENTS[2]; // Fatima
       replyText = `Hello! Fatima here. MsmeBooks automates local tax configurations (like 7.5% VAT in Nigeria, 16% in Kenya, 15% in Ghana) with custom fiscal exemptions and multi-currency billing. You can set this under Settings > Company Profile > Tax & Fiscal Rules. Would you like me to guide you through creating your first invoice with automated VAT?`;
@@ -191,7 +191,7 @@ export const LiveChatSupportModal: React.FC<LiveChatSupportModalProps> = ({
       replyText = `Certainly! You can speak directly with an agent right now by calling our support line at +234 915 848 2622, or switch to the "Direct Channels" tab right here in this dialog to request an immediate callback. One of our engineers will call your phone within 15 minutes.`;
     } else {
       assignedAgent = SUPPORT_AGENTS[0]; // Chioma
-      replyText = `Thank you for reaching out! I've logged your request: "${content}". Our support team is reviewing your account details. In the meantime, you can explore the FAQ hub, or reach us directly on WhatsApp (+234 915 848 2622). Is there any specific error code or workflow step you'd like us to check?`;
+      replyText = `Thank you for reaching out! I've logged your request: "${content}". Our support team is reviewing your account details. In the meantime, you can explore the FAQ hub, or reach us directly on WhatsApp (+234 905 244 6787). Is there any specific error code or workflow step you'd like us to check?`;
     }
 
     setActiveAgent(assignedAgent);
@@ -518,7 +518,7 @@ export const LiveChatSupportModal: React.FC<LiveChatSupportModalProps> = ({
             {/* Quick Action Cards: WhatsApp & Phone */}
             <div className="grid grid-cols-2 gap-3">
               <a
-                href="https://wa.me/2349158482622?text=Hello%20MsmeBooks%20Support,%20I%20need%20assistance%20with%20my%20business%20account."
+                href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Support,%20I%20need%20assistance%20with%20my%20business%20account."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-left hover:shadow-md transition group"

@@ -120,14 +120,13 @@ export const ValueRoiSection: React.FC<{ onOpenTrial: () => void }> = ({ onOpenT
 
         {/* Bottom Banner callout */}
         <div className="mt-12 text-center">
-          <button
-            type="button"
-            onClick={onOpenTrial}
+          <a
+            href="/get-started?screen=signup-personal"
             className="inline-flex items-center gap-2 text-sm font-bold text-[#0A4FD5] dark:text-blue-400 hover:text-[#07389B] dark:hover:text-blue-300 bg-blue-50 dark:bg-[#0D1C30] hover:bg-blue-100/80 dark:hover:bg-slate-800 border border-transparent dark:border-slate-800 px-6 py-3 rounded-xl transition-all cursor-pointer"
           >
             <span>Calculate how much your business will save with MsmeBooks</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </a>
         </div>
 
       </div>

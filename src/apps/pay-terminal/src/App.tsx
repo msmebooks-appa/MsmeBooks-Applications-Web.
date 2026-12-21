@@ -3,21 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Header, AppView } from './components/Header';
 import { OfflineModeBanner } from './components/ConnectionStatusBadge';
 import { SessionTimeoutTracker } from './components/SessionTimeoutTracker';
 import { LandingPage } from './components/LandingPage';
-import { TerminalSimulator } from './components/TerminalSimulator';
-import { MerchantDashboard } from './components/MerchantDashboard';
-import { AiPaymentAssistant } from './components/AiPaymentAssistant';
-import { OnboardingWizard } from './components/OnboardingWizard';
-import { DeveloperPlatform } from './components/DeveloperPlatform';
-import { GetTerminalModal } from './components/GetTerminalModal';
-import { PayTerminalFooter } from './components/PayTerminalFooter';
-import { LiveChatWidget } from './components/LiveChatWidget';
-import { ScrollButtons } from './components/ScrollButtons';
 import { AlertToast, playAlertChime } from './components/NotificationCenter';
+import { LazySection } from '../../../shell/LazySection';
+
+// Secondary tab views & modals loaded on demand (keeps D3, Recharts & simulator off landing load!)
+const TerminalSimulator = lazy(() => import('./components/TerminalSimulator').then((m) => ({ default: m.TerminalSimulator })));
+const MerchantDashboard = lazy(() => import('./components/MerchantDashboard').then((m) => ({ default: m.MerchantDashboard })));
+const AiPaymentAssistant = lazy(() => import('./components/AiPaymentAssistant').then((m) => ({ default: m.AiPaymentAssistant })));
+const OnboardingWizard = lazy(() => import('./components/OnboardingWizard').then((m) => ({ default: m.OnboardingWizard })));
+const DeveloperPlatform = lazy(() => import('./components/DeveloperPlatform').then((m) => ({ default: m.DeveloperPlatform })));
+const GetTerminalModal = lazy(() => import('./components/GetTerminalModal').then((m) => ({ default: m.GetTerminalModal })));
+const PayTerminalFooter = lazy(() => import('./components/PayTerminalFooter').then((m) => ({ default: m.PayTerminalFooter })));
+const LiveChatWidget = lazy(() => import('./components/LiveChatWidget').then((m) => ({ default: m.LiveChatWidget })));
 import {
   pushDesktopNotification,
   getDesktopNotificationPermission,
@@ -697,119 +699,123 @@ export default function App() {
           />
         )}
 
-        {currentView === 'terminal' && (
-          <TerminalSimulator
-            onTransactionCreated={handleTransactionCreated}
-            inventory={inventory}
-            onDeductInventory={handleDeductInventory}
-            invoices={invoices}
-            onUpdateInvoice={handleUpdateInvoice}
-            initialScenario={selectedScenario}
-            onSelectScenario={(sc) => setSelectedScenario(sc)}
-            onBackToLanding={() => goToView('landing')}
-          />
-        )}
-
-        {currentView === 'dashboard' && (
-          <MerchantDashboard
-            transactions={transactions}
-            terminals={terminals}
-            gateways={gateways}
-            inventory={inventory}
-            alerts={alerts}
-            onToggleTerminalLock={handleToggleTerminalLock}
-            onToggleGateway={handleToggleGateway}
-            onToggleGatewayMode={handleToggleGatewayMode}
-            onDismissAlert={handleDismissAlert}
-            onResolveAlert={handleResolveAlert}
-            onMarkAllAlertsAsRead={handleMarkAllAlertsAsRead}
-            onClearResolvedAlerts={handleClearResolvedAlerts}
-            onTriggerAlert={handleTriggerAlert}
-            onReconnectTerminal={handleReconnectTerminal}
-            onChargeTerminal={handleChargeTerminal}
-            onTestDelayedAlert={handleTestDelayedAlert}
-            desktopPermission={desktopPermission}
-            isWatchdogActive={isWatchdogActive}
-            onToggleWatchdog={handleToggleWatchdog}
-            onRequestDesktopPermission={handleRequestDesktopPermission}
-            onBulkReboot={handleBulkReboot}
-            onBulkLock={handleBulkLock}
-            onBulkRestartNetwork={handleBulkRestartNetwork}
-            onReorderInventory={handleReorderInventory}
-            onDeductInventory={handleDeductInventory}
-            onBackToLanding={() => goToView('landing')}
-          />
-        )}
-
-        {currentView === 'ai_assistant' && (
-          <div>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex justify-end">
-              <button
-                type="button"
-                onClick={() => goToView('landing')}
-                aria-label="Back to Landing Page"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
-                <span>Back</span>
-              </button>
-            </div>
-            <AiPaymentAssistant transactions={transactions} />
-          </div>
-        )}
-
-        {currentView === 'onboarding' && (
-          <div>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex justify-end">
-              <button
-                type="button"
-                onClick={() => goToView('landing')}
-                aria-label="Back to Landing Page"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
-                <span>Back</span>
-              </button>
-            </div>
-            <OnboardingWizard
-              onComplete={() => goToView('terminal')}
-              onNavigate={goToView}
+        <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center text-sm text-slate-500">Loading workspace…</div>}>
+          {currentView === 'terminal' && (
+            <TerminalSimulator
+              onTransactionCreated={handleTransactionCreated}
+              inventory={inventory}
+              onDeductInventory={handleDeductInventory}
+              invoices={invoices}
+              onUpdateInvoice={handleUpdateInvoice}
+              initialScenario={selectedScenario}
+              onSelectScenario={(sc) => setSelectedScenario(sc)}
+              onBackToLanding={() => goToView('landing')}
             />
-          </div>
-        )}
+          )}
 
-        {currentView === 'developer' && (
-          <div>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex justify-end">
-              <button
-                type="button"
-                onClick={() => goToView('landing')}
-                aria-label="Back to Landing Page"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
-                <span>Back</span>
-              </button>
+          {currentView === 'dashboard' && (
+            <MerchantDashboard
+              transactions={transactions}
+              terminals={terminals}
+              gateways={gateways}
+              inventory={inventory}
+              alerts={alerts}
+              onToggleTerminalLock={handleToggleTerminalLock}
+              onToggleGateway={handleToggleGateway}
+              onToggleGatewayMode={handleToggleGatewayMode}
+              onDismissAlert={handleDismissAlert}
+              onResolveAlert={handleResolveAlert}
+              onMarkAllAlertsAsRead={handleMarkAllAlertsAsRead}
+              onClearResolvedAlerts={handleClearResolvedAlerts}
+              onTriggerAlert={handleTriggerAlert}
+              onReconnectTerminal={handleReconnectTerminal}
+              onChargeTerminal={handleChargeTerminal}
+              onTestDelayedAlert={handleTestDelayedAlert}
+              desktopPermission={desktopPermission}
+              isWatchdogActive={isWatchdogActive}
+              onToggleWatchdog={handleToggleWatchdog}
+              onRequestDesktopPermission={handleRequestDesktopPermission}
+              onBulkReboot={handleBulkReboot}
+              onBulkLock={handleBulkLock}
+              onBulkRestartNetwork={handleBulkRestartNetwork}
+              onReorderInventory={handleReorderInventory}
+              onDeductInventory={handleDeductInventory}
+              onBackToLanding={() => goToView('landing')}
+            />
+          )}
+
+          {currentView === 'ai_assistant' && (
+            <div>
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => goToView('landing')}
+                  aria-label="Back to Landing Page"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
+                  <span>Back</span>
+                </button>
+              </div>
+              <AiPaymentAssistant transactions={transactions} />
             </div>
-            <DeveloperPlatform />
-          </div>
-        )}
+          )}
+
+          {currentView === 'onboarding' && (
+            <div>
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => goToView('landing')}
+                  aria-label="Back to Landing Page"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
+                  <span>Back</span>
+                </button>
+              </div>
+              <OnboardingWizard
+                onComplete={() => goToView('terminal')}
+                onNavigate={goToView}
+              />
+            </div>
+          )}
+
+          {currentView === 'developer' && (
+            <div>
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => goToView('landing')}
+                  aria-label="Back to Landing Page"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A3861] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 text-[#84CC16]" />
+                  <span>Back</span>
+                </button>
+              </div>
+              <DeveloperPlatform />
+            </div>
+          )}
+        </Suspense>
       </main>
 
       {/* Unified Home Page Design Footer across all PayTerminal views */}
-      <PayTerminalFooter onNavigate={goToView} />
+      <LazySection minHeight={360}>
+        <PayTerminalFooter onNavigate={goToView} />
+      </LazySection>
 
-      {/* Fast Order Terminal Checkout Modal */}
-      <GetTerminalModal
-        isOpen={isOrderModalOpen}
-        onClose={() => setIsOrderModalOpen(false)}
-      />
+      {/* Fast Order Terminal Checkout Modal & Live Chat */}
+      <Suspense fallback={null}>
+        {isOrderModalOpen && (
+          <GetTerminalModal
+            isOpen={isOrderModalOpen}
+            onClose={() => setIsOrderModalOpen(false)}
+          />
+        )}
+        <LiveChatWidget />
+      </Suspense>
 
-      {/* Floating Scroll Up & Down Controls (Left Side) */}
-      <ScrollButtons />
-
-      {/* Floating Live Chat & Support Agent Help Dialog */}
-      <LiveChatWidget />
 
       {/* Automated Inactivity Session Security Timeout Tracker (15 Minutes) */}
       <SessionTimeoutTracker />

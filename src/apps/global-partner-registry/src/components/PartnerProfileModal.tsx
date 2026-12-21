@@ -210,11 +210,22 @@ export const PartnerProfileModal: React.FC<PartnerProfileModalProps> = ({
           {/* Header Identity Block */}
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-6 border-b border-slate-800">
             <div className="flex items-start gap-4">
-              <img
-                src={partner.logo}
-                alt={partner.name}
-                className="w-20 h-20 rounded-2xl object-cover border-2 border-slate-700 shrink-0 shadow-lg"
-              />
+              {/* Initials avatar, same as the partner card */}
+              <div
+                className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#0B4EA2] to-[#082f68] text-lime-300 border-2 border-slate-700 shrink-0 shadow-lg flex items-center justify-center font-black text-2xl tracking-wider select-none"
+                aria-label={`${partner.name} initials`}
+                data-no-translate="true"
+              >
+                {partner.name
+                  .replace(/[^\w\s]/g, '')
+                  .trim()
+                  .split(/\s+/)
+                  .filter(Boolean)
+                  .slice(0, 2)
+                  .map((w) => w[0])
+                  .join('')
+                  .toUpperCase() || 'MB'}
+              </div>
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-xl sm:text-2xl font-extrabold text-white">

@@ -12,6 +12,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { TESTIMONIALS_DATA } from '../data/testimonialsData';
+import { useResponsivePageSize } from '../utils/useResponsivePageSize';
 
 // Helper to compute initials from client names
 const getAuthorInitials = (name: string): string => {
@@ -41,7 +42,7 @@ const getInitialsGradient = (index: number): string => {
 export const TestimonialsSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [slideIndex, setSlideIndex] = useState<number>(0);
-  const pageSize = 2;
+  const pageSize = useResponsivePageSize(2);
 
   const categories = ['All', 'Accounting Transformation', 'POS Implementation', 'Hospitality Deployment', 'Bookkeeping Outsourcing'];
 
@@ -81,7 +82,7 @@ export const TestimonialsSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Filter Pills & Top-Right Slider Controls */}
+        {/* Filter Pills */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
             {categories.map((cat) => (
@@ -103,44 +104,9 @@ export const TestimonialsSection: React.FC = () => {
             ))}
           </div>
 
-          {totalSlides > 1 && (
-            <div className="flex items-center gap-2 ml-auto shrink-0">
-              <button
-                type="button"
-                onClick={handlePrevSlide}
-                aria-label="Previous testimonials slide"
-                className="p-2 rounded-xl bg-slate-50 dark:bg-[#0A1727] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1464C8] transition-all shadow-xs cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <div className="flex items-center gap-1.5 px-1.5">
-                {Array.from({ length: totalSlides }).map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSlideIndex(idx)}
-                    aria-label={`Testimonials slide ${idx + 1}`}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      safeSlideIndex === idx
-                        ? 'w-6 bg-[#1464C8] dark:bg-[#B7E532]'
-                        : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
-                    }`}
-                  />
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={handleNextSlide}
-                aria-label="Next testimonials slide"
-                className="p-2 rounded-xl bg-slate-50 dark:bg-[#0A1727] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1464C8] transition-all shadow-xs cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          )}
         </div>
 
-        {/* Testimonials Slider (2 per slide) */}
+        {/* Testimonials Slider (2 per slide on tablet/desktop, 1 on phones) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {visibleTestimonials.map(({ item, originalIdx: idx }) => (
             <div
@@ -210,6 +176,44 @@ export const TestimonialsSection: React.FC = () => {
             </div>
           ))}
         </div>
+
+        {/* Bottom slider controls */}
+        {totalSlides > 1 && (
+          <div className="mt-8 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Previous testimonials slide"
+              className="w-10 h-10 rounded-full bg-white dark:bg-[#0A1727] border border-slate-200 dark:border-slate-700 text-[#1464C8] dark:text-[#B7E532] hover:bg-[#1464C8] hover:text-white dark:hover:bg-[#B7E532] dark:hover:text-slate-950 shadow-sm flex items-center justify-center transition-all cursor-pointer shrink-0"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <div className="flex items-center justify-center gap-2">
+              {Array.from({ length: totalSlides }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Testimonials slide ${idx + 1}`}
+                  aria-current={safeSlideIndex === idx ? 'true' : undefined}
+                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    safeSlideIndex === idx
+                      ? 'w-8 bg-[#1464C8] dark:bg-[#B7E532]'
+                      : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next testimonials slide"
+              className="w-10 h-10 rounded-full bg-[#1464C8] dark:bg-[#B7E532] text-white dark:text-slate-950 hover:bg-[#102B4E] dark:hover:bg-[#c8f04a] shadow-md flex items-center justify-center transition-all cursor-pointer shrink-0"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        )}
 
       </div>
     </section>

@@ -157,7 +157,7 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
   };
 
   const getWhatsAppSalesUrl = (planName?: string, planPrice?: string, userLimit?: string) => {
-    const basePhone = '2349158482622';
+    const basePhone = '2349052446787';
     let message = 'Hello MsmeBooks Sales Team, I am interested in learning more about your pricing plans and finding the best fit for my business.';
     if (planName) {
       message = `Hello MsmeBooks Sales Team, I am interested in the ${planName} plan (${userLimit || ''}${planPrice ? ` - ${planPrice}` : ''}). Could you please share more details and help me get set up?`;
@@ -1178,7 +1178,7 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="https://wa.me/2349158482622?text=Hello%20MsmeBooks%20Sales%20Team%2C%20I%20would%20like%20to%20discuss%20custom%20volume%20pricing%20and%20onboarding%20options%20for%20my%20business."
+              href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Sales%20Team%2C%20I%20would%20like%20to%20discuss%20custom%20volume%20pricing%20and%20onboarding%20options%20for%20my%20business."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-slate-950 font-extrabold text-xs transition-all shadow-xs"

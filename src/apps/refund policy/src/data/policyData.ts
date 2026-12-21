@@ -7,8 +7,8 @@ export const POLICY_METADATA = {
   lastUpdatedDate: 'October 21, 2026',
   jurisdictions: 'Nigeria (FCCPC / NDPR), ECOWAS, East African Community, and Global SaaS Customers',
   officialSupportEmail: 'billing@msmebooks.org',
-  officialWhatsAppNumber: '+2349158482622',
-  officialWhatsAppFormatted: '+234 915 848 2622',
+  officialWhatsAppNumber: '+2349052446787',
+  officialWhatsAppFormatted: '+234 905 244 6787',
   officialWebsite: 'https://www.msmebooks.org',
   supportHours: 'Monday – Friday: 8:00 AM – 6:00 PM (WAT) · Saturday: 9:00 AM – 2:00 PM (WAT)',
 };
@@ -277,7 +277,7 @@ export const POLICY_FAQS: FaqItem[] = [
     id: 'faq-8',
     category: 'Payment & Disputes',
     question: 'How do I report a duplicate payment?',
-    answer: 'You can submit a ticket instantly via the interactive Refund Request Form on this page, email billing@msmebooks.org with the subject "URGENT: Duplicate Payment Reference", or message our verified WhatsApp support line at +234 915 848 2622. Duplicate payment investigations are expedited within 24 business hours.'
+    answer: 'You can submit a ticket instantly via the interactive Refund Request Form on this page, email billing@msmebooks.org with the subject "URGENT: Duplicate Payment Reference", or message our verified WhatsApp support line at +234 905 244 6787. Duplicate payment investigations are expedited within 24 business hours.'
   },
   {
     id: 'faq-9',
@@ -349,7 +349,7 @@ export const POLICY_FAQS: FaqItem[] = [
     id: 'faq-20',
     category: 'Payment & Disputes',
     question: 'How do I contact MsmeBooks billing support directly?',
-    answer: 'You can reach our dedicated billing desk via email at billing@msmebooks.org, submit a request directly on this page, or chat with our verified team on WhatsApp at +234 915 848 2622 during business hours (8:00 AM – 6:00 PM WAT, Monday to Friday).'
+    answer: 'You can reach our dedicated billing desk via email at billing@msmebooks.org, submit a request directly on this page, or chat with our verified team on WhatsApp at +234 905 244 6787 during business hours (8:00 AM – 6:00 PM WAT, Monday to Friday).'
   },
   {
     id: 'faq-21',

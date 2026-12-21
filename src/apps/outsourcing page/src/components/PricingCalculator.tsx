@@ -384,14 +384,14 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
               </div>
 
               <div>
-                <label htmlFor={branchSelectId} className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <label htmlFor={branchSelectId} className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
                   {t.calculator.branchesLabel}
                 </label>
                 <select
                   id={branchSelectId}
                   value={branchCount}
                   onChange={(e) => setBranchCount(Number(e.target.value))}
-                  className="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl px-3 py-2.5 text-xs font-medium focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-200 rounded-xl px-3 py-2.5 text-xs font-medium focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer"
                 >
                   <option value={1}>1 Primary Office / Store</option>
                   <option value={2}>2 Branches</option>
@@ -403,12 +403,12 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
             </div>
 
             {/* Slider 1: Transaction Volume */}
-            <div className="space-y-2 bg-slate-800/50 p-4 rounded-2xl border border-slate-700/60">
+            <div className="space-y-2 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/60">
               <div className="flex items-center justify-between text-xs font-bold">
-                <label htmlFor={txSliderId} className="text-slate-300">
+                <label htmlFor={txSliderId} className="text-slate-700 dark:text-slate-300">
                   {t.calculator.transactionsLabel}
                 </label>
-                <span className="text-lime-400 text-sm font-extrabold font-grotesk">
+                <span className="text-lime-700 dark:text-lime-400 text-sm font-extrabold font-grotesk">
                   {txVolume.toLocaleString()} transactions/mo
                 </span>
               </div>
@@ -420,9 +420,9 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
                 step="50"
                 value={txVolume}
                 onChange={(e) => setTxVolume(Number(e.target.value))}
-                className="w-full accent-lime-400 cursor-pointer h-2 bg-slate-700 rounded-lg"
+                className="w-full accent-lime-500 dark:accent-lime-400 cursor-pointer h-2 bg-slate-200 dark:bg-slate-700 rounded-lg"
               />
-              <div className="flex justify-between text-[10px] text-slate-500">
+              <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-500">
                 <span>100 (Micro)</span>
                 <span>1,500 (Medium SME)</span>
                 <span>5,000+ (High Volume)</span>
@@ -430,12 +430,12 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
             </div>
 
             {/* Slider 2: Employee Headcount */}
-            <div className="space-y-2 bg-slate-800/50 p-4 rounded-2xl border border-slate-700/60">
+            <div className="space-y-2 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/60">
               <div className="flex items-center justify-between text-xs font-bold">
-                <label htmlFor={empSliderId} className="text-slate-300">
+                <label htmlFor={empSliderId} className="text-slate-700 dark:text-slate-300">
                   {t.calculator.employeesLabel}
                 </label>
-                <span className="text-blue-400 text-sm font-extrabold font-grotesk">
+                <span className="text-blue-700 dark:text-blue-400 text-sm font-extrabold font-grotesk">
                   {employeeCount} staff members
                 </span>
               </div>
@@ -447,9 +447,9 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
                 step="1"
                 value={employeeCount}
                 onChange={(e) => setEmployeeCount(Number(e.target.value))}
-                className="w-full accent-blue-500 cursor-pointer h-2 bg-slate-700 rounded-lg"
+                className="w-full accent-blue-600 dark:accent-blue-500 cursor-pointer h-2 bg-slate-200 dark:bg-slate-700 rounded-lg"
               />
-              <div className="flex justify-between text-[10px] text-slate-500">
+              <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-500">
                 <span>1 Staff</span>
                 <span>50 Staff</span>
                 <span>150+ Staff</span>
@@ -458,7 +458,7 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
 
             {/* Checkbox Grid: Core Outsourcing Modules */}
             <div>
-              <span className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+              <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3">
                 {t.calculator.modulesTitle}
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -474,19 +474,19 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
                     key={idx}
                     className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
                       item.checked
-                        ? 'bg-blue-950/40 border-lime-400 text-white'
-                        : 'bg-slate-800/40 border-slate-700/60 text-slate-400 hover:bg-slate-800'
+                        ? 'bg-lime-50 border-lime-500 text-slate-900 dark:bg-blue-950/40 dark:border-lime-400 dark:text-white'
+                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 dark:bg-slate-800/40 dark:border-slate-700/60 dark:text-slate-400 dark:hover:bg-slate-800'
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={item.checked}
                       onChange={(e) => item.set(e.target.checked)}
-                      className="mt-1 accent-lime-400 rounded cursor-pointer"
+                      className="mt-1 accent-lime-500 dark:accent-lime-400 rounded cursor-pointer"
                     />
                     <div>
-                      <div className="text-xs font-bold text-slate-200">{item.label}</div>
-                      <div className="text-[10px] text-slate-400">{item.desc}</div>
+                      <div className="text-xs font-bold text-slate-900 dark:text-slate-200">{item.label}</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400">{item.desc}</div>
                     </div>
                   </label>
                 ))}
@@ -496,14 +496,14 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
             {/* Reporting Frequency & SLA Tiers */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
-                <label htmlFor={reportingSelectId} className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                <label htmlFor={reportingSelectId} className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
                   Reporting Frequency
                 </label>
                 <select
                   id={reportingSelectId}
                   value={reportingFreq}
                   onChange={(e) => setReportingFreq(e.target.value as any)}
-                  className="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl px-3 py-2 text-xs font-medium cursor-pointer"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer"
                 >
                   <option value="monthly">Monthly Pack (Standard)</option>
                   <option value="biweekly">Bi-Weekly Updates (+ $45)</option>
@@ -512,14 +512,14 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
               </div>
 
               <div>
-                <label htmlFor={slaSelectId} className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                <label htmlFor={slaSelectId} className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
                   Service SLA Speed
                 </label>
                 <select
                   id={slaSelectId}
                   value={slaTier}
                   onChange={(e) => setSlaTier(e.target.value as any)}
-                  className="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl px-3 py-2 text-xs font-medium cursor-pointer"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer"
                 >
                   <option value="standard">Standard SLA (48-Hour Turnaround)</option>
                   <option value="priority">Priority SLA (24-Hour Turnaround)</option>
@@ -528,10 +528,17 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
               </div>
             </div>
 
+            {/* D3-based 30-Day Historical Currency Trend & Timing Chart
+                (sits under the inputs so both columns end at a similar height) */}
+            <CurrencyTrendMiniChart
+              currency={activeCurrency}
+              currencySymbol={activeCurrencyMeta.symbol}
+            />
+
           </div>
 
           {/* Right Column: Live Calculated Estimate & Breakdown */}
-          <div className="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 rounded-3xl p-6 sm:p-8 border-2 border-lime-400 shadow-2xl space-y-6 sticky top-28">
+          <div className="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 rounded-3xl p-6 sm:p-8 border-2 border-lime-400 shadow-2xl space-y-6 lg:sticky lg:top-28">
             
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <div>
@@ -642,12 +649,6 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
                 <span>{formatPrice(Math.round(vatAmountUSD), activeCurrency)}</span>
               </div>
             </div>
-
-            {/* D3-based 30-Day Historical Currency Trend & Timing Chart */}
-            <CurrencyTrendMiniChart 
-              currency={activeCurrency} 
-              currencySymbol={activeCurrencyMeta.symbol} 
-            />
 
             {/* Grand Total Display */}
             <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700/80 space-y-1">

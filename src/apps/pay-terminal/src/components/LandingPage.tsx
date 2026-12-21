@@ -33,6 +33,7 @@ import {
 } from '../data/mockData';
 import { AppView } from './Header';
 import { useCurrency } from '../context/CurrencyContext';
+import { openBookDemoModal } from '../../../../shell/demoModalBus';
 import { AfricanBusinessScenarios, BusinessScenario } from './AfricanBusinessScenarios';
 
 interface LandingPageProps {
@@ -966,8 +967,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               Get Started with PayTerminal
             </button>
             <button
-              onClick={() => onNavigate('terminal')}
-              className="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition-all flex items-center justify-center space-x-2"
+              type="button"
+              onClick={() =>
+                openBookDemoModal({
+                  source: 'pay-terminal',
+                  modules: ['POS & PayTerminal', 'Accounting & Bookkeeping', 'Inventory Management'],
+                  notes: 'Requested live interactive PayTerminal & POS hardware demo from PayTerminal page.',
+                })
+              }
+              className="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition-all flex items-center justify-center space-x-2 cursor-pointer"
             >
               <Smartphone className="w-4 h-4 text-[#84CC16]" />
               <span>Book a Live Interactive Demo</span>

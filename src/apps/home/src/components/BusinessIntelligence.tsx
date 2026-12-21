@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import {
   BarChart3,
   Calendar,
@@ -10,7 +10,10 @@ import { CurrencyCode } from '../types';
 import { CURRENCIES } from '../data/mockData';
 import { RoiCalculator } from './RoiCalculator';
 import { AfricanPerformanceMap } from './AfricanPerformanceMap';
-import { BiExportModal } from './BiExportModal';
+
+const BiExportModal = lazy(() =>
+  import('./BiExportModal').then((m) => ({ default: m.BiExportModal }))
+);
 
 interface BusinessIntelligenceProps {
   currentCurrency: CurrencyCode;
@@ -209,14 +212,18 @@ export const BusinessIntelligence: React.FC<BusinessIntelligenceProps> = ({
           onOpenBookDemo={onOpenBookDemo}
         />
 
-        {/* Export BI Report Modal (PDF & CSV) */}
-        <BiExportModal
-          isOpen={isExportModalOpen}
-          onClose={() => setIsExportModalOpen(false)}
-          currentCurrency={currentCurrency}
-          monthlyData={monthlyData}
-          branchPerformance={branchPerformance}
-        />
+        {/* Export BI Report Modal (PDF & CSV) - lazy loaded on click */}
+        {isExportModalOpen && (
+          <Suspense fallback={null}>
+            <BiExportModal
+              isOpen={isExportModalOpen}
+              onClose={() => setIsExportModalOpen(false)}
+              currentCurrency={currentCurrency}
+              monthlyData={monthlyData}
+              branchPerformance={branchPerformance}
+            />
+          </Suspense>
+        )}
       </div>
     </section>
   );

@@ -13,6 +13,29 @@ interface IndustryFaqDirectoryProps {
   onOpenFaqInExplorer?: (faqId: string) => void;
 }
 
+const INDUSTRY_DEMO_PATHS: Record<string, string> = {
+  supermarkets: '/use-cases?industry=retail',
+  restaurants: '/use-cases?industry=restaurants',
+  'hotels-pms': '/use-cases?industry=hotels',
+  fashion: '/use-cases?industry=fashion',
+  electronics: '/use-cases?industry=electronics',
+  wholesale: '/use-cases?industry=wholesale',
+  construction: '/use-cases?industry=manufacturing',
+  'repairs-maintenance': '/use-cases?industry=electronics',
+  'beauty-salons': '/use-cases?industry=beauty',
+  'bookshops-stationery': '/use-cases?industry=retail',
+  'toys-baby': '/use-cases?industry=retail',
+  'accounting-firms': '/use-cases?industry=accounting',
+  'real-estate': '/use-cases?industry=realestate',
+  'law-firms': '/use-cases?industry=professional',
+  pharmacies: '/use-cases?industry=pharmacies',
+  'hospitals-healthcare': '/use-cases?industry=pharmacies',
+  'schools-education': '/use-cases?industry=education',
+  'haulage-logistics': '/use-cases?industry=logistics',
+  'equipment-rental': '/use-cases?industry=multibranch',
+  'ecommerce-digital': '/use-cases?industry=ecommerce',
+};
+
 export const IndustryFaqDirectory: React.FC<IndustryFaqDirectoryProps> = ({
   faqs,
   onVoteHelpful,
@@ -117,7 +140,7 @@ export const IndustryFaqDirectory: React.FC<IndustryFaqDirectoryProps> = ({
               </button>
 
               <a
-                href="#solutions"
+                href={INDUSTRY_DEMO_PATHS[activeIndustry.id] || '/use-cases'}
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-[#17233D] bg-[#B7E522] hover:bg-[#a2ce1d] border border-[#a2ce1d] shadow-xs transition"
               >
                 <span>Explore {activeIndustry.shortTitle}</span>

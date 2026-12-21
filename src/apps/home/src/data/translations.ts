@@ -238,8 +238,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       },
     },
     hero: {
-      badge: 'The Smarter Way to Manage Your Business',
-      year: 'Africa 2026',
+      badge: 'THE SMARTER WAY TO MANAGE YOUR BUSINESS IN AFRICA & GLOBALLY',
+      year: 'Global',
       title1: 'Run Your Business Smarter.',
       title2: 'Grow With Confidence.',
       subtitle:

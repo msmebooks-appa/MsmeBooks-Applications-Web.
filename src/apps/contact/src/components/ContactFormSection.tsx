@@ -412,7 +412,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
                     Send Another Message
                   </button>
                   <a
-                    href="https://wa.me/2349158482622"
+                    href="https://wa.me/2349052446787"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-5 py-2.5 rounded-lg text-xs font-bold text-slate-950 bg-[#70C038] hover:bg-[#5fa62c] hover:text-white transition-colors flex items-center gap-1.5"
@@ -1100,7 +1100,7 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <a
-                  href="https://wa.me/2349158482622?text=Hello%20MsmeBooks%2C%20I%20would%20like%20to%20enquire%20about%20your%20software"
+                  href="https://wa.me/2349052446787?text=Hello%20MsmeBooks%2C%20I%20would%20like%20to%20enquire%20about%20your%20software"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 bg-white dark:bg-[#131E35] hover:bg-[#f2f9eb] dark:hover:bg-[#1A2846] border border-slate-200 dark:border-slate-700 hover:border-[#70C038] dark:hover:border-[#70C038] rounded-lg transition-all flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white"

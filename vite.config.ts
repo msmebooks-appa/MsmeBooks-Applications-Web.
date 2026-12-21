@@ -53,6 +53,15 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // Keep Vite's preload & CJS interop helpers in vendor-react (always loaded)
+          // so Rollup never hoists them into heavy on-demand chunks like vendor-pdf!
+          if (
+            id.includes('vite/preload-helper') ||
+            id.includes('commonjsHelpers') ||
+            id.includes('modulepreload-polyfill')
+          ) {
+            return 'vendor-react';
+          }
           if (!id.includes('node_modules')) return;
           if (
             id.includes('react-dom') ||
@@ -73,6 +82,9 @@ export default defineConfig({
           }
           if (id.includes('jspdf') || id.includes('html2canvas') || id.includes('canvg')) {
             return 'vendor-pdf';
+          }
+          if (id.includes('@google/genai')) {
+            return 'vendor-genai';
           }
           if (id.includes('i18next')) {
             return 'vendor-i18n';

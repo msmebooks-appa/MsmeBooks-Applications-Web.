@@ -76,6 +76,8 @@ export const ChatWithSalesWidget: React.FC = () => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
+      // Phones: no auto teaser bubble; it would cover the page content.
+      if (window.matchMedia('(max-width: 639px)').matches) return;
       if (!isChatOpen && !isOnboardingOpen && !hasInteracted) {
         setShowTeaser(true);
       }
@@ -247,7 +249,7 @@ export const ChatWithSalesWidget: React.FC = () => {
   const whatsappMessage = encodeURIComponent(
     `Hello MsmeBooks Sales! I need product & add-on advice for a ${activeSizeConfig.label} business in ${selectedIndustry}.`
   );
-  const whatsappUrl = `https://wa.me/2349158482622?text=${whatsappMessage}`;
+  const whatsappUrl = `https://wa.me/2349052446787?text=${whatsappMessage}`;
 
   return (
     <>

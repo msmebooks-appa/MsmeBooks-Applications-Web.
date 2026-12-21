@@ -151,8 +151,8 @@ export const ROUTES: RouteDef[] = [
   },
   {
     id: 'themes-marketplace',
-    path: '/themes-marketplace',
-    aliases: ['/themes', '/templates', '/storefronts'],
+    path: '/themes-&-Templates-marketplace',
+    aliases: ['/themes-marketplace', '/themes', '/templates', '/storefronts'],
     label: 'Themes & Templates Marketplace',
     group: 'Product',
     folder: 'themes-marketplace',
@@ -227,7 +227,7 @@ export const ROUTES: RouteDef[] = [
     meta: {
       title: 'MsmeBooks Partner Programme & African Business Ecosystem',
       htmlClass: 'scroll-smooth',
-      bodyClass: 'bg-white text-slate-900 antialiased selection:bg-[#8CE600]/30 selection:text-[#0A3981]',
+      bodyClass: 'bg-white dark:bg-[#061F4A] text-slate-900 dark:text-slate-100 antialiased selection:bg-[#8CE600]/30 selection:text-[#0A3981]',
     },
     load: () => import('./pages/partner-builder'),
   },
@@ -287,13 +287,13 @@ export const ROUTES: RouteDef[] = [
   },
   {
     id: 'blog',
-    path: '/blog',
-    aliases: ['/saas-blog'],
-    label: 'Blog',
+    path: '/news-and-events',
+    aliases: ['/blog', '/saas-blog', '/news', '/news-events'],
+    label: 'News & Events',
     group: 'Resources',
     folder: 'saas-blog',
     meta: {
-      title: 'MsmeBooks - SaaS Blog & Business Knowledge Center',
+      title: 'MsmeBooks - News & Events | Business Knowledge Center',
       bodyClass: 'bg-slate-50 text-slate-900 antialiased selection:bg-lime-300 selection:text-slate-900',
     },
     load: () => import('./pages/saas-blog'),
@@ -362,7 +362,13 @@ export const ROUTES: RouteDef[] = [
 export const GROUP_ORDER: PageGroup[] = ['Company', 'Product', 'Partners', 'Resources', 'Legal'];
 
 function normalise(pathname: string): string {
-  const p = pathname.replace(/\/+$/, '').toLowerCase();
+  let decoded = pathname;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    decoded = pathname;
+  }
+  const p = decoded.replace(/\/+$/, '').toLowerCase();
   return p === '' ? '/' : p;
 }
 
@@ -378,15 +384,15 @@ export function matchRoute(pathname: string): RouteMatch | null {
   const path = normalise(pathname);
 
   for (const route of ROUTES) {
-    if (route.aliases?.some((a) => path === a)) return { route, redirectTo: route.path };
+    if (route.aliases?.some((a) => path === normalise(a))) return { route, redirectTo: route.path };
   }
   for (const route of ROUTES) {
     if (route.path === '/') {
       if (path === '/') return { route };
       continue;
     }
-    if (startsWithSegment(path, route.path)) return { route };
-    if (route.ownedPrefixes?.some((p) => startsWithSegment(path, p))) return { route };
+    if (startsWithSegment(path, normalise(route.path))) return { route };
+    if (route.ownedPrefixes?.some((p) => startsWithSegment(path, normalise(p)))) return { route };
   }
   return null;
 }
@@ -409,7 +415,9 @@ export function internalPathForUrl(url: URL): string | null {
   }
   const match = matchRoute(path);
   if (!match) return null;
-  return (match.redirectTo ?? path) + url.search + url.hash;
+  const canonicalTarget =
+    match.redirectTo ?? (path === normalise(match.route.path) ? match.route.path : path);
+  return canonicalTarget + url.search + url.hash;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -459,68 +467,11 @@ export function prefetchRoute(pathOrId: string): void {
   });
 }
 
-const PRIMARY_PREFETCH_IDS = [
-  'home',
-  'pay-terminal',
-  'pricing',
-  'special-bulk-offers',
-  'partners',
-  'complete-saas',
-];
-
 /**
- * Gently warm primary top-navigation routes sequentially during idle time
- * (respecting Save-Data / slow cellular connections).
+ * Avoid blasting megabytes of unrelated route bundles over the network right after
+ * initial load (which competes directly with user clicks & hero image downloads).
+ * Pages prefetch cleanly on hover, touchstart, or focus right before navigation.
  */
-export function schedulePrimaryRoutePrefetch(activeRouteId?: string): () => void {
-  if (typeof window === 'undefined') return () => {};
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') {
-    return () => {};
-  }
-
-  let cancelled = false;
-  const queue = PRIMARY_PREFETCH_IDS.filter((id) => id !== activeRouteId && !routeModulePromises.has(id));
-  const timers: number[] = [];
-
-  const runNext = (index: number) => {
-    if (cancelled || index >= queue.length) return;
-    const id = queue[index];
-    const route = ROUTES.find((r) => r.id === id);
-    if (!route || routeModulePromises.has(route.id)) {
-      runNext(index + 1);
-      return;
-    }
-    loadRoute(route)
-      .catch(() => {})
-      .finally(() => {
-        if (!cancelled) {
-          const t = window.setTimeout(() => runNext(index + 1), 220);
-          timers.push(t);
-        }
-      });
-  };
-
-  const start = () => {
-    if (!cancelled) runNext(0);
-  };
-
-  const win = window as Window & {
-    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-    cancelIdleCallback?: (id: number) => void;
-  };
-  let idleId: number | null = null;
-  if (typeof win.requestIdleCallback === 'function') {
-    idleId = win.requestIdleCallback(start, { timeout: 2500 });
-  } else {
-    timers.push(window.setTimeout(start, 1200));
-  }
-
-  return () => {
-    cancelled = true;
-    if (idleId !== null && typeof win.cancelIdleCallback === 'function') {
-      win.cancelIdleCallback(idleId);
-    }
-    timers.forEach((t) => window.clearTimeout(t));
-  };
+export function schedulePrimaryRoutePrefetch(_activeRouteId?: string): () => void {
+  return () => {};
 }

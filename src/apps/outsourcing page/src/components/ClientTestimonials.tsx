@@ -12,6 +12,7 @@ import {
   Play,
   Pause
 } from 'lucide-react';
+import { InitialsAvatar } from './InitialsAvatar';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -200,10 +201,9 @@ export const ClientTestimonials: React.FC = () => {
                     
                     {/* Author Details (Col 8) */}
                     <div className="md:col-span-7 flex items-center gap-4">
-                      <img
-                        src={current.avatarUrl}
-                        alt={current.clientName}
-                        className="w-14 h-14 rounded-full object-cover border-2 border-lime-500 dark:border-lime-400 shadow-md"
+                      <InitialsAvatar
+                        name={current.clientName}
+                        className="w-14 h-14 rounded-full text-lg border-2 border-lime-500 dark:border-lime-400 shadow-md"
                       />
                       <div>
                         <div className="flex items-center gap-2">

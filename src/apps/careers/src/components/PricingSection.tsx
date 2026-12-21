@@ -22,6 +22,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
+import { openSupportModal } from '../../../../shell/supportModalBus';
 import { PricingPlan, BillingCycle, PostingScope, PricingTargetAudience, Currency } from '../types/pricing';
 import { PRICING_PLANS, BILLING_DISCOUNTS } from '../data/pricingPlans';
 import { useCurrency } from '../context/CurrencyContext';
@@ -943,9 +944,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               </button>
             )}
 
+            {/* Opens the main MsmeBooks enquiry form (includes WhatsApp & Contact Us options) */}
             <button
               type="button"
-              onClick={() => onSelectPlan(PRICING_PLANS[PRICING_PLANS.length - 1], selectedCycle, currentCurrency as any)}
+              onClick={() => openSupportModal({ source: 'careers-enterprise-invoice', enquiryType: 'Enterprise & Multi-Branch' })}
               className="px-5 py-3 text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all flex items-center gap-1.5"
             >
               <span>Request Custom Enterprise Invoice</span>

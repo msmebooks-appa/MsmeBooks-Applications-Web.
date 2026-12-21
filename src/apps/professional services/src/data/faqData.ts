@@ -22,13 +22,13 @@ export const FAQS_DATA: FAQItem[] = [
     id: 'faq-3',
     category: 'Booking & WhatsApp',
     question: 'How do I book a professional service?',
-    answer: 'You have two seamless options on every service: (1) Click "Book with a Professional Firm" to select your preferred verified firm, choose consultation mode (virtual or on-site), and schedule a confirmed date/time slot; or (2) Click "Book via WhatsApp" to instantly chat with our dedicated concierge on +2349158482622 with pre-filled service details.',
+    answer: 'You have two seamless options on every service: (1) Click "Book with a Professional Firm" to select your preferred verified firm, choose consultation mode (virtual or on-site), and schedule a confirmed date/time slot; or (2) Click "Book via WhatsApp" to instantly chat with our dedicated concierge on +2349052446787 with pre-filled service details.',
   },
   {
     id: 'faq-4',
     category: 'Booking & WhatsApp',
     question: 'Can I book directly through WhatsApp?',
-    answer: 'Absolutely. Every service, package, and professional firm has a direct "Book via WhatsApp" button. Clicking it generates an official wa.me link directly to +2349158482622 with all your service details pre-formatted. A MsmeBooks customer success manager will immediately assist you.',
+    answer: 'Absolutely. Every service, package, and professional firm has a direct "Book via WhatsApp" button. Clicking it generates an official wa.me link directly to +2349052446787 with all your service details pre-formatted. A MsmeBooks customer success manager will immediately assist you.',
   },
   {
     id: 'faq-5',

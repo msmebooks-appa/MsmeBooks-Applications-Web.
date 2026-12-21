@@ -50,7 +50,7 @@ export const Hero: React.FC<HeroProps> = ({
   const lowStock = 24;
 
   return (
-    <section id="hero" className="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden bg-gradient-to-b from-[#F0F6FF]/70 via-[#F8FAFD] to-white dark:from-[#0B132B]/90 dark:via-[#090E1A] dark:to-[#090E1A] transition-colors duration-200">
+    <section id="hero" className="relative pt-8 pb-16 lg:pt-12 lg:pb-24 overflow-hidden bg-gradient-to-b from-[#F0F6FF]/70 via-[#F8FAFD] to-white dark:from-[#0B132B]/90 dark:via-[#090E1A] dark:to-[#090E1A] transition-colors duration-200">
       {/* Background Decorative Atmosphere & Grid */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Subtle grid lines */}
@@ -67,20 +67,17 @@ export const Hero: React.FC<HeroProps> = ({
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           {/* Left Column: Copy & Conversions */}
-          <div className="lg:col-span-6 space-y-7">
-            {/* African FinTech Badge */}
+          <div className="lg:col-span-6 space-y-6">
+            {/* Pan-African & Global Badge */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/80 shadow-xs">
-              <span className="flex h-2 w-2 relative">
+              <span className="flex h-2 w-2 relative shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B7F000] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0866FF]"></span>
               </span>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0866FF] dark:text-blue-300">
-                {t.hero.badge}
-              </span>
-              <span className="text-[11px] font-semibold bg-[#B7F000] text-slate-900 px-2 py-0.5 rounded-full">
-                {t.hero.year}
+              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#0866FF] dark:text-blue-300">
+                THE SMARTER WAY TO MANAGE YOUR BUSINESS IN AFRICA &amp; GLOBALLY
               </span>
             </div>
 
@@ -155,44 +152,17 @@ export const Hero: React.FC<HeroProps> = ({
                 <span>20+ African countries</span>
               </div>
             </div>
-
-            {/* SeamlessHR-style Video Preview Showcase */}
-            <div className="pt-2">
-              <div
-                onClick={onOpenVideo}
-                className="group relative rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer bg-slate-950 aspect-[16/7]"
-              >
-                <img
-                  src="/assets/seamlesshr_meeting.png"
-                  alt="African Business Professionals in Meeting"
-                  className="w-full h-full object-cover filter brightness-90 group-hover:scale-105 group-hover:brightness-95 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex items-end justify-between p-4 sm:p-5">
-                  <div className="space-y-1 text-white">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#B7F000] text-slate-950 text-[10px] font-black uppercase tracking-wider">
-                      <span>Customer Spotlight</span>
-                    </div>
-                    <div className="text-xs sm:text-sm font-bold flex items-center gap-2">
-                      <span>How African Leaders Scale Operations on MsmeBooks</span>
-                    </div>
-                  </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0866FF] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-[#B7F000] group-hover:text-slate-950 transition-all shrink-0">
-                    <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current ml-0.5" />
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
-          {/* Right Column: 3D Floating Dashboard UI & Interactive Metric Cards */}
-          <div className="lg:col-span-6 relative">
+          {/* Right Column: 3D Floating Dashboard UI & Interactive Metric Cards (Top-Aligned with Left Content) */}
+          <div className="lg:col-span-6 relative lg:pt-0">
             {/* Outer Perspective Wrapper */}
             <div className="relative mx-auto max-w-[620px] lg:max-w-none">
               {/* Soft glow under the 3D dashboard */}
               <div className="absolute inset-0 sm:-inset-4 bg-gradient-to-r from-blue-600/10 via-[#B7F000]/15 to-blue-500/10 dark:from-blue-600/20 dark:via-[#B7F000]/20 rounded-3xl blur-2xl -z-10 pointer-events-none" />
 
               {/* Main Desktop Screen / Dashboard Frame */}
-              <div className="bg-white dark:bg-[#0E172A] rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden transform lg:-rotate-1 lg:hover:rotate-0 transition-transform duration-500">
+              <div className="bg-white dark:bg-[#0E172A] rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden transition-transform duration-500">
                 {/* Browser / App Header Bar */}
                 <div className="bg-slate-900 text-white px-4 py-3 flex items-center justify-between border-b border-slate-800">
                   <div className="flex items-center gap-2">
@@ -426,8 +396,8 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
               </div>
 
-              {/* Floating Pill Badge 1: Low Stock Alert (Top Left) */}
-              <div className="absolute -top-6 -left-6 sm:-left-8 hidden sm:flex items-center gap-3 p-3 bg-white/95 dark:bg-[#0E172A]/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-700 animate-float-slow">
+              {/* Floating Pill Badge 1: Low Stock Alert (Aligned Flush Near Bottom-Left of Dashboard) */}
+              <div className="absolute -bottom-5 -left-4 hidden sm:flex items-center gap-3 p-3 bg-white/95 dark:bg-[#0E172A]/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-700 animate-float-slow z-10">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
@@ -443,7 +413,7 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
 
               {/* Floating Pill Badge 2: Cashier POS Checkout Success (Bottom Right) */}
-              <div className="absolute -bottom-6 -right-4 sm:-right-6 hidden sm:flex items-center gap-3 p-3 bg-white/95 dark:bg-[#0E172A]/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-700">
+              <div className="absolute -bottom-5 -right-3 sm:-right-4 hidden sm:flex items-center gap-3 p-3 bg-white/95 dark:bg-[#0E172A]/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-700 z-10">
                 <div className="w-10 h-10 rounded-xl bg-[#B7F000]/25 text-slate-950 dark:text-[#B7F000] flex items-center justify-center font-bold">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-[#B7F000]" />
                 </div>
@@ -455,6 +425,63 @@ export const Hero: React.FC<HeroProps> = ({
                     WhatsApp invoice sent instantly
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Centered Full-Width SeamlessHR-Style Video Showcase Directly Beneath Both Columns */}
+        <div className="mt-14 lg:mt-16 max-w-5xl mx-auto">
+          <div className="relative rounded-3xl p-2 sm:p-3 bg-white/90 dark:bg-[#0E172A]/90 border border-slate-200/90 dark:border-slate-800 shadow-2xl shadow-blue-900/10 dark:shadow-black/50">
+            <div
+              onClick={onOpenVideo}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onOpenVideo();
+                }
+              }}
+              aria-label="Play Customer Spotlight Video: How African Leaders Scale Operations on MsmeBooks"
+              className="group relative rounded-2xl overflow-hidden cursor-pointer bg-slate-950 aspect-[16/9] sm:aspect-[16/8.2] w-full"
+            >
+              <img
+                src="/assets/seamlesshr_meeting.jpg"
+                alt="African Business Professionals in Meeting"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-center filter brightness-90 group-hover:scale-105 group-hover:brightness-95 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-slate-950/10" />
+
+              {/* Prominent Center Play Trigger */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="relative">
+                  <span className="absolute -inset-3 rounded-full bg-[#B7F000]/30 animate-ping pointer-events-none" />
+                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0866FF] group-hover:bg-[#B7F000] text-white group-hover:text-slate-950 flex items-center justify-center shadow-2xl shadow-blue-600/40 group-hover:scale-110 transition-all duration-300 border-4 border-white/25">
+                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Overlay Title & Spotlight Tag */}
+              <div className="absolute bottom-0 inset-x-0 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-white">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B7F000] text-slate-950 text-[11px] font-black uppercase tracking-wider shadow-sm">
+                    <span>Customer Spotlight</span>
+                  </div>
+                  <h3 className="text-lg sm:text-2xl font-black tracking-tight font-display">
+                    How African Leaders Scale Operations on MsmeBooks
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-200/90 max-w-2xl hidden sm:block">
+                    Watch a 2-minute walkthrough of live accounting, multi-branch POS, inventory automation, and instant payroll compliance.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-xs font-bold text-white shrink-0 w-fit">
+                  <Play className="w-3.5 h-3.5 fill-current text-[#B7F000]" />
+                  <span>Watch 2-Min Tour</span>
+                </span>
               </div>
             </div>
           </div>

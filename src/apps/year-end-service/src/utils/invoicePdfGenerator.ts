@@ -1,4 +1,3 @@
-import { jsPDF } from 'jspdf';
 import {
   INVOICE_ACCENT_THEMES,
   INVOICE_SECTOR_TEMPLATES,
@@ -22,7 +21,8 @@ function hexToRgb(hex: string): [number, number, number] {
   return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
 }
 
-export function generateTaxCompliantInvoicePdf(draft: InvoiceDraft): void {
+export async function generateTaxCompliantInvoicePdf(draft: InvoiceDraft): Promise<void> {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',

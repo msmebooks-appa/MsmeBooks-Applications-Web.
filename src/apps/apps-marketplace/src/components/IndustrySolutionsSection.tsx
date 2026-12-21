@@ -29,18 +29,19 @@ export const IndustrySolutionsSection: React.FC<IndustrySolutionsSectionProps> =
   }, []);
 
   const maxIndex = Math.max(0, INDUSTRY_SOLUTIONS.length - visibleCount);
+  const pageCount = Math.max(1, Math.ceil(INDUSTRY_SOLUTIONS.length / visibleCount));
 
   useEffect(() => {
-    setSlideIndex((prev) => Math.min(prev, maxIndex));
-  }, [maxIndex]);
+    setSlideIndex((prev) => Math.min(prev, pageCount - 1));
+  }, [pageCount]);
 
   const handlePrev = useCallback(() => {
-    setSlideIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
-  }, [maxIndex]);
+    setSlideIndex((prev) => (prev <= 0 ? pageCount - 1 : prev - 1));
+  }, [pageCount]);
 
   const handleNext = useCallback(() => {
-    setSlideIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-  }, [maxIndex]);
+    setSlideIndex((prev) => (prev >= pageCount - 1 ? 0 : prev + 1));
+  }, [pageCount]);
 
   const gapPx = 24;
 
@@ -72,7 +73,7 @@ export const IndustrySolutionsSection: React.FC<IndustrySolutionsSectionProps> =
               className="flex transition-transform duration-500 ease-out"
               style={{
                 gap: `${gapPx}px`,
-                transform: `translateX(calc(-${slideIndex} * (100% + ${gapPx}px) / ${visibleCount}))`,
+                transform: `translateX(calc(-${Math.min(slideIndex * visibleCount, maxIndex)} * (100% + ${gapPx}px) / ${visibleCount}))`,
               }}
             >
               {INDUSTRY_SOLUTIONS.map((ind) => (
@@ -138,7 +139,7 @@ export const IndustrySolutionsSection: React.FC<IndustrySolutionsSectionProps> =
           </div>
 
           {/* Bottom Pagination & Left/Right Arrows */}
-          {maxIndex > 0 && (
+          {pageCount > 1 && (
             <div className="mt-6 flex items-center justify-center gap-4">
               <button
                 type="button"
@@ -150,7 +151,7 @@ export const IndustrySolutionsSection: React.FC<IndustrySolutionsSectionProps> =
               </button>
 
               <div className="flex items-center justify-center gap-2">
-                {Array.from({ length: maxIndex + 1 }, (_, idx) => (
+                {Array.from({ length: pageCount }, (_, idx) => (
                   <button
                     key={idx}
                     type="button"

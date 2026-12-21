@@ -128,12 +128,25 @@ export const ConnectionProvider: React.FC<{ children: ReactNode }> = ({ children
       setSyncFeedbackMessage('Offline mode active. Changes are queued locally.');
     };
 
+    const handleGlobalSim = (e: Event) => {
+      const simulated = Boolean((e as CustomEvent<{ simulatedOffline?: boolean }>).detail?.simulatedOffline);
+      setIsSimulatedOffline(simulated);
+      if (simulated) {
+        setQueuedItems((prev) => (prev.length > 0 ? prev : DEFAULT_OFFLINE_QUEUE()));
+        setSyncFeedbackMessage('Offline mode simulated — transactions queued locally.');
+      } else {
+        setSyncFeedbackMessage('Back online — click Sync Now to upload queued records.');
+      }
+    };
+
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
+    window.addEventListener('msme:offline-simulation', handleGlobalSim);
 
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
+      window.removeEventListener('msme:offline-simulation', handleGlobalSim);
     };
   }, []);
 

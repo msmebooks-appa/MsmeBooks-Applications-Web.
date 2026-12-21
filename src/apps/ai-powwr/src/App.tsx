@@ -14,9 +14,9 @@ import { Footer } from './components/Footer';
 import { AiAssistantModal } from './components/AiAssistantModal';
 import { LiveChatSupportModal } from './components/LiveChatSupportModal';
 import { AdminCmsModal } from './components/AdminCmsModal';
-import { PageNavigationControls } from './components/PageNavigationControls';
 import { FAQ_TRANSLATIONS } from './data/faqTranslations';
-import { Sparkles, ArrowUp, MessageCircle } from 'lucide-react';
+import { Sparkles, MessageCircle } from 'lucide-react';
+import { useGlobalThemeSync } from '../../../shell/useGlobalThemeSync';
 
 export function App() {
   const [faqs, setFaqs] = useState<FaqItemData[]>(() => {
@@ -59,7 +59,6 @@ export function App() {
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isAiAssistantOpen, setIsAiAssistantOpen] = useState(false);
   const [isLiveChatOpen, setIsLiveChatOpen] = useState(false);
-  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     const onOpenAdmin = () => setIsAdminOpen(true);
@@ -77,6 +76,7 @@ export function App() {
       return false;
     }
   });
+  useGlobalThemeSync((t) => setIsDark(t === 'dark'));
 
   useEffect(() => {
     try {
@@ -120,14 +120,8 @@ export function App() {
     window.addEventListener('hashchange', handleHash);
     const timer = setTimeout(handleHash, 500);
 
-    const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 400);
-    };
-    window.addEventListener('scroll', handleScroll);
-
     return () => {
       window.removeEventListener('hashchange', handleHash);
-      window.removeEventListener('scroll', handleScroll);
       clearTimeout(timer);
     };
   }, []);
@@ -303,22 +297,9 @@ export function App() {
       {/* 10. Global SaaS Footer */}
       <Footer />
 
-      {/* Up and Down Navigation Buttons at the Left Side of Landing Page */}
-      <PageNavigationControls />
 
       {/* Floating Action Controls at Bottom-Right */}
       <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2.5">
-        {showScrollTop && (
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="p-2.5 rounded-full bg-white dark:bg-[#131E36] text-slate-700 dark:text-slate-200 shadow-md hover:bg-slate-50 dark:hover:bg-[#1C2C4E] border border-slate-200 dark:border-slate-700 transition cursor-pointer"
-            title="Scroll to top"
-            aria-label="Scroll to top"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </button>
-        )}
-
         {/* Secondary: Ask AI Assistant */}
         <button
           onClick={() => setIsAiAssistantOpen(true)}

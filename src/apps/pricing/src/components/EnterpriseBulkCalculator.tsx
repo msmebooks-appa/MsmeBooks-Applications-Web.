@@ -187,7 +187,7 @@ export const EnterpriseBulkCalculator: React.FC<EnterpriseBulkCalculatorProps> =
     });
   };
 
-  const whatsappInquiryUrl = `https://wa.me/2349158482622?text=${encodeURIComponent(
+  const whatsappInquiryUrl = `https://wa.me/2349052446787?text=${encodeURIComponent(
     `Hello MsmeBooks Enterprise Team, I configured a custom Enterprise Bulk Tier with ${seats} seats, ${branches} branches, and ${warehouses} depots on your pricing calculator (estimated at ${formatCurrency(
       effectiveMonthlyNgn,
       currency

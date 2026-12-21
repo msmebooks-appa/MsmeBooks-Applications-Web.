@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useGlobalThemeSync } from '../../../../shell/useGlobalThemeSync';
 
 type Theme = 'light' | 'dark';
 
@@ -21,6 +22,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     return 'light';
   });
+  useGlobalThemeSync((t) => setThemeState(t));
 
   useEffect(() => {
     const root = document.documentElement;

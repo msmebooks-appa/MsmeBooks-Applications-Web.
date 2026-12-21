@@ -30,6 +30,7 @@ import { useTheme } from '../context/ThemeContext';
 import { NetworkStatus } from '../hooks/useNetworkStatus';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { GlobalSearchBar } from './GlobalSearchBar';
+import { buildOfficialWhatsAppUrl, OFFICIAL_WHATSAPP_DISPLAY } from '../../../../shell/contactConfig';
 
 interface NavbarProps {
   selectedCountry: CountryInfo;
@@ -310,7 +311,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* WhatsApp Link */}
             <a 
-              href="https://wa.me/2348000000000" 
+              href={buildOfficialWhatsAppUrl('Hello MsmeBooks Outsourcing Hub, I would like to discuss outsourced bookkeeping, accounting, and payroll services.')} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="hidden md:flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 text-xs font-medium"

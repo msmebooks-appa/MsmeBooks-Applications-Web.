@@ -472,9 +472,9 @@ export const MarketplaceCatalogue: React.FC<MarketplaceCatalogueProps> = ({
           <div
             className={`lg:col-span-1 space-y-6 ${
               mobileFilterOpen
-                ? 'block fixed inset-0 z-50 p-6 bg-white dark:bg-[#070D1D] overflow-y-auto lg:relative lg:p-0 lg:bg-transparent lg:z-auto'
+                ? 'block fixed inset-0 z-50 p-6 bg-white dark:bg-[#070D1D] overflow-y-auto lg:p-0 lg:bg-transparent lg:z-auto'
                 : 'hidden lg:block'
-            }`}
+            } lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1 [scrollbar-width:thin]`}
           >
             {mobileFilterOpen && (
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 lg:hidden mb-4">

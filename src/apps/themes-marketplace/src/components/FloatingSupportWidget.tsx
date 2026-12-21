@@ -36,6 +36,7 @@ import {
   Star,
   Search,
 } from 'lucide-react';
+import { OFFICIAL_WHATSAPP_DIGITS, OFFICIAL_WHATSAPP_DISPLAY } from '../../../../shell/contactConfig';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CurrencyCode, LanguageCode, TemplateItem } from '../types/marketplace';
 import { TEMPLATES_DATA, VENDOR_PROFILES } from '../data/mockData';
@@ -79,27 +80,14 @@ interface RegionalWhatsAppDesk {
   hours: string;
 }
 
+// Every WhatsApp touchpoint on this page goes to the official MsmeBooks number.
 const WHATSAPP_DESKS: RegionalWhatsAppDesk[] = [
   {
     id: 'west-africa',
-    label: 'West Africa (Lagos / Accra)',
-    phoneDisplay: '+234 803 123 4567',
-    waNumber: '2348031234567',
+    label: 'MsmeBooks Official WhatsApp Desk',
+    phoneDisplay: OFFICIAL_WHATSAPP_DISPLAY,
+    waNumber: OFFICIAL_WHATSAPP_DIGITS,
     hours: 'Mon–Sat · 8am–8pm WAT',
-  },
-  {
-    id: 'east-africa',
-    label: 'East Africa (Nairobi / Kampala)',
-    phoneDisplay: '+254 712 345 678',
-    waNumber: '254712345678',
-    hours: 'Mon–Sat · 8am–8pm EAT',
-  },
-  {
-    id: 'south-africa',
-    label: 'South Africa (Johannesburg / Cape Town)',
-    phoneDisplay: '+27 10 500 4120',
-    waNumber: '27105004120',
-    hours: 'Mon–Fri · 8am–6pm SAST',
   },
 ];
 

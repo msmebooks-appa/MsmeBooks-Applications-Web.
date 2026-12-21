@@ -19,6 +19,7 @@ import {
 import { CurrencyCode, ServiceCategoryItem } from '../types';
 import { SERVICE_CATEGORIES } from '../data/mockData';
 import { formatPrice } from '../utils/currency';
+import { CardSlider } from './CardSlider';
 import { useLanguage } from '../context/LanguageContext';
 
 interface ServiceCatalogProps {
@@ -96,7 +97,7 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
         </div>
 
         {/* Service Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <CardSlider ariaLabel="Outsourcing services" resetKey={activeFilter} cardsPerView={4} controls="bottom">
           {filteredServices.map((service) => (
             <div
               key={service.id}
@@ -180,7 +181,7 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
 
             </div>
           ))}
-        </div>
+        </CardSlider>
 
       </div>
 

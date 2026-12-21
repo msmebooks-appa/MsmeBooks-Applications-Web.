@@ -384,7 +384,7 @@ self.addEventListener('notificationclick', (event) => {
 
   // Handle WhatsApp direct action
   if (action === 'open_chat') {
-    const whatsappUrl = 'https://wa.me/2349158482622?text=' + encodeURIComponent(
+    const whatsappUrl = 'https://wa.me/2349052446787?text=' + encodeURIComponent(
       `Hello MsmeBooks, inquiring regarding booking ${notifData.reference || notifData.bookingId || ''} (${notifData.serviceTitle || 'consultation'}).`
     );
     event.waitUntil(

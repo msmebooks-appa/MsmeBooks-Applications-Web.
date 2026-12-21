@@ -1358,7 +1358,7 @@ export const SupportAssistant: React.FC<SupportAssistantProps> = ({
                           <button
                             type="button"
                             onClick={() => {
-                              window.open('https://wa.me/2348000000000?text=Hello%20MsmeBooks%20Support,%20I%20am%20chatting%20regarding%20my%20business%20books', '_blank');
+                              window.open('https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Support,%20I%20am%20chatting%20regarding%20my%20business%20books', '_blank');
                             }}
                             className="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-bold flex items-center gap-1"
                             title="Continue in WhatsApp"

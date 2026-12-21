@@ -907,7 +907,7 @@ export const CheckoutModal: React.FC = () => {
               </button>
 
               <a
-                href="https://wa.me/2349158482622?text=Hello%20MsmeBooks,%20I%20just%20placed%20order%20for%20Special%20Bulk%20Offer."
+                href="https://wa.me/2349052446787?text=Hello%20MsmeBooks,%20I%20just%20placed%20order%20for%20Special%20Bulk%20Offer."
                 target="_blank"
                 rel="noreferrer"
                 className="w-full sm:w-auto px-5 py-3 rounded-xl bg-lime-400 hover:bg-lime-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-2"

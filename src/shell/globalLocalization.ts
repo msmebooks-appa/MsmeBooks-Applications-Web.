@@ -1,13 +1,4 @@
 import {
-  COLLOCATIONS,
-  ENGLISH_MARKERS,
-  EXACT_PHRASES,
-  LANG_INDEX,
-  PROTECTED_WORDS,
-  TARGET_LANG_MARKERS,
-  WORD_MAP,
-} from './globalDictionary';
-import {
   GLOBAL_CURRENCY_EVENT,
   GLOBAL_LANGUAGE_EVENT,
   getSavedGlobalCurrency,
@@ -15,6 +6,40 @@ import {
   type GlobalCurrencyCode,
   type GlobalLanguageCode,
 } from './globalSync';
+
+type DictModule = typeof import('./globalDictionary');
+
+interface LoadedDict {
+  mod: DictModule;
+  collocationRegexes: ReadonlyArray<{ re: RegExp; tuple: readonly [string, string, string] }>;
+}
+
+let loadedDict: LoadedDict | null = null;
+let dictPromise: Promise<LoadedDict> | null = null;
+
+/**
+ * Lazy-loads globalDictionary.ts (~85 KB + ~150 RegExp compilations) ONLY when
+ * a non-English language (fr / pt / es) is selected. Zero cost on English!
+ */
+function ensureDictionaryLoaded(): Promise<LoadedDict> {
+  if (loadedDict) return Promise.resolve(loadedDict);
+  if (!dictPromise) {
+    dictPromise = Promise.all([import('./globalDictionary'), import('./globalPagePhrases')]).then(([mod, pages]) => {
+      // Page phrases extend the exact-phrase table (shell entries win on clashes).
+      for (const [key, tuple] of Object.entries(pages.PAGE_PHRASES)) {
+        if (!mod.EXACT_PHRASES[key]) mod.EXACT_PHRASES[key] = tuple;
+      }
+      const sorted = [...mod.COLLOCATIONS].sort((a, b) => b[0].length - a[0].length);
+      const collocationRegexes = sorted.map(([phrase, tuple]) => ({
+        re: new RegExp(`(?<![A-Za-zÀ-ÿ])${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-zÀ-ÿ])`, 'gi'),
+        tuple,
+      }));
+      loadedDict = { mod, collocationRegexes };
+      return loadedDict;
+    });
+  }
+  return dictPromise;
+}
 
 /* ============================================================================
  * Currency conversion (fallback for hardcoded static monetary strings)
@@ -140,16 +165,8 @@ export function convertCurrencyInText(text: string, targetCode: GlobalCurrencyCo
 }
 
 /* ============================================================================
- * Language translation engine (FR / PT / ES)
+ * Language translation engine (FR / PT / ES) — runs only once dictionary loads
  * ========================================================================== */
-
-const SORTED_COLLOCATIONS = [...COLLOCATIONS].sort((a, b) => b[0].length - a[0].length);
-
-const COLLOCATION_REGEXES: ReadonlyArray<{ re: RegExp; tuple: readonly [string, string, string] }> =
-  SORTED_COLLOCATIONS.map(([phrase, tuple]) => ({
-    re: new RegExp(`(?<![A-Za-zÀ-ÿ])${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-zÀ-ÿ])`, 'gi'),
-    tuple,
-  }));
 
 function matchCase(source: string, replacement: string): string {
   if (!source || !replacement) return replacement;
@@ -163,30 +180,26 @@ function matchCase(source: string, replacement: string): string {
   return replacement;
 }
 
-function isProtectedToken(token: string): boolean {
+function isProtectedToken(token: string, dict: DictModule): boolean {
   const lower = token.toLowerCase();
-  if (PROTECTED_WORDS.has(lower)) return true;
-  // Codes like MSME-PT-8421, v3.4, ISO27001
+  if (dict.PROTECTED_WORDS.has(lower)) return true;
   if (/\d/.test(token)) return true;
-  // Short uppercase acronyms (2-5 chars) not in WORD_MAP
-  if (token.length >= 2 && token.length <= 5 && token === token.toUpperCase() && !WORD_MAP[lower]) {
+  if (token.length >= 2 && token.length <= 5 && token === token.toUpperCase() && !dict.WORD_MAP[lower]) {
     return true;
   }
   return false;
 }
 
-function looksAlreadyInTargetLang(text: string, lang: Exclude<GlobalLanguageCode, 'en'>): boolean {
+function looksAlreadyInTargetLang(text: string, lang: Exclude<GlobalLanguageCode, 'en'>, dict: DictModule): boolean {
   const trimmed = text.trim();
   if (!trimmed || !/[A-Za-zÀ-ÿ]{2,}/.test(trimmed)) return true;
 
-  // Check exact dictionary first — if it's an exact English UI key, ALWAYS translate it!
   const lowerClean = trimmed.toLowerCase().replace(/\s+/g, ' ');
-  if (EXACT_PHRASES[lowerClean]) return false;
+  if (dict.EXACT_PHRASES[lowerClean]) return false;
 
-  const targetMatches = trimmed.match(new RegExp(TARGET_LANG_MARKERS[lang].source, 'gi')) || [];
-  const englishMatches = trimmed.match(new RegExp(ENGLISH_MARKERS.source, 'gi')) || [];
+  const targetMatches = trimmed.match(new RegExp(dict.TARGET_LANG_MARKERS[lang].source, 'gi')) || [];
+  const englishMatches = trimmed.match(new RegExp(dict.ENGLISH_MARKERS.source, 'gi')) || [];
 
-  // Strong diacritic or clear target-language dominance
   const hasAccent =
     lang === 'fr'
       ? /[àâæçéèêëîïôœùûüÿ]/i.test(trimmed)
@@ -202,8 +215,10 @@ function looksAlreadyInTargetLang(text: string, lang: Exclude<GlobalLanguageCode
 const translationCache = new Map<string, string>();
 
 export function translateText(raw: string, lang: GlobalLanguageCode): string {
-  if (lang === 'en') return raw;
+  if (lang === 'en' || !loadedDict) return raw;
   if (!raw || !/[A-Za-z]{2,}/.test(raw)) return raw;
+
+  const { mod: dict, collocationRegexes } = loadedDict;
 
   const cacheKey = `${lang}\x00${raw}`;
   const cached = translationCache.get(cacheKey);
@@ -217,36 +232,33 @@ export function translateText(raw: string, lang: GlobalLanguageCode): string {
 
   if (!core || core.length < 2) return raw;
 
-  // Skip pure URLs, emails, phone numbers, codes
   if (/^(https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\+?\d[\d\s\-()./]+)$/i.test(core)) {
     return raw;
   }
 
-  const idx = LANG_INDEX[lang];
+  const idx = dict.LANG_INDEX[lang];
 
-  // 1. Exact phrase match (with optional trailing punctuation preserved)
   const punctMatch = core.match(/^(.*?)([:?!.…→•]+)$/);
   const baseForExact = (punctMatch ? punctMatch[1] : core).trim();
   const suffixPunct = punctMatch ? punctMatch[2] : '';
 
-  const exactFull = EXACT_PHRASES[core.toLowerCase().replace(/\s+/g, ' ')];
+  const exactFull = dict.EXACT_PHRASES[core.toLowerCase().replace(/\s+/g, ' ')];
   if (exactFull) {
     const out = `${lead}${matchCase(core, exactFull[idx])}${trail}`;
     translationCache.set(cacheKey, out);
     return out;
   }
-  const exactBase = EXACT_PHRASES[baseForExact.toLowerCase().replace(/\s+/g, ' ')];
+  const exactBase = dict.EXACT_PHRASES[baseForExact.toLowerCase().replace(/\s+/g, ' ')];
   if (exactBase) {
     const out = `${lead}${matchCase(baseForExact, exactBase[idx])}${suffixPunct}${trail}`;
     translationCache.set(cacheKey, out);
     return out;
   }
 
-  if (looksAlreadyInTargetLang(core, lang)) {
+  if (looksAlreadyInTargetLang(core, lang, dict)) {
     return raw;
   }
 
-  // 2. Protect URLs, emails, codes, currency amounts, and brand tokens
   const stash: string[] = [];
   const stashToken = (val: string) => {
     const id = stash.length;
@@ -255,42 +267,39 @@ export function translateText(raw: string, lang: GlobalLanguageCode): string {
   };
 
   let working = core
-    // Emails & URLs
     .replace(/(?:https?:\/\/[^\s]+|www\.[^\s]+|[\w.+-]+@[\w.-]+\.[a-z]{2,})/gi, stashToken)
-    // Partner/reference codes like MSME-PT-8421
     .replace(/\b[A-Z]{2,}-[A-Z0-9]{2,}(?:-[A-Z0-9]+)*\b/g, stashToken)
-    // Currency amounts (keep converted amounts intact)
     .replace(/(?:KSh\s*|GH₵\s*|[₦$€£])\d[\d,.]*(?:[KMBkmb]\b)?/g, stashToken)
-    // Brand tokens with mixed case (e.g. MsmeBooks, PayTerminal, WhatsApp, QuickBooks, eTIMS, Paystack)
     .replace(/\b(?:MsmeBooks|PayTerminal|WhatsApp|QuickBooks|Paystack|Flutterwave|Moniepoint|Interswitch|TransactPay|Safaricom|M-Pesa|eTIMS|iOS|macOS|PayPal|LinkedIn|YouTube|GitHub)\b/g, stashToken);
 
-  // 3. Apply multi-word collocations (longest first) and stash their translated output
-  //    so step 4 never re-translates already-translated French/Portuguese/Spanish words!
-  for (const { re, tuple } of COLLOCATION_REGEXES) {
+  for (const { re, tuple } of collocationRegexes) {
     if (re.test(working)) {
       re.lastIndex = 0;
       working = working.replace(re, (m) => stashToken(matchCase(m, tuple[idx])));
     }
   }
 
-  // 4. Word-by-word translation for remaining English words
+  // Word-by-word fallback is only safe for short labels where every word is
+  // known; anything longer (or with unknown words) would come out as a mix of
+  // two languages, so it stays in English until a full phrase is added.
+  let contentWords = 0;
+  let unknownWords = 0;
   working = working.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, (word) => {
-    if (isProtectedToken(word)) return word;
+    if (isProtectedToken(word, dict)) return word;
+    contentWords += 1;
     const lower = word.toLowerCase();
 
-    const direct = WORD_MAP[lower];
+    const direct = dict.WORD_MAP[lower];
     if (direct) return matchCase(word, direct[idx]);
 
-    // Try stripping possessive 's
     if (lower.endsWith("'s")) {
       const root = lower.slice(0, -2);
-      if (WORD_MAP[root]) return matchCase(word, WORD_MAP[root][idx]);
+      if (dict.WORD_MAP[root]) return matchCase(word, dict.WORD_MAP[root][idx]);
     }
 
-    // Try simple plural fallback (e.g. "terminals" -> "terminal" + s if needed)
     if (lower.length > 4 && lower.endsWith('s') && !lower.endsWith('ss')) {
       const singular = lower.slice(0, -1);
-      const entry = WORD_MAP[singular];
+      const entry = dict.WORD_MAP[singular];
       if (entry) {
         const trans = entry[idx];
         const pluralized =
@@ -299,10 +308,17 @@ export function translateText(raw: string, lang: GlobalLanguageCode): string {
       }
     }
 
+    unknownWords += 1;
     return word;
   });
 
-  // 5. Restore protected & collocation tokens
+  const collocationHits = stash.length; // includes protected tokens, harmless
+  const totalWords = (core.match(/[A-Za-z]+/g) || []).length;
+  if (unknownWords > 0 || contentWords > 4 || totalWords > 6 || (contentWords === 0 && collocationHits === 0)) {
+    translationCache.set(cacheKey, raw);
+    return raw;
+  }
+
   const restored = working.replace(/\uE000(\d+)\uE001/g, (_, idStr) => stash[Number(idStr)] ?? '');
   const finalOut = `${lead}${restored}${trail}`;
 
@@ -314,7 +330,7 @@ export function translateText(raw: string, lang: GlobalLanguageCode): string {
 }
 
 /* ============================================================================
- * Live DOM Synchronizer (Unified Language + Fallback Currency Pipeline)
+ * Non-Blocking Live DOM Synchronizer (Zero-Overhead on English + Default NGN)
  * ========================================================================== */
 
 interface TextTrack {
@@ -352,10 +368,11 @@ let initialized = false;
 let isApplying = false;
 let activeLang: GlobalLanguageCode = 'en';
 let activeCurrency: GlobalCurrencyCode | null = null;
+let hasUserSelectedNonDefaultCurrency = false;
 let hasModifiedDom = false;
 let langEventUntil = 0;
 let currEventUntil = 0;
-let rafId: number | null = null;
+let flushTimer: number | null = null;
 let delayedTimer: number | null = null;
 let observer: MutationObserver | null = null;
 let observerAttached = false;
@@ -365,8 +382,13 @@ const pendingRoots = new Set<Node>();
 const textTracks = new WeakMap<Text, TextTrack>();
 const attrTracks = new WeakMap<Element, Map<string, AttrTrack>>();
 
+/**
+ * Only activate DOM walking when a non-English language is selected OR the user
+ * actively switched to a foreign currency (not the default NGN/en view).
+ * This guarantees 0 ms overhead on normal English clicks & route loads!
+ */
 function isLocalizationActive(): boolean {
-  return activeLang !== 'en' || activeCurrency !== null;
+  return activeLang !== 'en' || (hasUserSelectedNonDefaultCurrency && activeCurrency !== null);
 }
 
 function attachObserver(): void {
@@ -418,31 +440,37 @@ function processTextNode(node: Text): void {
   const current = node.nodeValue ?? '';
   if (!current.trim()) return;
 
+  // Ultra-fast skip when only currency mode is active and text has no currency glyph
+  if (activeLang === 'en' && !hasCurrencyAmount(current) && !textTracks.has(node)) {
+    return;
+  }
+
   const now = performance.now();
   const inLangWindow = now <= langEventUntil;
   const inCurrWindow = now <= currEventUntil;
 
   let track = textTracks.get(node);
   if (!track) {
+    const isEnBaseline =
+      activeLang === 'en' ||
+      !loadedDict ||
+      !looksAlreadyInTargetLang(current, activeLang, loadedDict.mod);
     track = {
       baseText: current,
-      originalEn: activeLang === 'en' || !looksAlreadyInTargetLang(current, activeLang) ? current : null,
+      originalEn: isEnBaseline ? current : null,
       lastWritten: null,
       nativeLang: null,
       nativeCurrManaged: false,
     };
     textTracks.set(node, track);
   } else if (current !== track.lastWritten) {
-    // React or app code modified this text node directly!
     if (inCurrWindow && hasCurrencyAmount(track.baseText) && hasCurrencyAmount(current) && current !== track.baseText) {
       track.nativeCurrManaged = true;
     }
     if (inLangWindow && activeLang !== 'en') {
       if (track.originalEn !== null && current.trim() === track.originalEn.trim()) {
-        // React reset back to English (e.g. an app that only supports en/fr reset to en on pt/es)
         track.nativeLang = null;
       } else if (current !== track.baseText && !isPureCurrencyChange(track.baseText, current)) {
-        // React natively translated this node into activeLang
         track.nativeLang = activeLang;
       }
     } else if (activeLang === 'en') {
@@ -455,19 +483,19 @@ function processTextNode(node: Text): void {
 
   let out = track.baseText;
 
-  // 1. Currency fallback conversion (only if user selected a currency and React didn't natively handle this node)
   if (
     activeCurrency &&
+    hasUserSelectedNonDefaultCurrency &&
     !track.nativeCurrManaged &&
-    !hasAncestorAttr(node, 'data-no-currency-convert') &&
-    hasCurrencyAmount(out)
+    hasCurrencyAmount(out) &&
+    !hasAncestorAttr(node, 'data-no-currency-convert')
   ) {
     out = convertCurrencyInText(out, activeCurrency);
   }
 
-  // 2. Language translation (only if non-English and React didn't natively translate this node for activeLang)
   if (
     activeLang !== 'en' &&
+    loadedDict &&
     track.nativeLang !== activeLang &&
     !hasAncestorAttr(node, 'data-no-translate')
   ) {
@@ -485,7 +513,6 @@ function processTextNode(node: Text): void {
 
 function processElementAttrs(el: Element): void {
   if (SKIP_TAGS.has(el.tagName)) return;
-  // Fast exit: 95%+ of DOM elements have none of placeholder / title / aria-label
   if (
     !el.hasAttribute('placeholder') &&
     !el.hasAttribute('title') &&
@@ -493,13 +520,14 @@ function processElementAttrs(el: Element): void {
   ) {
     return;
   }
-  const skipLang = hasAncestorAttr(el, 'data-no-translate');
-  const skipCurr = hasAncestorAttr(el, 'data-no-currency-convert');
+  const skipLang = activeLang === 'en' || hasAncestorAttr(el, 'data-no-translate');
+  const skipCurr = !hasUserSelectedNonDefaultCurrency || !activeCurrency || hasAncestorAttr(el, 'data-no-currency-convert');
   if (skipLang && skipCurr) return;
 
   for (const attr of TRANSLATABLE_ATTRS) {
     const current = el.getAttribute(attr);
     if (!current || !current.trim()) continue;
+    if (skipLang && !hasCurrencyAmount(current)) continue;
 
     let map = attrTracks.get(el);
     if (!map) {
@@ -516,10 +544,10 @@ function processElementAttrs(el: Element): void {
     }
 
     let out = track.base;
-    if (activeCurrency && !skipCurr && hasCurrencyAmount(out)) {
+    if (!skipCurr && activeCurrency && hasCurrencyAmount(out)) {
       out = convertCurrencyInText(out, activeCurrency);
     }
-    if (activeLang !== 'en' && !skipLang) {
+    if (!skipLang && activeLang !== 'en' && loadedDict) {
       out = translateText(out, activeLang);
     }
 
@@ -541,35 +569,15 @@ function createFastWalker(root: Node): TreeWalker {
         if (SKIP_TAGS.has(el.tagName) || (el as HTMLElement).isContentEditable) {
           return NodeFilter.FILTER_REJECT;
         }
+        // Reject whole subtrees marked opt-out when that mode is the only active one
+        if (activeLang === 'en' && el.getAttribute('data-no-currency-convert') === 'true') {
+          return NodeFilter.FILTER_REJECT;
+        }
         return NodeFilter.FILTER_ACCEPT;
       }
       return NodeFilter.FILTER_ACCEPT;
     },
   });
-}
-
-function primeBaselines(root: Node): void {
-  if (!root) return;
-  const walker = createFastWalker(root);
-  let node: Node | null = walker.currentNode;
-  while (node) {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const textNode = node as Text;
-      if (!shouldSkipTextNode(textNode) && !textTracks.has(textNode)) {
-        const current = textNode.nodeValue ?? '';
-        if (current.trim()) {
-          textTracks.set(textNode, {
-            baseText: current,
-            originalEn: current,
-            lastWritten: null,
-            nativeLang: null,
-            nativeCurrManaged: false,
-          });
-        }
-      }
-    }
-    node = walker.nextNode();
-  }
 }
 
 function walkAndApply(root: Node): void {
@@ -600,6 +608,7 @@ function flushPendingWalks(): void {
   if (!isLocalizationActive() && !hasModifiedDom) {
     fullPassPending = false;
     pendingRoots.clear();
+    detachObserver();
     return;
   }
   if (fullPassPending) {
@@ -631,18 +640,27 @@ function scheduleApply(immediateFollowUp = false, targetRoot?: Node): void {
     fullPassPending = true;
   }
 
-  if (rafId !== null) cancelAnimationFrame(rafId);
-  rafId = requestAnimationFrame(() => {
-    rafId = null;
-    flushPendingWalks();
-  });
+  // Defer walk slightly off the click/render critical path so UI interactions respond in 1 frame
+  if (flushTimer !== null) window.clearTimeout(flushTimer);
+  flushTimer = window.setTimeout(() => {
+    flushTimer = null;
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      win.requestIdleCallback(() => flushPendingWalks(), { timeout: 150 });
+    } else {
+      flushPendingWalks();
+    }
+  }, 60);
+
   if (immediateFollowUp) {
     if (delayedTimer !== null) window.clearTimeout(delayedTimer);
     delayedTimer = window.setTimeout(() => {
       delayedTimer = null;
       fullPassPending = true;
       flushPendingWalks();
-    }, 180);
+    }, 260);
   }
 }
 
@@ -650,7 +668,19 @@ export function triggerGlobalLocalizationRefresh(): void {
   if (typeof window === 'undefined') return;
   activeLang = getSavedGlobalLanguage() || 'en';
   activeCurrency = getSavedGlobalCurrency();
-  if (!isLocalizationActive() && !hasModifiedDom) return;
+  hasUserSelectedNonDefaultCurrency = Boolean(activeCurrency && activeCurrency !== 'NGN');
+
+  if (!isLocalizationActive() && !hasModifiedDom) {
+    detachObserver();
+    return;
+  }
+  if (activeLang !== 'en' && !loadedDict) {
+    ensureDictionaryLoaded().then(() => {
+      attachObserver();
+      scheduleApply(true);
+    });
+    return;
+  }
   attachObserver();
   scheduleApply(true);
 }
@@ -663,36 +693,36 @@ export function initGlobalLocalization(): () => void {
 
   activeLang = getSavedGlobalLanguage() || 'en';
   activeCurrency = getSavedGlobalCurrency();
+  hasUserSelectedNonDefaultCurrency = Boolean(activeCurrency && activeCurrency !== 'NGN');
   document.documentElement.lang = activeLang;
 
   const onLanguage = (e: Event) => {
     const code = String((e as CustomEvent<string>).detail || '').toLowerCase() as GlobalLanguageCode;
     if (code === 'en' || code === 'fr' || code === 'pt' || code === 'es') {
-      const wasActive = isLocalizationActive();
-      if (!wasActive && code !== 'en' && document.body) {
-        // Capture clean English baselines synchronously before React updates native nodes
-        primeBaselines(document.body);
-      }
       activeLang = code;
       document.documentElement.lang = code;
       langEventUntil = performance.now() + 350;
-      if (isLocalizationActive()) attachObserver();
-      scheduleApply(true);
+      if (code !== 'en') {
+        ensureDictionaryLoaded().then(() => {
+          attachObserver();
+          scheduleApply(true);
+        });
+      } else {
+        scheduleApply(false);
+      }
     }
   };
 
   const onCurrency = (e: Event) => {
     const code = String((e as CustomEvent<string>).detail || '').toUpperCase() as GlobalCurrencyCode;
     if (code in TARGET_CURRENCIES) {
-      const wasActive = isLocalizationActive();
-      if (!wasActive && document.body) {
-        // Capture clean pre-switch currency baselines synchronously before React updates native nodes
-        primeBaselines(document.body);
-      }
       activeCurrency = code;
+      hasUserSelectedNonDefaultCurrency = code !== 'NGN' || hasModifiedDom;
       currEventUntil = performance.now() + 350;
-      attachObserver();
-      scheduleApply(true);
+      if (isLocalizationActive() || hasModifiedDom) {
+        attachObserver();
+        scheduleApply(true);
+      }
     }
   };
 
@@ -715,22 +745,25 @@ export function initGlobalLocalization(): () => void {
       }
     }
     if (addedCount > 0) {
-      if (pendingRoots.size > 40) {
-        pendingRoots.clear();
-        scheduleApply(false);
-      } else {
-        if (rafId !== null) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(() => {
-          rafId = null;
-          flushPendingWalks();
-        });
-      }
+      // Never escalate to full document.body scan on regular UI clicks; walk only the mutated subtrees
+      if (flushTimer !== null) window.clearTimeout(flushTimer);
+      flushTimer = window.setTimeout(() => {
+        flushTimer = null;
+        flushPendingWalks();
+      }, 90);
     }
   });
 
   if (document.body && isLocalizationActive()) {
-    attachObserver();
-    scheduleApply(true);
+    if (activeLang !== 'en') {
+      ensureDictionaryLoaded().then(() => {
+        attachObserver();
+        scheduleApply(true);
+      });
+    } else {
+      attachObserver();
+      scheduleApply(true);
+    }
   }
 
   return () => {
@@ -738,7 +771,7 @@ export function initGlobalLocalization(): () => void {
     window.removeEventListener(GLOBAL_CURRENCY_EVENT, onCurrency);
     detachObserver();
     observer = null;
-    if (rafId !== null) cancelAnimationFrame(rafId);
+    if (flushTimer !== null) window.clearTimeout(flushTimer);
     if (delayedTimer !== null) window.clearTimeout(delayedTimer);
     pendingRoots.clear();
     fullPassPending = false;

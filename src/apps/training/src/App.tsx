@@ -21,7 +21,6 @@ import { WishlistView } from './components/WishlistView';
 import { TrainingBundles } from './components/TrainingBundles';
 import { StudyGroups } from './components/StudyGroups';
 import { AdaptiveSkillAssessment } from './components/AdaptiveSkillAssessment';
-import { ScrollNavigation } from './components/ScrollNavigation';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { Footer } from './components/Footer';
 import { COURSES, INITIAL_NOTIFICATIONS, TRAINING_BUNDLES } from './data/mockData';
@@ -42,6 +41,7 @@ import {
   BookOpen,
   Heart
 } from 'lucide-react';
+import { useGlobalThemeSync } from '../../../shell/useGlobalThemeSync';
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<string>('home');
@@ -58,6 +58,7 @@ export default function App() {
       return false;
     }
   });
+  useGlobalThemeSync((t) => setIsDarkMode(t === 'dark'));
 
   useEffect(() => {
     try {
@@ -931,8 +932,6 @@ export default function App() {
 
       </main>
 
-      {/* Floating Left: Scroll Up and Down Navigation */}
-      <ScrollNavigation />
 
       {/* Floating Right: Live Peer & Tutor Chat Widget */}
       <LiveChatWidget currentLanguage={currentLanguage} />

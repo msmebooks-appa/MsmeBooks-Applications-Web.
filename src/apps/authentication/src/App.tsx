@@ -15,6 +15,7 @@ import {
 } from './data/mockData';
 import { getCurrencySymbol } from './data/worldGeoCurrencyData';
 import { recordBranchVisit } from './utils/branchActivityTracker';
+import { DEMO_COMPANIES, openDemoWorkspace } from './data/demoCompanies';
 
 // Layout & Common
 import { AuthLayout } from './components/layout/AuthLayout';
@@ -80,12 +81,15 @@ export default function App() {
   const toast = useToast();
   // Current Active Screen (defaults to Sign In, respects explicit ?screen=... links)
   const [currentScreen, setCurrentScreen] = useState<AuthScreen>(resolveScreenFromUrl);
+  // "Explore Demo" (header) links straight to ?screen=select-company: show the live demo companies.
+  const [isDemoExplorer, setIsDemoExplorer] = useState<boolean>(() => resolveScreenFromUrl() === 'select-company');
 
   useEffect(() => {
     const syncScreen = () => {
       const screenParam = new URLSearchParams(window.location.search).get('screen');
       if (screenParam && VALID_AUTH_SCREENS.has(screenParam)) {
         setCurrentScreen(screenParam as AuthScreen);
+        setIsDemoExplorer(screenParam === 'select-company');
       }
     };
     window.addEventListener('popstate', syncScreen);
@@ -112,11 +116,11 @@ export default function App() {
   const [sessionTimeoutMinutes, setSessionTimeoutMinutes] = useState(15);
 
   const isAuthenticatedSession =
-    currentScreen === 'dashboard' ||
+    !isDemoExplorer && (currentScreen === 'dashboard' ||
     currentScreen === 'security-settings' ||
     currentScreen === 'select-company' ||
     currentScreen === 'select-branch' ||
-    currentScreen === 'welcome-transition';
+    currentScreen === 'welcome-transition');
 
   const {
     isWarningOpen: isIdleWarningOpen,
@@ -288,231 +292,6 @@ export default function App() {
     <div className="min-h-screen bg-slate-100 dark:bg-[#071727] flex flex-col font-sans selection:bg-[#84CC16]/30 selection:text-[#072644] transition-colors">
       <BrandedSplashScreen />
       {/* =========================================================================
-          INTERACTIVE DEMO TOOLBAR: Instant Screen & Role Switcher
-          Allows testing every single view of the MsmeBooks ecosystem effortlessly
-          ========================================================================= */}
-      <div className="bg-[#072644] text-white border-b border-white/10 px-3 py-1.5 text-xs z-50 sticky top-0 shadow-sm">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <button
-              type="button"
-              id="btn-mobile-flow-menu"
-              onClick={() => setIsMobileFlowMenuOpen((prev) => !prev)}
-              aria-expanded={isMobileFlowMenuOpen}
-              aria-label="Toggle screen navigator"
-              className="lg:hidden min-h-[36px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-white font-bold flex items-center gap-1.5 cursor-pointer shrink-0"
-            >
-              {isMobileFlowMenuOpen ? <X className="w-3.5 h-3.5 text-[#84CC16]" /> : <Menu className="w-3.5 h-3.5 text-[#84CC16]" />}
-              <span>Screens</span>
-            </button>
-
-            <span className="flex items-center gap-1.5 font-bold text-[#84CC16] truncate">
-              <Sparkles className="w-3.5 h-3.5 shrink-0 hidden lg:inline" />
-              <span className="truncate">MsmeBooks</span>
-            </span>
-            <span className="text-white/30 hidden lg:inline">|</span>
-          </div>
-
-          {/* Desktop Quick Flow Jump Buttons */}
-          <div className="hidden lg:flex items-center gap-1 overflow-x-auto text-[11px] py-0.5 flex-1">
-            <button
-              type="button"
-              onClick={() => setCurrentScreen('signin')}
-              className={`px-2 py-1 rounded transition-colors whitespace-nowrap cursor-pointer flex items-center gap-1 ${
-                currentScreen === 'signin'
-                  ? 'bg-[#84CC16] text-[#072644] font-bold'
-                  : 'hover:bg-white/10 text-slate-300'
-              }`}
-            >
-              <span>1. Sign In</span>
-              <span className="text-[9px] px-1 py-0.2 rounded bg-black/20 font-normal">
-                QR & Pwd
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCurrentScreen('two-factor')}
-              className={`px-2 py-1 rounded transition-colors whitespace-nowrap cursor-pointer ${
-                currentScreen === 'two-factor'
-                  ? 'bg-[#84CC16] text-[#072644] font-bold'
-                  : 'hover:bg-white/10 text-slate-300'
-              }`}
-            >
-              2. 2FA
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCurrentScreen('signup-personal')}
-              className={`px-2 py-1 rounded transition-colors whitespace-nowrap cursor-pointer ${
-                currentScreen.startsWith('signup-')
-                  ? 'bg-[#84CC16] text-[#072644] font-bold'
-                  : 'hover:bg-white/10 text-slate-300'
-              }`}
-            >
-              3. Sign Up
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCurrentScreen('forgot-password')}
-              className={`px-2 py-1 rounded transition-colors whitespace-nowrap cursor-pointer ${
-                currentScreen === 'forgot-password' || currentScreen === 'reset-password'
-                  ? 'bg-[#84CC16] text-[#072644] font-bold'
-                  : 'hover:bg-white/10 text-slate-300'
-              }`}
-            >
-              4. Recovery
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCurrentScreen('select-company')}
-              className={`px-2 py-1 rounded transition-colors whitespace-nowrap cursor-pointer ${
-                currentScreen === 'select-company'
-                  ? 'bg-[#84CC16] text-[#072644] font-bold'
-                  : 'hover:bg-white/10 text-slate-300'
-              }`}
-            >
-              5. Business
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCurrentScreen('select-branch')}
-              className={`px-2 py-1 rounded transition-colors whitespace-nowrap cursor-pointer ${
-                currentScreen === 'select-branch'
-                  ? 'bg-[#84CC16] text-[#072644] font-bold'
-                  : 'hover:bg-white/10 text-slate-300'
-              }`}
-            >
-              6. Branch
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCurrentScreen('welcome-transition')}
-              className={`px-2 py-1 rounded transition-colors whitespace-nowrap cursor-pointer ${
-                currentScreen === 'welcome-transition'
-                  ? 'bg-[#84CC16] text-[#072644] font-bold'
-                  : 'hover:bg-white/10 text-slate-300'
-              }`}
-            >
-              7. Welcome
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCurrentScreen('dashboard')}
-              className={`px-2 py-1 rounded transition-colors whitespace-nowrap cursor-pointer ${
-                currentScreen === 'dashboard'
-                  ? 'bg-[#84CC16] text-[#072644] font-bold'
-                  : 'hover:bg-white/10 text-slate-300'
-              }`}
-            >
-              8. Dashboard
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCurrentScreen('security-settings')}
-              className={`px-2 py-1 rounded transition-colors whitespace-nowrap cursor-pointer flex items-center gap-1 ${
-                currentScreen === 'security-settings'
-                  ? 'bg-[#84CC16] text-[#072644] font-bold'
-                  : 'hover:bg-white/10 text-slate-300'
-              }`}
-            >
-              <span>9. Security</span>
-            </button>
-          </div>
-
-          {/* Quick Toast System Demos (Hidden on narrow phones to prevent crowding) */}
-          <div className="hidden sm:flex flex-shrink-0 items-center gap-1.5 pl-2 border-l border-white/10">
-            <button
-              type="button"
-              id="test-success-toast-btn"
-              onClick={() =>
-                toast.success(
-                  'Payment Reconciled (Lemon Green)',
-                  '₦1,450,000 received via NIBSS Instant Payment from Lekki Megastore.',
-                  {
-                    action: {
-                      label: 'View Receipt',
-                      onClick: () =>
-                        toast.info('Receipt Remittance', 'Remittance advice generated for #REC-2026-891.'),
-                    },
-                  }
-                )
-              }
-              title="Trigger Lemon-Green Success Toast"
-              className="px-2 py-0.5 rounded text-[11px] font-bold bg-[#84CC16]/20 text-[#84CC16] hover:bg-[#84CC16]/30 border border-[#84CC16]/40 transition-colors flex items-center gap-1 cursor-pointer"
-            >
-              <CheckCircle2 className="w-3 h-3" />
-              <span>Success</span>
-            </button>
-
-            <button
-              type="button"
-              id="test-error-toast-btn"
-              onClick={() =>
-                toast.error(
-                  'Reconciliation Mismatch (Subtle Red)',
-                  'Bank statement line item #492 has a discrepancy of -₦12,400 with current sales ledger.'
-                )
-              }
-              title="Trigger Subtle Red Error Toast"
-              className="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 border border-rose-500/40 transition-colors flex items-center gap-1 cursor-pointer"
-            >
-              <AlertCircle className="w-3 h-3" />
-              <span>Error</span>
-            </button>
-          </div>
-
-          {/* Connection Status, Language & Theme Switcher in Navigation Bar */}
-          <div className="flex-shrink-0 flex items-center gap-1.5 sm:gap-2 pl-2 border-l border-white/10">
-            <ConnectionStatusIndicator />
-            <LanguageSwitcher variant="compact" />
-            <ThemeToggle variant="dropdown" />
-          </div>
-        </div>
-
-        {/* Mobile Dropdown Drawer for Quick Screen Navigation */}
-        {isMobileFlowMenuOpen && (
-          <div className="lg:hidden pt-2 pb-1 mt-1.5 border-t border-white/10 grid grid-cols-3 gap-1.5 text-[11px]">
-            {[
-              { id: 'signin' as const, label: '1. Sign In' },
-              { id: 'two-factor' as const, label: '2. 2FA' },
-              { id: 'signup-personal' as const, label: '3. Sign Up' },
-              { id: 'forgot-password' as const, label: '4. Recovery' },
-              { id: 'select-company' as const, label: '5. Business' },
-              { id: 'select-branch' as const, label: '6. Branch' },
-              { id: 'welcome-transition' as const, label: '7. Welcome' },
-              { id: 'dashboard' as const, label: '8. Dashboard' },
-              { id: 'security-settings' as const, label: '9. Security' },
-            ].map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setCurrentScreen(item.id);
-                  setIsMobileFlowMenuOpen(false);
-                }}
-                className={`min-h-[38px] px-2 py-1.5 rounded-lg font-bold text-center transition-colors cursor-pointer ${
-                  currentScreen === item.id ||
-                  (item.id === 'signup-personal' && currentScreen.startsWith('signup-'))
-                    ? 'bg-[#84CC16] text-[#072644]'
-                    : 'bg-white/10 text-slate-200 hover:bg-white/20'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* =========================================================================
           VIEW SWITCHER & ROUTER
           Renders appropriate layout shell based on active screen
           ========================================================================= */}
@@ -644,14 +423,32 @@ export default function App() {
         {/* --- COMPANY / WORKSPACE SELECTION --- */}
         {currentScreen === 'select-company' && (
           <div className="flex-1 flex items-start sm:items-center justify-center p-2 sm:p-6 md:p-8 bg-gradient-to-b from-slate-50 to-slate-100 dark:from-[#071626] dark:to-[#040D17] transition-colors">
-            <CompanySelectionView
-              companies={companies}
-              selectedCompanyId={selectedCompany.id}
-              userName={userProfile.firstName}
-              onSelectCompany={handleSelectCompany}
-              onRegisterNewBusiness={() => setCurrentScreen('signup-personal')}
-              onSignOut={() => setIsLogoutModalOpen(true)}
-            />
+            {isDemoExplorer ? (
+              <CompanySelectionView
+                demoMode
+                companies={DEMO_COMPANIES}
+                selectedCompanyId={DEMO_COMPANIES[0].id}
+                userName={userProfile.firstName}
+                onSelectCompany={openDemoWorkspace}
+                onRegisterNewBusiness={() => {
+                  setIsDemoExplorer(false);
+                  setCurrentScreen('signup-personal');
+                }}
+                onSignOut={() => {
+                  setIsDemoExplorer(false);
+                  setCurrentScreen('signin');
+                }}
+              />
+            ) : (
+              <CompanySelectionView
+                companies={companies}
+                selectedCompanyId={selectedCompany.id}
+                userName={userProfile.firstName}
+                onSelectCompany={handleSelectCompany}
+                onRegisterNewBusiness={() => setCurrentScreen('signup-personal')}
+                onSignOut={() => setIsLogoutModalOpen(true)}
+              />
+            )}
           </div>
         )}
 

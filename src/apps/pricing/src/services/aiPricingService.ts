@@ -1,4 +1,3 @@
-import { GoogleGenAI } from '@google/genai';
 import { Currency, BillingPeriod } from '../types';
 import { PRICING_PLANS } from '../data/pricingData';
 import { SUPPORTED_CURRENCIES, formatCurrency } from '../utils/currency';
@@ -231,6 +230,7 @@ export async function queryGeminiPricingAssistant(
   }
 
   try {
+    const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI({ apiKey });
     const curr = query.currency || 'NGN';
     const isYearly = query.billingPeriod === 'yearly';

@@ -19,6 +19,7 @@ import {
 import { CountryInfo, CurrencyCode } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { formatPrice } from '../utils/currency';
+import { buildOfficialWhatsAppUrl, OFFICIAL_WHATSAPP_DISPLAY } from '../../../../shell/contactConfig';
 
 interface LiveSupportChatProps {
   selectedCountry: CountryInfo;
@@ -166,12 +167,12 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({
       };
     } else if (lower.includes('whatsapp')) {
       replyText = language === 'fr'
-        ? `Vous pouvez échanger directement avec notre permanence conseil sur WhatsApp au +234 800 000 0000. Cliquez ci-dessous pour ouvrir la conversation instantanément.`
-        : `You can reach our senior advisory desk directly on WhatsApp at +234 800 000 0000. Click below to initiate an instant encrypted chat.`;
+        ? `Vous pouvez échanger directement avec notre permanence conseil sur WhatsApp au ${OFFICIAL_WHATSAPP_DISPLAY}. Cliquez ci-dessous pour ouvrir la conversation instantanément.`
+        : `You can reach our senior advisory desk directly on WhatsApp at ${OFFICIAL_WHATSAPP_DISPLAY}. Click below to initiate an instant encrypted chat.`;
       actionBtn = {
         label: 'Open WhatsApp Chat',
         action: () => {
-          window.open('https://wa.me/2348000000000', '_blank', 'noopener,noreferrer');
+          window.open(buildOfficialWhatsAppUrl('Hello MsmeBooks Outsourcing advisory desk, I would like to chat about outsourcing services.'), '_blank', 'noopener,noreferrer');
         }
       };
     } else {
@@ -428,7 +429,7 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({
             {/* Direct WhatsApp Escalation Link */}
             <div className="mt-1.5 text-center">
               <a
-                href="https://wa.me/2348000000000"
+                href={buildOfficialWhatsAppUrl('Hello MsmeBooks Outsourcing advisory desk, I would like to chat about outsourcing services.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[10px] text-emerald-600 dark:text-emerald-400 hover:underline font-medium inline-flex items-center gap-1"

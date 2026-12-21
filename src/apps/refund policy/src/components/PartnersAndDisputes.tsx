@@ -95,7 +95,7 @@ export const PartnersAndDisputes: React.FC = () => {
             Bank chargebacks are designed for criminal fraud. When an automated bank chargeback is initiated without prior communication, payment gateways (Paystack/Stripe/Flutterwave) automatically freeze the merchant account integration, which can trigger an automated temporary lock on your company's active accounting books.
           </p>
           <p className="text-amber-800 dark:text-amber-400">
-            Filing a ticket with our billing desk or contacting us via WhatsApp at <strong>+234 915 848 2622</strong> typically resolves duplicate debits and ledger overcharges within <strong>24 business hours</strong> without freezing operational access for your sales staff and cashiers.
+            Filing a ticket with our billing desk or contacting us via WhatsApp at <strong>+234 905 244 6787</strong> typically resolves duplicate debits and ledger overcharges within <strong>24 business hours</strong> without freezing operational access for your sales staff and cashiers.
           </p>
         </div>
 

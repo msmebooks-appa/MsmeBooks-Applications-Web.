@@ -22,7 +22,7 @@ export const PartnerCta: React.FC<PartnerCtaProps> = ({
   onOpenContactModal
 }) => {
   return (
-    <section id="partner-cta" className="py-20 relative overflow-hidden">
+    <section id="partner-cta" className="py-20 bg-white dark:bg-[#061F4A] relative overflow-hidden transition-colors">
       {/* Container with Blue-to-Lemon-Green Gradient (Mandate) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         

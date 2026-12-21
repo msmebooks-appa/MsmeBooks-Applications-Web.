@@ -272,6 +272,8 @@ body {
 }
 
 #msme-global-header {
+  /* Pinned to the top while scrolling on every screen size (web & mobile). */
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   left: 0;
@@ -330,9 +332,8 @@ html.dark #msme-global-header,
 #msme-global-header .msme-gh-logo-wrap {
   display: inline-flex;
   align-items: center;
-  border-radius: 10px;
+  background: transparent;
   padding: 0;
-  transition: background-color 0.2s ease, padding 0.2s ease;
 }
 
 #msme-global-header .msme-gh-logo-img {
@@ -341,21 +342,21 @@ html.dark #msme-global-header,
   width: auto;
   max-width: 148px;
   object-fit: contain;
-  mix-blend-mode: multiply;
   user-select: none;
 }
 
-html.dark #msme-global-header .msme-gh-logo-wrap,
-#msme-global-header.msme-gh-dark .msme-gh-logo-wrap {
-  background: #ffffff;
-  padding: 3px 9px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+#msme-global-header .msme-gh-logo-img-dark {
+  display: none;
 }
 
-html.dark #msme-global-header .msme-gh-logo-img,
-#msme-global-header.msme-gh-dark .msme-gh-logo-img {
-  height: 38px;
-  mix-blend-mode: normal;
+html.dark #msme-global-header .msme-gh-logo-img-light,
+#msme-global-header.msme-gh-dark .msme-gh-logo-img-light {
+  display: none;
+}
+
+html.dark #msme-global-header .msme-gh-logo-img-dark,
+#msme-global-header.msme-gh-dark .msme-gh-logo-img-dark {
+  display: block;
 }
 
 /* Desktop Navigation */
@@ -1287,8 +1288,8 @@ html.dark #msme-global-header .msme-gh-outline-btn:hover,
   }
 }
 
-/* Switch to Full Desktop Header at 1240px so nothing ever overflows horizontally */
-@media (min-width: 1240px) {
+/* Switch to Full Desktop Header at 1080px (spacious now that utility pills live in PageTopBar) */
+@media (min-width: 1080px) {
   #msme-global-header .msme-gh-nav {
     display: flex;
   }
@@ -1677,6 +1678,63 @@ html.dark #msme-tax-modal-backdrop .msme-tax-modal-foot {
   border-bottom: 1px solid #e2e8f0;
 }
 
+html.dark #msme-page-topbar.msme-tb-outsourcing,
+html.dark #msme-page-topbar.msme-tb-light {
+  background: #060e1c;
+  color: #e2e8f0;
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-dark-bold,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-dark-bold {
+  color: #f8fafc;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-verified-text,
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-sep-dark {
+  color: #cbd5e1;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-pill-light,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-pill-light {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #f1f5f9;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-select-dark,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-select-dark {
+  color: #f1f5f9;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-select-dark option,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-select-dark option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-code-slate,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-code-slate {
+  color: #94a3b8;
+}
+
+html.dark #msme-page-topbar.msme-tb-outsourcing .msme-tb-whatsapp-green {
+  color: #4ade80;
+}
+
+/* Light utility bars (e.g. partner registry) in dark mode: slate text and
+   dark links would sit on the near-black bar, so lift them. */
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-text-slate,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-link-dark,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-link-dark-btn {
+  color: #cbd5e1;
+}
+
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-link-dark:hover,
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-link-dark-btn:hover {
+  color: #b7f000;
+}
+
 #msme-page-topbar.msme-tb-marketplace {
   background: #071933;
   color: #e2e8f0;
@@ -1700,6 +1758,12 @@ html.dark #msme-tax-modal-backdrop .msme-tax-modal-foot {
 #msme-page-topbar.msme-tb-default {
   background: #0b192c;
   color: #e2e8f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.dark #msme-page-topbar.msme-tb-default {
+  background: #060e1c;
+  border-bottom-color: rgba(148, 163, 184, 0.14);
 }
 
 #msme-page-topbar .msme-tb-inner {
@@ -3036,4 +3100,1529 @@ body {
     font-size: clamp(1.65rem, 7.5vw, 2.35rem);
     line-height: 1.16;
   }
+}
+
+/* ========================================================================== */
+/* Topbar Right Alignment & Dynamic Tax Calendar Notification Center          */
+/* ========================================================================== */
+#msme-page-topbar .msme-tb-right {
+  margin-left: auto;
+}
+
+/* Single-line info group: keeps title + description vertically centered on one
+   row beside the right controls instead of wrapping into a floating two-line block. */
+#msme-page-topbar .msme-tb-inner:has(> .msme-tb-info) {
+  min-height: 40px;
+}
+
+#msme-page-topbar .msme-tb-info {
+  align-items: center;
+  gap: 7px;
+  line-height: 1.3;
+}
+
+#msme-page-topbar .msme-tb-info > .msme-tb-desc {
+  color: rgba(226, 232, 240, 0.9);
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  #msme-page-topbar .msme-tb-inner:has(> .msme-tb-info) {
+    flex-wrap: nowrap;
+    gap: 12px 16px;
+  }
+
+  #msme-page-topbar .msme-tb-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  #msme-page-topbar .msme-tb-info > * {
+    flex-shrink: 0;
+  }
+
+  #msme-page-topbar .msme-tb-info > .msme-tb-desc {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #msme-page-topbar .msme-tb-info ~ .msme-tb-controls {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Tablet & compact laptops (768px–1239px): keep title + controls on one crisp
+   untruncated line without awkward mid-word ellipsis or a floating second row. */
+@media (min-width: 768px) and (max-width: 1239px) {
+  #msme-page-topbar .msme-tb-info > .msme-tb-desc,
+  #msme-page-topbar .msme-tb-info > .msme-tb-desc-sep {
+    display: none;
+  }
+}
+
+/* Mobile (<= 767px): hide long secondary description so controls remain easy to
+   reach in a clean single-row utility rail. */
+@media (max-width: 767px) {
+  #msme-page-topbar .msme-tb-inner:has(> .msme-tb-info) {
+    min-height: 36px;
+  }
+
+  #msme-page-topbar .msme-tb-info > .msme-tb-desc,
+  #msme-page-topbar .msme-tb-info > .msme-tb-desc-sep {
+    display: none;
+  }
+}
+
+/* Partner Ecosystem topbar: keep announcement, revenue share & controls on one crisp row */
+#msme-page-topbar.msme-tb-partner {
+  font-size: 11.5px;
+}
+
+#msme-page-topbar.msme-tb-partner .msme-tb-partner-regions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1360px) {
+  #msme-page-topbar.msme-tb-partner .msme-tb-inner {
+    max-width: 1400px;
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 8px 10px;
+  }
+}
+
+@media (max-width: 1359px) {
+  #msme-page-topbar.msme-tb-partner .msme-tb-partner-regions {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1239px) {
+  #msme-page-topbar.msme-tb-partner .msme-tb-info > .msme-tb-partner-offer {
+    display: inline;
+  }
+}
+
+#msme-global-header .msme-gh-tax-btn {
+  position: relative;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+#msme-global-header .msme-gh-tax-bell {
+  color: #0866ff;
+}
+
+html.dark #msme-global-header .msme-gh-tax-bell,
+#msme-global-header.msme-gh-dark .msme-gh-tax-bell {
+  color: #b7f000;
+}
+
+#msme-global-header .msme-gh-tax-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #84cc16;
+  color: #06142e;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+html.dark #msme-global-header .msme-gh-tax-badge,
+#msme-global-header.msme-gh-dark .msme-gh-tax-badge {
+  box-shadow: 0 0 0 2px #0f172a;
+}
+
+/* Floating Live Tax Compliance Notification Toast */
+#msme-tax-toast {
+  position: fixed;
+  top: 112px;
+  right: 16px;
+  z-index: 8800;
+  width: min(350px, calc(100vw - 32px));
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #84cc16;
+  box-shadow: 0 18px 40px rgba(8, 25, 58, 0.22);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+html.dark #msme-tax-toast {
+  background: #0b172b;
+  color: #f8fafc;
+  border-color: #1e293b;
+  border-left-color: #b7f000;
+}
+
+#msme-tax-toast .msme-tax-toast-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: rgba(8, 102, 255, 0.12);
+  color: #0866ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+html.dark #msme-tax-toast .msme-tax-toast-icon {
+  background: rgba(183, 240, 0, 0.14);
+  color: #b7f000;
+}
+
+#msme-tax-toast .msme-tax-toast-body {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+}
+
+#msme-tax-toast .msme-tax-toast-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 11px;
+  color: #475569;
+  margin-bottom: 2px;
+}
+
+html.dark #msme-tax-toast .msme-tax-toast-meta {
+  color: #94a3b8;
+}
+
+#msme-tax-toast .msme-tax-toast-due-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+html.dark #msme-tax-toast .msme-tax-toast-due-pill {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+#msme-tax-toast .msme-tax-toast-title {
+  font-weight: 800;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+#msme-tax-toast .msme-tax-toast-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+html.dark #msme-tax-toast .msme-tax-toast-sub {
+  color: #94a3b8;
+}
+
+#msme-tax-toast .msme-tax-toast-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+#msme-tax-toast .msme-tax-toast-open {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #0866ff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+html.dark #msme-tax-toast .msme-tax-toast-open {
+  color: #b7f000;
+}
+
+#msme-tax-toast .msme-tax-toast-mute {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#msme-tax-toast .msme-tax-toast-close {
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 2px;
+}
+
+/* Enhanced Tax Calendar Modal Toolbar, Tabs, Live Alerts & 14-Country Directory */
+#msme-tax-modal-backdrop .msme-tax-modal {
+  width: min(880px, 100%);
+}
+
+#msme-tax-modal-backdrop .msme-tax-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-toolbar {
+  background: #0b1528;
+  border-bottom-color: #1e293b;
+}
+
+#msme-tax-modal-backdrop .msme-tax-tabs {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#msme-tax-modal-backdrop .msme-tax-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-tab {
+  background: #131e35;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+#msme-tax-modal-backdrop .msme-tax-tab.is-active {
+  background: #0866ff;
+  border-color: #0866ff;
+  color: #ffffff;
+}
+
+#msme-tax-modal-backdrop .msme-tax-toolbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#msme-tax-modal-backdrop .msme-tax-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-tool-btn {
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 24px;
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-alert-row {
+  background: #131e35;
+  border-color: #1e293b;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-row.is-unread {
+  border-left: 3px solid #84cc16;
+  background: #f0f9ff;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-alert-row.is-unread {
+  background: #0e2444;
+  border-left-color: #b7f000;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-flag {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-title {
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+#msme-tax-modal-backdrop .msme-tax-alert-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-alert-sub {
+  color: #94a3b8;
+}
+
+#msme-tax-modal-backdrop .msme-tax-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#msme-tax-modal-backdrop .msme-tax-countdown.is-urgent {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+#msme-tax-modal-backdrop .msme-tax-countdown.is-soon {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+#msme-tax-modal-backdrop .msme-tax-countdown.is-normal {
+  background: #ecfccb;
+  color: #3f6212;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-countdown.is-urgent {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-countdown.is-soon {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-countdown.is-normal {
+  background: rgba(132, 204, 22, 0.2);
+  color: #bef264;
+}
+
+#msme-tax-modal-backdrop .msme-tax-filter-bar {
+  padding: 14px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#msme-tax-modal-backdrop .msme-tax-search-wrap {
+  position: relative;
+}
+
+#msme-tax-modal-backdrop .msme-tax-search-ico {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+#msme-tax-modal-backdrop .msme-tax-search-input {
+  width: 100%;
+  padding: 9px 12px 9px 34px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 12.5px;
+  outline: none;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-search-input {
+  background: #131e35;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+#msme-tax-modal-backdrop .msme-tax-region-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#msme-tax-modal-backdrop .msme-tax-region-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-region-pill {
+  background: #131e35;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+#msme-tax-modal-backdrop .msme-tax-region-pill.is-active {
+  background: #0866ff;
+  border-color: #0866ff;
+  color: #ffffff;
+}
+
+#msme-tax-modal-backdrop .msme-tax-card-auth {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-card-auth {
+  color: #94a3b8;
+}
+
+#msme-tax-modal-backdrop .msme-tax-inline-days {
+  color: #0866ff;
+  font-weight: 700;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-tax-inline-days {
+  color: #b7f000;
+}
+
+#msme-tax-modal-backdrop .msme-tax-foot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#msme-tax-modal-backdrop .msme-gh-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html.dark #msme-tax-modal-backdrop .msme-gh-outline-btn {
+  background: #131e35;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+
+/* ========================================================================== */
+/* Site-wide "Back to top" arrow (#msme-scroll-top)                            */
+/* Bottom-left corner, clear of the chat widgets pages put on the right.      */
+/* widgets. Fades in after the visitor scrolls down.                           */
+/* ========================================================================== */
+#msme-scroll-top {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 8990;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b5cff;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(11, 92, 255, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.9);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#msme-scroll-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+#msme-scroll-top:hover {
+  background: #0848c7;
+  transform: translateY(-2px) scale(1.04);
+}
+#msme-scroll-top:focus-visible {
+  outline: 3px solid #84cc16;
+  outline-offset: 3px;
+}
+#msme-scroll-top .msme-scroll-top-icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.6;
+}
+#msme-scroll-top .msme-scroll-top-ring {
+  position: absolute;
+  inset: 1px;
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+#msme-scroll-top .msme-scroll-top-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 2.5;
+}
+#msme-scroll-top .msme-scroll-top-progress {
+  fill: none;
+  stroke: #b7f000;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+html.dark #msme-scroll-top {
+  background: #84cc16;
+  color: #0b1120;
+  box-shadow: 0 10px 26px rgba(132, 204, 22, 0.28);
+}
+html.dark #msme-scroll-top:hover {
+  background: #a3e635;
+}
+html.dark #msme-scroll-top .msme-scroll-top-track {
+  stroke: rgba(11, 17, 32, 0.25);
+}
+html.dark #msme-scroll-top .msme-scroll-top-progress {
+  stroke: #0b5cff;
+}
+@media (max-width: 767px) {
+  #msme-scroll-top {
+    left: 14px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+  #msme-scroll-top .msme-scroll-top-ring {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #msme-scroll-top,
+  #msme-scroll-top .msme-scroll-top-progress {
+    transition: none;
+  }
+}
+@media print {
+  #msme-scroll-top {
+    display: none !important;
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+ * Phones: compact floating launchers (see MobileFloatingManager.tsx).
+ * Keeps the icon and absolutely positioned badges/dots, hides text labels.
+ * ------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  [data-msme-fab-compact] {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    border-radius: 9999px !important;
+  }
+  [data-msme-fab-compact] > *:not(svg):not(:has(svg)):not(.absolute) {
+    display: none !important;
+  }
+  [data-msme-fab-compact] > :has(svg) {
+    margin: 0 !important;
+  }
+  [data-msme-fab-compact] > :has(svg) > *:not(svg):not(:has(svg)):not(.absolute) {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Header corrections (Dec 2026): larger nav text, Explore Demo button,
+   icon menus for Company and the 4-column Industries list.
+   ========================================================================== */
+@media (min-width: 1080px) {
+  #msme-global-header .msme-gh-link {
+    font-size: 13px;
+    padding: 7px 7px;
+  }
+}
+@media (min-width: 1280px) {
+  #msme-global-header .msme-gh-nav {
+    gap: 4px;
+  }
+  #msme-global-header .msme-gh-link {
+    font-size: 15px;
+    padding: 8px 10px;
+  }
+  #msme-global-header .msme-gh-chevron {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+#msme-global-header .msme-gh-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #9fd400;
+  background: #b7f000;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(132, 204, 22, 0.28);
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+#msme-global-header .msme-gh-demo-btn:hover {
+  background: #a6dc00;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(132, 204, 22, 0.36);
+}
+#msme-global-header .msme-gh-demo-btn:focus-visible {
+  outline: 2px solid #0866ff;
+  outline-offset: 2px;
+}
+html.dark #msme-global-header .msme-gh-demo-btn,
+#msme-global-header.msme-gh-dark .msme-gh-demo-btn {
+  background: #b7f000;
+  border-color: #b7f000;
+  color: #0f172a;
+}
+@media (min-width: 1280px) {
+  #msme-global-header .msme-gh-demo-btn {
+    height: 38px;
+    font-size: 13px;
+    padding: 0 14px;
+  }
+}
+
+/* Menu item icons (replace the old dots) */
+#msme-global-header .msme-gh-item-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #0866ff;
+}
+html.dark #msme-global-header .msme-gh-item-ico,
+#msme-global-header.msme-gh-dark .msme-gh-item-ico {
+  color: #b7f000;
+}
+
+/* Industries: 4 columns, kept in column order */
+#msme-global-header .msme-gh-mega-industries {
+  width: min(1180px, calc(100vw - 32px));
+}
+#msme-global-header .msme-gh-industries-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 10px;
+}
+#msme-global-header .msme-gh-industries-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+#msme-global-header .msme-gh-mega-industries .msme-gh-mega-item {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+#msme-global-header .msme-gh-mega-industries .msme-gh-mega-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#msme-global-header .msme-gh-mega-company .msme-gh-mega-item {
+  font-size: 13.5px;
+}
+
+#msme-global-header .msme-gh-drawer-sublink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Site-wide Year-End promo strip (shown until 31 Jan 2027)
+   ========================================================================== */
+#msme-yearend-promo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 44px 6px 16px;
+  background: linear-gradient(90deg, #04205a 0%, #0866ff 55%, #04205a 100%);
+  color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  z-index: 40;
+}
+#msme-yearend-promo .msme-ye-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+}
+#msme-yearend-promo .msme-ye-ico {
+  width: 16px;
+  height: 16px;
+  color: #b7f000;
+  flex-shrink: 0;
+}
+#msme-yearend-promo .msme-ye-tag {
+  font-weight: 800;
+  color: #b7f000;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 12px;
+}
+#msme-yearend-promo .msme-ye-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+#msme-yearend-promo .msme-ye-ends {
+  font-weight: 700;
+}
+#msme-yearend-promo .msme-ye-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+#msme-yearend-promo .msme-ye-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #b7f000;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 12px;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+#msme-yearend-promo .msme-ye-cta:hover {
+  background: #a6dc00;
+}
+#msme-yearend-promo .msme-ye-cta-ico {
+  width: 14px;
+  height: 14px;
+}
+#msme-yearend-promo .msme-ye-close {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+#msme-yearend-promo .msme-ye-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+#msme-yearend-promo .msme-ye-close-ico {
+  width: 16px;
+  height: 16px;
+}
+html.dark #msme-yearend-promo {
+  background: linear-gradient(90deg, #020617 0%, #0b3a8f 55%, #020617 100%);
+  border-bottom: 1px solid #1e293b;
+}
+@media (max-width: 1023px) {
+  #msme-yearend-promo .msme-ye-text {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  #msme-yearend-promo {
+    padding: 6px 40px 6px 10px;
+    font-size: 12px;
+  }
+  #msme-yearend-promo .msme-ye-inner {
+    gap: 7px;
+  }
+  #msme-yearend-promo .msme-ye-ends,
+  #msme-yearend-promo .msme-ye-ico {
+    display: none;
+  }
+  #msme-yearend-promo .msme-ye-tag {
+    font-size: 11px;
+  }
+  #msme-yearend-promo .msme-ye-cta {
+    padding: 3px 10px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 359px) {
+  #msme-yearend-promo .msme-ye-count {
+    display: none;
+  }
+}
+
+/* Error page actions */
+#msme-shell-message .msme-shell-message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#msme-shell-message .msme-shell-message-actions button + button {
+  background: transparent;
+  color: #0b4ea2;
+  box-shadow: inset 0 0 0 1.5px #0b4ea2;
+}
+html.dark #msme-shell-message {
+  color: #e2e8f0;
+}
+html.dark #msme-shell-message h1 {
+  color: #f8fafc;
+}
+html.dark #msme-shell-message p {
+  color: #cbd5e1;
+}
+html.dark #msme-shell-message .msme-shell-message-actions button + button {
+  color: #b7f000;
+  box-shadow: inset 0 0 0 1.5px #b7f000;
+}
+
+/* Light top bars (Partner Registry) keep dark description text */
+#msme-page-topbar.msme-tb-light .msme-tb-info > .msme-tb-desc {
+  color: #475569;
+}
+html.dark #msme-page-topbar.msme-tb-light .msme-tb-info > .msme-tb-desc {
+  color: #cbd5e1;
+}
+
+/* Demo form: plan picker + custom module (Dec 2026) */
+.msme-dm-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 640px) {
+  .msme-dm-plan-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.msme-dm-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 9px 8px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.msme-dm-plan:hover {
+  border-color: #93c5fd;
+}
+.msme-dm-plan.is-selected {
+  border-color: #0866ff;
+  background: #eff6ff;
+  box-shadow: 0 0 0 1px #0866ff inset;
+}
+.msme-dm-plan-name {
+  font-size: 13px;
+  font-weight: 800;
+}
+.msme-dm-plan.is-selected .msme-dm-plan-name {
+  color: #0866ff;
+}
+.msme-dm-plan-price {
+  font-size: 11.5px;
+  color: #64748b;
+}
+html.dark .msme-dm-plan {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+html.dark .msme-dm-plan.is-selected {
+  background: rgba(132, 204, 22, 0.12);
+  border-color: #84cc16;
+  box-shadow: 0 0 0 1px #84cc16 inset;
+}
+html.dark .msme-dm-plan.is-selected .msme-dm-plan-name {
+  color: #b7f000;
+}
+html.dark .msme-dm-plan-price {
+  color: #94a3b8;
+}
+
+.msme-dm-custom-module {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.msme-dm-custom-module input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  font-size: 12.5px;
+  color: #0f172a;
+  outline: none;
+}
+.msme-dm-custom-module input:focus {
+  border-style: solid;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+.msme-dm-custom-module button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 0;
+  background: #0866ff;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.msme-dm-custom-module button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+html.dark .msme-dm-custom-module input {
+  background: #1e293b;
+  border-color: #475569;
+  color: #ffffff;
+}
+html.dark .msme-dm-custom-module button {
+  background: #84cc16;
+  color: #0f172a;
+}
+@media (max-width: 420px) {
+  .msme-dm-custom-module button span {
+    display: none;
+  }
+}
+
+/* Shared country/phone fields inside the demo form keep their own spacing */
+.msme-dm-field .msme-cf-search {
+  padding-left: 30px;
+}
+.msme-dm-field [role='combobox'] {
+  padding-right: 34px;
+}
+
+/* 1080–1279px: keep all header actions on screen with the larger nav text */
+@media (min-width: 1080px) and (max-width: 1279px) {
+  #msme-global-header .msme-gh-tax-btn > span:not(.msme-gh-tax-badge) {
+    display: none;
+  }
+  #msme-global-header .msme-gh-tax-btn {
+    gap: 4px;
+    padding: 0 8px;
+  }
+  #msme-global-header .msme-gh-demo-btn {
+    padding: 0 10px;
+  }
+  #msme-global-header .msme-gh-link {
+    padding: 7px 6px;
+  }
+}
+
+/* While a mega menu or the mobile drawer is open, lift the header above page widgets (chat popups etc.) */
+#msme-global-header:has(.msme-gh-mega),
+#msme-global-header:has(.msme-gh-drawer) {
+  z-index: 9500;
+}
+
+
+/* Top bar currency/language menus (rendered in #msme-tb-picker layer): same look as the header menus */
+#msme-tb-picker .msme-gh-curr-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 218px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.05);
+  z-index: 8100;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+html.dark #msme-tb-picker .msme-gh-curr-menu {
+  background: #0f172a;
+  border-color: #1e293b;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+#msme-tb-picker .msme-gh-curr-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #334155;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html.dark #msme-tb-picker .msme-gh-curr-item {
+  color: #cbd5e1;
+}
+
+#msme-tb-picker .msme-gh-curr-item:hover {
+  background: #f8fafc;
+}
+
+html.dark #msme-tb-picker .msme-gh-curr-item:hover {
+  background: #1e293b;
+}
+
+#msme-tb-picker .msme-gh-curr-item.is-selected {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+html.dark #msme-tb-picker .msme-gh-curr-item.is-selected {
+  background: rgba(37, 99, 235, 0.2);
+  color: #93c5fd;
+}
+
+#msme-tb-picker .msme-gh-curr-country {
+  min-width: 22px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+html.dark #msme-tb-picker .msme-gh-curr-country {
+  color: #94a3b8;
+}
+
+#msme-tb-picker .msme-gh-curr-item.is-selected .msme-gh-curr-country {
+  color: #1d4ed8;
+  font-weight: 800;
+}
+
+html.dark #msme-tb-picker .msme-gh-curr-item.is-selected .msme-gh-curr-country {
+  color: #93c5fd;
+}
+
+#msme-tb-picker .msme-gh-curr-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #334155;
+  letter-spacing: -0.01em;
+}
+
+html.dark #msme-tb-picker .msme-gh-curr-label {
+  color: #e2e8f0;
+}
+
+#msme-tb-picker .msme-gh-curr-item.is-selected .msme-gh-curr-label {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+html.dark #msme-tb-picker .msme-gh-curr-item.is-selected .msme-gh-curr-label {
+  color: #93c5fd;
+}
+
+#msme-tb-picker .msme-gh-curr-check {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: #1d4ed8;
+  flex-shrink: 0;
+}
+
+html.dark #msme-tb-picker .msme-gh-curr-check {
+  color: #60a5fa;
+}
+
+/* ========================================================================== */
+/* Language / Market Region Dropdown Menu                                     */
+/* ========================================================================== */
+#msme-tb-picker .msme-gh-lang-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(334px, calc(100vw - 24px));
+  max-height: min(460px, calc(100vh - 96px));
+  overflow-y: auto;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.15), 0 4px 14px rgba(15, 23, 42, 0.06);
+  z-index: 8100;
+  display: flex;
+  flex-direction: column;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-menu {
+  background: #0f172a;
+  border-color: #1e293b;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+}
+
+#msme-tb-picker .msme-gh-lang-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 12px 18px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-head {
+  border-bottom-color: #1e293b;
+}
+
+#msme-tb-picker .msme-gh-lang-head-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-head-title {
+  color: #94a3b8;
+}
+
+#msme-tb-picker .msme-gh-lang-head-count {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #65a30d;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-head-count {
+  color: #a3e635;
+}
+
+#msme-tb-picker .msme-gh-lang-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+}
+
+#msme-tb-picker .msme-gh-lang-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#msme-tb-picker .msme-gh-lang-item:hover {
+  background: #f8fafc;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-item:hover {
+  background: #1e293b;
+}
+
+#msme-tb-picker .msme-gh-lang-item.is-selected {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-item.is-selected {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+#msme-tb-picker .msme-gh-lang-country {
+  min-width: 26px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #334155;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-country {
+  color: #cbd5e1;
+}
+
+#msme-tb-picker .msme-gh-lang-item.is-selected .msme-gh-lang-country {
+  color: #1d4ed8;
+  font-weight: 800;
+  font-size: 15.5px;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-item.is-selected .msme-gh-lang-country {
+  color: #93c5fd;
+}
+
+#msme-tb-picker .msme-gh-lang-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+#msme-tb-picker .msme-gh-lang-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#msme-tb-picker .msme-gh-lang-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-title {
+  color: #f8fafc;
+}
+
+#msme-tb-picker .msme-gh-lang-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+#msme-tb-picker .msme-gh-lang-badge.is-amber {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-badge.is-amber {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+#msme-tb-picker .msme-gh-lang-badge.is-green {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-badge.is-green {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+}
+
+#msme-tb-picker .msme-gh-lang-badge.is-rose {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-badge.is-rose {
+  background: rgba(244, 63, 94, 0.2);
+  color: #fda4af;
+}
+
+#msme-tb-picker .msme-gh-lang-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-sub {
+  color: #94a3b8;
+}
+
+#msme-tb-picker .msme-gh-lang-item.is-selected .msme-gh-lang-sub {
+  color: #475569;
+  font-weight: 600;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-item.is-selected .msme-gh-lang-sub {
+  color: #cbd5e1;
+}
+
+#msme-tb-picker .msme-gh-lang-check-circle {
+  width: 25px;
+  height: 25px;
+  border-radius: 999px;
+  background: #1d4ed8;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+#msme-tb-picker .msme-gh-lang-check-ico {
+  width: 14px;
+  height: 14px;
+}
+
+#msme-tb-picker .msme-gh-lang-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px 13px 18px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-foot {
+  border-top-color: #1e293b;
+  color: #94a3b8;
+}
+
+#msme-tb-picker .msme-gh-lang-globe {
+  width: 15px;
+  height: 15px;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+html.dark #msme-tb-picker .msme-gh-lang-globe {
+  color: #60a5fa;
+}
+
+#msme-tb-picker {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+#msme-tb-picker * {
+  box-sizing: border-box;
+}
+#msme-page-topbar .msme-tb-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+#msme-page-topbar .msme-tb-picker-val {
+  font-weight: 700;
+}
+#msme-page-topbar .msme-tb-picker-chev {
+  transition: transform 0.15s ease;
+}
+#msme-page-topbar .msme-tb-picker-chev.is-open {
+  transform: rotate(180deg);
 }

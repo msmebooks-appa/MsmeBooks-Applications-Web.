@@ -17,9 +17,11 @@ import {
   Lock,
   DollarSign
 } from 'lucide-react';
+import { InitialsAvatar } from './InitialsAvatar';
 import { CurrencyCode, ProfessionalProfile } from '../types';
 import { VERIFIED_PROFESSIONALS } from '../data/mockData';
 import { formatPrice } from '../utils/currency';
+import { CardSlider } from './CardSlider';
 import { useLanguage } from '../context/LanguageContext';
 
 interface ProfessionalMarketplaceProps {
@@ -144,7 +146,7 @@ export const ProfessionalMarketplace: React.FC<ProfessionalMarketplaceProps> = (
         </div>
 
         {/* Directory Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <CardSlider ariaLabel="Verified professionals" cardsPerView={3} controls="bottom" resetKey={`${searchTerm}|${selectedCategory}|${selectedCountryFilter}|${rateModelFilter}`}>
           {filteredPros.map((pro) => (
             <div
               key={pro.id}
@@ -156,10 +158,9 @@ export const ProfessionalMarketplace: React.FC<ProfessionalMarketplaceProps> = (
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3.5">
                     <div className="relative">
-                      <img
-                        src={pro.avatarUrl}
-                        alt={pro.name}
-                        className="w-14 h-14 rounded-full object-cover border-2 border-lime-500 dark:border-lime-400 shadow-xs"
+                      <InitialsAvatar
+                        name={pro.name}
+                        className="w-14 h-14 rounded-full text-lg border-2 border-lime-500 dark:border-lime-400 shadow-xs"
                       />
                       <span className="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900"></span>
                     </div>
@@ -284,7 +285,7 @@ export const ProfessionalMarketplace: React.FC<ProfessionalMarketplaceProps> = (
 
             </div>
           ))}
-        </div>
+        </CardSlider>
 
       </div>
     </section>

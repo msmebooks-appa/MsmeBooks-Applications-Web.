@@ -13,12 +13,15 @@ import {
   Layers,
   MessageSquare,
   Copy,
+  Plus,
 } from 'lucide-react';
+import { CountrySearchSelect, PhoneWithCountryCode, dialCodeFor } from './forms/CountryFields';
 import {
   DEMO_BOOKED_EVENT,
   DemoBookingPayload,
   OPEN_DEMO_MODAL_EVENT,
   OpenDemoModalOptions,
+  consumePendingDemoModal,
 } from './demoModalBus';
 
 const BASE_SECTORS = [
@@ -53,7 +56,44 @@ const POPULAR_MODULE_OPTIONS = [
   { id: 'mod-payroll-hrms', label: 'Automated Payroll & HR' },
   { id: 'mod-purchase-orders', label: 'Purchase Orders & Supplier Bills' },
   { id: 'mod-branch-transfer', label: 'Inter-Branch Stock Transfers' },
+  { id: 'mod-crm-loyalty', label: 'CRM & Customer Loyalty' },
+  { id: 'mod-einvoicing', label: 'E-Invoicing & Fiscal Receipts' },
+  { id: 'mod-bank-recon', label: 'Bank & Mobile Money Reconciliation' },
+  { id: 'mod-multi-currency', label: 'Multi-Currency Accounting' },
+  { id: 'mod-expenses', label: 'Expenses & Petty Cash' },
+  { id: 'mod-fixed-assets', label: 'Fixed Assets Register' },
+  { id: 'mod-budgeting', label: 'Budgeting & Cost Centres' },
+  { id: 'mod-production-bom', label: 'Production & Bill of Materials' },
+  { id: 'mod-projects', label: 'Projects & Job Costing' },
+  { id: 'mod-restaurant-kds', label: 'Restaurant Tables & Kitchen Display' },
+  { id: 'mod-hotel-pms', label: 'Hotel Rooms & Guest Folios' },
+  { id: 'mod-pharmacy-fefo', label: 'Pharmacy Batches & FEFO' },
+  { id: 'mod-ecommerce', label: 'E-commerce Online Store' },
+  { id: 'mod-booking-rental', label: 'Bookings & Rentals' },
+  { id: 'mod-fleet-delivery', label: 'Fleet & Delivery Tracking' },
+  { id: 'mod-whatsapp', label: 'WhatsApp Invoices & Alerts' },
+  { id: 'mod-portal', label: 'Customer & Supplier Portal' },
+  { id: 'mod-ai-reports', label: 'AI Business Analyst & Reports' },
 ];
+
+/** Subscription plans shown at the top of the demo form (monthly, NGN). */
+const DEMO_PLAN_OPTIONS = [
+  { id: 'starter', name: 'Starter', price: '₦4,500/mo' },
+  { id: 'growth', name: 'Growth', price: '₦9,000/mo' },
+  { id: 'business', name: 'Business', price: '₦15,000/mo' },
+  { id: 'premium', name: 'Premium', price: '₦50,000/mo' },
+  { id: 'enterprise', name: 'Enterprise', price: '₦150,000/mo' },
+  { id: 'superior', name: 'Superior', price: '₦300,000/mo' },
+  { id: 'ultimate', name: 'Ultimate', price: '₦500,000/mo' },
+  { id: 'ultimate-prime', name: 'Ultimate-Prime', price: '₦800,000/mo' },
+  { id: 'custom', name: 'Custom', price: 'Custom Enterprise Pricing' },
+];
+
+const CUSTOM_MODULE_PREFIX = 'custom:';
+const moduleLabel = (id: string) =>
+  id.startsWith(CUSTOM_MODULE_PREFIX)
+    ? id.slice(CUSTOM_MODULE_PREFIX.length)
+    : POPULAR_MODULE_OPTIONS.find((m) => m.id === id)?.label || id;
 
 const CURRENCY_TO_COUNTRY: Record<string, string> = {
   NGN: 'Nigeria',
@@ -110,6 +150,7 @@ export const GlobalDemoModal: React.FC = () => {
   const [copiedLink, setCopiedLink] = useState(false);
   const [createdRef, setCreatedRef] = useState('');
   const [sourceTag, setSourceTag] = useState<string>('website');
+  const [customModule, setCustomModule] = useState('');
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -122,13 +163,14 @@ export const GlobalDemoModal: React.FC = () => {
     preferredDate: defaultTomorrowDate(),
     preferredTimeSlot: TIME_SLOTS[0],
     meetingPlatform: 'Google Meet' as 'Google Meet' | 'Zoom' | 'WhatsApp Video' | 'In-Person (HQ)',
+    plan: 'growth',
+    phoneCountry: defaultCountryFromStorage(),
     selectedModules: ['mod-adv-pos', 'mod-adv-inventory', 'mod-adv-accounting'] as string[],
     notes: '',
   });
 
   useEffect(() => {
-    const onOpen = (event: Event) => {
-      const detail = (event as CustomEvent<OpenDemoModalOptions>).detail ?? {};
+    const openWithDetail = (detail: OpenDemoModalOptions) => {
       setSubmitted(false);
       setCopiedLink(false);
       setSourceTag(detail.source || window.location.pathname || 'website');
@@ -144,7 +186,14 @@ export const GlobalDemoModal: React.FC = () => {
       setIsOpen(true);
     };
 
+    const onOpen = (event: Event) => {
+      consumePendingDemoModal();
+      openWithDetail((event as CustomEvent<OpenDemoModalOptions>).detail ?? {});
+    };
+
     window.addEventListener(OPEN_DEMO_MODAL_EVENT, onOpen);
+    const pending = consumePendingDemoModal();
+    if (pending) openWithDetail(pending);
     return () => window.removeEventListener(OPEN_DEMO_MODAL_EVENT, onOpen);
   }, []);
 
@@ -160,6 +209,21 @@ export const GlobalDemoModal: React.FC = () => {
   }, [isOpen]);
 
   if (!isOpen) return null;
+
+  const addCustomModule = () => {
+    const name = customModule.trim().replace(/\s+/g, ' ');
+    if (!name) return;
+    const id = `${CUSTOM_MODULE_PREFIX}${name}`;
+    setFormData((prev) =>
+      prev.selectedModules.some((m) => m.toLowerCase() === id.toLowerCase())
+        ? prev
+        : { ...prev, selectedModules: [...prev.selectedModules, id] },
+    );
+    setCustomModule('');
+  };
+
+  const customModules = formData.selectedModules.filter((m) => m.startsWith(CUSTOM_MODULE_PREFIX));
+  const selectedPlan = DEMO_PLAN_OPTIONS.find((p) => p.id === formData.plan) || DEMO_PLAN_OPTIONS[1];
 
   const sectorOptions = BASE_SECTORS.includes(formData.industry)
     ? BASE_SECTORS
@@ -187,10 +251,11 @@ export const GlobalDemoModal: React.FC = () => {
       fullName: formData.fullName,
       businessName: formData.businessName,
       email: formData.email,
-      phone: formData.phone,
+      phone: `${dialCodeFor(formData.phoneCountry)} ${formData.phone}`.trim(),
       country: formData.country,
       industry: formData.industry,
-      interestedModules: formData.selectedModules,
+      interestedModules: formData.selectedModules.map(moduleLabel),
+      plan: selectedPlan.name,
       preferredDate: formData.preferredDate,
       preferredTimeSlot: formData.preferredTimeSlot,
       meetingPlatform: formData.meetingPlatform,
@@ -223,13 +288,13 @@ export const GlobalDemoModal: React.FC = () => {
   const getGoogleCalendarUrl = () => {
     const title = encodeURIComponent(`MsmeBooks Executive Walkthrough (${formData.businessName})`);
     const details = encodeURIComponent(
-      `Personalized MsmeBooks Walkthrough\nBooking Ref: ${createdRef}\nAttendee: ${formData.fullName} (${formData.businessName})\nPlatform: ${formData.meetingPlatform}\nTime Slot: ${formData.preferredTimeSlot}\nModules: ${formData.selectedModules.join(', ')}\nHotline / WhatsApp: +234 915 848 2622`
+      `Personalized MsmeBooks Walkthrough\nBooking Ref: ${createdRef}\nAttendee: ${formData.fullName} (${formData.businessName})\nPlatform: ${formData.meetingPlatform}\nTime Slot: ${formData.preferredTimeSlot}\nPlan: ${selectedPlan.name}\nModules: ${formData.selectedModules.map(moduleLabel).join(', ')}\nWhatsApp: +234 905 244 6787`
     );
     const location = encodeURIComponent(formData.meetingPlatform);
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}`;
   };
 
-  const whatsappUrl = `https://wa.me/2349158482622?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/2349052446787?text=${encodeURIComponent(
     `Hello MsmeBooks Team! I have just booked an executive product walkthrough for ${formData.businessName}.\nBooking Ref: ${createdRef}\nPreferred Date: ${formData.preferredDate} at ${formData.preferredTimeSlot}\nLooking forward to meeting your solutions architect!`
   )}`;
 
@@ -365,6 +430,32 @@ Hotline: +234 915 848 2622`;
                 </span>
               </div>
 
+              {/* Selected Plan */}
+              <div className="msme-dm-section">
+                <h3 className="msme-dm-sec-heading">
+                  <Sparkles className="msme-dm-ico-sm" />
+                  <span>Selected Plan</span>
+                </h3>
+                <div className="msme-dm-plan-grid" role="radiogroup" aria-label="Selected Plan">
+                  {DEMO_PLAN_OPTIONS.map((plan) => {
+                    const active = formData.plan === plan.id;
+                    return (
+                      <button
+                        type="button"
+                        key={plan.id}
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setFormData({ ...formData, plan: plan.id })}
+                        className={`msme-dm-plan ${active ? 'is-selected' : ''}`}
+                      >
+                        <span className="msme-dm-plan-name">{plan.name}</span>
+                        <span className="msme-dm-plan-price">{plan.price}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* 1. Business Owner & Contact Details */}
               <div className="msme-dm-section">
                 <h3 className="msme-dm-sec-heading">
@@ -416,13 +507,13 @@ Hotline: +234 915 848 2622`;
                     <label>
                       Phone / WhatsApp Number <span className="msme-dm-req">*</span>
                     </label>
-                    <input
-                      type="tel"
-                      required
+                    <PhoneWithCountryCode
+                      countryName={formData.phoneCountry}
+                      onCountryChange={(name) => setFormData({ ...formData, phoneCountry: name })}
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="e.g. +234 803 123 4567"
-                      className="is-mono"
+                      onChange={(phone) => setFormData({ ...formData, phone })}
+                      required
+                      placeholder="803 123 4567"
                     />
                   </div>
                 </div>
@@ -430,19 +521,10 @@ Hotline: +234 915 848 2622`;
                 <div className="msme-dm-grid-3">
                   <div className="msme-dm-field">
                     <label>Country / Market</label>
-                    <select
+                    <CountrySearchSelect
                       value={formData.country}
-                      onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                    >
-                      <option value="Nigeria">Nigeria 🇳🇬</option>
-                      <option value="Ghana">Ghana 🇬🇭</option>
-                      <option value="Kenya">Kenya 🇰🇪</option>
-                      <option value="Rwanda">Rwanda 🇷🇼</option>
-                      <option value="South Africa">South Africa 🇿🇦</option>
-                      <option value="Uganda">Uganda 🇺🇬</option>
-                      <option value="United Kingdom">United Kingdom 🇬🇧</option>
-                      <option value="United States / Global">United States / Global 🌐</option>
-                    </select>
+                      onChange={(name) => setFormData({ ...formData, country: name, phoneCountry: name })}
+                    />
                   </div>
 
                   <div className="msme-dm-field">
@@ -499,6 +581,38 @@ Hotline: +234 915 848 2622`;
                       </button>
                     );
                   })}
+                  {customModules.map((id) => (
+                    <button
+                      type="button"
+                      key={id}
+                      onClick={() => handleModuleToggle(id)}
+                      className="msme-dm-module-chip is-selected"
+                      title="Remove this module"
+                    >
+                      <span className="msme-dm-truncate">{moduleLabel(id)}</span>
+                      <X className="msme-dm-chip-check" />
+                    </button>
+                  ))}
+                </div>
+
+                <div className="msme-dm-custom-module">
+                  <input
+                    type="text"
+                    value={customModule}
+                    onChange={(e) => setCustomModule(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        addCustomModule();
+                      }
+                    }}
+                    placeholder="Need something else? Type your preferred module"
+                    aria-label="Add your preferred module"
+                  />
+                  <button type="button" onClick={addCustomModule} disabled={!customModule.trim()}>
+                    <Plus className="msme-dm-ico-sm" />
+                    <span>Add Module</span>
+                  </button>
                 </div>
               </div>
 

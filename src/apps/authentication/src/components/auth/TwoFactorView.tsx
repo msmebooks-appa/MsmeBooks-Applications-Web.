@@ -199,10 +199,10 @@ export const TwoFactorView: React.FC<TwoFactorViewProps> = ({
             <ShieldCheck className="w-6 h-6 text-[#0866FF]" />
           )}
         </div>
-        <h2 className="text-2xl font-extrabold text-[#072644] tracking-tight">
+        <h2 className="text-2xl font-extrabold text-[#072644] dark:text-white tracking-tight">
           Two-Step Verification
         </h2>
-        <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+        <p className="text-xs text-slate-500 dark:text-slate-300 max-w-sm mx-auto leading-relaxed">
           {method === 'pattern'
             ? 'Draw your Android-style 3x3 gesture unlock pattern to verify this session.'
             : method === 'qr_code'

@@ -10,6 +10,7 @@ import {
   Command,
   ArrowRight
 } from 'lucide-react';
+import { InitialsAvatar } from './InitialsAvatar';
 import { SERVICE_CATEGORIES, VERIFIED_PROFESSIONALS, FAQS } from '../data/mockData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -251,10 +252,9 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                             className="group flex items-center justify-between p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-500/40 hover:bg-emerald-50/40 dark:hover:bg-slate-800/60 cursor-pointer transition"
                           >
                             <div className="flex items-center gap-2.5">
-                              <img 
-                                src={prof.avatarUrl} 
-                                alt={prof.name} 
-                                className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700" 
+                              <InitialsAvatar
+                                name={prof.name}
+                                className="w-8 h-8 rounded-full text-[11px] border border-slate-200 dark:border-slate-700"
                               />
                               <div>
                                 <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">

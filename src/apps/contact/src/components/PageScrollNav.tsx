@@ -142,161 +142,58 @@ export const PageScrollNav: React.FC = () => {
 
   return (
     <>
-      {/* Desktop/Tablet Left-Side Navigation Bar */}
+      {/* Compact Desktop/Tablet Left-Side Scroll Up/Down Bar */}
       <aside
         aria-label="Page navigation"
-        className="fixed left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-40 select-none hidden sm:flex flex-col items-center"
+        className="fixed left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 z-40 select-none hidden lg:flex flex-col items-center"
       >
-        <div className="bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md rounded-2xl p-1.5 border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-900/10 flex flex-col items-center gap-1.5 transition-all duration-300">
-        {/* Scroll to Top (Quick jump if scrolled down) */}
-        {!isAtTop && (
+        <div className="bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md rounded-xl p-1 border border-slate-200/90 dark:border-slate-800 shadow-lg shadow-slate-900/10 flex flex-col items-center gap-1 transition-all duration-200">
+          {/* Up Button */}
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label="Jump to top of landing page"
-            className="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-[#0B3B82] dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group relative"
-            title="Jump to Top"
+            type="button"
+            onClick={handleScrollUp}
+            disabled={isAtTop}
+            aria-label={`Scroll up to ${prevSectionName}`}
+            title={isAtTop ? 'Top of page' : `Up: ${prevSectionName}`}
+            className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all cursor-pointer ${
+              isAtTop
+                ? 'text-slate-300 dark:text-slate-700 cursor-not-allowed opacity-40'
+                : 'text-slate-700 dark:text-slate-200 hover:text-white bg-slate-100/80 dark:bg-slate-800 hover:bg-[#0B3B82] dark:hover:bg-[#1D4ED8] active:scale-95'
+            }`}
           >
-            <ChevronsUp className="w-3.5 h-3.5" />
-            <span className="absolute left-full ml-3 px-2 py-1 rounded bg-slate-900 text-white text-[10px] font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md z-50">
-              Jump to Top
-            </span>
+            <ChevronUp className="w-4 h-4 stroke-[2.4]" />
           </button>
-        )}
 
-        {/* Up Button: Previous Section */}
-        <button
-          onClick={handleScrollUp}
-          disabled={isAtTop}
-          aria-label={`Scroll up to ${prevSectionName}`}
-          className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all group relative ${
-            isAtTop
-              ? 'text-slate-300 dark:text-slate-700 cursor-not-allowed opacity-40'
-              : 'text-slate-700 dark:text-slate-200 hover:text-white bg-slate-100/80 dark:bg-slate-800 hover:bg-[#0B3B82] dark:hover:bg-[#1D4ED8] shadow-xs active:scale-95'
-          }`}
-        >
-          <ChevronUp className="w-5 h-5 stroke-[2.2]" />
-          {!isAtTop && (
-            <span className="absolute left-full ml-3 px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md z-50 flex items-center gap-1.5">
-              <span>Up:</span>
-              <span className="text-[#a1e670] font-semibold">{prevSectionName}</span>
-            </span>
-          )}
-        </button>
+          {/* Compact Scroll Progress Bar */}
+          <div className="my-0.5 w-1 h-7 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div
+              className="w-full bg-gradient-to-b from-[#0B3B82] to-[#70C038] rounded-full transition-all duration-150"
+              style={{ height: `${Math.min(100, Math.max(12, scrollProgress))}%` }}
+            />
+          </div>
 
-        {/* Vertical Section Indicator Track & Dots */}
-        <div className="py-2 flex flex-col items-center gap-1.5 my-0.5">
-          {sections.map((section, idx) => {
-            const isActive = section.id === activeSectionId;
-            const label = getSectionLabel(section.id, section.fallbackLabel);
-
-            return (
-              <button
-                key={section.id}
-                onClick={() => scrollToSection(section.id)}
-                onMouseEnter={() => setHoveredSection(section.id)}
-                onMouseLeave={() => setHoveredSection(null)}
-                aria-label={`Jump to section ${idx + 1}: ${label}`}
-                aria-current={isActive ? 'true' : undefined}
-                className="group relative flex items-center justify-center py-0.5 focus:outline-none"
-              >
-                {/* Dot / Pill indicator */}
-                <div
-                  className={`transition-all duration-300 rounded-full ${
-                    isActive
-                      ? 'w-2 h-4 bg-[#70C038] shadow-sm shadow-[#70C038]/50 ring-2 ring-[#70C038]/30'
-                      : 'w-1.5 h-1.5 bg-slate-300 dark:bg-slate-700 hover:bg-[#0B3B82] dark:hover:bg-blue-400 group-hover:scale-125'
-                  }`}
-                />
-
-                {/* Hover Tooltip (Appears to the right of the left nav) */}
-                {(hoveredSection === section.id || (isActive && hoveredSection === null && false)) && (
-                  <span className="absolute left-full ml-3 px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-100 transition-all pointer-events-none shadow-md z-50 flex items-center gap-1.5 border border-slate-700 animate-in fade-in zoom-in-95">
-                    <span className="text-[10px] text-slate-400 font-mono">0{idx + 1}</span>
-                    <span>{label}</span>
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Down Button: Next Section */}
-        <button
-          onClick={handleScrollDown}
-          disabled={isAtBottom}
-          aria-label={`Scroll down to ${nextSectionName}`}
-          className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all group relative ${
-            isAtBottom
-              ? 'text-slate-300 dark:text-slate-700 cursor-not-allowed opacity-40'
-              : 'text-slate-700 dark:text-slate-200 hover:text-white bg-slate-100/80 dark:bg-slate-800 hover:bg-[#0B3B82] dark:hover:bg-[#1D4ED8] shadow-xs active:scale-95'
-          }`}
-        >
-          <ChevronDown className="w-5 h-5 stroke-[2.2]" />
-          {!isAtBottom && (
-            <span className="absolute left-full ml-3 px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md z-50 flex items-center gap-1.5">
-              <span>Down:</span>
-              <span className="text-[#a1e670] font-semibold">{nextSectionName}</span>
-            </span>
-          )}
-        </button>
-
-        {/* Scroll to Bottom (Quick jump if not at bottom) */}
-        {!isAtBottom && (
+          {/* Down Button */}
           <button
-            onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })}
-            aria-label="Jump to bottom of landing page"
-            className="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-[#0B3B82] dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group relative"
-            title="Jump to Bottom"
+            type="button"
+            onClick={handleScrollDown}
+            disabled={isAtBottom}
+            aria-label={`Scroll down to ${nextSectionName}`}
+            title={isAtBottom ? 'Bottom of page' : `Down: ${nextSectionName}`}
+            className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all cursor-pointer ${
+              isAtBottom
+                ? 'text-slate-300 dark:text-slate-700 cursor-not-allowed opacity-40'
+                : 'text-slate-700 dark:text-slate-200 hover:text-white bg-slate-100/80 dark:bg-slate-800 hover:bg-[#0B3B82] dark:hover:bg-[#1D4ED8] active:scale-95'
+            }`}
           >
-            <ChevronsDown className="w-3.5 h-3.5" />
-            <span className="absolute left-full ml-3 px-2 py-1 rounded bg-slate-900 text-white text-[10px] font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md z-50">
-              Jump to Bottom
-            </span>
+            <ChevronDown className="w-4 h-4 stroke-[2.4]" />
           </button>
-        )}
 
-        {/* Scroll percentage badge */}
-        <div className="pt-1 border-t border-slate-100 dark:border-slate-800/80 text-[9px] font-mono font-bold text-slate-400 dark:text-slate-500 text-center w-full">
-          {scrollProgress}%
+          {/* Compact percentage readout */}
+          <div className="pt-0.5 border-t border-slate-100 dark:border-slate-800/80 text-[8px] font-mono font-bold text-slate-400 dark:text-slate-500 text-center w-full leading-tight">
+            {scrollProgress}%
+          </div>
         </div>
-      </div>
-    </aside>
-
-    {/* Mobile Floating Up/Down Navigation (Left Side) */}
-    <aside
-      aria-label="Mobile page navigation"
-      className="hidden fixed bottom-6 left-4 z-40 flex-col gap-2 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md rounded-2xl p-1.5 border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-900/15"
-    >
-      <button
-        onClick={handleScrollUp}
-        disabled={isAtTop}
-        aria-label="Scroll up"
-        className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
-          isAtTop
-            ? 'text-slate-300 dark:text-slate-700 opacity-40'
-            : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 active:bg-[#0B3B82] active:text-white'
-        }`}
-      >
-        <ChevronUp className="w-5 h-5 stroke-[2.4]" />
-      </button>
-
-      <div className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-500 text-center py-0.5">
-        {scrollProgress}%
-      </div>
-
-      <button
-        onClick={handleScrollDown}
-        disabled={isAtBottom}
-        aria-label="Scroll down"
-        className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
-          isAtBottom
-            ? 'text-slate-300 dark:text-slate-700 opacity-40'
-            : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 active:bg-[#0B3B82] active:text-white'
-        }`}
-      >
-        <ChevronDown className="w-5 h-5 stroke-[2.4]" />
-      </button>
-    </aside>
-  </>
+      </aside>
+    </>
   );
 };

@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { CurrencyCode } from './types';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { CurrencyProvider, useCurrency } from './context/CurrencyContext';
@@ -8,27 +7,29 @@ import { Navbar } from './components/Navbar';
 import { OfflineGlobalBanner } from './components/ConnectionStatusIndicator';
 import { Hero } from './components/Hero';
 import { TrustBar } from './components/TrustBar';
-import { Ecosystem } from './components/Ecosystem';
-import { HeroVideo } from './components/HeroVideo';
-import { FeatureShowcase } from './components/FeatureShowcase';
-import { AfricanStorytelling } from './components/AfricanStorytelling';
-import { Industries } from './components/Industries';
-import { MultiBranch } from './components/MultiBranch';
-import { EcommerceSection } from './components/EcommerceSection';
-import { AiAssistant } from './components/AiAssistant';
-import { BusinessIntelligence } from './components/BusinessIntelligence';
-import { MobileExperience } from './components/MobileExperience';
-import { VideoStorySection } from './components/VideoStorySection';
-import { Testimonials } from './components/Testimonials';
-import { SecuritySection } from './components/SecuritySection';
-import { IntegrationsSection } from './components/IntegrationsSection';
-import { FinalCta } from './components/FinalCta';
-import { Footer } from './components/Footer';
-import { Modals } from './components/Modals';
-import { LiveChatWidget } from './components/LiveChatWidget';
-import { FloatingScrollNav } from './components/FloatingScrollNav';
-import { UserProfileModal } from './components/UserProfileModal';
 import { openBookDemoModal } from '../../../shell/demoModalBus';
+import { LazySection } from '../../../shell/LazySection';
+
+// Below-the-fold sections & modals are code-split so Hero paints immediately
+const Ecosystem = lazy(() => import('./components/Ecosystem').then((m) => ({ default: m.Ecosystem })));
+const HeroVideo = lazy(() => import('./components/HeroVideo').then((m) => ({ default: m.HeroVideo })));
+const FeatureShowcase = lazy(() => import('./components/FeatureShowcase').then((m) => ({ default: m.FeatureShowcase })));
+const AfricanStorytelling = lazy(() => import('./components/AfricanStorytelling').then((m) => ({ default: m.AfricanStorytelling })));
+const Industries = lazy(() => import('./components/Industries').then((m) => ({ default: m.Industries })));
+const MultiBranch = lazy(() => import('./components/MultiBranch').then((m) => ({ default: m.MultiBranch })));
+const EcommerceSection = lazy(() => import('./components/EcommerceSection').then((m) => ({ default: m.EcommerceSection })));
+const AiAssistant = lazy(() => import('./components/AiAssistant').then((m) => ({ default: m.AiAssistant })));
+const BusinessIntelligence = lazy(() => import('./components/BusinessIntelligence').then((m) => ({ default: m.BusinessIntelligence })));
+const MobileExperience = lazy(() => import('./components/MobileExperience').then((m) => ({ default: m.MobileExperience })));
+const VideoStorySection = lazy(() => import('./components/VideoStorySection').then((m) => ({ default: m.VideoStorySection })));
+const Testimonials = lazy(() => import('./components/Testimonials').then((m) => ({ default: m.Testimonials })));
+const SecuritySection = lazy(() => import('./components/SecuritySection').then((m) => ({ default: m.SecuritySection })));
+const IntegrationsSection = lazy(() => import('./components/IntegrationsSection').then((m) => ({ default: m.IntegrationsSection })));
+const FinalCta = lazy(() => import('./components/FinalCta').then((m) => ({ default: m.FinalCta })));
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
+const Modals = lazy(() => import('./components/Modals').then((m) => ({ default: m.Modals })));
+const LiveChatWidget = lazy(() => import('./components/LiveChatWidget').then((m) => ({ default: m.LiveChatWidget })));
+const UserProfileModal = lazy(() => import('./components/UserProfileModal').then((m) => ({ default: m.UserProfileModal })));
 
 function AppContent() {
   const { currentCurrency, setCurrency } = useCurrency();
@@ -88,7 +89,7 @@ function AppContent() {
 
       {/* Main Page Sections */}
       <main id="main-content">
-        {/* 2. Hero Section */}
+        {/* 2. Hero Section (Immediate Paint) */}
         <Hero
           currentCurrency={currentCurrency}
           onOpenStartFree={handleOpenStartFree}
@@ -96,117 +97,139 @@ function AppContent() {
           onOpenVideo={() => setIsVideoOpen(true)}
         />
 
-        {/* 3. Trust Bar & Pan-African Metrics */}
+        {/* 3. Trust Bar & Pan-African Metrics (Immediate Paint) */}
         <TrustBar />
 
-        {/* 4. Interactive All-In-One Ecosystem & Real-Time Currency Converter */}
-        <Ecosystem
-          currentCurrency={currentCurrency}
-          onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenStartFree}
-        />
+        {/* 4–18. Deferred Below-the-Fold Sections */}
+        <LazySection id="ecosystem-wrap" minHeight={640}>
+          <Ecosystem
+            currentCurrency={currentCurrency}
+            onOpenStartFree={handleOpenStartFree}
+            onOpenBookDemo={handleOpenStartFree}
+          />
+        </LazySection>
 
-        {/* 5. Interactive Demo Video & Walkthrough */}
-        <HeroVideo
-          onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenStartFree}
-        />
+        <LazySection minHeight={480}>
+          <HeroVideo
+            onOpenStartFree={handleOpenStartFree}
+            onOpenBookDemo={handleOpenStartFree}
+          />
+        </LazySection>
 
-        {/* 6. Feature Showcase */}
-        <FeatureShowcase
-          currentCurrency={currentCurrency}
-          onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenStartFree}
-        />
+        <LazySection minHeight={520}>
+          <FeatureShowcase
+            currentCurrency={currentCurrency}
+            onOpenStartFree={handleOpenStartFree}
+            onOpenBookDemo={handleOpenStartFree}
+          />
+        </LazySection>
 
-        {/* 7. African Storytelling & Case Studies */}
-        <AfricanStorytelling />
+        <LazySection minHeight={520}>
+          <AfricanStorytelling />
+        </LazySection>
 
-        {/* 8. Tailored Industry Blueprints */}
-        <Industries
-          onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenStartFree}
-        />
+        <LazySection minHeight={520}>
+          <Industries
+            onOpenStartFree={handleOpenStartFree}
+            onOpenBookDemo={handleOpenStartFree}
+          />
+        </LazySection>
 
-        {/* 9. Multi-Branch & Head-Office Architecture */}
-        <MultiBranch
-          currentCurrency={currentCurrency}
-          onOpenStartFree={handleOpenStartFree}
-        />
+        <LazySection minHeight={480}>
+          <MultiBranch
+            currentCurrency={currentCurrency}
+            onOpenStartFree={handleOpenStartFree}
+          />
+        </LazySection>
 
-        {/* 10. Integrated Digital Storefront & E-commerce */}
-        <EcommerceSection
-          currentCurrency={currentCurrency}
-          onOpenStartFree={handleOpenStartFree}
-        />
+        <LazySection minHeight={480}>
+          <EcommerceSection
+            currentCurrency={currentCurrency}
+            onOpenStartFree={handleOpenStartFree}
+          />
+        </LazySection>
 
-        {/* 11. AI Business Assistant */}
-        <AiAssistant
-          onOpenStartFree={handleOpenStartFree}
-        />
+        <LazySection minHeight={480}>
+          <AiAssistant onOpenStartFree={handleOpenStartFree} />
+        </LazySection>
 
-        {/* 12. Business Intelligence & Predictive Analytics */}
-        <BusinessIntelligence
-          currentCurrency={currentCurrency}
-          onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenStartFree}
-        />
+        <LazySection minHeight={560}>
+          <BusinessIntelligence
+            currentCurrency={currentCurrency}
+            onOpenStartFree={handleOpenStartFree}
+            onOpenBookDemo={handleOpenStartFree}
+          />
+        </LazySection>
 
-        {/* 13. Mobile Experience & Offline Engine */}
-        <MobileExperience
-          onOpenStartFree={handleOpenStartFree}
-        />
+        <LazySection minHeight={460}>
+          <MobileExperience onOpenStartFree={handleOpenStartFree} />
+        </LazySection>
 
-        {/* 14. Cinematic Video Case Study */}
-        <VideoStorySection
-          onOpenVideo={() => setIsVideoOpen(true)}
-          onOpenStartFree={handleOpenStartFree}
-        />
+        <LazySection minHeight={460}>
+          <VideoStorySection
+            onOpenVideo={() => setIsVideoOpen(true)}
+            onOpenStartFree={handleOpenStartFree}
+          />
+        </LazySection>
 
-        {/* 15. Customer Reviews & Social Proof */}
-        <Testimonials />
+        <LazySection minHeight={420}>
+          <Testimonials />
+        </LazySection>
 
-        {/* 16. Security & Infrastructure */}
-        <SecuritySection />
+        <LazySection minHeight={420}>
+          <SecuritySection />
+        </LazySection>
 
-        {/* 17. Pan-African Integrations */}
-        <IntegrationsSection />
+        <LazySection minHeight={380}>
+          <IntegrationsSection />
+        </LazySection>
 
-        {/* 18. Final Conversion CTA */}
-        <FinalCta
-          onOpenStartFree={handleOpenStartFree}
-          onOpenBookDemo={handleOpenStartFree}
-        />
+        <LazySection minHeight={340}>
+          <FinalCta
+            onOpenStartFree={handleOpenStartFree}
+            onOpenBookDemo={handleOpenStartFree}
+          />
+        </LazySection>
       </main>
 
       {/* 21. Pan-African Global Footer */}
-      <Footer
-        currentCurrency={currentCurrency}
-        onSelectCurrency={setCurrency}
-      />
+      <LazySection minHeight={320}>
+        <Footer
+          currentCurrency={currentCurrency}
+          onSelectCurrency={setCurrency}
+        />
+      </LazySection>
 
-      {/* Modal Overlays */}
-      <Modals
-        isStartFreeOpen={isStartFreeOpen}
-        isBookDemoOpen={isBookDemoOpen}
-        isVideoOpen={isVideoOpen}
-        onCloseStartFree={() => setIsStartFreeOpen(false)}
-        onCloseBookDemo={() => setIsBookDemoOpen(false)}
-        onCloseVideo={() => setIsVideoOpen(false)}
-      />
+      {/* Modal Overlays (Only mounted when opened) */}
+      {(isStartFreeOpen || isBookDemoOpen || isVideoOpen) && (
+        <Suspense fallback={null}>
+          <Modals
+            isStartFreeOpen={isStartFreeOpen}
+            isBookDemoOpen={isBookDemoOpen}
+            isVideoOpen={isVideoOpen}
+            onCloseStartFree={() => setIsStartFreeOpen(false)}
+            onCloseBookDemo={() => setIsBookDemoOpen(false)}
+            onCloseVideo={() => setIsVideoOpen(false)}
+          />
+        </Suspense>
+      )}
 
       {/* Floating Live Chat & Help Desk Widget */}
-      <LiveChatWidget />
+      <Suspense fallback={null}>
+        <LiveChatWidget />
+      </Suspense>
 
-      {/* Floating Left Side Scroll Up/Down & Landmark Navigation */}
-      <FloatingScrollNav />
 
-      {/* User Profile & Alert Notification Settings Modal */}
-      <UserProfileModal
-        isOpen={isProfileOpen}
-        onClose={closeProfile}
-        initialTab={profileInitialTab}
-      />
+      {/* User Profile & Alert Notification Settings Modal (Only mounted when opened) */}
+      {isProfileOpen && (
+        <Suspense fallback={null}>
+          <UserProfileModal
+            isOpen={isProfileOpen}
+            onClose={closeProfile}
+            initialTab={profileInitialTab}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

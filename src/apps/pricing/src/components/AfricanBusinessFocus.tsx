@@ -105,6 +105,7 @@ export const AfricanBusinessFocus: React.FC<{ onOpenTrial: () => void }> = ({ on
                     alt={ind.name}
                     className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent"></div>
                   

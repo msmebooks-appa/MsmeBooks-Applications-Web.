@@ -36,7 +36,7 @@ export const DirectContactInfo: React.FC = () => {
       id: 'whatsapp',
       title: tDict.direct.whatsappTitle,
       value: '+234 915 848 2622',
-      href: 'https://wa.me/2349158482622?text=Hello%20MsmeBooks%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20software',
+      href: 'https://wa.me/2349052446787?text=Hello%20MsmeBooks%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20software',
       actionLabel: 'Chat on WhatsApp',
       icon: MessageCircle,
       allowCopy: true,

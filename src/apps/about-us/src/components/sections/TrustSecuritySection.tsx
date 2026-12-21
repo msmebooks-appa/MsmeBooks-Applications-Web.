@@ -135,11 +135,11 @@ export const TrustSecuritySection: React.FC = () => {
             </span>
           </div>
           <div className="flex items-center gap-4 text-xs font-semibold text-[#0B4EA2] dark:text-[#38BDF8]">
-            <a href="#privacy" className="hover:underline">{t.trust_link_privacy}</a>
+            <a href="/privacy-policy" className="hover:underline">{t.trust_link_privacy}</a>
             <span>·</span>
-            <a href="#terms" className="hover:underline">{t.trust_link_terms}</a>
+            <a href="/terms-and-conditions" className="hover:underline">{t.trust_link_terms}</a>
             <span>·</span>
-            <a href="#security-overview" className="hover:underline">{t.trust_link_security}</a>
+            <a href="/refund-policy" className="hover:underline">{t.trust_link_security}</a>
           </div>
         </div>
 

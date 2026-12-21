@@ -30,7 +30,7 @@ export const WhatsAppFloatingButton: React.FC = () => {
         target="_blank"
         rel="noreferrer"
         className="w-14 h-14 rounded-full bg-[#B7E532] hover:bg-[#a5d527] text-[#102B4E] shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 lemon-glow group relative"
-        title="Direct WhatsApp Consultation: +234 915 848 2622"
+        title="Direct WhatsApp Consultation: +234 905 244 6787"
       >
         <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white"></span>
         <MessageCircle className="w-7 h-7 text-[#102B4E] group-hover:rotate-12 transition-transform" />

@@ -12,7 +12,6 @@ import { HowItWorks } from './components/HowItWorks';
 import { FaqSection } from './components/FaqSection';
 import { ClientTestimonials } from './components/ClientTestimonials';
 import { Footer } from './components/Footer';
-import { ScrollNavigationButton } from './components/ScrollNavigationButton';
 import { LiveSupportChat } from './components/LiveSupportChat';
 
 // Modals
@@ -329,8 +328,6 @@ function MainApp() {
         onNavigateSection={handleNavigateSection}
       />
 
-      {/* Floating Left-Side Up & Down Page Scroll Navigation Button */}
-      <ScrollNavigationButton />
 
       {/* Floating Live Support Chat (Right Side of Page) */}
       <LiveSupportChat

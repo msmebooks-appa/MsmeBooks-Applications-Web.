@@ -191,6 +191,8 @@ export interface TemplateItem {
   vendor: Vendor;
   thumbnail: string;
   previewGifUrl?: string;
+  /** External live storefront demo. When set, "Live Demo" opens this URL in a new tab. */
+  liveDemoUrl?: string;
   videoUrl?: string;
   previewImages: string[];
   compatibleModules: string[];

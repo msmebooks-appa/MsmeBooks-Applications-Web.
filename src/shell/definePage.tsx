@@ -1,4 +1,5 @@
 import { useInsertionEffect, type ComponentType, type ReactNode } from 'react';
+import { seedPageThemeKeys } from './themeSync';
 
 /**
  * Per-page document settings. Every original page folder was a standalone app
@@ -41,6 +42,10 @@ export function applyDocumentMeta(meta: PageMeta) {
  */
 export function definePage(css: string, render: () => ReactNode): ComponentType<PageProps> {
   function MergedPage({ meta }: PageProps) {
+    // Pages read their own theme key in useState initializers (render phase),
+    // so align those keys with the site-wide theme before the page renders.
+    seedPageThemeKeys();
+
     // Insertion effects run before layout/passive effects, so the page's own
     // effects (e.g. adding the `dark` class) run after the reset below.
     useInsertionEffect(() => {

@@ -1,40 +1,41 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { TrustBar } from './components/TrustBar';
-import { ProblemSection } from './components/ProblemSection';
-import { SolutionPillars } from './components/SolutionPillars';
-import { AccountantCollaboration } from './components/AccountantCollaboration';
-import { VideoSection } from './components/VideoSection';
-import { ProductDashboardShowcase } from './components/ProductDashboardShowcase';
-import { HowItWorks } from './components/HowItWorks';
-import { FeaturesGrid } from './components/FeaturesGrid';
-import { AfricanMsmeFocus } from './components/AfricanMsmeFocus';
-import { ImpactDashboard } from './components/ImpactDashboard';
-import { FinancialHealthScore } from './components/FinancialHealthScore';
-import { BusinessGrowthMap } from './components/BusinessGrowthMap';
-import { BusinessGrowthMilestones } from './components/BusinessGrowthMilestones';
-import { RegulatoryComplianceDashboard } from './components/RegulatoryComplianceDashboard';
-import { InvoiceCreator } from './components/InvoiceCreator';
-import { RegionalTaxCalendar } from './components/RegionalTaxCalendar';
-import { SecuritySection } from './components/SecuritySection';
-import { RegionalSuccessStoriesCarousel } from './components/RegionalSuccessStoriesCarousel';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import { PricingSection } from './components/PricingSection';
-import { CtaSection } from './components/CtaSection';
-import { FaqSection } from './components/FaqSection';
-import { Footer } from './components/Footer';
-
-// Modals
-import { VideoModal } from './components/VideoModal';
-import { PartnerOnboardingModal } from '../../partner-reseller-portal/src/components/PartnerOnboardingModal';
 import { INITIAL_CATEGORY_GROUPS } from '../../partner-reseller-portal/src/data/categoriesData';
 import { openBookDemoModal } from '../../../shell/demoModalBus';
-import { SupportAssistant } from './components/SupportAssistant';
-import { BackToTopButton } from './components/BackToTopButton';
-import { LeftSideScrollControls } from './components/LeftSideScrollControls';
 import { ScrollFadeSection } from './components/ScrollFadeSection';
-import { ComplianceAlertBanners } from './components/ComplianceAlertBanners';
+import { LazySection } from '../../../shell/LazySection';
+
+// Below-the-fold sections (deferred until viewport approaches)
+const ProblemSection = lazy(() => import('./components/ProblemSection').then((m) => ({ default: m.ProblemSection })));
+const SolutionPillars = lazy(() => import('./components/SolutionPillars').then((m) => ({ default: m.SolutionPillars })));
+const AccountantCollaboration = lazy(() => import('./components/AccountantCollaboration').then((m) => ({ default: m.AccountantCollaboration })));
+const VideoSection = lazy(() => import('./components/VideoSection').then((m) => ({ default: m.VideoSection })));
+const ProductDashboardShowcase = lazy(() => import('./components/ProductDashboardShowcase').then((m) => ({ default: m.ProductDashboardShowcase })));
+const HowItWorks = lazy(() => import('./components/HowItWorks').then((m) => ({ default: m.HowItWorks })));
+const FeaturesGrid = lazy(() => import('./components/FeaturesGrid').then((m) => ({ default: m.FeaturesGrid })));
+const AfricanMsmeFocus = lazy(() => import('./components/AfricanMsmeFocus').then((m) => ({ default: m.AfricanMsmeFocus })));
+const ImpactDashboard = lazy(() => import('./components/ImpactDashboard').then((m) => ({ default: m.ImpactDashboard })));
+const FinancialHealthScore = lazy(() => import('./components/FinancialHealthScore').then((m) => ({ default: m.FinancialHealthScore })));
+const BusinessGrowthMap = lazy(() => import('./components/BusinessGrowthMap').then((m) => ({ default: m.BusinessGrowthMap })));
+const BusinessGrowthMilestones = lazy(() => import('./components/BusinessGrowthMilestones').then((m) => ({ default: m.BusinessGrowthMilestones })));
+const RegulatoryComplianceDashboard = lazy(() => import('./components/RegulatoryComplianceDashboard').then((m) => ({ default: m.RegulatoryComplianceDashboard })));
+const InvoiceCreator = lazy(() => import('./components/InvoiceCreator').then((m) => ({ default: m.InvoiceCreator })));
+const RegionalTaxCalendar = lazy(() => import('./components/RegionalTaxCalendar').then((m) => ({ default: m.RegionalTaxCalendar })));
+const SecuritySection = lazy(() => import('./components/SecuritySection').then((m) => ({ default: m.SecuritySection })));
+const RegionalSuccessStoriesCarousel = lazy(() => import('./components/RegionalSuccessStoriesCarousel').then((m) => ({ default: m.RegionalSuccessStoriesCarousel })));
+const TestimonialsSection = lazy(() => import('./components/TestimonialsSection').then((m) => ({ default: m.TestimonialsSection })));
+const PricingSection = lazy(() => import('./components/PricingSection').then((m) => ({ default: m.PricingSection })));
+const CtaSection = lazy(() => import('./components/CtaSection').then((m) => ({ default: m.CtaSection })));
+const FaqSection = lazy(() => import('./components/FaqSection').then((m) => ({ default: m.FaqSection })));
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
+
+// Modals & widgets loaded on demand
+const VideoModal = lazy(() => import('./components/VideoModal').then((m) => ({ default: m.VideoModal })));
+const PartnerOnboardingModal = lazy(() => import('../../partner-reseller-portal/src/components/PartnerOnboardingModal').then((m) => ({ default: m.PartnerOnboardingModal })));
+const SupportAssistant = lazy(() => import('./components/SupportAssistant').then((m) => ({ default: m.SupportAssistant })));
+const ComplianceAlertBanners = lazy(() => import('./components/ComplianceAlertBanners').then((m) => ({ default: m.ComplianceAlertBanners })));
 
 import { ArrowRight, Calendar } from 'lucide-react';
 import { useCurrency } from './context/CurrencyContext';
@@ -115,160 +116,204 @@ export default function App() {
         </ScrollFadeSection>
 
         {/* 3. Problem Section: The Reality of Business Finances in Africa */}
-        <ScrollFadeSection>
-          <ProblemSection onOpenGetStarted={() => handleOpenGetStarted()} />
-        </ScrollFadeSection>
+        <LazySection minHeight={480}>
+          <ScrollFadeSection>
+            <ProblemSection onOpenGetStarted={() => handleOpenGetStarted()} />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 4. Solution Pillars: 4 Core Capabilities */}
-        <ScrollFadeSection>
-          <SolutionPillars
-            selectedCurrency={selectedCurrency}
-            onOpenGetStarted={() => handleOpenGetStarted()}
-            onOpenConsultation={handleOpenConsultation}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={520}>
+          <ScrollFadeSection>
+            <SolutionPillars
+              selectedCurrency={selectedCurrency}
+              onOpenGetStarted={() => handleOpenGetStarted()}
+              onOpenConsultation={handleOpenConsultation}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 5. Accountant & Consultant Collaboration */}
-        <ScrollFadeSection>
-          <AccountantCollaboration
-            onOpenPartnerOnboarding={handleOpenPartnerOnboarding}
-            onOpenGetStarted={() => handleOpenGetStarted('Accountant Practice Program')}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={480}>
+          <ScrollFadeSection>
+            <AccountantCollaboration
+              onOpenPartnerOnboarding={handleOpenPartnerOnboarding}
+              onOpenGetStarted={() => handleOpenGetStarted('Accountant Practice Program')}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 6. Cinematic Video Walkthrough Section */}
-        <ScrollFadeSection>
-          <VideoSection
-            onOpenVideoModal={handleOpenVideoModal}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={520}>
+          <ScrollFadeSection>
+            <VideoSection
+              onOpenVideoModal={handleOpenVideoModal}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 7. Product Dashboard Showcase */}
-        <ScrollFadeSection>
-          <ProductDashboardShowcase
-            selectedCurrency={selectedCurrency}
-            onOpenGetStarted={() => handleOpenGetStarted()}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={560}>
+          <ScrollFadeSection>
+            <ProductDashboardShowcase
+              selectedCurrency={selectedCurrency}
+              onOpenGetStarted={() => handleOpenGetStarted()}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 8. 4-Step How It Works Section */}
-        <ScrollFadeSection>
-          <HowItWorks
-            onOpenGetStarted={() => handleOpenGetStarted()}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={480}>
+          <ScrollFadeSection>
+            <HowItWorks
+              onOpenGetStarted={() => handleOpenGetStarted()}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 9. Comprehensive 16-Features Grid */}
-        <ScrollFadeSection>
-          <FeaturesGrid
-            onOpenGetStarted={handleOpenGetStarted}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={560}>
+          <ScrollFadeSection>
+            <FeaturesGrid
+              onOpenGetStarted={handleOpenGetStarted}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 10. African MSME Focus & Multi-Industry Selector */}
-        <ScrollFadeSection>
-          <AfricanMsmeFocus
-            onOpenGetStarted={handleOpenGetStarted}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={520}>
+          <ScrollFadeSection>
+            <AfricanMsmeFocus
+              onOpenGetStarted={handleOpenGetStarted}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 11. Recharts MSME Time & Financial Impact Dashboard */}
-        <ScrollFadeSection>
-          <ImpactDashboard
-            onOpenGetStarted={handleOpenGetStarted}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={540}>
+          <ScrollFadeSection>
+            <ImpactDashboard
+              onOpenGetStarted={handleOpenGetStarted}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 12. Interactive Financial Health Score Gauge & Diagnostic */}
-        <ScrollFadeSection>
-          <FinancialHealthScore
-            onOpenGetStarted={handleOpenGetStarted}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={520}>
+          <ScrollFadeSection>
+            <FinancialHealthScore
+              onOpenGetStarted={handleOpenGetStarted}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 13. Interactive Pan-African Business Growth Map & Timeline */}
-        <ScrollFadeSection>
-          <BusinessGrowthMap
-            onOpenGetStarted={handleOpenGetStarted}
-            onOpenConsultation={handleOpenConsultation}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={540}>
+          <ScrollFadeSection>
+            <BusinessGrowthMap
+              onOpenGetStarted={handleOpenGetStarted}
+              onOpenConsultation={handleOpenConsultation}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 13. Interactive Business Growth Milestones & Badges */}
-        <ScrollFadeSection>
-          <BusinessGrowthMilestones
-            onOpenGetStarted={handleOpenGetStarted}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={480}>
+          <ScrollFadeSection>
+            <BusinessGrowthMilestones
+              onOpenGetStarted={handleOpenGetStarted}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 15. Regulatory Compliance Dashboard & Readiness Meter */}
-        <ScrollFadeSection>
-          <RegulatoryComplianceDashboard />
-        </ScrollFadeSection>
+        <LazySection minHeight={520}>
+          <ScrollFadeSection>
+            <RegulatoryComplianceDashboard />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 16. Tax-Compliant African Invoice Creator & PDF Exporter */}
-        <ScrollFadeSection>
-          <InvoiceCreator />
-        </ScrollFadeSection>
+        <LazySection minHeight={560}>
+          <ScrollFadeSection>
+            <InvoiceCreator />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 17. Regional Tax Calendar & Google Calendar Reminders */}
-        <ScrollFadeSection>
-          <RegionalTaxCalendar />
-        </ScrollFadeSection>
+        <LazySection minHeight={480}>
+          <ScrollFadeSection>
+            <RegionalTaxCalendar />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 15. Security & Trust Section */}
-        <ScrollFadeSection>
-          <SecuritySection />
-        </ScrollFadeSection>
+        <LazySection minHeight={420}>
+          <ScrollFadeSection>
+            <SecuritySection />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 15. Regional Success Stories Interview Carousel */}
-        <ScrollFadeSection>
-          <RegionalSuccessStoriesCarousel
-            onOpenGetStarted={handleOpenGetStarted}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={520}>
+          <ScrollFadeSection>
+            <RegionalSuccessStoriesCarousel
+              onOpenGetStarted={handleOpenGetStarted}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 16. Testimonials Section */}
-        <ScrollFadeSection>
-          <TestimonialsSection />
-        </ScrollFadeSection>
+        <LazySection minHeight={480}>
+          <ScrollFadeSection>
+            <TestimonialsSection />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 17. Transparent Regional Pricing Section */}
-        <ScrollFadeSection>
-          <PricingSection
-            selectedCurrency={selectedCurrency}
-            onSelectCurrency={setSelectedCurrency}
-            onOpenGetStarted={handleOpenGetStarted}
-            onOpenConsultation={handleOpenConsultation}
-          />
-        </ScrollFadeSection>
+        <LazySection id="pricing" minHeight={620}>
+          <ScrollFadeSection>
+            <PricingSection
+              selectedCurrency={selectedCurrency}
+              onSelectCurrency={setSelectedCurrency}
+              onOpenGetStarted={handleOpenGetStarted}
+              onOpenConsultation={handleOpenConsultation}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 18. Primary Conversion CTA Section */}
-        <ScrollFadeSection>
-          <CtaSection
-            onOpenGetStarted={() => handleOpenGetStarted()}
-            onOpenConsultation={handleOpenConsultation}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={360}>
+          <ScrollFadeSection>
+            <CtaSection
+              onOpenGetStarted={() => handleOpenGetStarted()}
+              onOpenConsultation={handleOpenConsultation}
+            />
+          </ScrollFadeSection>
+        </LazySection>
 
         {/* 19. FAQ Section */}
-        <ScrollFadeSection>
-          <FaqSection
-            onOpenConsultation={handleOpenConsultation}
-          />
-        </ScrollFadeSection>
+        <LazySection minHeight={480}>
+          <ScrollFadeSection>
+            <FaqSection
+              onOpenConsultation={handleOpenConsultation}
+            />
+          </ScrollFadeSection>
+        </LazySection>
       </main>
 
       {/* 20. Comprehensive Footer */}
-      <ScrollFadeSection>
-        <Footer
-          selectedCurrency={selectedCurrency}
-          onSelectCurrency={setSelectedCurrency}
-          onOpenGetStarted={() => handleOpenGetStarted()}
-          onOpenConsultation={handleOpenConsultation}
-          onOpenPartnerOnboarding={handleOpenPartnerOnboarding}
-        />
-      </ScrollFadeSection>
+      <LazySection minHeight={360}>
+        <ScrollFadeSection>
+          <Footer
+            selectedCurrency={selectedCurrency}
+            onSelectCurrency={setSelectedCurrency}
+            onOpenGetStarted={() => handleOpenGetStarted()}
+            onOpenConsultation={handleOpenConsultation}
+            onOpenPartnerOnboarding={handleOpenPartnerOnboarding}
+          />
+        </ScrollFadeSection>
+      </LazySection>
 
       {/* Floating Sticky Mobile Conversion Bar (Visible on mobile screens upon scroll) */}
       <div 
@@ -306,39 +351,39 @@ export default function App() {
         </div>
       </div>
 
-      {/* Interactive Modals */}
-      {isPartnerOnboardingOpen && (
-        <PartnerOnboardingModal
-          isOpen={true}
-          onClose={() => setIsPartnerOnboardingOpen(false)}
-          categoryGroups={INITIAL_CATEGORY_GROUPS}
-          prefilledCategory="Professional Accountants"
-          prefilledGroupTitle="Accounting & Financial Professionals"
-          onApplicationCompleted={() => {}}
+      {/* Interactive Modals & Floating Assistants */}
+      <Suspense fallback={null}>
+        {isPartnerOnboardingOpen && (
+          <PartnerOnboardingModal
+            isOpen={true}
+            onClose={() => setIsPartnerOnboardingOpen(false)}
+            categoryGroups={INITIAL_CATEGORY_GROUPS}
+            prefilledCategory="Professional Accountants"
+            prefilledGroupTitle="Accounting & Financial Professionals"
+            onApplicationCompleted={() => {}}
+          />
+        )}
+
+        {isVideoModalOpen && (
+          <VideoModal
+            isOpen={isVideoModalOpen}
+            onClose={() => setIsVideoModalOpen(false)}
+            initialChapterIndex={activeVideoChapter}
+            onOpenGetStarted={() => handleOpenGetStarted('Video Walkthrough')}
+          />
+        )}
+
+        {/* Real-Time Push-Like 7-Day Tax Compliance Alert Banners */}
+        <ComplianceAlertBanners />
+
+        {/* Persistent 'Support & AI Assistant' Floating Widget */}
+        <SupportAssistant
+          onOpenGetStarted={handleOpenGetStarted}
+          onOpenConsultation={handleOpenConsultation}
         />
-      )}
+      </Suspense>
 
-      <VideoModal
-        isOpen={isVideoModalOpen}
-        onClose={() => setIsVideoModalOpen(false)}
-        initialChapterIndex={activeVideoChapter}
-        onOpenGetStarted={() => handleOpenGetStarted('Video Walkthrough')}
-      />
 
-      {/* Real-Time Push-Like 7-Day Tax Compliance Alert Banners */}
-      <ComplianceAlertBanners />
-
-      {/* Simple Left-Side Scroll Up & Down Controls */}
-      <LeftSideScrollControls />
-
-      {/* Floating Back to Top Button (appears past 600px scroll) */}
-      <BackToTopButton />
-
-      {/* Persistent 'Support & AI Assistant' Floating Widget */}
-      <SupportAssistant
-        onOpenGetStarted={handleOpenGetStarted}
-        onOpenConsultation={handleOpenConsultation}
-      />
 
     </div>
   );

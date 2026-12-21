@@ -1,6 +1,5 @@
-import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from 'react';
+import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from 'react';
 import {
-  GROUP_ORDER,
   ROUTES,
   internalPathForUrl,
   isRouteLoaded,
@@ -8,16 +7,28 @@ import {
   matchRoute,
   prefetchRoute,
   schedulePrimaryRoutePrefetch,
-  type RouteDef,
 } from './routes';
 import type { PageProps } from './shell/definePage';
 import { applyDocumentMeta } from './shell/definePage';
 import { GlobalHeader } from './shell/GlobalHeader';
 import { PageTopBar } from './shell/PageTopBar';
-import { GlobalDemoModal } from './shell/GlobalDemoModal';
-import { openBookDemoModal } from './shell/demoModalBus';
+import { YearEndPromoBar } from './shell/YearEndPromoBar';
+import { GlobalOfflineBanner } from './shell/GlobalOfflineBanner';
+import { ScrollToTopButton } from './shell/ScrollToTopButton';
+import { MobileFloatingManager } from './shell/MobileFloatingManager';
+import { GlobalCurrencyMismatchBanner } from './shell/GlobalCurrencyMismatchBanner';
+import { OPEN_DEMO_MODAL_EVENT, openBookDemoModal } from './shell/demoModalBus';
+import { OPEN_SUPPORT_MODAL_EVENT } from './shell/supportModalBus';
 import { initGlobalLocalization, triggerGlobalLocalizationRefresh } from './shell/globalLocalization';
 import './shell/shell.css';
+
+const loadDemoModal = () =>
+  import('./shell/GlobalDemoModal').then((m) => ({ default: m.GlobalDemoModal }));
+const loadSupportModal = () =>
+  import('./shell/GlobalSupportModal').then((m) => ({ default: m.GlobalSupportModal }));
+
+const GlobalDemoModal = lazy(loadDemoModal);
+const GlobalSupportModal = lazy(loadSupportModal);
 
 const PAGES: Record<string, ComponentType<PageProps>> = Object.fromEntries(
   ROUTES.map((route) => [route.id, lazy(() => loadRoute(route))]),
@@ -30,6 +41,40 @@ function currentPath() {
 /* -------------------------------------------------------------------------- */
 /* Error boundary - one broken page must not take the whole site down          */
 /* -------------------------------------------------------------------------- */
+const STALE_RELOAD_KEY = 'msme-stale-bundle-reload';
+
+function isStaleBundleError(error: unknown) {
+  const msg = String((error as Error)?.message || error || '');
+  return /dynamically imported module|Importing a module script failed|error loading dynamically imported|ChunkLoadError|Loading chunk [\w-]+ failed|Unable to preload CSS/i.test(msg);
+}
+
+function staleReloadAlreadyTried() {
+  try {
+    const at = Number(sessionStorage.getItem(STALE_RELOAD_KEY) || 0);
+    return Date.now() - at < 60_000;
+  } catch {
+    return true;
+  }
+}
+
+/** Reloads the page once per minute at most; returns false if a reload was just tried. */
+function reloadOnceForStaleBundle() {
+  if (staleReloadAlreadyTried()) return false;
+  try {
+    sessionStorage.setItem(STALE_RELOAD_KEY, String(Date.now()));
+  } catch {
+    return false;
+  }
+  window.location.reload();
+  return true;
+}
+
+if (typeof window !== 'undefined') {
+  // Vite fires this when a preloaded chunk of a lazily loaded page fails to load.
+  window.addEventListener('vite:preloadError', (event) => {
+    if (reloadOnceForStaleBundle()) event.preventDefault();
+  });
+}
 class PageErrorBoundary extends Component<{ label: string; children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };
 
@@ -39,17 +84,32 @@ class PageErrorBoundary extends Component<{ label: string; children: ReactNode }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error(`[MsmeBooks] The "${this.props.label}" page crashed:`, error, info.componentStack);
+    // After a new deploy, an open tab can ask for a page bundle that no longer
+    // exists. Reload once to pick up the new version instead of showing an error.
+    if (isStaleBundleError(error) && reloadOnceForStaleBundle()) return;
   }
+
+  private retry = () => {
+    this.setState({ error: null });
+  };
 
   render() {
     if (this.state.error) {
+      if (isStaleBundleError(this.state.error) && !staleReloadAlreadyTried()) {
+        return <PageLoader />;
+      }
       return (
         <div id="msme-shell-message">
           <h1>Something went wrong on “{this.props.label}”.</h1>
-          <p>Please refresh the page or pick another page from the menu.</p>
-          <button type="button" onClick={() => window.location.reload()}>
-            Reload page
-          </button>
+          <p>Please try again, refresh the page or pick another page from the menu.</p>
+          <div className="msme-shell-message-actions">
+            <button type="button" onClick={this.retry}>
+              Try again
+            </button>
+            <button type="button" onClick={() => window.location.reload()}>
+              Reload page
+            </button>
+          </div>
         </div>
       );
     }
@@ -97,88 +157,36 @@ function NotFound({ onNavigate }: { onNavigate: (path: string) => void }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Floating page switcher (the only shell UI - every page keeps its own nav)   */
-/* -------------------------------------------------------------------------- */
-function PageSwitcher({ active, onNavigate }: { active: RouteDef | null; onNavigate: (path: string) => void }) {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-
-  const groups = useMemo(
-    () => GROUP_ORDER.map((group) => ({ group, routes: ROUTES.filter((r) => r.group === group) })),
-    [],
-  );
-
-  return (
-    <div id="msme-shell">
-      {open && <div className="msme-shell-backdrop" onClick={() => setOpen(false)} />}
-      {open && (
-        <nav className="msme-shell-panel" aria-label="All MsmeBooks pages">
-          <div className="msme-shell-panel-head">
-            <strong>All MsmeBooks pages</strong>
-            <button type="button" className="msme-shell-close" aria-label="Close menu" onClick={() => setOpen(false)}>
-              ×
-            </button>
-          </div>
-          <div className="msme-shell-groups">
-            {groups.map(({ group, routes }) => (
-              <section key={group}>
-                <h2>{group}</h2>
-                <ul>
-                  {routes.map((r) => (
-                    <li key={r.id}>
-                      <a
-                        href={r.path}
-                        aria-current={active?.id === r.id ? 'page' : undefined}
-                        onMouseEnter={() => prefetchRoute(r.id)}
-                        onFocus={() => prefetchRoute(r.id)}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setOpen(false);
-                          onNavigate(r.path);
-                        }}
-                      >
-                        {r.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-        </nav>
-      )}
-      <button
-        type="button"
-        className="msme-shell-toggle"
-        aria-expanded={open}
-        aria-label="Open the list of all pages"
-        onClick={() => setOpen((v) => !v)}
-      >
-        <span className="msme-shell-toggle-icon" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>Pages</span>
-      </button>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
 /* App shell                                                                   */
 /* -------------------------------------------------------------------------- */
 export default function App() {
   const [path, setPath] = useState(currentPath);
+  const [demoModalMounted, setDemoModalMounted] = useState(false);
+  const [supportModalMounted, setSupportModalMounted] = useState(false);
   const skipNextPopRef = useRef(false);
   const match = matchRoute(path);
   const route = match?.route ?? null;
+
+  // Mount lazy shell modals on first request (each modal consumes its pending trigger payload on mount)
+  useEffect(() => {
+    if (demoModalMounted) return;
+    const onOpenDemo = () => {
+      void loadDemoModal();
+      setDemoModalMounted(true);
+    };
+    window.addEventListener(OPEN_DEMO_MODAL_EVENT, onOpenDemo);
+    return () => window.removeEventListener(OPEN_DEMO_MODAL_EVENT, onOpenDemo);
+  }, [demoModalMounted]);
+
+  useEffect(() => {
+    if (supportModalMounted) return;
+    const onOpenSupport = () => {
+      void loadSupportModal();
+      setSupportModalMounted(true);
+    };
+    window.addEventListener(OPEN_SUPPORT_MODAL_EVENT, onOpenSupport);
+    return () => window.removeEventListener(OPEN_SUPPORT_MODAL_EVENT, onOpenSupport);
+  }, [supportModalMounted]);
 
   // Alias URLs (e.g. /about -> /about-us) are rewritten to the canonical path.
   useEffect(() => {
@@ -240,10 +248,23 @@ export default function App() {
   // Speculatively prefetch internal pages on hover/focus across the entire website
   useEffect(() => {
     const prefetchFromTarget = (target: EventTarget | null) => {
-      const anchor = (target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+      const el = target as Element | null;
+      const btn = el?.closest?.('button');
+      if (btn) {
+        const txt = (btn.textContent || '').toLowerCase();
+        if (txt.includes('support')) void loadSupportModal();
+        else if (txt.includes('demo')) void loadDemoModal();
+        return;
+      }
+      const anchor = el?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!anchor || anchor.hasAttribute('download') || anchor.target === '_blank') return;
       try {
         const url = new URL(anchor.href, window.location.href);
+        const norm = url.pathname.replace(/\/+$/, '').toLowerCase();
+        if (url.hash.toLowerCase() === '#demo' || norm === '/demo' || norm === '/book-demo' || norm === '/request-demo') {
+          void loadDemoModal();
+          return;
+        }
         if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.hash) return;
         const internal = internalPathForUrl(url);
         if (internal) prefetchRoute(internal);
@@ -252,11 +273,14 @@ export default function App() {
       }
     };
     const onPointerOver = (e: PointerEvent) => prefetchFromTarget(e.target);
+    const onTouchStart = (e: TouchEvent) => prefetchFromTarget(e.target);
     const onFocusIn = (e: FocusEvent) => prefetchFromTarget(e.target);
     document.addEventListener('pointerover', onPointerOver, { passive: true });
+    document.addEventListener('touchstart', onTouchStart, { passive: true });
     document.addEventListener('focusin', onFocusIn, { passive: true });
     return () => {
       document.removeEventListener('pointerover', onPointerOver);
+      document.removeEventListener('touchstart', onTouchStart);
       document.removeEventListener('focusin', onFocusIn);
     };
   }, []);
@@ -325,8 +349,11 @@ export default function App() {
 
   return (
     <>
+      <YearEndPromoBar routeId={route?.id ?? null} onNavigate={navigate} />
       <PageTopBar routeId={route?.id ?? null} onNavigate={navigate} />
       <GlobalHeader currentPath={path} onNavigate={navigate} />
+      <GlobalCurrencyMismatchBanner routeId={route?.id ?? null} />
+      <GlobalOfflineBanner routeId={route?.id ?? null} />
       <div id="msme-page-root">
         {route && Page ? (
           // Suspense sits outside the keyed boundary so that, during a navigation
@@ -340,8 +367,18 @@ export default function App() {
           <NotFound onNavigate={navigate} />
         )}
       </div>
-      <PageSwitcher active={route} onNavigate={navigate} />
-      <GlobalDemoModal />
+      <ScrollToTopButton routeKey={route?.id} />
+      <MobileFloatingManager routeKey={route?.id} />
+      {demoModalMounted && (
+        <Suspense fallback={null}>
+          <GlobalDemoModal />
+        </Suspense>
+      )}
+      {supportModalMounted && (
+        <Suspense fallback={null}>
+          <GlobalSupportModal onNavigate={navigate} />
+        </Suspense>
+      )}
     </>
   );
 }

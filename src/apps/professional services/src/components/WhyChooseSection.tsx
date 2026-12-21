@@ -11,10 +11,11 @@ import {
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
+import { useResponsivePageSize } from '../utils/useResponsivePageSize';
 
 export const WhyChooseSection: React.FC = () => {
   const [slideIndex, setSlideIndex] = useState<number>(0);
-  const pageSize = 3;
+  const pageSize = useResponsivePageSize(3);
 
   const benefits = [
     {
@@ -88,45 +89,8 @@ export const WhyChooseSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Top-Right Slider Controls */}
-        {totalSlides > 1 && (
-          <div className="flex items-center justify-end gap-2 mb-6">
-            <button
-              type="button"
-              onClick={handlePrevSlide}
-              aria-label="Previous benefits slide"
-              className="p-2 rounded-xl bg-white dark:bg-[#0A1727] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1464C8] transition-all shadow-xs cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <div className="flex items-center gap-1.5 px-1.5">
-              {Array.from({ length: totalSlides }).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setSlideIndex(idx)}
-                  aria-label={`Benefits slide ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    safeSlideIndex === idx
-                      ? 'w-6 bg-[#1464C8] dark:bg-[#B7E532]'
-                      : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
-                  }`}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={handleNextSlide}
-              aria-label="Next benefits slide"
-              className="p-2 rounded-xl bg-white dark:bg-[#0A1727] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-[#1464C8] transition-all shadow-xs cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        )}
-
-        {/* 6 Benefit Cards Slider (3 per slide) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        {/* Benefit Cards Slider (cards per slide follow the grid: 3 / 2 / 1) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {visibleBenefits.map((benefit, idx) => {
             const Icon = benefit.icon;
             return (
@@ -161,6 +125,46 @@ export const WhyChooseSection: React.FC = () => {
             );
           })}
         </div>
+
+        {/* Bottom slider controls */}
+        {totalSlides > 1 && (
+          <div className="mt-8 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Previous benefits slide"
+              className="w-10 h-10 rounded-full bg-white dark:bg-[#0A1727] border border-slate-200 dark:border-slate-700 text-[#1464C8] dark:text-[#B7E532] hover:bg-[#1464C8] hover:text-white dark:hover:bg-[#B7E532] dark:hover:text-slate-950 shadow-sm flex items-center justify-center transition-all cursor-pointer shrink-0"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <div className="flex items-center justify-center gap-2">
+              {Array.from({ length: totalSlides }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Benefits slide ${idx + 1}`}
+                  aria-current={safeSlideIndex === idx ? 'true' : undefined}
+                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    safeSlideIndex === idx
+                      ? 'w-8 bg-[#1464C8] dark:bg-[#B7E532]'
+                      : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next benefits slide"
+              className="w-10 h-10 rounded-full bg-[#1464C8] dark:bg-[#B7E532] text-white dark:text-slate-950 hover:bg-[#102B4E] dark:hover:bg-[#c8f04a] shadow-md flex items-center justify-center transition-all cursor-pointer shrink-0"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        )}
+
+        <div className="mb-16" />
 
         {/* Featured Visual Spotlight (African Business Consultant assisting SME Owner) */}
         <div className="bg-[#102B4E] dark:bg-[#0A1727] rounded-3xl overflow-hidden shadow-2xl border border-slate-700 dark:border-slate-800 grid grid-cols-1 lg:grid-cols-12 text-white">

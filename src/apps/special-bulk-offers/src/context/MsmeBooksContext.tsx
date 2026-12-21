@@ -64,6 +64,7 @@ import {
   getLocalDateKey
 } from '../utils/solarTheme';
 import { currencyAutoDetector } from '../utils/currencyAutoDetector';
+import { useGlobalThemeSync } from '../../../../shell/useGlobalThemeSync';
 
 export const PRIMARY_CURRENCY_CODES = ['NGN', 'USD', 'EUR', 'GBP'] as const;
 export type PrimaryCurrencyCode = (typeof PRIMARY_CURRENCY_CODES)[number];
@@ -1193,6 +1194,7 @@ export const MsmeBooksProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       return 'light';
     }
   });
+  useGlobalThemeSync((t) => setThemePreferenceState(t));
 
   const [autoThemeSource, setAutoThemeSourceState] = useState<AutoThemeSource>(() => {
     try {

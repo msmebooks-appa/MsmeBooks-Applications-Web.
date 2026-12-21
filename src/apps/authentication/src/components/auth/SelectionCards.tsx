@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building2, MapPin, Check, ArrowRight } from 'lucide-react';
+import { Building2, MapPin, Check, ArrowRight, ExternalLink } from 'lucide-react';
 import { Company, Branch } from '../../types';
 
 interface CompanyCardProps {
@@ -91,13 +91,25 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-slate-500 dark:text-slate-400">Locations &amp; Storage</span>
-            <span className="font-bold text-[#072644] dark:text-white tabular-nums text-right">
-              {company.branchesCount} {company.branchesCount === 1 ? 'branch' : 'branches'} ·{' '}
-              {company.warehousesCount} {company.warehousesCount === 1 ? 'depot' : 'depots'}
-            </span>
-          </div>
+          {company.demoUrl ? (
+            <div className="flex items-center justify-between gap-3 min-w-0">
+              <span className="text-slate-500 dark:text-slate-400 shrink-0">Demo Workspace</span>
+              <span
+                className="font-bold font-mono text-[#072644] dark:text-white text-right truncate"
+                data-no-translate="true"
+              >
+                {company.demoUrl.replace(/^https?:\/\//, '').replace(/\/(login)?\/?$/, '')}
+              </span>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-slate-500 dark:text-slate-400">Locations &amp; Storage</span>
+              <span className="font-bold text-[#072644] dark:text-white tabular-nums text-right">
+                {company.branchesCount} {company.branchesCount === 1 ? 'branch' : 'branches'} ·{' '}
+                {company.warehousesCount} {company.warehousesCount === 1 ? 'depot' : 'depots'}
+              </span>
+            </div>
+          )}
 
           <div className="flex items-center justify-between gap-3">
             <span className="text-slate-500 dark:text-slate-400">Currency &amp; Access</span>
@@ -126,8 +138,17 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
           }
         `}
       >
-        <span>{isSelected ? 'Select & View Branches' : 'Choose Business'}</span>
-        <ArrowRight className="w-3.5 h-3.5" />
+        {company.demoUrl ? (
+          <>
+            <span>Open Live Demo</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </>
+        ) : (
+          <>
+            <span>{isSelected ? 'Select & View Branches' : 'Choose Business'}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </>
+        )}
       </button>
     </div>
   );

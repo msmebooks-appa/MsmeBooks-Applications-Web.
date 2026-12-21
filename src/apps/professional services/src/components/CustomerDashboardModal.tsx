@@ -3807,7 +3807,7 @@ export const CustomerDashboardModal: React.FC<CustomerDashboardModalProps> = ({
 
         {/* Footer */}
         <div className="bg-slate-50 dark:bg-[#07111D] px-6 py-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-          <span>Need urgent rescheduling? Contact WhatsApp concierge on +234 915 848 2622</span>
+          <span>Need urgent rescheduling? Contact WhatsApp concierge on +234 905 244 6787</span>
           <button
             onClick={onClose}
             className="px-4 py-1.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-lg cursor-pointer transition-colors"

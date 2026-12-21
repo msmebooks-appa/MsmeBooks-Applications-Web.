@@ -169,7 +169,7 @@ export const EnterpriseQuoteModal: React.FC<EnterpriseQuoteModalProps> = ({
     setTimeout(() => setIsCopiedRef(false), 2000);
   };
 
-  const whatsappUrl = `https://wa.me/2349158482622?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/2349052446787?text=${encodeURIComponent(
     `Hello MsmeBooks Enterprise Team, I have generated custom Enterprise Quote #${quoteRefGenerated} for ${
       businessName || 'our company'
     } (${config.seats} seats, ${config.branches} branches, ${config.warehouses} depots). I would like to schedule an executive consultation.`

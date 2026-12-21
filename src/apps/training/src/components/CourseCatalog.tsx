@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Search, 
   Filter, 
@@ -13,7 +13,9 @@ import {
   Heart,
   X,
   FileText,
-  Tag
+  Tag,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { Course } from '../types';
 import { COURSES } from '../data/mockData';
@@ -74,6 +76,9 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   currentLanguage = 'en'
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const INITIAL_VISIBLE_COURSES = 6;
+  const LOAD_MORE_STEP = 3;
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COURSES);
   const [searchTarget, setSearchTarget] = useState<'all' | 'title' | 'description'>('all');
   const [levelFilter, setLevelFilter] = useState<string>('All');
   const [pricingFilter, setPricingFilter] = useState<string>('All');
@@ -154,6 +159,11 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
 
       return matchesSearch && matchesCategory && matchesSector && matchesLevel && matchesPricing;
     });
+  }, [searchQuery, searchTarget, selectedCategory, sectorFilter, levelFilter, pricingFilter]);
+
+  // Start from the first rows again whenever the search or a filter changes.
+  useEffect(() => {
+    setVisibleCount(INITIAL_VISIBLE_COURSES);
   }, [searchQuery, searchTarget, selectedCategory, sectorFilter, levelFilter, pricingFilter]);
 
   const hasActiveFilters =
@@ -552,7 +562,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCourses.map((course) => {
+            {filteredCourses.slice(0, visibleCount).map((course) => {
               const query = searchQuery.trim().toLowerCase();
               const isTitleMatch = query && course.title.toLowerCase().includes(query);
               const isDescMatch = query && (course.description.toLowerCase().includes(query) || course.tagline.toLowerCase().includes(query));
@@ -749,6 +759,39 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {/* Load more / show fewer training cards */}
+        {filteredCourses.length > INITIAL_VISIBLE_COURSES && (
+          <div className="mt-10 flex flex-col items-center gap-3">
+            <p className="text-xs text-slate-500 dark:text-slate-400" data-no-translate="true">
+              <span className="tabular-nums font-semibold text-slate-700 dark:text-slate-200">
+                {Math.min(visibleCount, filteredCourses.length)} / {filteredCourses.length}
+              </span>
+            </p>
+            {visibleCount < filteredCourses.length ? (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => Math.min(c + LOAD_MORE_STEP, filteredCourses.length))}
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-white bg-[#0B4F9C] hover:bg-[#073B75] dark:bg-blue-600 dark:hover:bg-blue-500 rounded-xl shadow-md transition-colors cursor-pointer"
+              >
+                <ChevronDown className="w-4 h-4" />
+                <span>Load More Courses</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setVisibleCount(INITIAL_VISIBLE_COURSES);
+                  document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-[#0B4F9C] dark:text-blue-300 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl shadow-xs transition-colors cursor-pointer"
+              >
+                <ChevronUp className="w-4 h-4" />
+                <span>Show Fewer Courses</span>
+              </button>
+            )}
           </div>
         )}
 
