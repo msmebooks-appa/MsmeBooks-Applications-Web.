@@ -570,13 +570,17 @@ export const SignInView: React.FC<SignInViewProps> = ({
           <div className="grid grid-cols-2 gap-2.5">
             <a
               href="/themes-&-Templates-marketplace"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group h-11 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white text-xs sm:text-sm font-bold whitespace-nowrap flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5"
             >
               <Store className="w-4 h-4" />
               <span>Online Store</span>
             </a>
             <a
-              href="/get-started?screen=select-company"
+              href="https://abcsupermarket.msmebooks.org/portal/login"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group h-11 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-xs sm:text-sm font-bold whitespace-nowrap flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5"
             >
               <UserRound className="w-4 h-4" />

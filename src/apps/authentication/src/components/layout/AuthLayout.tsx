@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Check, Globe, Sparkles, ChevronLeft, ChevronRight, Play, ExternalLink, X, ArrowRight } from 'lucide-react';
 import { MsmeBooksLogo } from '../common/MsmeBooksLogo';
 import { ThemeToggle } from '../common/ThemeToggle';
@@ -124,6 +124,16 @@ const VISUAL_PRESETS: Record<
     challenges?: { title: string; items: { pain: string; detail: string; solution: string }[] };
     /** Show sections and challenges as a slider instead of a long list */
     slideSections?: boolean;
+    /** Label for the first slide, which holds the headline and copy when slideSections is on */
+    introTitle?: string;
+    /** Every slide keeps the first slide's height, with content in a single column */
+    uniformSlides?: boolean;
+    /** Show the first section's checklist on the first slide, under the headline and copy */
+    firstSectionInIntro?: boolean;
+    /** Show the benefit checklist in a single column */
+    singleColumnBenefits?: boolean;
+    /** Never show the testimonial card for this preset */
+    noTestimonials?: boolean;
     /** "Power up with industry modules" block shown under the checklist */
     industryPromo?: { title: string; copy: string; industries: string[]; ctaLabel: string; ctaHref: string };
     /** Titled checklists shown instead of the plain benefit list */
@@ -140,8 +150,8 @@ const VISUAL_PRESETS: Record<
     copy: 'Boost Productivity, Efficiency, Enhance Collaboration and Free Your Team to Work from anywhere and anytime with MsmeBooks.',
     benefits: SIGNIN_BENEFITS,
     industryPromo: {
-      title: 'Power Up Your Business with MsmeBooks Industry specific modules,',
-      copy: 'add the tools your business needs, unlock more capabilities and save more when you activate MsmeBooks industry Bundle.',
+      title: 'Power Up Your Business with MsmeBooks Industry Specific Modules',
+      copy: 'Add the tools your business needs, unlock more capabilities and save more when you activate the MsmeBooks Industry Bundle.',
       industries: [
         'Beauty & Spa',
         'Construction',
@@ -157,6 +167,8 @@ const VISUAL_PRESETS: Record<
       ctaLabel: 'Explore More Industries',
       ctaHref: '/use-cases-success-stories',
     },
+    noTestimonials: true,
+    singleColumnBenefits: true,
     startQuoteIndex: 0,
   },
   security: {
@@ -264,6 +276,9 @@ const VISUAL_PRESETS: Record<
       ],
     },
     slideSections: true,
+    introTitle: 'Hotel & Apartment Management',
+    uniformSlides: true,
+    firstSectionInIntro: true,
     startQuoteIndex: 1,
   },
   realestate: {
@@ -311,6 +326,9 @@ const VISUAL_PRESETS: Record<
       ],
     },
     slideSections: true,
+    introTitle: 'Real Estate & Property Management',
+    uniformSlides: true,
+    noTestimonials: true,
     startQuoteIndex: 0,
   },
   distribution: {
@@ -346,73 +364,188 @@ const VISUAL_PRESETS: Record<
 /* -------------------------------------------------------------------------- */
 /* Slider for long left-panel content: one section (or 4 challenges) per slide */
 /* -------------------------------------------------------------------------- */
+type SliderIntro = {
+  title: string;
+  headline?: React.ReactNode;
+  tagline?: string;
+  copy: string;
+  copy2?: string;
+  /** Optional checklist shown on the intro slide under the copy */
+  list?: { title: string; items: string[] };
+};
+
 type SliderSlide =
+  | ({ kind: 'intro' } & SliderIntro)
   | { kind: 'list'; title: string; items: string[]; subItems?: Record<string, string[]>; tone?: 'positive' | 'negative' }
   | { kind: 'challenges'; title: string; items: { pain: string; detail: string; solution: string }[] };
 
 const CHALLENGES_PER_SLIDE = 3;
 
+/** Greedily packs measured item heights into pages no taller than maxHeight. */
+const packByHeight = <T,>(items: T[], heights: number[], maxHeight: number): T[][] => {
+  const pages: T[][] = [];
+  let page: T[] = [];
+  let used = 0;
+  items.forEach((item, i) => {
+    const h = heights[i] ?? 0;
+    if (page.length > 0 && used + h > maxHeight) {
+      pages.push(page);
+      page = [];
+      used = 0;
+    }
+    page.push(item);
+    used += h;
+  });
+  if (page.length > 0) pages.push(page);
+  return pages;
+};
+
+/**
+ * Same page count as packByHeight, but with the content split as evenly as
+ * possible, so the last slide is not left half-empty.
+ */
+const packBalanced = <T,>(items: T[], heights: number[], maxHeight: number): T[][] => {
+  const greedy = packByHeight(items, heights, maxHeight);
+  if (greedy.length <= 1) return greedy;
+  const total = heights.reduce((a, b) => a + b, 0);
+  let lo = Math.max(total / greedy.length, ...heights);
+  let hi = maxHeight;
+  let best = greedy;
+  for (let step = 0; step < 24 && hi - lo > 1; step += 1) {
+    const mid = (lo + hi) / 2;
+    const trial = packByHeight(items, heights, mid);
+    if (trial.length <= greedy.length) {
+      best = trial;
+      hi = mid;
+    } else {
+      lo = mid;
+    }
+  }
+  return best;
+};
+
 const SectionSlider: React.FC<{
   sections: { title: string; items: string[]; subItems?: Record<string, string[]>; tone?: 'positive' | 'negative' }[];
   challenges?: { title: string; items: { pain: string; detail: string; solution: string }[] };
-}> = ({ sections, challenges }) => {
-  const slides: SliderSlide[] = [
-    ...sections.map((s) => ({ kind: 'list' as const, title: s.title, items: s.items, subItems: s.subItems, tone: s.tone })),
-  ];
+  /** Optional first slide holding the page headline and copy */
+  intro?: SliderIntro;
+  /** All slides keep the first slide's height; list and challenge content stacks in one column */
+  uniform?: boolean;
+}> = ({ sections, challenges, intro, uniform = false }) => {
+  const listSlides: SliderSlide[] = sections.map((s) => ({
+    kind: 'list' as const,
+    title: s.title,
+    items: s.items,
+    subItems: s.subItems,
+    tone: s.tone,
+  }));
+  const challengeSlides: SliderSlide[] = [];
   if (challenges) {
     for (let i = 0; i < challenges.items.length; i += CHALLENGES_PER_SLIDE) {
-      slides.push({ kind: 'challenges', title: challenges.title, items: challenges.items.slice(i, i + CHALLENGES_PER_SLIDE) });
+      challengeSlides.push({ kind: 'challenges', title: challenges.title, items: challenges.items.slice(i, i + CHALLENGES_PER_SLIDE) });
     }
   }
+  const introSlides: SliderSlide[] = intro ? [{ kind: 'intro' as const, ...intro }] : [];
+
+  /*
+   * Uniform mode: every slide is exactly as tall as the first (intro) slide.
+   * All items are rendered once off-screen, measured, and packed into as many
+   * slides as needed, so a slide is filled before content moves to the next one
+   * and nothing ever needs scrolling.
+   */
+  const introBoxRef = useRef<HTMLDivElement>(null);
+  const slideAreaRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+  const [fittedSlides, setFittedSlides] = useState<SliderSlide[] | null>(null);
+  const fitKey = JSON.stringify([sections, challenges]);
+
+  useLayoutEffect(() => {
+    if (!uniform || !intro) return;
+    const slideArea = slideAreaRef.current;
+    const measure = measureRef.current;
+    if (!slideArea || !measure) return;
+
+    let frame = 0;
+    const fit = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const maxHeight = slideArea.clientHeight;
+        if (maxHeight <= 0) return;
+        const heightsFor = (group: string) =>
+          Array.from(measure.querySelectorAll<HTMLElement>(`[data-fit-group="${group}"] [data-fit-item]`)).map(
+            (el) => el.offsetHeight,
+          );
+        const next: SliderSlide[] = [];
+        sections.forEach((sec, si) => {
+          packBalanced(sec.items, heightsFor(`list-${si}`), maxHeight).forEach((items) =>
+            next.push({ kind: 'list', title: sec.title, items, subItems: sec.subItems, tone: sec.tone }),
+          );
+        });
+        if (challenges) {
+          packBalanced(challenges.items, heightsFor('challenges'), maxHeight).forEach((items) =>
+            next.push({ kind: 'challenges', title: challenges.title, items }),
+          );
+        }
+        setFittedSlides(next);
+      });
+    };
+
+    fit();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
+    observer?.observe(slideArea);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uniform, Boolean(intro), fitKey]);
+
+  const slides: SliderSlide[] = [
+    ...introSlides,
+    ...(uniform && fittedSlides ? fittedSlides : [...listSlides, ...challengeSlides]),
+  ];
   const [index, setIndex] = useState(0);
+  const safeIndex = index < slides.length ? index : 0;
   const go = (next: number) => setIndex((next + slides.length) % slides.length);
-  const slide = slides[index];
+  const slide = slides[safeIndex];
 
-  return (
-    <div className="pt-3 pb-6" aria-roledescription="carousel" aria-label="Why MsmeBooks and challenges we solve">
-      <div className="rounded-2xl bg-white/[0.06] border border-white/12 p-4 xl:p-5 min-h-[300px]" aria-live="polite">
-        <div className="flex items-start justify-between gap-3 mb-3.5">
-          <h2 className="min-w-0 flex-1 pt-1 text-sm xl:text-[15px] font-extrabold text-white leading-snug">{slide.title}</h2>
-          {/* Controls: arrows and dots, top right on the heading line */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              aria-label="Previous slide"
-              onClick={() => go(index - 1)}
-              className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-3.5 h-3.5" />
-            </button>
-            <div className="flex items-center gap-1.5">
-              {slides.map((s, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  aria-label={`Go to slide ${i + 1}: ${s.title}`}
-                  aria-current={i === index}
-                  onClick={() => setIndex(i)}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    i === index ? 'w-5 bg-[#B7F000]' : 'w-1.5 bg-white/30 hover:bg-white/60'
-                  }`}
-                />
-              ))}
+  const renderSlideBody = (sl: SliderSlide, fill = false) => {
+    const spread = fill ? 'h-full flex flex-col justify-between' : '';
+    if (sl.kind === 'intro') {
+      return (
+        <div className={fill ? `${spread} gap-3` : 'space-y-3'}>
+          {sl.headline && (
+            <h1 className="text-xl xl:text-[28px] font-extrabold tracking-tight leading-[1.18] text-white">{sl.headline}</h1>
+          )}
+          {sl.tagline && <p className="text-base xl:text-lg font-extrabold tracking-tight text-[#B7F000]">{sl.tagline}</p>}
+          <p className="text-sm xl:text-[15px] text-slate-200 leading-relaxed">{sl.copy}</p>
+          {sl.copy2 && <p className="text-[13px] xl:text-sm text-slate-300 leading-relaxed">{sl.copy2}</p>}
+          {sl.list && (
+            <div className="pt-1">
+              <ul className="grid grid-cols-1 xl:grid-cols-2 gap-x-6 gap-y-2">
+                {sl.list.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="w-4 h-4 mt-0.5 rounded-full bg-[#B7F000]/20 border border-[#B7F000] flex items-center justify-center flex-shrink-0">
+                      <Check className="w-2.5 h-2.5 text-[#B7F000] stroke-[3]" />
+                    </span>
+                    <span className="text-xs xl:text-[13px] font-semibold text-slate-100 leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <button
-              type="button"
-              aria-label="Next slide"
-              onClick={() => go(index + 1)}
-              className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
+          )}
         </div>
-
-        {slide.kind === 'list' ? (
-          <ul className="columns-1 xl:columns-2 gap-x-8">
-            {slide.items.map((item) => (
-              <li key={item} className="flex items-start gap-2 break-inside-avoid mb-3">
-                {slide.tone === 'negative' ? (
+      );
+    }
+    return sl.kind === 'list' ? (
+          <ul className={uniform ? `columns-1 ${spread}` : 'columns-1 xl:columns-2 gap-x-8'}>
+            {sl.items.map((item) => (
+              <li
+                key={item}
+                data-fit-item
+                className={`flex items-start gap-2 break-inside-avoid ${uniform ? 'pb-3' : 'mb-3'}`}
+              >
+                {sl.tone === 'negative' ? (
                   <span className="w-4 h-4 mt-0.5 rounded-full bg-rose-500 flex items-center justify-center flex-shrink-0" aria-hidden="true">
                     <X className="w-2.5 h-2.5 text-white stroke-[3]" />
                   </span>
@@ -423,9 +556,9 @@ const SectionSlider: React.FC<{
                 )}
                 <span className="min-w-0">
                   <span className="block text-xs xl:text-[13px] font-semibold text-slate-100 leading-relaxed">{item}</span>
-                  {slide.subItems?.[item] && (
+                  {sl.subItems?.[item] && (
                     <ul className="mt-1.5 space-y-1 border-l border-[#B7F000]/40 pl-2.5">
-                      {slide.subItems[item].map((sub) => (
+                      {sl.subItems[item].map((sub) => (
                         <li key={sub} className="flex items-start gap-1.5 text-[11.5px] xl:text-xs text-slate-300 leading-snug">
                           <span className="mt-1.5 w-1 h-1 rounded-full bg-[#B7F000] shrink-0" aria-hidden="true" />
                           <span>{sub}</span>
@@ -438,13 +571,33 @@ const SectionSlider: React.FC<{
             ))}
           </ul>
         ) : (
+          uniform ? (
+          /* Compact divided list: one row per challenge, solution underneath */
+          <ul className={`divide-y divide-white/10 ${spread}`}>
+            {sl.items.map((c) => (
+              <li key={c.pain} data-fit-item className="py-2.5">
+                <p className="text-xs xl:text-[13px] font-bold text-white leading-snug">{c.pain}</p>
+                <p className="text-[11.5px] xl:text-xs text-slate-300 leading-relaxed mt-0.5">{c.detail}</p>
+                <p className="flex items-start gap-2 mt-1.5">
+                  <span className="w-4 h-4 mt-px rounded-full bg-[#B7F000]/20 border border-[#B7F000] flex items-center justify-center flex-shrink-0">
+                    <Check className="w-2.5 h-2.5 text-[#B7F000] stroke-[3]" />
+                  </span>
+                  <span className="text-xs xl:text-[13px] font-semibold text-[#D9F99D] leading-snug">{c.solution}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+          ) : (
           <div className="space-y-3">
-            <div className="hidden xl:grid grid-cols-2 gap-4 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400">
+            <div className={`${uniform ? 'hidden' : 'hidden xl:grid'} grid-cols-2 gap-4 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400`}>
               <span>Industry pain point or challenge</span>
               <span>How MsmeBooks solves it</span>
             </div>
-            {slide.items.map((c) => (
-              <div key={c.pain} className="grid grid-cols-1 xl:grid-cols-2 gap-2 xl:gap-4 rounded-xl bg-white/[0.05] border border-white/10 p-3">
+            {sl.items.map((c) => (
+              <div
+                key={c.pain}
+                className={`grid grid-cols-1 gap-2 rounded-xl bg-white/[0.05] border border-white/10 p-3 ${uniform ? '' : 'xl:grid-cols-2 xl:gap-4'}`}
+              >
                 <div>
                   <p className="text-xs xl:text-[13px] font-bold text-white leading-snug">{c.pain}</p>
                   <p className="text-[11.5px] xl:text-xs text-slate-300 leading-relaxed mt-0.5">{c.detail}</p>
@@ -458,6 +611,92 @@ const SectionSlider: React.FC<{
               </div>
             ))}
           </div>
+          )
+        );
+  };
+
+  return (
+    <div
+      className={uniform && intro ? 'pt-1 flex-1 flex flex-col' : 'pt-1'}
+      aria-roledescription="carousel"
+      aria-label="Why MsmeBooks and challenges we solve"
+    >
+      {/* Slide title and controls sit on the blue background, outside the card */}
+        <div className="flex items-start justify-between gap-3 mb-2.5">
+          <h2 className="min-w-0 flex-1 pt-1 text-sm xl:text-[15px] font-extrabold text-white leading-snug">{slide.title}</h2>
+          {/* Controls: arrows and dots, top right on the heading line */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              aria-label="Previous slide"
+              onClick={() => go(safeIndex - 1)}
+              className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <div className="flex items-center gap-1.5">
+              {slides.map((s, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`Go to slide ${i + 1}: ${s.title}`}
+                  aria-current={i === safeIndex}
+                  onClick={() => setIndex(i)}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    i === safeIndex ? 'w-5 bg-[#B7F000]' : 'w-1.5 bg-white/30 hover:bg-white/60'
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              aria-label="Next slide"
+              onClick={() => go(safeIndex + 1)}
+              className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+      <div
+        className={`rounded-2xl bg-white/[0.06] border border-white/12 p-4 xl:p-5 ${uniform && intro ? 'flex-1 flex flex-col' : ''}`}
+        aria-live="polite"
+      >
+        {uniform && intro ? (
+          /* The first slide stays in the layout (hidden when not active) and sets the
+             height; the other slides sit on top of it, already packed to fit. */
+          <div ref={slideAreaRef} className="relative flex-1 flex flex-col">
+            <div
+              ref={introBoxRef}
+              aria-hidden={safeIndex !== 0}
+              className={`flex-1 ${safeIndex === 0 ? '' : 'invisible'}`}
+            >
+              {renderSlideBody(slides[0], true)}
+            </div>
+            {safeIndex !== 0 && (
+              <div key={safeIndex} className="absolute inset-0 overflow-hidden">
+                {/* The last slide often has fewer items, so it keeps normal spacing instead of stretching */}
+                {renderSlideBody(slide, safeIndex !== slides.length - 1)}
+              </div>
+            )}
+            {/* Off-screen copy of every item, used only to measure heights */}
+            <div ref={measureRef} aria-hidden="true" className="absolute inset-x-0 top-0 invisible pointer-events-none -z-10">
+              {listSlides.map((sl, si) => (
+                <div key={`m-list-${si}`} data-fit-group={`list-${si}`}>
+                  {renderSlideBody(sl)}
+                </div>
+              ))}
+              {challenges && (
+                <div data-fit-group="challenges">
+                  {renderSlideBody({ kind: 'challenges', title: challenges.title, items: challenges.items })}
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          /* Each slide takes its own height, so short slides leave no empty space under them */
+          <div key={safeIndex}>{renderSlideBody(slide)}</div>
         )}
       </div>
 
@@ -512,6 +751,151 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
 
   const currentQuote = slides[slideIdx % slides.length] || slides[0];
 
+  /*
+   * Testimonial auto-fit (desktop only, where the left panel is visible):
+   * - Hide it when it makes the left panel taller than the form, leaving empty
+   *   space on the right, but only if hiding it does not leave empty space on the left.
+   * - Show it again once the left panel has room for it.
+   * Each panel ends with an empty marker; the space between the marker and the
+   * bottom of its stretched container is that panel's empty space.
+   */
+  const heroRef = useRef<HTMLDivElement>(null);
+  const formAreaRef = useRef<HTMLDivElement>(null);
+  const formEndRef = useRef<HTMLDivElement>(null);
+  const quoteRef = useRef<HTMLDivElement>(null);
+  const quoteHeightRef = useRef(180);
+  const [showQuote, setShowQuote] = useState(true);
+
+  useLayoutEffect(() => {
+    const hero = heroRef.current;
+    const formArea = formAreaRef.current;
+    if (!hero || !formArea || typeof window === 'undefined') return;
+
+    const emptySpace = (box: HTMLElement, end: HTMLElement | null) => {
+      if (!end) return 0;
+      const padBottom = parseFloat(window.getComputedStyle(box).paddingBottom) || 0;
+      return box.getBoundingClientRect().bottom - padBottom - end.getBoundingClientRect().bottom;
+    };
+
+    // The left panel spreads its blocks over its height, so its empty space is
+    // its inner height minus the natural height of its blocks.
+    const heroEmptySpace = (box: HTMLElement) => {
+      const style = window.getComputedStyle(box);
+      const inner = box.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
+      let used = 0;
+      Array.from(box.children).forEach((child) => {
+        const el = child as HTMLElement;
+        const cs = window.getComputedStyle(el);
+        used += el.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+      });
+      return inner - used;
+    };
+
+    let frame = 0;
+    const evaluate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!window.matchMedia('(min-width: 1024px)').matches) {
+          setShowQuote(true);
+          return;
+        }
+        const quote = quoteRef.current;
+        if (quote) {
+          const marginTop = parseFloat(window.getComputedStyle(quote).marginTop) || 0;
+          quoteHeightRef.current = quote.offsetHeight + marginTop;
+        }
+        const quoteHeight = quoteHeightRef.current;
+        const tolerance = 8;
+        if (quote) {
+          // Shown: hide only if the right side has at least the quote's height of empty space.
+          if (emptySpace(formArea, formEndRef.current) >= quoteHeight - tolerance) setShowQuote(false);
+        } else if (heroEmptySpace(hero) >= quoteHeight - tolerance) {
+          // Hidden: bring it back when the left side has room for it.
+          setShowQuote(true);
+        }
+      });
+    };
+
+    evaluate();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(evaluate) : null;
+    observer?.observe(hero);
+    observer?.observe(formArea);
+    if (formArea.firstElementChild) observer?.observe(formArea.firstElementChild);
+    window.addEventListener('resize', evaluate);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener('resize', evaluate);
+    };
+  }, [showQuote, visualType]);
+
+  /*
+   * Balance the lists against the form (single-column presets only):
+   * level 0 = both lists in one column, 1 = industries in two columns,
+   * 2 = feature checklist in two columns too. Step up while the form has empty
+   * space under it (left side taller); step back down when the left side has
+   * enough room to take back the height that step saved.
+   */
+  const [listLevel, setListLevel] = useState(0);
+  const savedByLevelRef = useRef<number[]>([0, 0, 0]);
+  const usedBeforeStepRef = useRef<number | null>(null);
+  const balanceLists = Boolean(preset.singleColumnBenefits && !benefits);
+
+  useLayoutEffect(() => {
+    const hero = heroRef.current;
+    const formArea = formAreaRef.current;
+    if (!balanceLists || !hero || !formArea || typeof window === 'undefined') return;
+
+    const usedHeight = () =>
+      Array.from(hero.children).reduce((sum, child) => {
+        const el = child as HTMLElement;
+        const cs = window.getComputedStyle(el);
+        return sum + el.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+      }, 0);
+    const innerHeight = () => {
+      const cs = window.getComputedStyle(hero);
+      return hero.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    };
+    const formGap = () => {
+      const end = formEndRef.current;
+      if (!end) return 0;
+      const padBottom = parseFloat(window.getComputedStyle(formArea).paddingBottom) || 0;
+      return formArea.getBoundingClientRect().bottom - padBottom - end.getBoundingClientRect().bottom;
+    };
+
+    // Record how much height the last step up saved.
+    if (usedBeforeStepRef.current !== null) {
+      savedByLevelRef.current[listLevel] = Math.max(0, usedBeforeStepRef.current - usedHeight());
+      usedBeforeStepRef.current = null;
+    }
+
+    let frame = 0;
+    const evaluate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!window.matchMedia('(min-width: 1024px)').matches) return;
+        const tolerance = 8;
+        if (formGap() > tolerance && listLevel < 2) {
+          usedBeforeStepRef.current = usedHeight();
+          setListLevel(listLevel + 1);
+        } else if (listLevel > 0 && innerHeight() - usedHeight() >= savedByLevelRef.current[listLevel] - tolerance) {
+          setListLevel(listLevel - 1);
+        }
+      });
+    };
+
+    evaluate();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(evaluate) : null;
+    observer?.observe(formArea);
+    if (formArea.firstElementChild) observer?.observe(formArea.firstElementChild);
+    window.addEventListener('resize', evaluate);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener('resize', evaluate);
+    };
+  }, [listLevel, balanceLists, visualType]);
+
   const renderStyledHeadline = () => {
     const phrase = preset.highlightPhrase;
     if (!heroHeadline && phrase && finalHeadline.includes(phrase)) {
@@ -532,6 +916,12 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
   };
 
   const isCompactChecklist = finalBenefits.length > 5;
+
+  // Slider presets carry the headline and copy as their first slide, so the
+  // left panel stays short instead of stacking hero text above the slider.
+  const introInSlider = Boolean(
+    preset.slideSections && preset.sections && !benefits && !heroHeadline && !heroCopy,
+  );
 
   return (
     <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8FAFC] dark:bg-[#071727]">
@@ -560,14 +950,14 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
         </div>
 
         {/* Main Hero Content (Shifted Upwards to Eliminate Top Gap) */}
-        <div className="relative z-10 w-full max-w-2xl mt-7 xl:mt-9 pb-4 space-y-4 flex-1 flex flex-col">
+        <div ref={heroRef} className="relative z-10 w-full max-w-2xl mt-7 xl:mt-9 pb-4 space-y-4 flex-1 flex flex-col">
           {/* Colorful Eyebrow Pill */}
           <div className="self-start w-fit inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#B7F000]/20 via-[#0866FF]/30 to-sky-400/20 border border-[#B7F000]/50 text-[#D9F99D] text-[11px] font-extrabold tracking-wide leading-snug">
             <Sparkles className="w-3.5 h-3.5 text-[#B7F000] shrink-0" />
             <span>{finalBadge}</span>
           </div>
 
-          {/* Headline */}
+          {/* Headline (always on the blue background, outside the cards) */}
           <h1 className="text-2xl xl:text-[34px] font-extrabold tracking-tight leading-[1.16] text-white">
             {renderStyledHeadline()}
           </h1>
@@ -578,6 +968,8 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
             </p>
           )}
 
+          {!introInSlider && (
+          <>
           {/* Subtitle */}
           <p className="text-sm xl:text-[15px] text-slate-200 leading-relaxed font-normal">
             {finalCopy}
@@ -585,10 +977,36 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
           {preset.copy2 && !heroCopy && (
             <p className="text-sm xl:text-[15px] text-slate-300 leading-relaxed font-normal">{preset.copy2}</p>
           )}
+          </>
+          )}
 
           {/* Titled checklists (hospital & pharmacy preset) */}
           {preset.sections && !benefits && preset.slideSections && (
-            <SectionSlider sections={preset.sections} challenges={preset.challenges} />
+            <SectionSlider
+              sections={
+                introInSlider && preset.firstSectionInIntro ? preset.sections.slice(1) : preset.sections
+              }
+              challenges={preset.challenges}
+              uniform={Boolean(preset.uniformSlides && introInSlider)}
+              intro={
+                introInSlider
+                  ? {
+                      // The slide title sits above the card; when the first checklist is on
+                      // this slide, its heading becomes the slide title.
+                      title:
+                        preset.firstSectionInIntro && preset.sections[0]
+                          ? preset.sections[0].title
+                          : preset.introTitle || preset.sections[0].title,
+                      copy: preset.copy,
+                      copy2: preset.copy2,
+                      list:
+                        preset.firstSectionInIntro && preset.sections[0]
+                          ? { title: preset.sections[0].title, items: preset.sections[0].items }
+                          : undefined,
+                    }
+                  : undefined
+              }
+            />
           )}
 
           {preset.sections && !benefits && !preset.slideSections && (
@@ -624,7 +1042,11 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
           {finalBenefits.length > 0 && (
           <div
             className={`pt-1 ${
-              isCompactChecklist
+              preset.singleColumnBenefits && !benefits
+                ? listLevel >= 2
+                  ? 'grid grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-2'
+                  : 'space-y-2'
+                : isCompactChecklist
                 ? 'grid grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-2'
                 : 'space-y-2.5'
             }`}
@@ -647,12 +1069,11 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
           )}
 
           {preset.industryPromo && (
+            <div className="space-y-2.5">
+            <h2 className="text-sm xl:text-[15px] font-extrabold text-white leading-snug">{preset.industryPromo.title}</h2>
             <div className="rounded-2xl bg-white/[0.06] border border-white/12 p-4 xl:p-5 space-y-3">
-              <p className="text-sm xl:text-[15px] leading-relaxed text-slate-200">
-                <span className="font-extrabold text-white">{preset.industryPromo.title}</span>{' '}
-                <span>{preset.industryPromo.copy}</span>
-              </p>
-              <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
+              <p className="text-sm xl:text-[15px] leading-relaxed text-slate-200">{preset.industryPromo.copy}</p>
+              <ul className={listLevel >= 1 ? 'grid grid-cols-2 gap-x-6 gap-y-2' : 'space-y-2'}>
                 {preset.industryPromo.industries.map((ind) => (
                   <li key={ind} className="flex items-center gap-2 text-xs xl:text-[13px] font-semibold text-slate-100">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#B7F000] shrink-0" aria-hidden="true" />
@@ -662,11 +1083,14 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
               </ul>
               <a
                 href={preset.industryPromo.ctaHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#B7F000] hover:bg-[#a6dc00] text-[#051B38] text-xs xl:text-sm font-extrabold transition-colors"
               >
                 <span>{preset.industryPromo.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
+            </div>
             </div>
           )}
 
@@ -697,9 +1121,9 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
                 <ExternalLink className="w-4 h-4 text-[#B7F000] shrink-0" />
               </span>
             </a>
-          ) : (
+          ) : !showQuote || preset.noTestimonials ? null : (
           /* Sliding Testimonials Card (Centered, Auto-Advancing with Manual Dots/Arrows) */
-          <div className="pt-3">
+          <div ref={quoteRef} className="pt-3">
             <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 xl:p-5 shadow-lg space-y-3 transition-all">
               <div className="min-h-[54px] flex items-center">
                 <p className="text-xs xl:text-sm italic text-slate-100 leading-relaxed">
@@ -798,8 +1222,10 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
         </div>
 
         {/* Main Content Card Container (Minimal Top/Side Empty Whitespace) */}
-        <div className="flex-1 flex flex-col items-center justify-start pt-1 pb-2">
+        <div ref={formAreaRef} className="flex-1 flex flex-col items-center justify-start pt-1 pb-2">
           {children}
+          {/* End marker for measuring empty space under the form */}
+          <div ref={formEndRef} aria-hidden="true" className="h-0 w-full shrink-0" />
         </div>
 
         {/* Shared Bottom Footer with Working Links & Updated Copyright */}

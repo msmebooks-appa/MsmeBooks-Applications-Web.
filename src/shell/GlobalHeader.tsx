@@ -3,6 +3,12 @@ import { MSME_LOGO_DARK_SRC, MSME_LOGO_SRC } from './BrandAssets';
 import { broadcastGlobalCurrency, broadcastGlobalLanguage } from './globalSync';
 import { prefetchRoute } from '../routes';
 import {
+  TAX_CALENDAR_ENTRIES,
+  AFRICAN_TAX_ENTRIES,
+  GLOBAL_TAX_ENTRIES,
+  AFRICAN_TAX_REGIONS,
+} from './taxCalendarData';
+import {
   Bell,
   BellOff,
   CalendarDays,
@@ -272,192 +278,6 @@ export const LANGUAGE_OPTIONS: LanguageOption[] = [
   },
 ];
 
-interface TaxDeadlineItem {
-  tax: string;
-  due: string;
-  dayOfMonth?: number;
-}
-
-interface TaxCountryEntry {
-  id: string;
-  country: string;
-  region: 'West Africa' | 'East Africa' | 'Southern Africa' | 'North Africa' | 'Central Africa';
-  flag: string;
-  authority: string;
-  deadlines: TaxDeadlineItem[];
-}
-
-const TAX_CALENDAR_ENTRIES: TaxCountryEntry[] = [
-  {
-    id: 'ng',
-    country: 'Nigeria',
-    region: 'West Africa',
-    flag: '🇳🇬',
-    authority: 'FIRS TaxPro-Max & State IRS',
-    deadlines: [
-      { tax: 'PAYE Remittance', due: '10th of every month', dayOfMonth: 10 },
-      { tax: 'Monthly VAT (7.5%) & WHT Filing', due: '21st of every month', dayOfMonth: 21 },
-      { tax: 'Company Income Tax (CIT)', due: '6 months after financial year-end' },
-    ],
-  },
-  {
-    id: 'ke',
-    country: 'Kenya',
-    region: 'East Africa',
-    flag: '🇰🇪',
-    authority: 'KRA eTIMS & iTax',
-    deadlines: [
-      { tax: 'PAYE, NSSF & SHA Remittance', due: '9th of every month', dayOfMonth: 9 },
-      { tax: 'VAT (16%) & Excise Duty Returns', due: '20th of every month', dayOfMonth: 20 },
-      { tax: 'Annual Corporate Tax Return', due: 'Last day of 6th month post year-end' },
-    ],
-  },
-  {
-    id: 'gh',
-    country: 'Ghana',
-    region: 'West Africa',
-    flag: '🇬🇭',
-    authority: 'Ghana Revenue Authority (GRA)',
-    deadlines: [
-      { tax: 'PAYE & Withholding Tax', due: '15th of every month', dayOfMonth: 15 },
-      { tax: 'VAT, NHIL & GETFund Levies', due: 'Last working day of following month', dayOfMonth: 28 },
-      { tax: 'Annual Corporate Tax Return', due: '4 months after accounting year-end' },
-    ],
-  },
-  {
-    id: 'za',
-    country: 'South Africa',
-    region: 'Southern Africa',
-    flag: '🇿🇦',
-    authority: 'SARS eFiling',
-    deadlines: [
-      { tax: 'EMP201 (PAYE, UIF, SDL)', due: '7th of every month', dayOfMonth: 7 },
-      { tax: 'VAT201 Electronic Filing', due: '25th / last business day of following month', dayOfMonth: 25 },
-      { tax: 'Provisional Tax (IRP6)', due: '6 months & end of tax year' },
-    ],
-  },
-  {
-    id: 'rw',
-    country: 'Rwanda',
-    region: 'East Africa',
-    flag: '🇷🇼',
-    authority: 'RRA EBM v2 Portal',
-    deadlines: [
-      { tax: 'PAYE, RSSB & Monthly VAT (18%)', due: '15th of every month', dayOfMonth: 15 },
-      { tax: 'Withholding Tax (15%)', due: '15th of following month', dayOfMonth: 15 },
-      { tax: 'Annual Corporate Income Tax', due: '31st March annually' },
-    ],
-  },
-  {
-    id: 'ug',
-    country: 'Uganda',
-    region: 'East Africa',
-    flag: '🇺🇬',
-    authority: 'URA EFRIS Portal',
-    deadlines: [
-      { tax: 'PAYE, NSSF & Monthly VAT (18%)', due: '15th of every month', dayOfMonth: 15 },
-      { tax: 'Local Service & WHT Returns', due: '15th of following month', dayOfMonth: 15 },
-      { tax: 'Annual Final Income Tax', due: '6 months after year-end' },
-    ],
-  },
-  {
-    id: 'tz',
-    country: 'Tanzania',
-    region: 'East Africa',
-    flag: '🇹🇿',
-    authority: 'TRA VFD & EFDMS',
-    deadlines: [
-      { tax: 'PAYE & Skills Development Levy (SDL)', due: '7th of every month', dayOfMonth: 7 },
-      { tax: 'Monthly VAT Return (18%)', due: '20th of every month', dayOfMonth: 20 },
-      { tax: 'Final Corporate Tax Return', due: '6 months after accounting period' },
-    ],
-  },
-  {
-    id: 'ci',
-    country: "Côte d'Ivoire",
-    region: 'West Africa',
-    flag: '🇨🇮',
-    authority: 'DGI • SYSCOHADA',
-    deadlines: [
-      { tax: 'TVA (18%) & Payroll Taxes (ITS/CNPS)', due: '15th of every month', dayOfMonth: 15 },
-      { tax: 'BIC / Corporate Tax Installments', due: '15th of Apr, Jun, Sep' },
-      { tax: 'États Financiers SYSCOHADA', due: '30th May / 30th June annually' },
-    ],
-  },
-  {
-    id: 'sn',
-    country: 'Senegal',
-    region: 'West Africa',
-    flag: '🇸🇳',
-    authority: 'DGID • e-Tax Senegal',
-    deadlines: [
-      { tax: 'TVA (18%) & BRS Withholding', due: '15th of every month', dayOfMonth: 15 },
-      { tax: 'Payroll Deductions (IR / TRIMF / IPRES)', due: '15th of every month', dayOfMonth: 15 },
-      { tax: 'Annual Corporate Tax (IS)', due: '30th April annually' },
-    ],
-  },
-  {
-    id: 'eg',
-    country: 'Egypt',
-    region: 'North Africa',
-    flag: '🇪🇬',
-    authority: 'ETA e-Invoicing Portal',
-    deadlines: [
-      { tax: 'Monthly VAT Return (14%)', due: 'End of following month', dayOfMonth: 28 },
-      { tax: 'Salary Tax & Social Insurance', due: '15th of every month', dayOfMonth: 15 },
-      { tax: 'Corporate Income Tax (CIT)', due: '4 months after fiscal year-end' },
-    ],
-  },
-  {
-    id: 'zm',
-    country: 'Zambia',
-    region: 'Southern Africa',
-    flag: '🇿🇲',
-    authority: 'ZRA Smart Invoice',
-    deadlines: [
-      { tax: 'PAYE & NAPSA Contributions', due: '10th of every month', dayOfMonth: 10 },
-      { tax: 'VAT Return (16%) & WHT', due: '18th of every month', dayOfMonth: 18 },
-      { tax: 'Annual Income Tax Return', due: '21st June annually' },
-    ],
-  },
-  {
-    id: 'cm',
-    country: 'Cameroon',
-    region: 'Central Africa',
-    flag: '🇨🇲',
-    authority: 'DGI • OHADA Tax Portal',
-    deadlines: [
-      { tax: 'Monthly VAT (19.25%) & IRPP Payroll', due: '15th of every month', dayOfMonth: 15 },
-      { tax: 'Corporate Tax Monthly Advance (Acompte)', due: '15th of every month', dayOfMonth: 15 },
-      { tax: 'Annual Statistical & Tax Return (DSF)', due: '15th March annually' },
-    ],
-  },
-  {
-    id: 'et',
-    country: 'Ethiopia',
-    region: 'East Africa',
-    flag: '🇪🇹',
-    authority: 'Ministry of Revenues (MOR)',
-    deadlines: [
-      { tax: 'VAT (15%), PAYE & Pension Filing', due: '30th of every month', dayOfMonth: 30 },
-      { tax: 'Withholding Tax Remittance', due: '30th of following month', dayOfMonth: 30 },
-      { tax: 'Annual Business Profit Tax', due: '4 months post fiscal year-end' },
-    ],
-  },
-  {
-    id: 'ma',
-    country: 'Morocco',
-    region: 'North Africa',
-    flag: '🇲🇦',
-    authority: 'DGI Simpl-TVA / Simpl-IR',
-    deadlines: [
-      { tax: 'Monthly VAT (TVA 20%) Filing', due: '20th of every month', dayOfMonth: 20 },
-      { tax: 'Payroll IR & CNSS Contributions', due: 'End of following month', dayOfMonth: 28 },
-      { tax: 'Corporate Tax (IS) Declaration', due: '3 months after fiscal year-end' },
-    ],
-  },
-];
-
 function computeDaysUntil(dayOfMonth: number): number {
   const now = new Date();
   const year = now.getFullYear();
@@ -510,7 +330,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
   const [taxCalendarOpen, setTaxCalendarOpen] = useState(false);
   const [taxSearch, setTaxSearch] = useState('');
   const [taxRegionFilter, setTaxRegionFilter] = useState<string>('All');
-  const [taxTab, setTaxTab] = useState<'alerts' | 'directory'>('alerts');
+  const [taxTab, setTaxTab] = useState<'alerts' | 'directory' | 'global'>('alerts');
   const liveTaxAlerts = React.useMemo(() => buildLiveTaxAlerts(), []);
   const [unreadAlertIds, setUnreadAlertIds] = useState<string[]>(() =>
     buildLiveTaxAlerts().slice(0, 6).map((a) => a.id),
@@ -1222,7 +1042,9 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
                 <CalendarDays className="msme-gh-ico-md" />
                 <div>
                   <h3>Pan-African Statutory Tax Calendar &amp; Live Alerts</h3>
-                  <p>Live filing countdowns across {TAX_CALENDAR_ENTRIES.length} African tax jurisdictions</p>
+                  <p>
+                    Live filing countdowns across {AFRICAN_TAX_ENTRIES.length} African and {GLOBAL_TAX_ENTRIES.length} global tax jurisdictions
+                  </p>
                 </div>
               </div>
               <button
@@ -1252,7 +1074,15 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
                   className={`msme-tax-tab ${taxTab === 'directory' ? 'is-active' : ''}`}
                 >
                   <Globe className="msme-gh-ico-xs" />
-                  <span>All {TAX_CALENDAR_ENTRIES.length} African Countries</span>
+                  <span>All {AFRICAN_TAX_ENTRIES.length} African Countries</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTaxTab('global')}
+                  className={`msme-tax-tab ${taxTab === 'global' ? 'is-active' : ''}`}
+                >
+                  <Globe className="msme-gh-ico-xs" />
+                  <span>Global / Worldwide</span>
                 </button>
               </div>
 
@@ -1326,12 +1156,17 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
                       type="search"
                       value={taxSearch}
                       onChange={(e) => setTaxSearch(e.target.value)}
-                      placeholder="Search country, tax authority (FIRS, KRA, GRA, SARS, RRA, URA, TRA, ZRA...)"
+                      placeholder={
+                        taxTab === 'global'
+                          ? 'Search country, tax authority (IRS, CRA, HMRC, FTA, ZATCA, ATO...)'
+                          : 'Search country, tax authority (FIRS, KRA, GRA, SARS, RRA, URA, TRA, ZRA...)'
+                      }
                       className="msme-tax-search-input"
                     />
                   </div>
+                  {taxTab === 'directory' && (
                   <div className="msme-tax-region-pills">
-                    {['All', 'West Africa', 'East Africa', 'Southern Africa', 'North Africa', 'Central Africa'].map((reg) => (
+                    {['All', ...AFRICAN_TAX_REGIONS].map((reg) => (
                       <button
                         key={reg}
                         type="button"
@@ -1342,11 +1177,13 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
                       </button>
                     ))}
                   </div>
+                  )}
                 </div>
 
                 <div className="msme-tax-grid">
-                  {TAX_CALENDAR_ENTRIES.filter((entry) => {
-                    const matchesRegion = taxRegionFilter === 'All' || entry.region === taxRegionFilter;
+                  {(taxTab === 'global' ? GLOBAL_TAX_ENTRIES : AFRICAN_TAX_ENTRIES).filter((entry) => {
+                    const matchesRegion =
+                      taxTab === 'global' || taxRegionFilter === 'All' || entry.region === taxRegionFilter;
                     const q = taxSearch.trim().toLowerCase();
                     const matchesSearch =
                       !q ||
@@ -1388,7 +1225,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ currentPath, onNavig
             )}
 
             <div className="msme-tax-modal-foot">
-              <span>Never miss a statutory deadline across 14+ African tax authorities.</span>
+              <span>Never miss a statutory deadline across 50+ African and global tax authorities.</span>
               <div className="msme-tax-foot-actions">
                 <button
                   type="button"
