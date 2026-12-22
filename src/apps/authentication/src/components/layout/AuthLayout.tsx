@@ -1,17 +1,9 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Check, Globe, Sparkles, ChevronLeft, ChevronRight, Play, ExternalLink, X, ArrowRight } from 'lucide-react';
 import { MsmeBooksLogo } from '../common/MsmeBooksLogo';
 import { ThemeToggle } from '../common/ThemeToggle';
 import { SecurityTrustSection } from '../common/SecurityTrustSection';
 import { SecurityDetailsPopover } from '../common/SecurityDetailsPopover';
-
-export interface AuthQuote {
-  text: string;
-  author: string;
-  title: string;
-  company: string;
-  location: string;
-}
 
 export interface AuthLayoutProps {
   children: React.ReactNode;
@@ -20,60 +12,7 @@ export interface AuthLayoutProps {
   heroHeadline?: string;
   heroCopy?: string;
   benefits?: string[];
-  activeQuote?: AuthQuote;
 }
-
-const TESTIMONIALS: AuthQuote[] = [
-  {
-    text: 'MsmeBooks unified our 3 supermarket branches in Lagos and cut daily register reconciliation time by 80%.',
-    author: 'Kemi Adeyemi',
-    title: 'Managing Director',
-    company: 'ABC Supermarket Ltd',
-    location: 'Victoria Island, Lagos',
-  },
-  {
-    text: 'Every financial entry is tamper-proof and role-governed. It feels like an enterprise banking core for MSMEs.',
-    author: 'Tunde Balogun',
-    title: 'Managing Partner',
-    company: 'Balogun Agro-Ventures Ltd',
-    location: 'Ibadan, Oyo State',
-  },
-  {
-    text: 'Batch tracking and POS invoicing are rock solid. MsmeBooks gives us confidence during every regulatory audit.',
-    author: 'Dr. Ngozi Eze',
-    title: 'Superintendent Pharmacist',
-    company: 'Prime Health Pharmacy Ltd',
-    location: 'GRA, Port Harcourt',
-  },
-  {
-    text: 'Our FMCG distribution network across Abuja and Kano runs on MsmeBooks with zero missing stock discrepancies.',
-    author: 'Alhaji Ibrahim Danjuma',
-    title: 'Chief Operations Officer',
-    company: 'XYZ Distribution Ltd',
-    location: 'Wuse 2, Abuja',
-  },
-  {
-    text: 'From grain intake in Kano to packaged distribution nationwide, MsmeBooks keeps our financial health crystal clear.',
-    author: 'Mansur Garba',
-    title: 'Finance Director',
-    company: 'Sahel Agri-Foods Ltd',
-    location: 'Bompai, Kano',
-  },
-  {
-    text: 'Multi-currency billing, automated KRA tax reporting, and live branch analytics transformed our finance operations across East Africa.',
-    author: 'Wanjiku Karanja',
-    title: 'Chief Financial Officer',
-    company: 'Rift Valley Logistics Ltd',
-    location: 'Westlands, Nairobi',
-  },
-  {
-    text: 'Onboarding 14 retail outlets took under an hour. Our payroll, POS, and supplier ledgers now synchronize effortlessly.',
-    author: 'Kwame Mensah',
-    title: 'Chief Executive Officer',
-    company: 'GoldCoast Retail Group',
-    location: 'Airport City, Accra',
-  },
-];
 
 const SIGNIN_BENEFITS = [
   'Dedicated Domain, Subdomain and Database',
@@ -115,7 +54,6 @@ const VISUAL_PRESETS: Record<
     highlightPhrase?: string;
     copy: string;
     benefits: string[];
-    startQuoteIndex: number;
     /** Short line under the headline */
     tagline?: string;
     /** Optional second paragraph under the main copy */
@@ -132,13 +70,11 @@ const VISUAL_PRESETS: Record<
     firstSectionInIntro?: boolean;
     /** Show the benefit checklist in a single column */
     singleColumnBenefits?: boolean;
-    /** Never show the testimonial card for this preset */
-    noTestimonials?: boolean;
     /** "Power up with industry modules" block shown under the checklist */
     industryPromo?: { title: string; copy: string; industries: string[]; ctaLabel: string; ctaHref: string };
     /** Titled checklists shown instead of the plain benefit list */
     sections?: { title: string; items: string[]; subItems?: Record<string, string[]>; tone?: 'positive' | 'negative' }[];
-    /** Video card shown instead of testimonials; opens the video in a new tab */
+    /** Video card shown under the content; opens the video in a new tab */
     video?: { url: string; poster: string; title: string; caption: string };
   }
 > = {
@@ -167,9 +103,7 @@ const VISUAL_PRESETS: Record<
       ctaLabel: 'Explore More Industries',
       ctaHref: '/use-cases-success-stories',
     },
-    noTestimonials: true,
     singleColumnBenefits: true,
-    startQuoteIndex: 0,
   },
   security: {
     image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1600&q=80',
@@ -178,7 +112,6 @@ const VISUAL_PRESETS: Record<
     highlightPhrase: 'Multi-Tenant Database Governance',
     copy: 'Two-Factor Cryptographic Verification, Role-Based Branch Privileges and Continuous Audit Trails with Bank Grade 256-Bit Encryption',
     benefits: SECURITY_BENEFITS,
-    startQuoteIndex: 1,
   },
   pharmacy: {
     image: '/assets/pharmacy-counter-pos.jpg',
@@ -230,7 +163,7 @@ const VISUAL_PRESETS: Record<
       title: 'See how every hospital department connects',
       caption: 'Watch the video',
     },
-    startQuoteIndex: 2,
+    slideSections: true,
   },
   hospitality: {
     image: '/assets/hotel-lobby.jpg',
@@ -279,7 +212,6 @@ const VISUAL_PRESETS: Record<
     introTitle: 'Hotel & Apartment Management',
     uniformSlides: true,
     firstSectionInIntro: true,
-    startQuoteIndex: 1,
   },
   realestate: {
     image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1600&q=80',
@@ -328,8 +260,6 @@ const VISUAL_PRESETS: Record<
     slideSections: true,
     introTitle: 'Real Estate & Property Management',
     uniformSlides: true,
-    noTestimonials: true,
-    startQuoteIndex: 0,
   },
   distribution: {
     image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80',
@@ -343,7 +273,6 @@ const VISUAL_PRESETS: Record<
       'Multi-Branch Business Management',
       'Multi-Workspace, Warehouse and Branches Supported',
     ],
-    startQuoteIndex: 3,
   },
   agriculture: {
     image: 'https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&w=1600&q=80',
@@ -357,7 +286,6 @@ const VISUAL_PRESETS: Record<
       'Multi-Branch Business Management',
       'Exclusive Templates, Standard, Analytics and AI Reports',
     ],
-    startQuoteIndex: 4,
   },
 };
 
@@ -513,16 +441,19 @@ const SectionSlider: React.FC<{
     const spread = fill ? 'h-full flex flex-col justify-between' : '';
     if (sl.kind === 'intro') {
       return (
-        <div className={fill ? `${spread} gap-3` : 'space-y-3'}>
+        <div className={fill ? 'h-full flex flex-col gap-3' : 'space-y-3'}>
           {sl.headline && (
             <h1 className="text-xl xl:text-[28px] font-extrabold tracking-tight leading-[1.18] text-white">{sl.headline}</h1>
           )}
           {sl.tagline && <p className="text-base xl:text-lg font-extrabold tracking-tight text-[#B7F000]">{sl.tagline}</p>}
-          <p className="text-sm xl:text-[15px] text-slate-200 leading-relaxed">{sl.copy}</p>
-          {sl.copy2 && <p className="text-[13px] xl:text-sm text-slate-300 leading-relaxed">{sl.copy2}</p>}
+          {/* Paragraphs stay together; only the checklist below stretches */}
+          <div className="space-y-1.5">
+            <p className="text-sm xl:text-[15px] text-slate-200 leading-relaxed">{sl.copy}</p>
+            {sl.copy2 && <p className="text-[13px] xl:text-sm text-slate-300 leading-relaxed">{sl.copy2}</p>}
+          </div>
           {sl.list && (
-            <div className="pt-1">
-              <ul className="grid grid-cols-1 xl:grid-cols-2 gap-x-6 gap-y-2">
+            <div className={fill ? 'pt-1 flex-1 flex flex-col' : 'pt-1'}>
+              <ul className={fill ? 'flex-1 flex flex-col justify-between gap-2' : 'space-y-2'}>
                 {sl.list.items.map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <span className="w-4 h-4 mt-0.5 rounded-full bg-[#B7F000]/20 border border-[#B7F000] flex items-center justify-center flex-shrink-0">
@@ -724,177 +655,12 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
   heroHeadline,
   heroCopy,
   benefits,
-  activeQuote,
 }) => {
   const preset = VISUAL_PRESETS[visualType] || VISUAL_PRESETS.supermarket;
   const finalBadge = heroBadge || preset.badge;
   const finalHeadline = heroHeadline || preset.headline;
   const finalCopy = heroCopy || preset.copy;
   const finalBenefits = benefits || preset.benefits;
-
-  const slides = activeQuote
-    ? [activeQuote, ...TESTIMONIALS.filter((t) => t.author !== activeQuote.author)]
-    : TESTIMONIALS;
-
-  const [slideIdx, setSlideIdx] = useState<number>(activeQuote ? 0 : preset.startQuoteIndex);
-
-  useEffect(() => {
-    setSlideIdx(activeQuote ? 0 : preset.startQuoteIndex);
-  }, [visualType, activeQuote, preset.startQuoteIndex]);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % slides.length);
-    }, 5200);
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
-
-  const currentQuote = slides[slideIdx % slides.length] || slides[0];
-
-  /*
-   * Testimonial auto-fit (desktop only, where the left panel is visible):
-   * - Hide it when it makes the left panel taller than the form, leaving empty
-   *   space on the right, but only if hiding it does not leave empty space on the left.
-   * - Show it again once the left panel has room for it.
-   * Each panel ends with an empty marker; the space between the marker and the
-   * bottom of its stretched container is that panel's empty space.
-   */
-  const heroRef = useRef<HTMLDivElement>(null);
-  const formAreaRef = useRef<HTMLDivElement>(null);
-  const formEndRef = useRef<HTMLDivElement>(null);
-  const quoteRef = useRef<HTMLDivElement>(null);
-  const quoteHeightRef = useRef(180);
-  const [showQuote, setShowQuote] = useState(true);
-
-  useLayoutEffect(() => {
-    const hero = heroRef.current;
-    const formArea = formAreaRef.current;
-    if (!hero || !formArea || typeof window === 'undefined') return;
-
-    const emptySpace = (box: HTMLElement, end: HTMLElement | null) => {
-      if (!end) return 0;
-      const padBottom = parseFloat(window.getComputedStyle(box).paddingBottom) || 0;
-      return box.getBoundingClientRect().bottom - padBottom - end.getBoundingClientRect().bottom;
-    };
-
-    // The left panel spreads its blocks over its height, so its empty space is
-    // its inner height minus the natural height of its blocks.
-    const heroEmptySpace = (box: HTMLElement) => {
-      const style = window.getComputedStyle(box);
-      const inner = box.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
-      let used = 0;
-      Array.from(box.children).forEach((child) => {
-        const el = child as HTMLElement;
-        const cs = window.getComputedStyle(el);
-        used += el.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
-      });
-      return inner - used;
-    };
-
-    let frame = 0;
-    const evaluate = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        if (!window.matchMedia('(min-width: 1024px)').matches) {
-          setShowQuote(true);
-          return;
-        }
-        const quote = quoteRef.current;
-        if (quote) {
-          const marginTop = parseFloat(window.getComputedStyle(quote).marginTop) || 0;
-          quoteHeightRef.current = quote.offsetHeight + marginTop;
-        }
-        const quoteHeight = quoteHeightRef.current;
-        const tolerance = 8;
-        if (quote) {
-          // Shown: hide only if the right side has at least the quote's height of empty space.
-          if (emptySpace(formArea, formEndRef.current) >= quoteHeight - tolerance) setShowQuote(false);
-        } else if (heroEmptySpace(hero) >= quoteHeight - tolerance) {
-          // Hidden: bring it back when the left side has room for it.
-          setShowQuote(true);
-        }
-      });
-    };
-
-    evaluate();
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(evaluate) : null;
-    observer?.observe(hero);
-    observer?.observe(formArea);
-    if (formArea.firstElementChild) observer?.observe(formArea.firstElementChild);
-    window.addEventListener('resize', evaluate);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer?.disconnect();
-      window.removeEventListener('resize', evaluate);
-    };
-  }, [showQuote, visualType]);
-
-  /*
-   * Balance the lists against the form (single-column presets only):
-   * level 0 = both lists in one column, 1 = industries in two columns,
-   * 2 = feature checklist in two columns too. Step up while the form has empty
-   * space under it (left side taller); step back down when the left side has
-   * enough room to take back the height that step saved.
-   */
-  const [listLevel, setListLevel] = useState(0);
-  const savedByLevelRef = useRef<number[]>([0, 0, 0]);
-  const usedBeforeStepRef = useRef<number | null>(null);
-  const balanceLists = Boolean(preset.singleColumnBenefits && !benefits);
-
-  useLayoutEffect(() => {
-    const hero = heroRef.current;
-    const formArea = formAreaRef.current;
-    if (!balanceLists || !hero || !formArea || typeof window === 'undefined') return;
-
-    const usedHeight = () =>
-      Array.from(hero.children).reduce((sum, child) => {
-        const el = child as HTMLElement;
-        const cs = window.getComputedStyle(el);
-        return sum + el.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
-      }, 0);
-    const innerHeight = () => {
-      const cs = window.getComputedStyle(hero);
-      return hero.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
-    };
-    const formGap = () => {
-      const end = formEndRef.current;
-      if (!end) return 0;
-      const padBottom = parseFloat(window.getComputedStyle(formArea).paddingBottom) || 0;
-      return formArea.getBoundingClientRect().bottom - padBottom - end.getBoundingClientRect().bottom;
-    };
-
-    // Record how much height the last step up saved.
-    if (usedBeforeStepRef.current !== null) {
-      savedByLevelRef.current[listLevel] = Math.max(0, usedBeforeStepRef.current - usedHeight());
-      usedBeforeStepRef.current = null;
-    }
-
-    let frame = 0;
-    const evaluate = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        if (!window.matchMedia('(min-width: 1024px)').matches) return;
-        const tolerance = 8;
-        if (formGap() > tolerance && listLevel < 2) {
-          usedBeforeStepRef.current = usedHeight();
-          setListLevel(listLevel + 1);
-        } else if (listLevel > 0 && innerHeight() - usedHeight() >= savedByLevelRef.current[listLevel] - tolerance) {
-          setListLevel(listLevel - 1);
-        }
-      });
-    };
-
-    evaluate();
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(evaluate) : null;
-    observer?.observe(formArea);
-    if (formArea.firstElementChild) observer?.observe(formArea.firstElementChild);
-    window.addEventListener('resize', evaluate);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer?.disconnect();
-      window.removeEventListener('resize', evaluate);
-    };
-  }, [listLevel, balanceLists, visualType]);
 
   const renderStyledHeadline = () => {
     const phrase = preset.highlightPhrase;
@@ -920,12 +686,12 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
   // Slider presets carry the headline and copy as their first slide, so the
   // left panel stays short instead of stacking hero text above the slider.
   const introInSlider = Boolean(
-    preset.slideSections && preset.sections && !benefits && !heroHeadline && !heroCopy,
+    preset.slideSections && preset.introTitle && preset.sections && !benefits && !heroHeadline && !heroCopy,
   );
 
   return (
     <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8FAFC] dark:bg-[#071727]">
-      {/* LEFT COLUMN: Brand Value Showcase & Sliding Testimonials (Desktop) */}
+      {/* LEFT COLUMN: Brand Value Showcase (Desktop) */}
       <div className="relative hidden lg:flex lg:w-[49%] xl:w-[52%] flex-col overflow-hidden bg-[#061E3C] text-white px-7 py-6 xl:px-10 xl:py-7">
         {/* Background Image Overlay */}
         <div className="absolute inset-0 z-0">
@@ -950,7 +716,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
         </div>
 
         {/* Main Hero Content (Shifted Upwards to Eliminate Top Gap) */}
-        <div ref={heroRef} className="relative z-10 w-full max-w-2xl mt-7 xl:mt-9 pb-4 space-y-4 flex-1 flex flex-col">
+        <div className="relative z-10 w-full max-w-2xl mt-7 xl:mt-9 pb-4 space-y-4 flex-1 flex flex-col">
           {/* Colorful Eyebrow Pill */}
           <div className="self-start w-fit inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#B7F000]/20 via-[#0866FF]/30 to-sky-400/20 border border-[#B7F000]/50 text-[#D9F99D] text-[11px] font-extrabold tracking-wide leading-snug">
             <Sparkles className="w-3.5 h-3.5 text-[#B7F000] shrink-0" />
@@ -1038,19 +804,9 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
             </div>
           )}
 
-          {/* Feature Checklist (NextSoftHr-inspired crisp card/grid) */}
+          {/* Feature Checklist: one vertical column that stretches to fill the panel's free height */}
           {finalBenefits.length > 0 && (
-          <div
-            className={`pt-1 ${
-              preset.singleColumnBenefits && !benefits
-                ? listLevel >= 2
-                  ? 'grid grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-2'
-                  : 'space-y-2'
-                : isCompactChecklist
-                ? 'grid grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-2'
-                : 'space-y-2.5'
-            }`}
-          >
+          <div className="pt-1 flex-1 flex flex-col justify-between gap-2.5">
             {finalBenefits.map((benefit, idx) => (
               <div key={idx} className="flex items-start gap-2.5">
                 <div className="w-4.5 h-4.5 mt-0.5 rounded-full bg-[#B7F000]/20 border border-[#B7F000] flex items-center justify-center flex-shrink-0">
@@ -1073,11 +829,12 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
             <h2 className="text-sm xl:text-[15px] font-extrabold text-white leading-snug">{preset.industryPromo.title}</h2>
             <div className="rounded-2xl bg-white/[0.06] border border-white/12 p-4 xl:p-5 space-y-3">
               <p className="text-sm xl:text-[15px] leading-relaxed text-slate-200">{preset.industryPromo.copy}</p>
-              <ul className={listLevel >= 1 ? 'grid grid-cols-2 gap-x-6 gap-y-2' : 'space-y-2'}>
+              {/* Horizontal grid: items fill row by row, so both columns stay equal */}
+              <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
                 {preset.industryPromo.industries.map((ind) => (
-                  <li key={ind} className="flex items-center gap-2 text-xs xl:text-[13px] font-semibold text-slate-100">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#B7F000] shrink-0" aria-hidden="true" />
-                    <span>{ind}</span>
+                  <li key={ind} className="flex items-start gap-2 text-xs xl:text-[13px] font-semibold text-slate-100 leading-snug">
+                    <span className="w-1.5 h-1.5 mt-1.5 rounded-full bg-[#B7F000] shrink-0" aria-hidden="true" />
+                    <span className="min-w-0">{ind}</span>
                   </li>
                 ))}
               </ul>
@@ -1094,17 +851,17 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
             </div>
           )}
 
-          {preset.video && !activeQuote ? (
+          {preset.video && (
             <a
               href={preset.video.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative block !mt-auto pt-0 overflow-hidden rounded-2xl border border-white/15 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B7F000]"
+              className="group relative flex-1 min-h-[10rem] xl:min-h-[12rem] block pt-0 overflow-hidden rounded-2xl border border-white/15 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B7F000]"
             >
               <img
                 src={preset.video.poster}
                 alt="Pharmacist using MsmeBooks POS at a pharmacy counter"
-                className="w-full h-40 xl:h-48 object-cover transition-transform duration-500 group-hover:scale-105"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-[#051B38]/90 via-[#051B38]/35 to-transparent" />
@@ -1121,67 +878,6 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
                 <ExternalLink className="w-4 h-4 text-[#B7F000] shrink-0" />
               </span>
             </a>
-          ) : !showQuote || preset.noTestimonials ? null : (
-          /* Sliding Testimonials Card (Centered, Auto-Advancing with Manual Dots/Arrows) */
-          <div ref={quoteRef} className="pt-3">
-            <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 xl:p-5 shadow-lg space-y-3 transition-all">
-              <div className="min-h-[54px] flex items-center">
-                <p className="text-xs xl:text-sm italic text-slate-100 leading-relaxed">
-                  &ldquo;{currentQuote.text}&rdquo;
-                </p>
-              </div>
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs">
-                <div>
-                  <span className="font-bold text-white block">{currentQuote.author}</span>
-                  <span className="text-slate-300 text-[11px]">
-                    {currentQuote.title}, {currentQuote.company}
-                  </span>
-                </div>
-                <span className="text-[#B7F000] font-bold text-right shrink-0">
-                  {currentQuote.location}
-                </span>
-              </div>
-
-              {/* Clean Carousel Controls (Dots + Prev/Next, no count text) */}
-              <div className="flex items-center justify-between pt-1">
-                <div className="flex items-center gap-1.5" role="tablist" aria-label="Customer testimonies">
-                  {slides.map((item, idx) => (
-                    <button
-                      key={item.author}
-                      type="button"
-                      role="tab"
-                      aria-selected={idx === slideIdx}
-                      aria-label={`View testimony from ${item.author}`}
-                      onClick={() => setSlideIdx(idx)}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        idx === slideIdx
-                          ? 'w-6 bg-[#B7F000]'
-                          : 'w-1.5 bg-white/30 hover:bg-white/60'
-                      }`}
-                    />
-                  ))}
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    aria-label="Previous testimony"
-                    onClick={() => setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)}
-                    className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next testimony"
-                    onClick={() => setSlideIdx((prev) => (prev + 1) % slides.length)}
-                    className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
           )}
         </div>
 
@@ -1222,10 +918,8 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
         </div>
 
         {/* Main Content Card Container (Minimal Top/Side Empty Whitespace) */}
-        <div ref={formAreaRef} className="flex-1 flex flex-col items-center justify-start pt-1 pb-2">
+        <div className="flex-1 flex flex-col items-center justify-start pt-1 pb-2">
           {children}
-          {/* End marker for measuring empty space under the form */}
-          <div ref={formEndRef} aria-hidden="true" className="h-0 w-full shrink-0" />
         </div>
 
         {/* Shared Bottom Footer with Working Links & Updated Copyright */}
