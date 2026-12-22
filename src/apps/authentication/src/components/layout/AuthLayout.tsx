@@ -124,8 +124,6 @@ const VISUAL_PRESETS: Record<
     challenges?: { title: string; items: { pain: string; detail: string; solution: string }[] };
     /** Show sections and challenges as a slider instead of a long list */
     slideSections?: boolean;
-    /** Image shown on the right, under the form */
-    formImage?: { src: string; alt: string };
     /** "Power up with industry modules" block shown under the checklist */
     industryPromo?: { title: string; copy: string; industries: string[]; ctaLabel: string; ctaHref: string };
     /** Titled checklists shown instead of the plain benefit list */
@@ -198,7 +196,6 @@ const VISUAL_PRESETS: Record<
       },
       {
         title: 'Hospital Challenges We Solve',
-        tone: 'negative',
         items: [
           'Managing multiple disconnected systems',
           'Manual paperwork and human errors',
@@ -215,7 +212,6 @@ const VISUAL_PRESETS: Record<
         ],
       },
     ],
-    slideSections: true,
     video: {
       url: 'https://workdo.io/wp-content/themes/storefront-child/assets/images/industrial-solutions/hospital-management/hospital-connect.mp4',
       poster: '/assets/pharmacy-counter-pos.jpg',
@@ -268,7 +264,6 @@ const VISUAL_PRESETS: Record<
       ],
     },
     slideSections: true,
-    formImage: { src: '/assets/hotel-lobby.jpg', alt: 'Hotel lobby with front desk staff' },
     startQuoteIndex: 1,
   },
   realestate: {
@@ -316,7 +311,6 @@ const VISUAL_PRESETS: Record<
       ],
     },
     slideSections: true,
-    formImage: { src: '/assets/real-estate-team.jpg', alt: 'Property team reviewing a residential development plan' },
     startQuoteIndex: 0,
   },
   distribution: {
@@ -598,17 +592,26 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
           )}
 
           {preset.sections && !benefits && !preset.slideSections && (
-            <div className="flex flex-col gap-8 pt-3 pb-6">
+            <div className="flex flex-col gap-4 pt-1 pb-2">
               {preset.sections.map((section) => (
-                <div key={section.title} className="space-y-3.5">
+                <div
+                  key={section.title}
+                  className="rounded-2xl bg-white/[0.06] border border-white/12 p-4 xl:p-5 space-y-3"
+                >
                   <h2 className="text-sm xl:text-[15px] font-extrabold text-white">{section.title}</h2>
-                  <ul className="columns-1 xl:columns-2 gap-x-8">
+                  <ul className="columns-1 xl:columns-2 gap-x-6">
                     {section.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2 break-inside-avoid mb-3">
-                        <span className="w-4 h-4 mt-0.5 rounded-full bg-[#B7F000]/20 border border-[#B7F000] flex items-center justify-center flex-shrink-0">
-                          <Check className="w-2.5 h-2.5 text-[#B7F000] stroke-[3]" />
-                        </span>
-                        <span className="text-xs xl:text-[13px] font-semibold text-slate-100 leading-relaxed">{item}</span>
+                      <li key={item} className="flex items-start gap-2 break-inside-avoid mb-2.5">
+                        {section.tone === 'negative' ? (
+                          <span className="w-4 h-4 mt-0.5 rounded-full bg-rose-500 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                            <X className="w-2.5 h-2.5 text-white stroke-[3]" />
+                          </span>
+                        ) : (
+                          <span className="w-4 h-4 mt-0.5 rounded-full bg-[#B7F000]/20 border border-[#B7F000] flex items-center justify-center flex-shrink-0">
+                            <Check className="w-2.5 h-2.5 text-[#B7F000] stroke-[3]" />
+                          </span>
+                        )}
+                        <span className="text-xs xl:text-[12.5px] font-semibold text-slate-100 leading-snug">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -795,18 +798,8 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
         </div>
 
         {/* Main Content Card Container (Minimal Top/Side Empty Whitespace) */}
-        <div className="flex-1 flex flex-col items-center justify-start gap-5 pt-1 pb-2">
+        <div className="flex-1 flex flex-col items-center justify-start pt-1 pb-2">
           {children}
-          {preset.formImage && (
-            <img
-              src={preset.formImage.src}
-              alt={preset.formImage.alt}
-              loading="lazy"
-              decoding="async"
-              style={{ maxWidth: 560 }}
-              className="w-full h-56 sm:h-72 object-cover object-[center_40%] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-lg"
-            />
-          )}
         </div>
 
         {/* Shared Bottom Footer with Working Links & Updated Copyright */}
